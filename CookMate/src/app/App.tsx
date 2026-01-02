@@ -9,6 +9,8 @@ import { NavigationContainer } from '@react-navigation/native';
 // import { RecipeProvider } from '@contexts/RecipeContext';
 // import { IoTProvider } from '@contexts/IoTContext';
 
+import SplashScreen from '../screens/auth/SplashScreen';
+
 // Temporary main screen
 import MainScreen from '../screens/recipes/RecipeListScreen';
 
@@ -20,7 +22,8 @@ export default function App() {
     <PaperProvider theme={theme}>
       <NavigationContainer>
         <StatusBar barStyle="dark-content" />
-        <MainScreen />
+        <SplashScreen />
+        {/* <MainScreen /> */}
       </NavigationContainer>
     </PaperProvider>
   );

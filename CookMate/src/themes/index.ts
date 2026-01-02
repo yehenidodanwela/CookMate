@@ -28,6 +28,7 @@ export const colors = {
   white: '#FFFFFF',
   black: '#000000',
   gray: '#6C757D',
+  splashBackground: '#FFF6E6'
 };
 
 export const spacing = {
