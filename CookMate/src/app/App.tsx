@@ -1,27 +1,41 @@
-// src/app/App.tsx
+// import React, { useState } from 'react';
+// import { SafeAreaView, View, Text } from 'react-native';
+
+// import AppButton from '../../src/components/common/AppButton';
+// import BottomNav from '../components/common/BottomNav';
+
+// export default function App() {
+//   const [activeTab, setActiveTab] = useState('Home');
+
+//   return (
+//     <SafeAreaView style={{ flex: 1 }}>
+//       {/* Main Content */}
+//       <View style={{ flex: 1, padding: 20 }}>
+//         <Text style={{ fontSize: 20, fontWeight: '500', marginBottom: 20 }}>
+//           CookMate
+//         </Text>
+
+//         <AppButton
+//           title="Get Started"
+//           onPress={() => alert('Button pressed')}
+//         />
+//       </View>
+
+//     {/* Bottom Navigation */}
+//       <BottomNav activeTab={activeTab} onTabPress={setActiveTab} />
+//     </SafeAreaView>
+//   );
+// }
+
 import React from 'react';
-import { StatusBar } from 'react-native';
-import { PaperProvider } from 'react-native-paper';
-import { NavigationContainer } from '@react-navigation/native';
-
-// We'll create these context providers later
-// import { AuthProvider } from '@contexts/AuthContext';
-// import { RecipeProvider } from '@contexts/RecipeContext';
-// import { IoTProvider } from '@contexts/IoTContext';
-
-// Temporary main screen
-import MainScreen from '../screens/recipes/RecipeListScreen';
-
-// Theme
-import { theme } from '../themes';
+import { SafeAreaView, View } from 'react-native';
+import HomeScreen from '../screens/HomeScreen';
 
 export default function App() {
   return (
-    <PaperProvider theme={theme}>
-      <NavigationContainer>
-        <StatusBar barStyle="dark-content" />
-        <MainScreen />
-      </NavigationContainer>
-    </PaperProvider>
+    <SafeAreaView style={{ flex: 1 }}>
+      <HomeScreen />
+    </SafeAreaView>
   );
 }
+
