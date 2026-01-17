@@ -6,7 +6,11 @@ import { colors } from '../styles/colors';
 
 const { width } = Dimensions.get('window');
 
-const HomeScreen = () => {
+interface HomeScreenProps {
+  onNavigate?: (screen: string) => void;
+}
+
+const HomeScreen: React.FC<HomeScreenProps> = ({ onNavigate }) => {
   const [activeTab, setActiveTab] = useState('Home');
 
   // Animated values
@@ -53,7 +57,7 @@ const HomeScreen = () => {
       <View style={styles.buttonContainer}>
         <AppButton
           title="Select your ingredients"
-          onPress={() => console.log('Pressed')}
+          onPress={() => onNavigate?.('IngredientSelection')}
         />
       </View>
 
@@ -73,7 +77,7 @@ const styles = StyleSheet.create({
   },
   header: {
     paddingHorizontal: 20,
-    paddingTop: 20,
+    paddingTop: 60,
   },
   greeting: {
     fontSize: 26,

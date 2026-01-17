@@ -112,7 +112,7 @@ const IngredientSelectionScreen: React.FC<IngredientSelectionScreenProps> = ({ o
       />
 
       {/* Bottom Navigation */}
-      <BottomNav activeTab={activeTab} onTabPress={setActiveTab} />
+      <BottomNav activeTab={activeTab} onTabPress={setActiveTab} onNavigate={onNavigate} />
     </View>
   );
 };

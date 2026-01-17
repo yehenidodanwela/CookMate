@@ -1,4 +1,4 @@
-export const colors = {
+  export const colors = {
   primary: '#FD7E0F',
   splashBackground: '#FFF6E6',
   appBackground: '#F9F7F2',

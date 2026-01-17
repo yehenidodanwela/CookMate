@@ -47,9 +47,9 @@ const MealTypesScreen: React.FC<MealTypesScreenProps> = ({ onNavigate }) => {
     <View style={styles.container}>
       {/* Heading */}
       <View style={styles.headingContainer}>
-        <Text style={styles.heading}>What meal types do you prefer?</Text>
+        <Text style={styles.heading}>What type of meal are you planning to cook today?</Text>
         <Text style={styles.subheading}>
-          Select the types of meals you usually cook or enjoy eating.
+          Choose the meal type so we can show you the best recipes for right now.
         </Text>
       </View>
 
@@ -91,7 +91,7 @@ const MealTypesScreen: React.FC<MealTypesScreenProps> = ({ onNavigate }) => {
       </View>
 
       {/* Bottom Navigation */}
-      <BottomNav activeTab={activeTab} onTabPress={setActiveTab} />
+      <BottomNav activeTab={activeTab} onTabPress={setActiveTab} onNavigate={onNavigate} />
     </View>
   );
 };

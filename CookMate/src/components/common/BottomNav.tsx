@@ -6,6 +6,7 @@ import { bottomNavStyles } from '../../styles/bottomNavStyles';
 type BottomNavProps = {
   activeTab: string;
   onTabPress: (tab: string) => void;
+  onNavigate?: (screen: string) => void;
 };
 
 const tabIcons: Record<string, { active: string; inactive: string }> = {
@@ -14,8 +15,15 @@ const tabIcons: Record<string, { active: string; inactive: string }> = {
   Profile: { active: 'account-circle', inactive: 'account-circle-outline' },
 };
 
-const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onTabPress }) => {
+const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onTabPress, onNavigate }) => {
   const tabs = ['Home', 'Favorite', 'Profile'];
+
+  const handleTabPress = (tab: string) => {
+    onTabPress(tab);
+    if (tab === 'Home' && onNavigate) {
+      onNavigate('Home');
+    }
+  };
 
   return (
     <View style={bottomNavStyles.container}>
@@ -26,7 +34,7 @@ const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onTabPress }) => {
           <TouchableOpacity
             key={tab}
             style={bottomNavStyles.item}
-            onPress={() => onTabPress(tab)}
+            onPress={() => handleTabPress(tab)}
           >
             <MaterialCommunityIcons
               name={iconName as any} // TypeScript fix

@@ -91,7 +91,7 @@ const AllergiesScreen: React.FC<AllergiesScreenProps> = ({ onNavigate }) => {
       </View>
 
       {/* Bottom Navigation */}
-      <BottomNav activeTab={activeTab} onTabPress={setActiveTab} />
+      <BottomNav activeTab={activeTab} onTabPress={setActiveTab} onNavigate={onNavigate} />
     </View>
   );
 };

@@ -47,9 +47,9 @@ const CuisineTypesScreen: React.FC<CuisineTypesScreenProps> = ({ onNavigate }) =
     <View style={styles.container}>
       {/* Heading */}
       <View style={styles.headingContainer}>
-        <Text style={styles.heading}>What cuisine types do you enjoy?</Text>
+        <Text style={styles.heading}>What kind of cuisine are you in the mood for today?</Text>
         <Text style={styles.subheading}>
-          Select your favorite cuisine types to get personalized recipe recommendations.
+          Tell us which cuisines you’re craving today so we can personalize your recipes!
         </Text>
       </View>
 
@@ -84,19 +84,19 @@ const CuisineTypesScreen: React.FC<CuisineTypesScreenProps> = ({ onNavigate }) =
           style={styles.buttonWidth}
         />
         <AppButton
-          title="Done"
+          title="Next"
           onPress={() => {
             console.log('All preferences selected:', {
               cuisineTypes: selectedCuisineTypes,
             });
-            onNavigate?.('Home');
+            onNavigate?.('Recipes');
           }}
           style={styles.buttonWidth}
         />
       </View>
 
       {/* Bottom Navigation */}
-      <BottomNav activeTab={activeTab} onTabPress={setActiveTab} />
+      <BottomNav activeTab={activeTab} onTabPress={setActiveTab} onNavigate={onNavigate} />
     </View>
   );
 };

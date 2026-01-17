@@ -47,9 +47,9 @@ const DietPreferencesScreen: React.FC<DietPreferencesScreenProps> = ({ onNavigat
     <View style={styles.container}>
       {/* Heading */}
       <View style={styles.headingContainer}>
-        <Text style={styles.heading}>What are your diet preferences?</Text>
+        <Text style={styles.heading}>Do you follow any specific diet?</Text>
         <Text style={styles.subheading}>
-          Tell us about your dietary restrictions and preferences for better recipe recommendations.
+          Tell us your diet preferences so we can suggest recipes that fit your style.
         </Text>
       </View>
 
@@ -91,7 +91,7 @@ const DietPreferencesScreen: React.FC<DietPreferencesScreenProps> = ({ onNavigat
       </View>
 
       {/* Bottom Navigation */}
-      <BottomNav activeTab={activeTab} onTabPress={setActiveTab} />
+      <BottomNav activeTab={activeTab} onTabPress={setActiveTab} onNavigate={onNavigate} />
     </View>
   );
 };
