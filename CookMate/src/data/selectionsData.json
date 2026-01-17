@@ -1,0 +1,58 @@
+{
+  "allergies": [
+    { "id": "a0", "name": "None" },
+    { "id": "a1", "name": "Peanuts" },
+    { "id": "a2", "name": "Tree Nuts" },
+    { "id": "a3", "name": "Milk" },
+    { "id": "a4", "name": "Eggs" },
+    { "id": "a5", "name": "Fish" },
+    { "id": "a6", "name": "Shellfish" },
+    { "id": "a7", "name": "Soy" },
+    { "id": "a8", "name": "Wheat" },
+    { "id": "a9", "name": "Sesame" },
+    { "id": "a10", "name": "Mustard" },
+    { "id": "a11", "name": "Celery" },
+    { "id": "a12", "name": "Sulphites" },
+    { "id": "a13", "name": "Lupin" },
+    { "id": "a14", "name": "Molluscs" }
+  ],
+  "mealTypes": [
+    { "id": "a0", "name": "None" },
+    { "id": "m1", "name": "Breakfast" },
+    { "id": "m2", "name": "Lunch" },
+    { "id": "m3", "name": "Dinner" },
+    { "id": "m4", "name": "Snack" },
+    { "id": "m5", "name": "Dessert" },
+    { "id": "m6", "name": "Appetizer" },
+    { "id": "m7", "name": "Side Dish" },
+    { "id": "m8", "name": "Brunch" }
+  ],
+  "dietPreferences": [
+    { "id": "a0", "name": "None" },
+    { "id": "d1", "name": "Vegetarian" },
+    { "id": "d2", "name": "Vegan" },
+    { "id": "d3", "name": "Gluten-Free" },
+    { "id": "d4", "name": "Keto" },
+    { "id": "d5", "name": "Paleo" },
+    { "id": "d6", "name": "Low-Carb" },
+    { "id": "d7", "name": "Mediterranean" },
+    { "id": "d8", "name": "Low-Fat" },
+    { "id": "d9", "name": "High-Protein" },
+    { "id": "d10", "name": "Dairy-Free" }
+  ],
+  "cuisineTypes": [
+    { "id": "a0", "name": "None" },
+    { "id": "c1", "name": "Italian" },
+    { "id": "c2", "name": "Mexican" },
+    { "id": "c3", "name": "Chinese" },
+    { "id": "c4", "name": "Japanese" },
+    { "id": "c5", "name": "Indian" },
+    { "id": "c6", "name": "Thai" },
+    { "id": "c7", "name": "French" },
+    { "id": "c8", "name": "Spanish" },
+    { "id": "c9", "name": "Mediterranean" },
+    { "id": "c10", "name": "Korean" },
+    { "id": "c11", "name": "Vietnamese" },
+    { "id": "c12", "name": "Middle Eastern" }
+  ]
+}

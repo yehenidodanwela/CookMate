@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "name": "Spaghetti Carbonara",
+    "image": "https://via.placeholder.com/300x200?text=Carbonara",
+    "duration": "20 min",
+    "servings": "4",
+    "cuisine": "Italian",
+    "description": "A creamy Italian pasta dish made with eggs, cheese, pancetta, and black pepper.",
+    "haveIngredients": ["Eggs", "Black Pepper"],
+    "needIngredients": ["Spaghetti", "Pancetta", "Parmesan Cheese"],
+    "additionalIngredients": ["Garlic", "Salt"],
+    "nutrition": {
+      "calories": "450",
+      "protein": "18g",
+      "carbs": "52g",
+      "fat": "16g"
+    }
+  },
+  {
+    "id": 2,
+    "name": "Chicken Tikka Masala",
+    "image": "https://via.placeholder.com/300x200?text=Tikka+Masala",
+    "duration": "45 min",
+    "servings": "4",
+    "cuisine": "Indian",
+    "description": "Tender chicken pieces in a creamy tomato-based sauce with aromatic Indian spices.",
+    "haveIngredients": ["Onions", "Tomatoes"],
+    "needIngredients": ["Chicken Breast", "Yogurt", "Cream"],
+    "additionalIngredients": ["Ginger", "Garlic", "Cumin", "Coriander"],
+    "nutrition": {
+      "calories": "380",
+      "protein": "35g",
+      "carbs": "22g",
+      "fat": "14g"
+    }
+  },
+  {
+    "id": 3,
+    "name": "Beef Tacos",
+    "image": "https://via.placeholder.com/300x200?text=Tacos",
+    "duration": "30 min",
+    "servings": "4",
+    "cuisine": "Mexican",
+    "description": "Seasoned ground beef served in crispy taco shells with fresh toppings.",
+    "haveIngredients": ["Lettuce", "Tomatoes"],
+    "needIngredients": ["Ground Beef", "Taco Shells", "Cheese"],
+    "additionalIngredients": ["Cumin", "Chili Powder", "Sour Cream"],
+    "nutrition": {
+      "calories": "320",
+      "protein": "22g",
+      "carbs": "28g",
+      "fat": "12g"
+    }
+  },
+  {
+    "id": 4,
+    "name": "Pad Thai",
+    "image": "https://via.placeholder.com/300x200?text=Pad+Thai",
+    "duration": "25 min",
+    "servings": "2",
+    "cuisine": "Thai",
+    "description": "Stir-fried rice noodles with shrimp, eggs, and a balance of sweet, sour, and savory flavors.",
+    "haveIngredients": ["Eggs", "Bean Sprouts"],
+    "needIngredients": ["Rice Noodles", "Shrimp", "Tamarind Paste"],
+    "additionalIngredients": ["Lime Juice", "Peanuts", "Fish Sauce"],
+    "nutrition": {
+      "calories": "350",
+      "protein": "20g",
+      "carbs": "42g",
+      "fat": "10g"
+    }
+  },
+  {
+    "id": 5,
+    "name": "Caesar Salad",
+    "image": "https://via.placeholder.com/300x200?text=Caesar+Salad",
+    "duration": "15 min",
+    "servings": "2",
+    "cuisine": "Italian",
+    "description": "Crisp romaine lettuce topped with parmesan cheese and classic Caesar dressing.",
+    "haveIngredients": ["Lettuce", "Parmesan Cheese"],
+    "needIngredients": ["Croutons", "Caesar Dressing"],
+    "additionalIngredients": ["Garlic", "Lemon Juice"],
+    "nutrition": {
+      "calories": "220",
+      "protein": "12g",
+      "carbs": "15g",
+      "fat": "12g"
+    }
+  },
+  {
+    "id": 6,
+    "name": "Grilled Salmon",
+    "image": "https://via.placeholder.com/300x200?text=Salmon",
+    "duration": "35 min",
+    "servings": "2",
+    "cuisine": "Mediterranean",
+    "description": "Perfectly grilled salmon fillet with a crispy exterior and moist, tender interior.",
+    "haveIngredients": ["Salt", "Pepper"],
+    "needIngredients": ["Salmon Fillet", "Olive Oil", "Lemon"],
+    "additionalIngredients": ["Dill", "Garlic"],
+    "nutrition": {
+      "calories": "320",
+      "protein": "42g",
+      "carbs": "0g",
+      "fat": "16g"
+    }
+  },
+  {
+    "id": 7,
+    "name": "Vegetable Stir Fry",
+    "image": "https://via.placeholder.com/300x200?text=Stir+Fry",
+    "duration": "20 min",
+    "servings": "3",
+    "cuisine": "Asian",
+    "description": "Colorful mix of fresh vegetables tossed in a savory soy and ginger sauce.",
+    "haveIngredients": ["Broccoli", "Bell Peppers"],
+    "needIngredients": ["Soy Sauce", "Ginger", "Garlic Oil"],
+    "additionalIngredients": ["Sesame Oil", "Cashews"],
+    "nutrition": {
+      "calories": "180",
+      "protein": "8g",
+      "carbs": "24g",
+      "fat": "7g"
+    }
+  },
+  {
+    "id": 8,
+    "name": "Margherita Pizza",
+    "image": "https://via.placeholder.com/300x200?text=Pizza",
+    "duration": "30 min",
+    "servings": "2",
+    "cuisine": "Italian",
+    "description": "Classic pizza with fresh mozzarella, basil, and tomato sauce on a crispy crust.",
+    "haveIngredients": ["Tomatoes", "Basil"],
+    "needIngredients": ["Pizza Dough", "Mozzarella Cheese", "Tomato Sauce"],
+    "additionalIngredients": ["Olive Oil", "Garlic"],
+    "nutrition": {
+      "calories": "280",
+      "protein": "12g",
+      "carbs": "36g",
+      "fat": "10g"
+    }
+  },
+  {
+    "id": 9,
+    "name": "Falafel Wrap",
+    "image": "https://via.placeholder.com/300x200?text=Falafel",
+    "duration": "25 min",
+    "servings": "2",
+    "cuisine": "Middle Eastern",
+    "description": "Crispy fried chickpea fritters wrapped in pita bread with tahini sauce.",
+    "haveIngredients": ["Chickpeas", "Cumin"],
+    "needIngredients": ["Pita Bread", "Tahini Sauce", "Lettuce"],
+    "additionalIngredients": ["Garlic", "Parsley"],
+    "nutrition": {
+      "calories": "350",
+      "protein": "14g",
+      "carbs": "38g",
+      "fat": "15g"
+    }
+  },
+  {
+    "id": 10,
+    "name": "Beef Pho",
+    "image": "https://via.placeholder.com/300x200?text=Pho",
+    "duration": "50 min",
+    "servings": "4",
+    "cuisine": "Vietnamese",
+    "description": "Aromatic Vietnamese beef soup with rice noodles and fresh herbs.",
+    "haveIngredients": ["Beef", "Onions"],
+    "needIngredients": ["Rice Noodles", "Pho Broth", "Star Anise"],
+    "additionalIngredients": ["Basil", "Lime Juice", "Fish Sauce"],
+    "nutrition": {
+      "calories": "280",
+      "protein": "28g",
+      "carbs": "32g",
+      "fat": "6g"
+    }
+  },
+  {
+    "id": 11,
+    "name": "Shepherd's Pie",
+    "image": "https://via.placeholder.com/300x200?text=Shepherds+Pie",
+    "duration": "60 min",
+    "servings": "6",
+    "cuisine": "British",
+    "description": "Hearty ground beef and vegetable filling topped with creamy mashed potatoes.",
+    "haveIngredients": ["Ground Beef", "Potatoes"],
+    "needIngredients": ["Carrots", "Peas", "Onion", "Milk"],
+    "additionalIngredients": ["Butter", "Worcestershire Sauce"],
+    "nutrition": {
+      "calories": "320",
+      "protein": "24g",
+      "carbs": "28g",
+      "fat": "12g"
+    }
+  },
+  {
+    "id": 12,
+    "name": "Sushi Bowl",
+    "image": "https://via.placeholder.com/300x200?text=Sushi+Bowl",
+    "duration": "40 min",
+    "servings": "2",
+    "cuisine": "Japanese",
+    "description": "Sushi ingredients served in a bowl with sushi rice, fresh vegetables, and avocado.",
+    "haveIngredients": ["Rice", "Avocado"],
+    "needIngredients": ["Salmon", "Nori", "Rice Vinegar"],
+    "additionalIngredients": ["Cucumber", "Carrots", "Sesame Seeds"],
+    "nutrition": {
+      "calories": "380",
+      "protein": "22g",
+      "carbs": "45g",
+      "fat": "12g"
+    }
+  },
+  {
+    "id": 13,
+    "name": "Chicken Curry",
+    "image": "https://via.placeholder.com/300x200?text=Curry",
+    "duration": "40 min",
+    "servings": "4",
+    "cuisine": "Indian",
+    "description": "Tender chicken cooked in a fragrant spiced coconut curry sauce.",
+    "haveIngredients": ["Chicken Breast", "Coconut Milk"],
+    "needIngredients": ["Onions", "Tomatoes", "Curry Paste"],
+    "additionalIngredients": ["Ginger", "Garlic", "Cilantro"],
+    "nutrition": {
+      "calories": "340",
+      "protein": "32g",
+      "carbs": "18g",
+      "fat": "14g"
+    }
+  },
+  {
+    "id": 14,
+    "name": "Pasta Primavera",
+    "image": "https://via.placeholder.com/300x200?text=Primavera",
+    "duration": "25 min",
+    "servings": "3",
+    "cuisine": "Italian",
+    "description": "Fresh pasta tossed with seasonal vegetables and a light olive oil sauce.",
+    "haveIngredients": ["Pasta", "Zucchini"],
+    "needIngredients": ["Olive Oil", "Garlic", "Parmesan"],
+    "additionalIngredients": ["Cherry Tomatoes", "Basil"],
+    "nutrition": {
+      "calories": "310",
+      "protein": "12g",
+      "carbs": "48g",
+      "fat": "8g"
+    }
+  },
+  {
+    "id": 15,
+    "name": "Korean Bibimbap",
+    "image": "https://via.placeholder.com/300x200?text=Bibimbap",
+    "duration": "35 min",
+    "servings": "2",
+    "cuisine": "Korean",
+    "description": "Mixed rice bowl with vegetables, beef, egg, and spicy gochujang sauce.",
+    "haveIngredients": ["Rice", "Eggs"],
+    "needIngredients": ["Beef", "Gochujang", "Sesame Oil"],
+    "additionalIngredients": ["Spinach", "Mushrooms", "Bean Sprouts"],
+    "nutrition": {
+      "calories": "420",
+      "protein": "26g",
+      "carbs": "50g",
+      "fat": "14g"
+    }
+  }
+]
