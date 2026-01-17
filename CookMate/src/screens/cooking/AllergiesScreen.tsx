@@ -1,0 +1,147 @@
+import React, { useState, useMemo } from 'react';
+import {
+  View,
+  ScrollView,
+  StyleSheet,
+  Text,
+} from 'react-native';
+import AppButton from '../../components/common/AppButton';
+import BottomNav from '../../components/common/BottomNav';
+import SearchBar from '../../components/cooking/SearchBar';
+import SelectionCard from '../../components/cooking/SelectionCard';
+import selectionsData from '../../data/selectionsData.json';
+import { colors } from '../../styles/colors';
+
+interface AllergiesScreenProps {
+  onNavigate?: (screen: string) => void;
+}
+
+const AllergiesScreen: React.FC<AllergiesScreenProps> = ({ onNavigate }) => {
+  const [activeTab, setActiveTab] = useState('Cooking');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedAllergies, setSelectedAllergies] = useState<string[]>([]);
+
+  // Filter allergies based on search query
+  const filteredAllergies = useMemo(() => {
+    if (!searchQuery.trim()) {
+      return selectionsData.allergies;
+    }
+
+    const query = searchQuery.toLowerCase();
+    return selectionsData.allergies.filter((item) =>
+      item.name.toLowerCase().includes(query)
+    );
+  }, [searchQuery]);
+
+  const handleSelectAllergy = (allergyId: string) => {
+    setSelectedAllergies((prev) => {
+      if (prev.includes(allergyId)) {
+        return prev.filter((id) => id !== allergyId);
+      } else {
+        return [...prev, allergyId];
+      }
+    });
+  };
+
+  return (
+    <View style={styles.container}>
+      {/* Heading */}
+      <View style={styles.headingContainer}>
+        <Text style={styles.heading}>Do you have any food allergies?</Text>
+        <Text style={styles.subheading}>
+          Tell us if you have any food allergies so we can personalize your recipes.
+        </Text>
+      </View>
+
+      {/* Search Bar */}
+      <View style={styles.searchContainer}>
+        <SearchBar
+          value={searchQuery}
+          onChangeText={setSearchQuery}
+          placeholder="Search allergies..."
+        />
+      </View>
+
+      {/* Selection Card */}
+      <ScrollView
+        style={styles.scrollContainer}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}
+      >
+        <SelectionCard
+          title="Food Allergies"
+          items={filteredAllergies}
+          selectedItems={selectedAllergies}
+          onSelectItem={handleSelectAllergy}
+        />
+      </ScrollView>
+
+      {/* Back and Next Buttons */}
+      <View style={styles.buttonContainer}>
+        <AppButton
+          title="Back"
+          onPress={() => onNavigate?.('IngredientSelection')}
+          style={styles.buttonWidth}
+        />
+        <AppButton
+          title="Next"
+          onPress={() => onNavigate?.('MealTypes')}
+          style={styles.buttonWidth}
+        />
+      </View>
+
+      {/* Bottom Navigation */}
+      <BottomNav activeTab={activeTab} onTabPress={setActiveTab} />
+    </View>
+  );
+};
+
+export default AllergiesScreen;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: colors.appBackground,
+  },
+  headingContainer: {
+    paddingHorizontal: 16,
+    paddingTop: 60,
+    paddingBottom: 12,
+  },
+  heading: {
+    fontSize: 22,
+    fontWeight: '700',
+    color: colors.headings,
+    marginBottom: 8,
+  },
+  subheading: {
+    fontSize: 14,
+    fontWeight: '400',
+    color: colors.bodyText,
+    lineHeight: 20,
+  },
+  searchContainer: {
+    paddingHorizontal: 16,
+    paddingBottom: 12,
+    backgroundColor: colors.appBackground,
+  },
+  scrollContainer: {
+    flex: 1,
+  },
+  scrollContent: {
+    paddingHorizontal: 16,
+    paddingTop: 8,
+    paddingBottom: 20,
+  },
+  buttonContainer: {
+    flexDirection: 'row',
+    gap: 12,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    backgroundColor: colors.appBackground,
+    justifyContent: 'center',
+  },
+  buttonWidth: {
+    width: 150,
+  },
+});
