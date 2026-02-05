@@ -1,0 +1,17 @@
+  export const colors = {
+  primary: '#FD7E0F',
+  splashBackground: '#FFF6E6',
+  appBackground: '#F9F7F2',
+  cardBackground: '#FFFFFF',
+  tagsAndSearchBar: '#F2F0EB',
+  headings: '#2A2A2A',
+  bodyText: '#6D6D6D',
+  placeholdersAndMutedText: '#A0A0A0',
+  buttontext: '#FFFFFF',
+  warningsAndErrors: '#E53935',
+  successMessages: '#4CAF50',
+  primaryBoarders: '#D9D9D9',
+  secondaryBoarders: '#E4E2DE',
+  overlay: 'rgba(0, 0, 0, 0.4)',
+  shadow: 'rgba(0, 0, 0, 0.05)',
+};
