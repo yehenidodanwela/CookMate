@@ -18,7 +18,7 @@ import { buttonStyles } from '../../styles/buttonStyles';
 import recipesData from '../../data/recipesData.json';
 
 type RecipesScreenProps = {
-  onNavigate: (screen: string) => void;
+  onNavigate: (screen: string, data?: any) => void;
 };
 
 const RecipesScreen: React.FC<RecipesScreenProps> = ({ onNavigate }) => {
@@ -39,6 +39,12 @@ const RecipesScreen: React.FC<RecipesScreenProps> = ({ onNavigate }) => {
 
   const handleBack = () => {
     onNavigate('CuisineTypes');
+  };
+
+  const handleStartCooking = (recipe: any) => {
+    setModalVisible(false);
+    setSelectedRecipe(null);
+    onNavigate('CookingSteps', { recipe });
   };
 
   return (
@@ -98,6 +104,7 @@ const RecipesScreen: React.FC<RecipesScreenProps> = ({ onNavigate }) => {
           setModalVisible(false);
           setSelectedRecipe(null);
         }}
+        onStartCooking={handleStartCooking}
       />
     </View>
   );

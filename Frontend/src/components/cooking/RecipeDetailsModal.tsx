@@ -30,18 +30,21 @@ interface Recipe {
     carbs: string;
     fat: string;
   };
+  steps?: string[];
 }
 
 interface RecipeDetailsModalProps {
   visible: boolean;
   recipe: Recipe | null;
   onClose: () => void;
+  onStartCooking?: (recipe: Recipe) => void;
 }
 
 const RecipeDetailsModal: React.FC<RecipeDetailsModalProps> = ({
   visible,
   recipe,
   onClose,
+  onStartCooking,
 }) => {
   if (!recipe) return null;
 
@@ -141,7 +144,11 @@ const RecipeDetailsModal: React.FC<RecipeDetailsModalProps> = ({
 
               <AppButton
                 title="Start Cooking"
-                onPress={() => alert('Start cooking: ' + recipe.name)}
+                onPress={() => {
+                  if (onStartCooking && recipe) {
+                    onStartCooking(recipe);
+                  }
+                }}
                 style={[buttonStyles.button, styles.startCookingButton]}
               />
             </View>

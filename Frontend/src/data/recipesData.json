@@ -15,7 +15,17 @@
       "protein": "18g",
       "carbs": "52g",
       "fat": "16g"
-    }
+    },
+    "steps": [
+      "Bring a large pot of salted water to boil",
+      "Add spaghetti and cook according to package directions",
+      "While pasta cooks, cut pancetta into small pieces and cook in a pan",
+      "In a bowl, whisk together eggs, cheese, and black pepper",
+      "Drain pasta, reserving 1 cup of pasta water",
+      "Combine hot pasta with pancetta and fat",
+      "Remove from heat and add egg mixture, tossing quickly",
+      "Add pasta water to reach desired creaminess and serve"
+    ]
   },
   {
     "id": 2,
@@ -33,7 +43,17 @@
       "protein": "35g",
       "carbs": "22g",
       "fat": "14g"
-    }
+    },
+    "steps": [
+      "Marinate chicken in yogurt and spices for 30 minutes",
+      "Heat oil in a pan and cook marinated chicken until golden",
+      "Remove chicken and set aside",
+      "Sauté onions, ginger, and garlic in the same pan",
+      "Add tomatoes and cook until soft",
+      "Add cream and cook sauce until thick",
+      "Return chicken to the pan",
+      "Simmer for 10 minutes and serve hot"
+    ]
   },
   {
     "id": 3,
@@ -51,7 +71,17 @@
       "protein": "22g",
       "carbs": "28g",
       "fat": "12g"
-    }
+    },
+    "steps": [
+      "Heat oil in a large skillet over medium-high heat",
+      "Add ground beef and cook until browned",
+      "Drain excess fat from the pan",
+      "Add taco seasoning and water, simmer for 5 minutes",
+      "Warm taco shells according to package directions",
+      "Fill each shell with beef mixture",
+      "Top with cheese, lettuce, and tomatoes",
+      "Serve with sour cream and enjoy"
+    ]
   },
   {
     "id": 4,
@@ -69,7 +99,17 @@
       "protein": "20g",
       "carbs": "42g",
       "fat": "10g"
-    }
+    },
+    "steps": [
+      "Soak rice noodles in warm water for 30 minutes",
+      "Heat oil in a wok over high heat",
+      "Add shrimp and cook until pink",
+      "Push shrimp to the side and scramble eggs",
+      "Add drained noodles and stir-fry",
+      "Add tamarind paste, fish sauce, and lime juice",
+      "Top with peanuts and bean sprouts",
+      "Serve immediately while hot"
+    ]
   },
   {
     "id": 5,
@@ -87,7 +127,17 @@
       "protein": "12g",
       "carbs": "15g",
       "fat": "12g"
-    }
+    },
+    "steps": [
+      "Wash and dry romaine lettuce thoroughly",
+      "Cut lettuce into bite-sized pieces",
+      "Place lettuce in a large salad bowl",
+      "Toss with Caesar dressing until well coated",
+      "Add croutons to the salad",
+      "Top with shaved parmesan cheese",
+      "Add lemon juice for extra tang",
+      "Serve immediately and enjoy"
+    ]
   },
   {
     "id": 6,
@@ -105,7 +155,17 @@
       "protein": "42g",
       "carbs": "0g",
       "fat": "16g"
-    }
+    },
+    "steps": [
+      "Preheat grill to medium-high heat",
+      "Pat salmon dry with paper towels",
+      "Brush salmon with olive oil",
+      "Season with salt, pepper, and dill",
+      "Place skin-side up on the grill",
+      "Grill for 6-8 minutes without moving",
+      "Gently flip and grill for another 4-5 minutes",
+      "Serve with lemon wedges and enjoy"
+    ]
   },
   {
     "id": 7,
@@ -123,7 +183,17 @@
       "protein": "8g",
       "carbs": "24g",
       "fat": "7g"
-    }
+    },
+    "steps": [
+      "Heat oil in a large wok over high heat",
+      "Add minced ginger and garlic, stir for 30 seconds",
+      "Add broccoli and bell peppers",
+      "Stir-fry for 5-7 minutes",
+      "Add soy sauce and sesame oil",
+      "Toss everything together well",
+      "Top with cashews and serve",
+      "Serve hot over rice if desired"
+    ]
   },
   {
     "id": 8,
@@ -141,7 +211,17 @@
       "protein": "12g",
       "carbs": "36g",
       "fat": "10g"
-    }
+    },
+    "steps": [
+      "Preheat oven to 475°F (245°C)",
+      "Stretch pizza dough and place on baking sheet",
+      "Brush dough lightly with olive oil",
+      "Spread tomato sauce evenly over dough",
+      "Tear fresh mozzarella and distribute over sauce",
+      "Bake for 12-15 minutes until crust is golden",
+      "Remove from oven and top with fresh basil",
+      "Drizzle with olive oil and serve hot"
+    ]
   },
   {
     "id": 9,
@@ -159,7 +239,17 @@
       "protein": "14g",
       "carbs": "38g",
       "fat": "15g"
-    }
+    },
+    "steps": [
+      "Process cooked chickpeas with garlic and cumin",
+      "Mix in parsley and form into small balls",
+      "Heat oil for frying to 350°F (175°C)",
+      "Fry falafel balls until golden brown",
+      "Drain on paper towels",
+      "Warm pita bread in the oven",
+      "Fill with falafel, lettuce, and tahini sauce",
+      "Serve immediately and enjoy"
+    ]
   },
   {
     "id": 10,
@@ -177,7 +267,17 @@
       "protein": "28g",
       "carbs": "32g",
       "fat": "6g"
-    }
+    },
+    "steps": [
+      "Soak rice noodles in warm water for 20 minutes",
+      "Bring pho broth to a simmer in a large pot",
+      "Add star anise and sliced onions to broth",
+      "Cook for 10 minutes to infuse flavors",
+      "Blanch beef slices in the simmering broth",
+      "Place cooked noodles in serving bowls",
+      "Pour hot broth and beef over noodles",
+      "Serve with basil, lime, and fish sauce on the side"
+    ]
   },
   {
     "id": 11,
@@ -195,7 +295,17 @@
       "protein": "24g",
       "carbs": "28g",
       "fat": "12g"
-    }
+    },
+    "steps": [
+      "Boil and peel potatoes, then mash with butter and milk",
+      "Brown ground beef with onions in a large pan",
+      "Add carrots and cook until tender",
+      "Add peas and Worcestershire sauce, simmer 5 minutes",
+      "Transfer beef mixture to a baking dish",
+      "Spread mashed potatoes evenly over the meat",
+      "Bake at 375°F (190°C) for 20-25 minutes",
+      "Cool slightly and serve hot"
+    ]
   },
   {
     "id": 12,
@@ -213,7 +323,17 @@
       "protein": "22g",
       "carbs": "45g",
       "fat": "12g"
-    }
+    },
+    "steps": [
+      "Cook sushi rice and season with rice vinegar",
+      "Divide rice into serving bowls",
+      "Arrange salmon slices over rice",
+      "Add cucumber and carrot strips",
+      "Top with avocado slices",
+      "Tear nori sheets and place on top",
+      "Sprinkle with sesame seeds",
+      "Serve with soy sauce and wasabi"
+    ]
   },
   {
     "id": 13,
@@ -231,7 +351,17 @@
       "protein": "32g",
       "carbs": "18g",
       "fat": "14g"
-    }
+    },
+    "steps": [
+      "Heat oil in a pan and sauté onions, ginger, and garlic",
+      "Add curry paste and cook for 2 minutes",
+      "Add diced chicken and brown on all sides",
+      "Add tomatoes and cook until soft",
+      "Pour in coconut milk and stir well",
+      "Simmer for 20 minutes until chicken is cooked",
+      "Garnish with fresh cilantro",
+      "Serve with rice or naan bread"
+    ]
   },
   {
     "id": 14,
@@ -249,7 +379,17 @@
       "protein": "12g",
       "carbs": "48g",
       "fat": "8g"
-    }
+    },
+    "steps": [
+      "Cook pasta according to package directions",
+      "Heat olive oil in a large pan",
+      "Add minced garlic and sauté for 30 seconds",
+      "Add zucchini and cherry tomatoes",
+      "Cook vegetables for 5 minutes until tender",
+      "Drain pasta and add to the pan",
+      "Toss everything together with fresh basil",
+      "Top with parmesan and serve hot"
+    ]
   },
   {
     "id": 15,
@@ -267,6 +407,16 @@
       "protein": "26g",
       "carbs": "50g",
       "fat": "14g"
-    }
+    },
+    "steps": [
+      "Cook rice and divide into serving bowls",
+      "Cook beef and marinate in gochujang sauce",
+      "Blanch spinach and season with sesame oil",
+      "Sauté mushrooms until golden",
+      "Arrange vegetables and beef around the rice",
+      "Fry an egg and place in the center",
+      "Top with more gochujang sauce",
+      "Mix everything together before eating"
+    ]
   }
 ]
