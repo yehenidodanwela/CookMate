@@ -10,11 +10,16 @@ import MealTypesScreen from '../screens/cooking/MealTypesScreen';
 import DietPreferencesScreen from '../screens/cooking/DietPreferencesScreen';
 import CuisineTypesScreen from '../screens/cooking/CuisineTypesScreen';
 import RecipesScreen from '../screens/cooking/RecipesScreen';
+import { CookingStepsScreen } from '../screens/cooking';
 
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState<string>('Splash');
+  const [selectedRecipe, setSelectedRecipe] = useState<any>(null);
 
-  const handleNavigation = (screen: string) => {
+  const handleNavigation = (screen: string, data?: any) => {
+    if (screen === 'CookingSteps' && data?.recipe) {
+      setSelectedRecipe(data.recipe);
+    }
     setCurrentScreen(screen);
   };
 
@@ -37,6 +42,11 @@ export default function App() {
         <CuisineTypesScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'Recipes' ? (
         <RecipesScreen onNavigate={handleNavigation} />
+      ) : currentScreen === 'CookingSteps' && selectedRecipe ? (
+        <CookingStepsScreen 
+          route={{ params: { recipe: selectedRecipe } }} 
+          onNavigate={handleNavigation} 
+        />
       ) : null}
     </SafeAreaView>
   );
