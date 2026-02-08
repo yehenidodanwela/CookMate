@@ -40,12 +40,20 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
         ? require('../../assets/images/illustrations/character/normal Cooking Steps Character 1.png')
         : require('../../assets/images/illustrations/character/normal Cooking Steps Character 2.png');
 
+    // 🎯 Target positions
+    const CHAR_1_OFFSET = 7;
+    const CHAR_2_OFFSET = 22;
+
+    const CHARACTER_1_X = -width * 0.25 + CHAR_1_OFFSET; // 1/4 screen from left
+    const CHARACTER_2_X = width * 0.25 - CHAR_2_OFFSET;  // 3/4 screen (relative to center)
+
     useEffect(() => {
-        // Reset character position based on step
+        // Start off-screen
         characterPosition.setValue(isOddStep ? -width : width);
 
+        // Animate to target position
         Animated.timing(characterPosition, {
-            toValue: 0,
+            toValue: isOddStep ? CHARACTER_1_X : CHARACTER_2_X,
             duration: 1000,
             useNativeDriver: true,
         }).start();
@@ -80,12 +88,10 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={styles.scrollContent}
             >
-                {/* Step Counter */}
                 <Text style={styles.stepNumber}>
                     Step {currentStep + 1} of {totalSteps}
                 </Text>
 
-                {/* Main Content */}
                 <View style={styles.contentWrapper}>
                     <Image
                         source={require('../../assets/images/illustrations/backgrounds/Background.jpg')}
@@ -179,13 +185,14 @@ const styles = StyleSheet.create({
         color: colors.headings,
         textAlign: 'center',
         marginVertical: spacing.md,
+        top: 20,
     },
     contentWrapper: {
         position: 'relative',
-        width: 375,
-        height: 507,
+        width: 350,
+        height: 600,
         alignSelf: 'center',
-        borderRadius: 16,
+        top: 20,
         overflow: 'hidden',
         backgroundColor: colors.cardBackground,
         elevation: 4,
@@ -196,8 +203,8 @@ const styles = StyleSheet.create({
     },
     character: {
         position: 'absolute',
-        top: 100,
-        width: 375,
+        top: 200,
+        width: 365,
         height: 507,
         resizeMode: 'contain',
     },
@@ -213,6 +220,7 @@ const styles = StyleSheet.create({
         left: spacing.lg,
     },
     speechBubble: {
+        top: 50,
         backgroundColor: 'rgba(255,255,255,0.97)',
         padding: spacing.md,
         borderRadius: 16,
@@ -225,14 +233,14 @@ const styles = StyleSheet.create({
         height: 0,
         borderTopWidth: 12,
         borderTopColor: 'rgba(255,255,255,0.97)',
+        transform: [{ scaleX: -1 }],
     },
     tailRight: {
-        right: 24,
         borderLeftWidth: 12,
         borderLeftColor: 'transparent',
     },
     tailLeft: {
-        left: 24,
+        left: 168,
         borderRightWidth: 12,
         borderRightColor: 'transparent',
     },
@@ -246,9 +254,11 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         gap: spacing.md,
         marginVertical: spacing.md,
+        top: 20,
     },
     buttonStyle: {
         flexDirection: 'row',
+        width: 150,
     },
     nextButtonDisabled: {
         opacity: 0.5,
