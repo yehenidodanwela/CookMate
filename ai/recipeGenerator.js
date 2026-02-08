@@ -24,10 +24,16 @@ export async function generateRecipes(userInput) {
     // Clean GPT code fences ```json if present
     const cleaned = aiRaw.replace(/```json|```/g, "").trim();
 
-    const recipes = JSON.parse(cleaned).recipes;
-    return recipes || [];
+    try {
+      const recipes = JSON.parse(cleaned).recipes;
+      return recipes || [];
+    } catch (parseError) {
+      console.error("Error parsing AI output:", cleaned);
+      return [];
+    }
   } catch (error) {
     console.error("Error generating recipes:", error.message);
     return [];
   }
 }
+

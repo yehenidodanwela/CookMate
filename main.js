@@ -1,7 +1,7 @@
 import { generateRecipes } from "./ai/recipeGenerator.js";
+import { validateRecipes } from "./ai/recipeValidator.js";
 
-async function main() {
-  const userInput = {
+const userInput = {
   selectedIngredients: [
     "Rice",
     "Coconut Milk",
@@ -16,25 +16,31 @@ async function main() {
     "Green Beans",
     "Carrot"
   ],
-  dietPreferences: ["Vegan", "Low-Sugar"], 
+  dietPreferences: ["Vegan", "Low-Sugar"],
   cuisine: "Sri Lankan",
   mealType: "Lunch",
   servings: 2,
   allergies: ["Peanuts"]
 };
 
-
-  console.log("Generating recipes from OpenAI (3–6 unique recipes)...");
-
+async function main() {
   const recipes = await generateRecipes(userInput);
 
-  if (recipes.length === 0) {
+  if (!recipes || recipes.length === 0) {
     console.log("No recipes generated.");
     return;
   }
 
-  console.log(`\n=== Generated ${recipes.length} Recipes ===`);
-  recipes.forEach((r, i) => {
+  // Filter allergen-safe recipes
+  const safeRecipes = recipes.filter(recipe => validateRecipes([recipe], userInput).valid);
+
+  if (safeRecipes.length === 0) {
+    console.log("All generated recipes contained allergens. No safe recipes to show.");
+    return;
+  }
+
+  console.log(`\n=== ${safeRecipes.length} Allergen-Safe Recipes ===`);
+  safeRecipes.forEach((r, i) => {
     console.log(`\n=== Recipe ${i + 1} ===`);
     console.log(JSON.stringify(r, null, 2));
   });
