@@ -1,4 +1,6 @@
-export function buildRecipePrompt(userInput) {
+import { UserInput } from "./recipeValidator";
+
+export function buildRecipePrompt(userInput: UserInput): string {
   const {
     selectedIngredients,
     dietPreferences,
