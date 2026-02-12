@@ -1,0 +1,10 @@
+from recipes_model.preprocess import preprocess_recipe
+
+def recipe_to_text(recipe: dict) -> str:
+    recipe = preprocess_recipe(recipe)
+
+    ingredients = " ".join(recipe["ingredients"])
+    cuisine = recipe["cuisine"]
+    meal_type = recipe["meal_type"]
+
+    return f"{ingredients} {cuisine} {meal_type}" 
