@@ -13,8 +13,8 @@ def recipe_to_text(recipe: dict) -> str:
 
 def vectorize_recipes(recipes:list):
     texts = [recipe_to_text(recipe) for recipe in recipes]
-    vectorizer = TfidfVectorizer()
-    return vectorizer.fit_transform(texts)
+    vectorizer = TfidfVectorizer(stop_words="english")
+    vectors = vectorizer.fit_transform(texts)
 
     return vectors, vectorizer
 
