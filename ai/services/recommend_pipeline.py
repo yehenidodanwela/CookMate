@@ -1,5 +1,6 @@
 from recipes_model.preprocess import preprocess_recipe
 from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
 
 def recipe_to_text(recipe: dict) -> str:
     recipe = preprocess_recipe(recipe)
@@ -16,3 +17,7 @@ def vectorize_recipes(recipes:list):
     return vectorizer.fit_transform(texts)
 
     return vectors, vectorizer
+
+
+def compute_similarity(vectors):
+    return cosine_similarity(vectors)
