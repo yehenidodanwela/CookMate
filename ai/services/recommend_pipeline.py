@@ -1,4 +1,5 @@
 from recipes_model.preprocess import preprocess_recipe
+from sklearn.feature_extraction.text import TfidfVectorizer
 
 def recipe_to_text(recipe: dict) -> str:
     recipe = preprocess_recipe(recipe)
@@ -8,3 +9,10 @@ def recipe_to_text(recipe: dict) -> str:
     meal_type = recipe["meal_type"]
 
     return f"{ingredients} {cuisine} {meal_type}" 
+
+def vectorize_recipes(recipes:list):
+    texts = [recipe_to_text(recipe) for recipe in recipes]
+    vectorizer = TfidfVectorizer()
+    return vectorizer.fit_transform(texts)
+
+    return vectors, vectorizer
