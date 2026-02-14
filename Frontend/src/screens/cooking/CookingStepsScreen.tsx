@@ -37,10 +37,10 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
     const isOddStep = (currentStep + 1) % 2 === 1;
 
     const characterImage = isOddStep
-        ? require('../../assets/images/illustrations/character/normal Cooking Steps Character 1.png')
-        : require('../../assets/images/illustrations/character/normal Cooking Steps Character 2.png');
+        ? require('../../assets/images/illustrations/character/normal_Cooking_Steps_Character_1.png')
+        : require('../../assets/images/illustrations/character/normal_Cooking_Steps_Character_2.png');
 
-    // 🎯 Target positions
+    // Target positions
     const CHAR_1_OFFSET = 7;
     const CHAR_2_OFFSET = 22;
 
