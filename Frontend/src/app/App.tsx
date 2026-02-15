@@ -12,10 +12,13 @@ import CuisineTypesScreen from '../screens/cooking/CuisineTypesScreen';
 import RecipesScreen from '../screens/cooking/RecipesScreen';
 import { CookingStepsScreen } from '../screens/cooking';
 
+import NetInfo from '@react-native-community/netinfo';
+import NoInternetScreen from '../screens/auth/NoInternetScreen';
+
 export default function App() {
   const [currentScreen, setCurrentScreen] = useState<string>('Splash');
   const [selectedRecipe, setSelectedRecipe] = useState<any>(null);
-
+  const [isConnected, setIsConnected] = useState<boolean | null>(null);
   const handleNavigation = (screen: string, data?: any) => {
     if (screen === 'CookingSteps' && data?.recipe) {
       setSelectedRecipe(data.recipe);
@@ -23,6 +26,34 @@ export default function App() {
     setCurrentScreen(screen);
   };
 
+  
+
+  //If NO Internet ---> block app and show NoInternet
+
+useEffect(() => {
+  const unsubscribe = NetInfo.addEventListener(state => {
+    setIsConnected(state.isConnected ?? false);
+  });
+
+  return () => unsubscribe();
+}, []);
+
+if (!isConnected){
+    return(
+      <SafeAreaView style={{flex:1}}>
+        <NoInternetScreen
+          type="no-internet"
+          onRetry={() => {
+            NetInfo.fetch().then(state=>{
+              setIsConnected(state.isConnected??false);
+            });
+    
+          }}
+      />
+
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView style={{ flex: 1 }}>
