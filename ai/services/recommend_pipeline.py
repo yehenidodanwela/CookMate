@@ -1,4 +1,5 @@
 from recipes_model.preprocess import preprocess_recipe
+from recipes_model.filters import filter_recipes
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 import numpy as np
@@ -45,3 +46,23 @@ def recommend_from_user_input(user_input: dict,
 
     # 5️⃣ Return results
     return [recipes[i] for i in top_indices]
+
+
+def recommend_with_filters(user_input: dict,
+                           recipes: list,
+                           vectorizer,
+                           recipe_vectors,
+                           meal_type=None,
+                           cuisine=None,
+                           diet_tag=None,
+                           top_n=5):
+    # 1️⃣ Filter recipes using modular filter
+    filtered = filter_recipes(recipes, meal_type, cuisine, diet_tag)
+    if not filtered:
+        return []
+
+    # 2️⃣ Vectorize filtered recipes
+    vectors_filtered, _ = vectorize_recipes(filtered)
+
+    # 3️⃣ Recommend based on user input
+    return recommend_from_user_input(user_input, filtered, vectorizer, vectors_filtered, top_n=top_n)    
