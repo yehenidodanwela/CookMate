@@ -33,24 +33,18 @@ export default function App() {
 
 useEffect(() => {
   const unsubscribe = NetInfo.addEventListener(state => {
-    setIsConnected(state.isConnected ?? false);
+    setIsConnected(state.isConnected && state.isInternetReachable !== false);
+
   });
 
   return () => unsubscribe();
 }, []);
 
-if (!isConnected){
+if (isConnected===false){
     return(
       <SafeAreaView style={{flex:1}}>
-        <NoInternetScreen
-          type="no-internet"
-          onRetry={() => {
-            NetInfo.fetch().then(state=>{
-              setIsConnected(state.isConnected??false);
-            });
-    
-          }}
-      />
+        <NoInternetScreen onConnectionSuccess={() => setIsConnected(true)} />
+
 
       </SafeAreaView>
     );
