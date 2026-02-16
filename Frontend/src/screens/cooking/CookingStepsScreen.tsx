@@ -25,11 +25,13 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
     const { recipe } = route.params;
 
     const [currentStep, setCurrentStep] = useState(0);
+    const [isCompleted, setIsCompleted] = useState(false);
     const [activeTab, setActiveTab] = useState('Cooking');
 
     // Animation refs
     const characterPosition = useRef(new Animated.Value(0)).current;
     const stepTextOpacity = useRef(new Animated.Value(0)).current;
+    const finalCharacterOpacity = useRef(new Animated.Value(0)).current;
 
     const steps = recipe.steps || [];
     const totalSteps = steps.length;
@@ -40,23 +42,39 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
         ? require('../../assets/images/illustrations/character/normal_Cooking_Steps_Character_1.png')
         : require('../../assets/images/illustrations/character/normal_Cooking_Steps_Character_2.png');
 
+    const finalCharacterImage = require('../../assets/images/illustrations/character/Final_Cooking_Step_Character.png');
+
     // Target positions
     const CHAR_1_OFFSET = 7;
     const CHAR_2_OFFSET = 22;
 
     const CHARACTER_1_X = -width * 0.25 + CHAR_1_OFFSET; // 1/4 screen from left
     const CHARACTER_2_X = width * 0.25 - CHAR_2_OFFSET;  // 3/4 screen (relative to center)
+    const CHARACTER_CENTER_X = 0; // Center position for final screen
 
     useEffect(() => {
-        // Start off-screen
-        characterPosition.setValue(isOddStep ? -width : width);
+        // For final completion screen, character appears centered without animation
+        if (isCompleted) {
+            characterPosition.setValue(CHARACTER_CENTER_X);
+            // Fade in the final character
+            finalCharacterOpacity.setValue(0);
+            Animated.timing(finalCharacterOpacity, {
+                toValue: 1,
+                duration: 600,
+                delay: 300,
+                useNativeDriver: true,
+            }).start();
+        } else {
+            // For regular steps, animate from off-screen
+            characterPosition.setValue(isOddStep ? -width : width);
+            finalCharacterOpacity.setValue(1); // Keep final character opacity at 1 for regular steps
 
-        // Animate to target position
-        Animated.timing(characterPosition, {
-            toValue: isOddStep ? CHARACTER_1_X : CHARACTER_2_X,
-            duration: 1000,
-            useNativeDriver: true,
-        }).start();
+            Animated.timing(characterPosition, {
+                toValue: isOddStep ? CHARACTER_1_X : CHARACTER_2_X,
+                duration: 1000,
+                useNativeDriver: true,
+            }).start();
+        }
 
         // Step text fade animation
         stepTextOpacity.setValue(0);
@@ -66,16 +84,21 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
             delay: 300,
             useNativeDriver: true,
         }).start();
-    }, [currentStep]);
+    }, [currentStep, isCompleted]);
 
     const handleNextStep = () => {
         if (currentStep < totalSteps - 1) {
             setCurrentStep(prev => prev + 1);
+        } else {
+            // On last step, mark as completed
+            setIsCompleted(true);
         }
     };
 
     const handlePreviousStep = () => {
-        if (currentStep > 0) {
+        if (isCompleted) {
+            setIsCompleted(false);
+        } else if (currentStep > 0) {
             setCurrentStep(prev => prev - 1);
         } else {
             onNavigate('Recipes');
@@ -88,75 +111,135 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={styles.scrollContent}
             >
-                <Text style={styles.stepNumber}>
-                    Step {currentStep + 1} of {totalSteps}
-                </Text>
+                {isCompleted ? (
+                    // Final Completion Screen
+                    <>
+                        <Text style={styles.stepNumber}>Your Dish Is Ready!</Text>
 
-                <View style={styles.contentWrapper}>
-                    <Image
-                        source={require('../../assets/images/illustrations/backgrounds/Background.jpg')}
-                        style={styles.backgroundImage}
-                    />
+                        <View style={styles.contentWrapper}>
+                            <Image
+                                source={require('../../assets/images/illustrations/backgrounds/Background.jpg')}
+                                style={styles.backgroundImage}
+                            />
 
-                    {/* Character */}
-                    <Animated.Image
-                        source={characterImage}
-                        style={[
-                            styles.character,
-                            { transform: [{ translateX: characterPosition }] },
-                        ]}
-                    />
-
-                    {/* Speech Bubble */}
-                    <Animated.View
-                        style={[
-                            styles.stepTextContainer,
-                            isOddStep ? styles.bubbleRight : styles.bubbleLeft,
-                            { opacity: stepTextOpacity },
-                        ]}
-                    >
-                        <View style={styles.speechBubble}>
-                            <Text style={styles.stepDescription} numberOfLines={5}>
-                                {steps[currentStep]}
-                            </Text>
-                            <View
+                            {/* Character */}
+                            <Animated.Image
+                                source={finalCharacterImage}
                                 style={[
-                                    styles.bubbleTail,
-                                    isOddStep ? styles.tailRight : styles.tailLeft,
+                                    styles.character,
+                                    { 
+                                        transform: [{ translateX: characterPosition }],
+                                        opacity: finalCharacterOpacity,
+                                    },
                                 ]}
                             />
+
+                            {/* Speech Bubble - Completion Message */}
+                            <Animated.View
+                                style={[
+                                    styles.stepTextContainer,
+                                    styles.bubbleCenter,
+                                    { opacity: stepTextOpacity },
+                                ]}
+                            >
+                                <View style={styles.speechBubble}>
+                                    <Text style={styles.stepDescription} numberOfLines={8}>
+                                        Mission complete, Master Chef! You've cooked your way to perfection — time to enjoy your creation.
+                                    </Text>
+                                    <View
+                                        style={[
+                                            styles.bubbleTail,
+                                            isOddStep ? styles.tailRight : styles.tailLeft,
+                                        ]}
+                                    />
+                                </View>
+                            </Animated.View>
                         </View>
-                    </Animated.View>
-                </View>
 
-                {/* Navigation Buttons */}
-                <View style={styles.buttonsContainer}>
-                    <TouchableOpacity
-                        style={[buttonStyles.button, styles.buttonStyle]}
-                        onPress={handlePreviousStep}
-                    >
-                        <Text style={buttonStyles.text}>Back</Text>
-                    </TouchableOpacity>
+                        {/* Final Buttons */}
+                        <View style={styles.buttonsContainer}>
+                            <TouchableOpacity
+                                style={[buttonStyles.button, styles.buttonStyle]}
+                                onPress={handlePreviousStep}
+                            >
+                                <Text style={buttonStyles.text}>Back</Text>
+                            </TouchableOpacity>
 
-                    <TouchableOpacity
-                        style={[
-                            buttonStyles.button,
-                            styles.buttonStyle,
-                            currentStep === totalSteps - 1 && styles.nextButtonDisabled,
-                        ]}
-                        onPress={handleNextStep}
-                        disabled={currentStep === totalSteps - 1}
-                    >
-                        <Text
-                            style={[
-                                buttonStyles.text,
-                                currentStep === totalSteps - 1 && styles.nextButtonDisabledText,
-                            ]}
-                        >
-                            Next
+                            <TouchableOpacity
+                                style={[buttonStyles.button, styles.buttonStyle]}
+                                onPress={() => onNavigate('Home')}
+                            >
+                                <Text style={buttonStyles.text}>Done</Text>
+                            </TouchableOpacity>
+                        </View>
+                    </>
+                ) : (
+                    // Regular Step Screen
+                    <>
+                        <Text style={styles.stepNumber}>
+                            Step {currentStep + 1} of {totalSteps}
                         </Text>
-                    </TouchableOpacity>
-                </View>
+
+                        <View style={styles.contentWrapper}>
+                            <Image
+                                source={require('../../assets/images/illustrations/backgrounds/Background.jpg')}
+                                style={styles.backgroundImage}
+                            />
+
+                            {/* Character */}
+                            <Animated.Image
+                                source={characterImage}
+                                style={[
+                                    styles.character,
+                                    { transform: [{ translateX: characterPosition }] },
+                                ]}
+                            />
+
+                            {/* Speech Bubble */}
+                            <Animated.View
+                                style={[
+                                    styles.stepTextContainer,
+                                    isOddStep ? styles.bubbleRight : styles.bubbleLeft,
+                                    { opacity: stepTextOpacity },
+                                ]}
+                            >
+                                <View style={styles.speechBubble}>
+                                    <Text style={styles.stepDescription} numberOfLines={8}>
+                                        {steps[currentStep]}
+                                    </Text>
+                                    <View
+                                        style={[
+                                            styles.bubbleTail,
+                                            isOddStep ? styles.tailRight : styles.tailLeft,
+                                        ]}
+                                    />
+                                </View>
+                            </Animated.View>
+                        </View>
+
+                        {/* Navigation Buttons */}
+                        <View style={styles.buttonsContainer}>
+                            <TouchableOpacity
+                                style={[buttonStyles.button, styles.buttonStyle]}
+                                onPress={handlePreviousStep}
+                            >
+                                <Text style={buttonStyles.text}>Back</Text>
+                            </TouchableOpacity>
+
+                            <TouchableOpacity
+                                style={[
+                                    buttonStyles.button,
+                                    styles.buttonStyle,
+                                ]}
+                                onPress={handleNextStep}
+                            >
+                                <Text style={buttonStyles.text}>
+                                    Next
+                                </Text>
+                            </TouchableOpacity>
+                        </View>
+                    </>
+                )}
             </ScrollView>
 
             <BottomNav
@@ -211,7 +294,7 @@ const styles = StyleSheet.create({
     stepTextContainer: {
         position: 'absolute',
         top: spacing.xl,
-        maxWidth: '55%',
+        maxWidth: '70%',
     },
     bubbleRight: {
         right: spacing.lg,
@@ -219,10 +302,14 @@ const styles = StyleSheet.create({
     bubbleLeft: {
         left: spacing.lg,
     },
+    bubbleCenter: {
+        left: '50%',
+        transform: [{ translateX: -70 }],
+    },
     speechBubble: {
         top: 50,
         backgroundColor: 'rgba(255,255,255,0.97)',
-        padding: spacing.md,
+        padding: spacing.lg,
         borderRadius: 16,
         elevation: 4,
     },
@@ -238,9 +325,10 @@ const styles = StyleSheet.create({
     tailRight: {
         borderLeftWidth: 12,
         borderLeftColor: 'transparent',
+        right: 10,
     },
     tailLeft: {
-        left: 168,
+        left: 10,
         borderRightWidth: 12,
         borderRightColor: 'transparent',
     },
@@ -248,6 +336,7 @@ const styles = StyleSheet.create({
         fontSize: 14,
         lineHeight: 22,
         color: colors.headings,
+        flexWrap: 'wrap',
     },
     buttonsContainer: {
         flexDirection: 'row',
