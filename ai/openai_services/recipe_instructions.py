@@ -1,33 +1,46 @@
-# recipes_model/evaluate.py
-import openai
+import os
 import json
+from openai import OpenAI
+from open_aiservices.prompt_utils import build_recipe_instruction_prompt
 
-openai.api_key = "<YOUR_API_KEY>"  # Or set via environment variable
+client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 def get_recipe_instructions(recipes: list):
     """
-    Sends a list of recommended recipes to OpenAI
-    to get detailed step-by-step instructions.
+    Sends ML-generated recipes to OpenAI
+    and returns recipes with structured cooking steps.
     """
     if not recipes:
         return []
 
-    prompt = f"Provide detailed step-by-step instructions for these recipes in JSON:\n{json.dumps(recipes)}"
-
-    response = openai.chat.completions.create(
-        model="gpt-4.1-mini",
-        messages=[
-            {"role": "system", "content": "You are a professional Sri Lankan chef AI."},
-            {"role": "user", "content": prompt}
-        ],
-        temperature=0.7
-    )
-
-    ai_output = response.choices[0].message.content
-    # Clean GPT code fences ```json if present
-    ai_output = ai_output.replace("```json", "").replace("```", "").strip()
+    prompt = build_recipe_instruction_prompt(recipes)
 
     try:
-        return json.loads(ai_output)
+        response = client.chat.completions.create(
+            model="gpt-4.1-mini",
+            messages=[
+                {
+                    "role": "system",
+                    "content": "You are a professional Sri Lankan chef AI."
+                },
+                {
+                    "role": "user",
+                    "content": prompt
+                }
+            ],
+            temperature=0.7
+        )
+
+        ai_output = response.choices[0].message.content.strip()
+
+        parsed = json.loads(ai_output)
+
+        return parsed.get("recipes", [])
+
     except json.JSONDecodeError:
+        print("Invalid JSON returned from OpenAI.")
+        return []
+
+    except Exception as e:
+        print(f"OpenAI error: {e}")
         return []
