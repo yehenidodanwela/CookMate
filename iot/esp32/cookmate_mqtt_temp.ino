@@ -17,30 +17,41 @@ const char* MQTT_PASS = "YOUR_HIVEMQ_CLOUD_PASSWORD";
 // Device
 const char* DEVICE_ID = "cookmate-001";
 
+// MAX6675 pins
 int thermoSO = 19;
 int thermoCS = 5;
 int thermoSCK = 18;
 
 MAX6675 thermocouple(thermoSCK, thermoCS, thermoSO);
 
+void connectWiFi() {
+  Serial.print("Connecting WiFi");
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  Serial.println("\nWiFi connected");
+  Serial.print("IP: ");
+  Serial.println(WiFi.localIP());
+}
+
 void setup() {
   Serial.begin(115200);
   delay(500);
-  Serial.println("CookMate Temperature Prototype");
+
+  connectWiFi();
 }
 
 void loop() {
   double tempC = thermocouple.readCelsius();
-  double tempF = thermocouple.readFahrenheit();
 
-  if (isnan(tempC)) {
-    Serial.println("Thermocouple not connected!");
-  } else {
+  if (!isnan(tempC)) {
     Serial.print("Temperature: ");
-    Serial.print(tempC);
-    Serial.print(" °C | ");
-    Serial.print(tempF);
-    Serial.println(" °F");
+    Serial.println(tempC);
   }
-  delay(1000);
+
+  delay(2000);
 }
