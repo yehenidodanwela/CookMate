@@ -89,7 +89,7 @@ const CuisineTypesScreen: React.FC<CuisineTypesScreenProps> = ({ onNavigate }) =
             console.log('All preferences selected:', {
               cuisineTypes: selectedCuisineTypes,
             });
-            onNavigate?.('Recipes');
+            onNavigate?.('Servings');
           }}
           style={styles.buttonWidth}
         />

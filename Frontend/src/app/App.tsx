@@ -9,6 +9,7 @@ import AllergiesScreen from '../screens/cooking/AllergiesScreen';
 import MealTypesScreen from '../screens/cooking/MealTypesScreen';
 import DietPreferencesScreen from '../screens/cooking/DietPreferencesScreen';
 import CuisineTypesScreen from '../screens/cooking/CuisineTypesScreen';
+import ServingsScreen from '../screens/cooking/ServingsScreen';
 import RecipesScreen from '../screens/cooking/RecipesScreen';
 import { CookingStepsScreen } from '../screens/cooking';
 
@@ -72,6 +73,8 @@ if (!isConnected){
         <DietPreferencesScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'CuisineTypes' ? (
         <CuisineTypesScreen onNavigate={handleNavigation} />
+      ) : currentScreen === 'Servings' ? (
+        <ServingsScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'Recipes' ? (
         <RecipesScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'CookingSteps' && selectedRecipe ? (
