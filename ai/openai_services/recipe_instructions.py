@@ -25,9 +25,9 @@ def get_recipe_instructions(recipes: list):
         )
 
         ai_output = response.choices[0].message.content.strip()
-        print("\n==== GPT OUTPUT START ====")
-        print(ai_output)
-        print("==== GPT OUTPUT END ====\n")
+        # print("\n==== GPT OUTPUT START ====")
+        # print(ai_output)
+        # print("==== GPT OUTPUT END ====\n")
 
         # Strip ```json ... ``` backticks
         ai_output = re.sub(r"^```json\s*|\s*```$", "", ai_output, flags=re.MULTILINE)
