@@ -3,7 +3,7 @@ import json
 def build_recipe_instruction_prompt(recipes: list) -> str:
     """
     Builds a prompt to send ML-generated recipes to OpenAI
-    and get detailed step-by-step instructions.
+    and get detailed step-by-step instructions in JSON format.
     """
     recipes_json = json.dumps(recipes, indent=2)
     
