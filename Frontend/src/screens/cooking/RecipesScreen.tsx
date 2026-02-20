@@ -38,7 +38,7 @@ const RecipesScreen: React.FC<RecipesScreenProps> = ({ onNavigate }) => {
   };
 
   const handleBack = () => {
-    onNavigate('CuisineTypes');
+    onNavigate('Servings');
   };
 
   const handleStartCooking = (recipe: any) => {
