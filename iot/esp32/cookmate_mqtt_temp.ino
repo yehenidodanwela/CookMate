@@ -24,32 +24,38 @@ int thermoSCK = 18;
 
 MAX6675 thermocouple(thermoSCK, thermoCS, thermoSO);
 
+// TLS client + MQTT
+WiFiClientSecure secureClient;
+PubSubClient mqtt(secureClient);
+
 void connectWiFi() {
-  Serial.print("Connecting WiFi");
   WiFi.begin(WIFI_SSID, WIFI_PASS);
+  while (WiFi.status() != WL_CONNECTED) delay(500);
+}
 
-  while (WiFi.status() != WL_CONNECTED) {
-    delay(500);
-    Serial.print(".");
+void connectMQTT() {
+  mqtt.setServer(MQTT_HOST, MQTT_PORT);
+
+  while (!mqtt.connected()) {
+    mqtt.connect("esp32-client", MQTT_USER, MQTT_PASS);
+    delay(1000);
   }
-
-  Serial.println("\nWiFi connected");
-  Serial.print("IP: ");
-  Serial.println(WiFi.localIP());
 }
 
 void setup() {
   Serial.begin(115200);
-  delay(500);
-
   connectWiFi();
+
+  secureClient.setInsecure(); // TLS
+  connectMQTT();
 }
 
 void loop() {
-  double tempC = thermocouple.readCelsius();
+  mqtt.loop();
 
+  double tempC = thermocouple.readCelsius();
   if (!isnan(tempC)) {
-    Serial.print("Temperature: ");
+    Serial.print("Temp: ");
     Serial.println(tempC);
   }
 
