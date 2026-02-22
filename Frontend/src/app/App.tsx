@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { SafeAreaView } from 'react-native';
 
 import SplashScreen from '../screens/auth/SplashScreen';
-
+import WelcomeScreen from '../screens/auth/WelcomeScreen';
 import HomeScreen from '../screens/HomeScreen';
 import IngredientSelectionScreen from '../screens/cooking/IngredientSelectionScreen';
 import AllergiesScreen from '../screens/cooking/AllergiesScreen';
@@ -53,7 +53,9 @@ if (isConnected===false){
   return (
     <SafeAreaView style={{ flex: 1 }}>
       {currentScreen === 'Splash' ? (
-        <SplashScreen onNavigate={() => handleNavigation('Home')} />
+        <SplashScreen onNavigate={() => handleNavigation('Welcome')} />
+      ) : currentScreen === 'Welcome' ? (
+        <WelcomeScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'Home' ? (
         <HomeScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'IngredientSelection' ? (
