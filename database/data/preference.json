@@ -1,0 +1,62 @@
+[
+  {
+    
+    "name": "Vegetarian"
+   
+  },
+  {
+   
+    "name": "Vegan"
+    
+  },
+  {
+    
+    "name": "Pescatarian"
+    
+  },
+  {
+   
+    "name": "Gluten-Free"
+   
+  },
+  {
+    
+    "name": "Dairy-Free"
+    
+  },
+  {
+   
+    "name": "Nut-Free"
+    
+  },
+  {
+   
+    "name": "Keto"
+    
+  },
+  {
+    
+    "name": "Paleo"
+   
+  },
+  {
+   
+    "name": "Halal"
+    
+  },
+  {
+   
+    "name": "Kosher"
+    
+  },
+  {
+   
+    "name": "Low-Sodium"
+   
+  },
+  {
+   
+    "name": "Diabetic-Friendly"
+    
+  }
+]
