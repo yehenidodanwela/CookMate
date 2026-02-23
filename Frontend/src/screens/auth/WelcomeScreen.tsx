@@ -36,7 +36,7 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onNavigate }) => {
         <Text style={styles.text2}>
             CookMate helps you explore a world of{'\n'} 
             delicious recipes using ingredients you {'\n'}
-            already have-making cooking simpel, smart,{'\n'}
+            already have-making cooking simple, smart,{'\n'}
             safe and fun.
         </Text>
 
