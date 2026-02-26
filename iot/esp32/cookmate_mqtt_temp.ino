@@ -28,22 +28,40 @@ MAX6675 thermocouple(thermoSCK, thermoCS, thermoSO);
 WiFiClientSecure secureClient;
 PubSubClient mqtt(secureClient);
 
+String telemetryTopic() {
+  return String("cookmate/devices/") + DEVICE_ID + "/telemetry";
+}
+
 void connectWiFi() {
+  Serial.print("Connecting WiFi");
   WiFi.begin(WIFI_SSID, WIFI_PASS);
-  while (WiFi.status() != WL_CONNECTED) delay(500);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  Serial.println("\n WiFi connected");
 }
 
 void connectMQTT() {
   mqtt.setServer(MQTT_HOST, MQTT_PORT);
 
+  Serial.print("Connecting MQTT");
   while (!mqtt.connected()) {
-    mqtt.connect("esp32-client", MQTT_USER, MQTT_PASS);
-    delay(1000);
+    String clientId = String("esp32-") + DEVICE_ID;
+
+    bool ok = mqtt.connect(clientId.c_str(), MQTT_USER, MQTT_PASS);
+    if (ok) {
+      Serial.println("\n MQTT connected");
+    } else {
+      Serial.print(".");
+      delay(1200);
+    }
   }
 }
 
 void setup() {
   Serial.begin(115200);
+  delay(300);
   connectWiFi();
 
   secureClient.setInsecure(); // TLS
@@ -51,13 +69,23 @@ void setup() {
 }
 
 void loop() {
+  if (WiFi.status() != WL_CONNECTED) connectWiFi();
+  if (!mqtt.connected()) connectMQTT();
   mqtt.loop();
 
   double tempC = thermocouple.readCelsius();
-  if (!isnan(tempC)) {
-    Serial.print("Temp: ");
-    Serial.println(tempC);
+
+  if (isnan(tempC)) {
+    Serial.println("Thermocouple not connected!");
+  } else {
+    String payload = String("{\"deviceId\":\"") + DEVICE_ID +
+                     String("\",\"tempC\":") + String(tempC, 2) +
+                     String(",\"ts\":") + String(millis()) + String("}");
+
+    mqtt.publish(telemetryTopic().c_str(), payload.c_str());
+    Serial.println("Published → " + telemetryTopic());
+    Serial.println(payload);
   }
 
-  delay(2000);
+  delay(2000); // live every 2 seconds
 }
