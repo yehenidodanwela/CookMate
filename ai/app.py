@@ -1,43 +1,51 @@
 import sys
 import os
-
-# Add current folder to Python path so imports work
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-
 from flask import Flask, request, jsonify
 
-# OpenAI and validation imports
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
+from services.recommend_pipeline import recommend_with_filters, vectorize_recipes
+from services.data_loader import load_recipes
 from openai_services.recipe_instructions import get_recipe_instructions
 from openai_services.validate_recipes import validate_recipes
 
-# Recommendation imports
-from services.recommend_pipeline import recommend_with_filters, vectorize_recipes
-from services.data_loader import load_recipes  # make sure this returns a list of recipe dicts
-
 app = Flask(__name__)
 
-# ---------- 1️⃣ Load all recipes and precompute vectors ----------
-all_recipes = load_recipes()  # returns a list of recipe dicts
+# Load recipes and vectors
+all_recipes = load_recipes()
 recipe_vectors, vectorizer = vectorize_recipes(all_recipes)
 
-# ---------- 2️⃣ Flask route ----------
+
+def filter_allergens(recipes, allergies):
+    allergies = [a.lower() for a in allergies or []]
+    if not allergies:
+        return recipes
+    filtered = []
+    for r in recipes:
+        recipe_ingredients = [i["name"].lower() for i in r.get("ingredients", []) if "name" in i]
+        if not any(a in recipe_ingredients for a in allergies):
+            filtered.append(r)
+    return filtered
+
+
 @app.route("/recipes", methods=["POST"])
 def generate_recipes():
     user_input = request.get_json()
+    selected_ingredients = user_input.get("selectedIngredients", [])
 
-    # 1️⃣ Check for ingredients
-    if not user_input.get("selectedIngredients"):
+    if not selected_ingredients:
         return jsonify({"message": "Ingredients are required"}), 400
 
-    # 2️⃣ Convert to format expected by recommendation pipeline
+    selected_lower = [i.lower() for i in selected_ingredients]
+
     user_input_for_rec = {
-        "ingredients": user_input.get("selectedIngredients", []),
+        "selectedIngredients": selected_ingredients,
         "cuisine": user_input.get("cuisine", ""),
         "meal_type": user_input.get("meal_type", ""),
-        "diet_tag": user_input.get("diet_tag", "")
+        "diet_tag": user_input.get("diet_tag", ""),
+        "allergies": user_input.get("allergies", [])
     }
 
-    # 3️⃣ Get top recipes via cosine similarity
     recommended_recipes = recommend_with_filters(
         user_input=user_input_for_rec,
         recipes=all_recipes,
@@ -50,21 +58,60 @@ def generate_recipes():
     )
 
     if not recommended_recipes:
-        return jsonify({"message": "No recipes found matching your input"}), 404
+        return jsonify({
+            "message": "No recipes found",
+            "exactMatch": False,
+            "recipes": []
+        }), 200
 
-    # 4️⃣ Send ONLY recommended recipes to OpenAI to generate steps
-    recipes_with_steps = get_recipe_instructions(recommended_recipes)
+    # Filter allergens again
+    safe_recipes = filter_allergens(recommended_recipes, user_input.get("allergies", []))
+    if not safe_recipes:
+        return jsonify({
+            "message": "No recipes available after allergy filtering",
+            "exactMatch": False,
+            "recipes": []
+        }), 200
 
-    # 5️⃣ Validate the final recipes
-    valid_result = validate_recipes(recipes_with_steps, user_input)  # use original user_input here
+    # Generate steps
+    recipes_with_steps = get_recipe_instructions(safe_recipes)
+
+    # Adjust servings
+    servings = user_input.get("servings")
+    if servings:
+        for r in recipes_with_steps:
+            original_servings = r.get("servings", 1)
+            for ing in r.get("ingredients", []):
+                if "quantity" in ing and isinstance(ing["quantity"], (int, float)):
+                    ing["quantity"] *= servings / original_servings
+            r["servings"] = servings
+
+    # Validate recipes
+    valid_result = validate_recipes(recipes_with_steps, user_input)
     if not valid_result["valid"]:
-        return jsonify({"message": "No valid recipes found"}), 404
+        return jsonify({
+            "message": "No valid recipes found",
+            "exactMatch": False,
+            "recipes": []
+        }), 200
 
-    # 6️⃣ Return the enriched recipes
-    return jsonify({"recipes": recipes_with_steps})
+    # exactMatch = True if at least one selected ingredient exists
+    all_recipe_ingredients = set()
+    for r in recipes_with_steps:
+        for ing in r.get("ingredients", []):
+            all_recipe_ingredients.add(ing["name"].lower())
+
+    exact_match = any(
+        any(sel in recipe_ing for recipe_ing in all_recipe_ingredients)
+        for sel in selected_lower
+    )
+
+    return jsonify({
+        "exactMatch": exact_match,
+        "recipes": recipes_with_steps
+    })
 
 
-# ---------- 3️⃣ Run the Flask app ----------
 if __name__ == "__main__":
     print("Starting CookMate Flask API...")
     app.run(debug=True)
