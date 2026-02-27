@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { SafeAreaView } from 'react-native';
 
 import SplashScreen from '../screens/auth/SplashScreen';
-
+import WelcomeScreen from '../screens/auth/WelcomeScreen';
 import HomeScreen from '../screens/HomeScreen';
 import IngredientSelectionScreen from '../screens/cooking/IngredientSelectionScreen';
 import AllergiesScreen from '../screens/cooking/AllergiesScreen';
@@ -34,24 +34,18 @@ export default function App() {
 
 useEffect(() => {
   const unsubscribe = NetInfo.addEventListener(state => {
-    setIsConnected(state.isConnected ?? false);
+    setIsConnected(state.isConnected && state.isInternetReachable !== false);
+
   });
 
   return () => unsubscribe();
 }, []);
 
-if (!isConnected){
+if (isConnected===false){
     return(
       <SafeAreaView style={{flex:1}}>
-        <NoInternetScreen
-          type="no-internet"
-          onRetry={() => {
-            NetInfo.fetch().then(state=>{
-              setIsConnected(state.isConnected??false);
-            });
-    
-          }}
-      />
+        <NoInternetScreen onConnectionSuccess={() => setIsConnected(true)} />
+
 
       </SafeAreaView>
     );
@@ -60,7 +54,9 @@ if (!isConnected){
   return (
     <SafeAreaView style={{ flex: 1 }}>
       {currentScreen === 'Splash' ? (
-        <SplashScreen onNavigate={() => handleNavigation('Home')} />
+        <SplashScreen onNavigate={() => handleNavigation('Welcome')} />
+      ) : currentScreen === 'Welcome' ? (
+        <WelcomeScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'Home' ? (
         <HomeScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'IngredientSelection' ? (
