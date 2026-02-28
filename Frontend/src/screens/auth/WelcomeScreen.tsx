@@ -42,7 +42,7 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onNavigate }) => {
 
       <AppButton style={styles.button}
           title="Start Cooking"
-          onPress={() => onNavigate?.('Home')}
+          onPress={() => onNavigate?.('CreateAnAccount')}
       />
       
     </View>

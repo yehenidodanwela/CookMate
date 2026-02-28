@@ -17,5 +17,14 @@ export const buttonStyles = StyleSheet.create({
     color: colors.buttontext,
     fontSize: 20,
     fontWeight: '500',
+    
+    
+  },
+  icon: {
+    position: 'absolute',
+    left: 20,
+    width: 25,
+    height: 25,
+    marginRight:20,
   },
 });
