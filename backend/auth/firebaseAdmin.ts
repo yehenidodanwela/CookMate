@@ -1,9 +1,9 @@
 import admin from "firebase-admin";
-
-const serviceAccount = (await import("./serviceAccountKey.json", { assert: { type: "json" } })).default as admin.ServiceAccount;
+import serviceAccount from "./serviceAccountKey.json" ;
+import fs from "fs";
 
 admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount)
+  credential: admin.credential.cert(serviceAccount as admin.ServiceAccount),
 });
 
 export const auth = admin.auth();
