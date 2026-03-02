@@ -37,7 +37,7 @@ const CreateAnAccount: React.FC<LoginProps>=({onNavigate})=>{
             <AppButton style={styles.button}
                 image={require("../../assets/images/icons/Email.png")}
                 title=" Continue with Email"
-                onPress={() => onNavigate?.('Home')}
+                onPress={() => onNavigate?.('SignUp')}
             />
 
 

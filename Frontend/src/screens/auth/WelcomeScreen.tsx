@@ -57,6 +57,7 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onNavigate }) => {
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: -70,
+    backgroundColor: '#F9F7F2',
     },
 
     title:{
