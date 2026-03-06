@@ -13,3 +13,8 @@ const Preference = require('./models/Preference');
 // Load environment variables from .env
 dotenv.config();
 
+
+const seedDB = async () => {
+  
+};
+
