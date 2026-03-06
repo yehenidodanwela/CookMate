@@ -10,3 +10,6 @@ const Cuisine = require('./models/Cuisine');
 const MealType = require('./models/MealType');
 const Preference = require('./models/Preference');
 
+// Load environment variables from .env
+dotenv.config();
+
