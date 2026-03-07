@@ -29,5 +29,10 @@ router.post("/signup", signUp);
  */
 router.get("/me", verifyToken, getMe);
 
-
+/**
+ * PUT /api/auth/profile
+ * Updates name and/or password.
+ * Body: { firstName?, lastName?, newPassword? }
+ */
+router.put("/profile", verifyToken, updateProfile);
 export default router;

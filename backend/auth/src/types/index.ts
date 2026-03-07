@@ -35,7 +35,12 @@ export interface SignInBody {
   password: string;
 }
 
-
+export interface UpdateProfileBody {
+  firstName?: string;
+  lastName?: string;
+  currentPassword?: string;
+  newPassword?: string;
+}
 
 // ─── Authenticated Request ────────────────────────────────────────────────────
 

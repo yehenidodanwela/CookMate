@@ -130,4 +130,62 @@ export const getMe = async (
     res.status(500).json({ success: false, message: "Failed to retrieve profile." });
   }
 };
+// ─── Update Profile ───────────────────────────────────────────────────────────
+
+/**
+ * PUT /api/auth/profile
+ * Protected route.
+ *
+ * Allows updating firstName, lastName.
+ * Password change requires currentPassword + newPassword fields — note that
+ * password verification must happen on the client side with Firebase Auth
+ * (reauthenticateWithCredential), then call this endpoint with the new password only.
+ *
+ * Body: { firstName?, lastName?, newPassword? }
+ */
+export const updateProfile = async (
+  req: AuthenticatedRequest,
+  res: Response<ApiResponse>
+): Promise<void> => {
+  const { firstName, lastName, newPassword } = req.body as UpdateProfileBody;
+
+  if (!firstName && !lastName && !newPassword) {
+    res.status(400).json({ success: false, message: "No fields to update." });
+    return;
+  }
+
+  try {
+    // Update Firebase Auth display name / password
+    const authUpdates: { displayName?: string; password?: string } = {};
+
+    if (firstName || lastName) {
+      // Fetch existing to build full name
+      const docSnap = await db.collection(USERS_COLLECTION).doc(req.uid!).get();
+      const existing = docSnap.data() as UserDocument;
+      authUpdates.displayName = `${firstName ?? existing.firstName} ${lastName ?? existing.lastName}`;
+    }
+
+    if (newPassword) {
+      if (newPassword.length < 6) {
+        res.status(400).json({ success: false, message: "New password must be at least 6 characters." });
+        return;
+      }
+      authUpdates.password = newPassword;
+    }
+
+    await auth.updateUser(req.uid!, authUpdates);
+
+    // Update Firestore document
+    const firestoreUpdates: Partial<UserDocument> = { updated_at: Date.now() };
+    if (firstName) firestoreUpdates.firstName = firstName;
+    if (lastName) firestoreUpdates.lastName = lastName;
+
+    await db.collection(USERS_COLLECTION).doc(req.uid!).update(firestoreUpdates);
+
+    res.status(200).json({ success: true, message: "Profile updated successfully." });
+  } catch (error) {
+    console.error("Update profile error:", error);
+    res.status(500).json({ success: false, message: "Failed to update profile." });
+  }
+};
 
