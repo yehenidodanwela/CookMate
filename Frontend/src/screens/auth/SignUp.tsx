@@ -1,17 +1,10 @@
+import AppButton from '../../components/common/AppButton';
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  StyleSheet,
-  Alert,
-  ScrollView,
-  Switch,
-} from 'react-native';
+import {View, Text,TextInput,TouchableOpacity,StyleSheet,Alert,ScrollView,} from 'react-native';
+import {typography} from '../../themes';
+import Checkbox from 'expo-checkbox';
 
-
-
+//Defines tsx, what fields sign up form should have
 interface SignUpData {
   firstName: string;
   lastName: string;
@@ -21,19 +14,29 @@ interface SignUpData {
   agreeTerms: boolean;
 }
 
+//Defines the structure of error objects
+//It uses the same field names as SignUpData, but each field can store an error message
+
 type FormErrors = Partial<Record<keyof SignUpData, string>>;
 
+
+// Pattern used to check whether the entered email is in a valid format
 const emailRegex = /\S+@\S+\.\S+/;
 
+
+// This screen receives an onNavigate function as a prop
 type SignUpScreenProps = {
   onNavigate: (screen: string, data?: any) => void;
 };
 
-//for the navigation function
-const SignUpScreen: React.FC <SignUpScreenProps>= ({onNavigate}) => {
-  
-    //   to store(only during the screen is there) & update the form data
-    const [formData, setFormData] = useState<SignUpData>({
+
+//Main component for the signup screen
+
+const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
+
+
+  //Stores values entered as inputs
+  const [formData, setFormData] = useState<SignUpData>({
     firstName: '',
     lastName: '',
     email: '',
@@ -42,112 +45,206 @@ const SignUpScreen: React.FC <SignUpScreenProps>= ({onNavigate}) => {
     agreeTerms: false,
   });
 
-  //stores validation messages
+  //Stores error messages for each field
   const [errors, setErrors] = useState<FormErrors>({});
 
+  //Used to highlight the selected input
+  const [focusedField, setFocusedField] = useState<string | null>(null);
   
+  //Whether the checkbox is checked
+  const [isChecked, setChecked] = useState(false);
 
-  const handleSubmit = () => {
-    if (!formData.firstName.trim()) {
-        Alert.alert("Error", "First name required");
-        return;
-    }
 
-    if (!formData.email.includes("@")) {
-        Alert.alert("Error", "Valid email required");
-        return;
-    }
+//Helper function: returns common props for each text input, avoid repeating code
+const getInputProps = (field: keyof SignUpData, placeholder: string) => ({
+  style: [
+    styles.input,
+    focusedField === field ? styles.inputFocused : null,
+    !!errors[field] ? styles.inputError : null,
+  ],
+  underlineColorAndroid: 'transparent' as const, // removes Android default underline
+  placeholder,
+  placeholderTextColor: '#A0A0A0',
+  onFocus: () => setFocusedField(field), //saves currently selcted field for the moment
+  
+  
+});
 
-    if (formData.password.length < 6) {
-        Alert.alert("Error", "Password too short");
-        return;
-    }
+//Runs validation for allfields when create ac button ispressed
+const handleSubmit = () => {
+  validateField('firstName', formData.firstName);
+  validateField('lastName', formData.lastName);
+  validateField('email', formData.email);
+  validateField('password', formData.password);
+  validateField('confirmPswd', formData.confirmPswd);
+};
 
-    if (formData.password !== formData.confirmPswd) {
-        Alert.alert("Error", "Passwords do not match");
-        return;
-    }
+//validating one field at a  time
+const validateField = (field: keyof SignUpData, value: string) => {
+  let message = '';
 
-    if (!formData.agreeTerms) {
-        Alert.alert("Error", "Please agree to terms");
-        return;
-    }
+  //first name cannot be empty
+  if (field === 'firstName' && !value.trim()) {
+    message = 'Required';
+  }
 
-    Alert.alert("Success", "Account created!");
+  //last name cannot be empty
+  if (field === 'lastName' && !value.trim()) {
+    message = 'Required';
+  }
+
+  //must match the email pattern
+  if (field === 'email' && !emailRegex.test(value)) {
+    message = 'Valid email required';
+  }
+
+
+  // Password must contain at least 6 characters
+  if (field === 'password' && value.length < 6) {
+    message = 'Password must be at least 6 characters';
+  }
+
+  if (field === 'confirmPswd' && value !== formData.password ) {
+    message = 'Passwords do not match!';
+  }
+
+  // Updates the errors object for the current field
+  setErrors(prev => ({
+    ...prev,
+    [field]: message || undefined,
+  }));
 };
 
   return (
     <ScrollView style={styles.container}>
-      <Text style={styles.title}>Sign Up</Text>
 
-      <TextInput
-        style={[styles.input, !!errors.firstName && styles.inputError]}
-        placeholder="First Name"
-        value={formData.firstName}
-        onChangeText={(v) => 
-            setFormData(prev => ({...prev, firstName: v}))}
-       
-      />
-      {!!errors.firstName && <Text style={styles.errorText}>{errors.firstName}</Text>}
+      <View style={styles.headerRow}>
+          <TouchableOpacity
+            style={styles.headerSide}
+            onPress={() => onNavigate('CreateAnAccount')}
+          >
+            <Text style={styles.backArrow}>{'‹'}</Text>
+          </TouchableOpacity>
 
-      <TextInput
-        style={[styles.input, !!errors.lastName && styles.inputError]}
-        placeholder="Last Name"
-        value={formData.lastName}
-        onChangeText={(v) => 
-            setFormData(prev => ({...prev, lastName: v}))}
-        
-      />
-      {!!errors.lastName && <Text style={styles.errorText}>{errors.lastName}</Text>}
+          <Text style={[typography.h1, styles.headerTitle]}>Sign Up</Text>
 
-      <TextInput
-        style={[styles.input, !!errors.email && styles.inputError]}
-        placeholder="Email"
-        value={formData.email}
-        onChangeText={(v) => 
-            setFormData(prev => ({...prev, email: v}))}
-        keyboardType="email-address"
-        
-      />
-      {!!errors.email && <Text style={styles.errorText}>{errors.email}</Text>}
-
-      <TextInput
-        style={[styles.input, !!errors.password && styles.inputError]}
-        placeholder="Password"
-        value={formData.password}
-        onChangeText={(v) => 
-            setFormData(prev => ({...prev, password: v}))}
-        secureTextEntry
-      />
-      {!!errors.password && <Text style={styles.errorText}>{errors.password}</Text>}
-
-      <TextInput
-        style={[styles.input, !!errors.confirmPswd && styles.inputError]}
-        placeholder="Confirm Password"
-        value={formData.confirmPswd}
-        onChangeText={(v) => 
-            setFormData(prev => ({...prev, confirmpswd: v}))}
-        secureTextEntry
-      />
-      {!!errors.confirmPswd && <Text style={styles.errorText}>{errors.confirmPswd}</Text>}
-
-      <View style={styles.termsContainer}>
-        <Switch value={formData.agreeTerms} 
-        onValueChange={(v) => 
-            setFormData(prev => ({...prev, agreeTerms: v}))}
-        />
-
-        <Text style={styles.termsText}>I agree to the Terms & Conditions  </Text>
+          <View style={styles.headerSide} />
       </View>
-      {!!errors.agreeTerms && <Text style={styles.errorText}>{errors.agreeTerms}</Text>}
 
-      <TouchableOpacity style={styles.createButton} onPress={handleSubmit}>
-        <Text style={styles.createButtonText}>Create Account</Text>
-      </TouchableOpacity>
+      <TextInput
 
-      <TouchableOpacity style={styles.loginLink}>
-        <Text style={styles.loginLinkText}>Already have an account? Sign in</Text>
-      </TouchableOpacity>
+        //spreading those properties in getInputProps into the TextInput
+        {...getInputProps('firstName', 'First Name')}
+        value={formData.firstName}
+        onBlur={() => 
+          validateField('firstName', formData.firstName)}
+        onChangeText={(v) =>{
+          //updates first name in Form Data
+          setFormData(prev => ({ ...prev, firstName: v }));
+
+          //vaidating while typing
+          validateField('firstName', v);
+        }}
+      />
+
+      {/* Displays first name error if it exists */}
+      {!!errors.firstName && (
+        <Text style={styles.errorText}>{errors.firstName}</Text>
+      )}
+
+      <TextInput
+        {...getInputProps('lastName', 'Last Name')}
+        value={formData.lastName}
+        onBlur={() => validateField('lastName', formData.lastName)}
+        onChangeText={(v) =>{
+          setFormData(prev => ({ ...prev, lastName: v }));
+          validateField('lastName', v);
+        }}
+      />
+      {!!errors.lastName && (
+        <Text style={styles.errorText}>{errors.lastName}</Text>
+      )}
+
+      <TextInput
+        {...getInputProps('email', 'Email')}
+        value={formData.email}
+        keyboardType="email-address"
+        onBlur={() => validateField('email', formData.email)}
+        onChangeText={(v) =>{
+          setFormData(prev => ({ ...prev, email: v }));
+          validateField('email', v);
+        }}
+      />
+      {!!errors.email && (
+        <Text style={styles.errorText}>{errors.email}</Text>
+      )}
+
+      <TextInput
+        {...getInputProps('password', 'Password')}
+        value={formData.password}
+        onBlur={() => validateField('password', formData.password)}
+        secureTextEntry
+        onChangeText={(v) =>{
+          setFormData(prev => ({ ...prev, password: v }));
+          validateField('password', v);
+        }}
+      />
+      {!!errors.password && (
+        <Text style={styles.errorText}>{errors.password}</Text>
+      )}
+
+      <TextInput
+        {...getInputProps('confirmPswd', 'Confirm Password')}
+        value={formData.confirmPswd}
+        onBlur={() => validateField('confirmPswd', formData.confirmPswd)}
+        secureTextEntry
+        onChangeText={(v) =>{
+          setFormData(prev => ({ ...prev, confirmPswd: v }));
+          validateField('confirmPswd', v);
+        }}
+      />
+      {!!errors.confirmPswd && (
+        <Text style={styles.errorText}>{errors.confirmPswd}</Text>
+      )}
+
+
+     <View style={styles.termsRow}>
+      <Checkbox
+        style={styles.checkbox}
+        value={isChecked}
+        onValueChange={setChecked}
+        color={isChecked ? '#FD7E0F' : undefined}
+      />
+
+      <Text style={styles.baseText}>
+        I agree to the{' '}
+        <Text 
+          style={styles.linkText} 
+          onPress={() => onNavigate('T&C')}>
+          Terms & Conditions
+        </Text>
+      </Text>
+    </View>
+    
+
+    <AppButton
+      style={styles.button}
+      title="Create Account"
+      onPress={handleSubmit}
+    />
+
+    <View style={{ alignItems: 'center', marginTop:'10%', }}>
+        <Text style={styles.baseText}>
+          Already have an account?
+          <Text 
+          style={styles.signIn} 
+          onPress={() => onNavigate('SignIn')}
+          >  Sign In </Text>
+      
+    </Text>        
+    </View>
+
+      
     </ScrollView>
   );
 };
@@ -166,13 +263,30 @@ container: {
     flexGrow: 1 
   },
 
-  title: { 
-    fontSize: 32, 
-    fontWeight: 'bold',
-    alignSelf: 'center',
-    marginTop: '10%',
-    marginBottom: '10%'
-  },
+headerRow: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  width: '100%',
+  paddingHorizontal: 20,
+  marginTop: '8%',
+  marginBottom: '10%',
+},
+
+headerSide: {
+  width: 32,
+  alignItems: 'center',
+  justifyContent: 'center',
+},
+
+backArrow: {
+  fontSize: 32,
+  color: '#000',
+},
+
+headerTitle: {
+  textAlign: 'center',
+},
 
   input: {
     backgroundColor: 'white',
@@ -183,35 +297,83 @@ container: {
     paddingVertical: 16,
     fontSize: 16,
     marginBottom: '7%',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 2,
-    elevation: 2,
     width: '80%',
-    alignSelf: 'center'
+    alignSelf: 'center',
+    outlineStyle: 'none'
+    
      
    },
 
-  inputError: { borderColor: '#e74c3c' },
-  errorText: { color: '#e74c3c', fontSize: 14, marginBottom: 16 },
-  termsContainer: { flexDirection: 'row', alignItems: 'center', marginBottom: 24 },
-  termsText: { fontSize: 16, color: '#555', flex: 1, marginLeft: 12 },
-  createButton: {
-    backgroundColor: '#9b59b6',
-    paddingVertical: 16,
-    borderRadius: 12,
-    alignItems: 'center',
-    marginBottom: 16,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.2,
-    shadowRadius: 4,
-    elevation: 4,
+  inputFocused: {
+      borderColor: '#FD7E0F',
+      borderWidth: 2,
   },
-  createButtonText: { color: 'white', fontSize: 18, fontWeight: '600' },
-  loginLink: { alignItems: 'center' },
-  loginLinkText: { color: '#9b59b6', fontSize: 16, fontWeight: '500' },
+
+  inputError: {
+    borderColor: '#e74c3c',
+  },
+
+
+  
+  errorText: { 
+    color: '#e74c3c', 
+    fontSize: 14, 
+    marginTop: '-5%', 
+    marginBottom: '2%',
+    marginLeft: '10%'
+  
+  },
+
+  checkbox: {
+    marginRight: 8,
+    width: 16,  
+    height: 16,
+    marginLeft: '15%'
+  },
+  baseText: {
+    fontSize: 14,
+    color: '#6D6D6D', 
+  },
+
+  termsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '80%',
+    alignSelf: 'center',
+    marginBottom: 16,
+    marginTop:'5%'
+  },
+
+  signIn:{
+    color:'#6D6D6D' ,
+    fontWeight:'bold'
+    
+
+  },
+
+  signUp:{
+    alignSelf:'center',
+    position: 'absolute',
+  },
+
+  linkText: {
+    fontWeight: 'bold',
+    textDecorationLine: 'underline', // Adds the underline seen in your image
+    color: '#6D6D6D',
+  },
+
+  button: {
+    alignSelf: 'center',
+    marginTop: '20%' ,
+  },
+
+  createButtonText: { 
+    color: 'white', 
+    fontSize: 18, 
+    fontWeight: '600' 
+  },
+
+  
 });
 
 export default SignUpScreen;
