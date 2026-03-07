@@ -50,27 +50,14 @@ def generate_recipes():
             "recipes": []
         }), 200
 
-    # Filter allergens again
-    safe_recipes = filter_allergens(recommended_recipes, user_input.get("allergies", []))
-    if not safe_recipes:
+    recipes_with_steps = get_recipe_instructions(recommended_recipes)
+
+    if not recipes_with_steps:
         return jsonify({
-            "message": "No recipes available after allergy filtering",
+            "message": "Failed to generate recipe instructions",
             "exactMatch": False,
             "recipes": []
         }), 200
-
-    # Generate steps
-    recipes_with_steps = get_recipe_instructions(safe_recipes)
-
-    # Adjust servings
-    servings = user_input.get("servings")
-    if servings:
-        for r in recipes_with_steps:
-            original_servings = r.get("servings", 1)
-            for ing in r.get("ingredients", []):
-                if "quantity" in ing and isinstance(ing["quantity"], (int, float)):
-                    ing["quantity"] *= servings / original_servings
-            r["servings"] = servings
 
     valid_result = validate_recipes(recipes_with_steps, user_input)
     if not valid_result["valid"]:
