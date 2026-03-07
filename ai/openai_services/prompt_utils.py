@@ -13,18 +13,22 @@ def build_recipe_instruction_prompt(
 
     return f"""
 You are a professional Sri Lankan chef AI.
-I have some recipes with title, ingredients, cuisine, servings, and dietTags.
-For each recipe, provide detailed step-by-step cooking instructions in JSON format.
-- Do NOT add any new ingredients except optional ones: {optional_ingredients}
-- Avoid any ingredients in the allergy list: {allergies}
+I have some recipes with name, ingredients, cuisine, meal_type and diet_tags.
+For each recipe, generate detailed step-by-step cooking instructions in JSON format.
+
+Rules:
 - The user wants {servings} servings
 - Decide appropriate ingredient quantities for exactly {servings} servings
-- Keep all original recipe data intact, just add "steps"
+- Do NOT add any new ingredients except optional ones: {optional_ingredients}
+- Avoid any ingredients in the allergy list: {allergies}
+- If shortDescription is missing or empty, generate one — one sentence describing the dish
+- If shortDescription already exists in the recipe, keep it exactly as is
+- You MUST return the same number of recipes as provided. Do not drop any.
 
 Here are the recipes:
 {recipes_json}
 
-Output JSON should follow this schema:
+Output JSON must follow this schema exactly:
 {{
   "recipes": [
     {{
