@@ -26,7 +26,6 @@ def generate_recipes():
         return jsonify({"message": "Ingredients are required"}), 400
 
     selected_lower = [i.lower() for i in selected_ingredients]
-    # ADDED: extract servings and allergies to forward to GPT
     servings = user_input.get("servings") or 1
     allergies = user_input.get("allergies", [])
 
@@ -81,6 +80,7 @@ def generate_recipes():
 
     for recipe in recipes_with_steps:
         recipe_ings = [ing["name"].lower() for ing in recipe.get("ingredients", [])]
+
         recipe["exactMatch"] = any(
             sel in ing for sel in selected_lower for ing in recipe_ings
         )
@@ -88,6 +88,16 @@ def generate_recipes():
             recipe.get("title", "").lower(),
             matched_scores.get(recipe.get("name", "").lower(), 0)
         )
+
+        user_has = []
+        additional = []
+        for ing in recipe.get("ingredients", []):
+            if any(sel in ing["name"].lower() for sel in selected_lower):
+                user_has.append(ing)
+            else:
+                additional.append(ing)
+        recipe["userIngredients"] = user_has
+        recipe["additionalIngredients"] = additional
 
     overall_exact_match = any(r.get("exactMatch", False) for r in recipes_with_steps)
 
