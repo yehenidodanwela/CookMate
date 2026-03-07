@@ -1,5 +1,4 @@
 from recipes_model.preprocess import preprocess_recipe
-from recipes_model.filters import filter_recipes
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 import numpy as np
@@ -9,26 +8,26 @@ def recipe_to_text(recipe: dict) -> str:
     ingredients = " ".join(recipe["ingredients"])
     cuisine = recipe["cuisine"]
     meal_type = recipe["meal_type"]
-    return f"{ingredients} {cuisine} {meal_type}" 
+    return f"{ingredients} {cuisine} {meal_type}"  #takes all ingredinets,cuisine etc and writes like that  (chicken garlic Italian dinner)"
 
 
-def vectorize_recipes(recipes: list):
+def vectorize_recipes(recipes: list):  #where u train the model,learns the vocab and calculated IDF (log(totalr​ecipes/recipesw​ithw​ord) 
     """
     Fit the vectorizer on all recipes once. 
     Return vectors and fitted vectorizer.
     """
-    texts = [recipe_to_text(recipe) for recipe in recipes]
-    vectorizer = TfidfVectorizer(stop_words="english")
-    vectors = vectorizer.fit_transform(texts)
-    return vectors, vectorizer
+    texts = [recipe_to_text(recipe) for recipe in recipes]  #this is where the model  from the database
+    vectorizer = TfidfVectorizer(stop_words="english")  #removes the common words like "and", "the" etc which do not add much meaning to the text and can introduce noise in the similarity calculations.
+    vectors = vectorizer.fit_transform(texts)   #
+    return vectors, vectorizer  #A numeric representation of word importance for that recipe across the entire dataset vocabulary ([0, 0.6, 0.4, 0]).
 
 
-def transform_recipes(recipes: list, vectorizer):
+def transform_recipes(recipes: list, vectorizer):  #eg new recipes not in the databse eg userinput convert into vectors
     """
     Transform recipes using an existing vectorizer (do not fit again)
     """
     texts = [recipe_to_text(recipe) for recipe in recipes]
-    vectors = vectorizer.transform(texts)
+    vectors = vectorizer.transform(texts)  #
     return vectors
 
 
@@ -53,7 +52,11 @@ def filter_allergens(recipes: list, allergies: list) -> list:
     safe_recipes = []
     for recipe in recipes:
         recipe_ingredients = [i.lower() for i in recipe.get("ingredients", [])]
-        if not any(allergen in recipe_ingredients for allergen in allergies):
+        if not any(
+            allergen in ing
+            for allergen in allergies
+            for ing in recipe_ingredients
+        ):
             safe_recipes.append(recipe)
     return safe_recipes
 
