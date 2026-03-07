@@ -24,6 +24,7 @@ Rules:
 - If shortDescription is missing or empty, generate one — one sentence describing the dish
 - If shortDescription already exists in the recipe, keep it exactly as is
 - You MUST return the same number of recipes as provided. Do not drop any.
+- Estimate nutritional information per serving based on the ingredients and quantities
 
 Here are the recipes:
 {recipes_json}
@@ -40,6 +41,13 @@ Output JSON must follow this schema exactly:
       "ingredients": [
         {{ "name": "", "quantity": "" }}
       ],
+      "nutrition": {{
+        "calories": 0,
+        "protein": "",
+        "carbs": "",
+        "fat": "",
+        "fiber": ""
+      }},
       "steps": [
         {{
           "stepNumber": 1,
