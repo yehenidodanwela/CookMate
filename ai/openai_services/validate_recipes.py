@@ -2,13 +2,10 @@ def validate_recipes(recipes: list, user_input: dict):
     if not isinstance(recipes, list):
         return {"valid": False, "reason": "Recipes is not a list"}
 
-    # ADDED: empty list check
-    # before, GPT returning [] passed validation silently and returned
-    # an empty recipes array with no explanation to the frontend
     if len(recipes) == 0:
         return {"valid": False, "reason": "No recipes returned"}
 
-    # ADDED: build allergies list once for substring matching below
+
     allergies = [a.lower() for a in user_input.get("allergies", [])]
 
     for i, recipe in enumerate(recipes):
