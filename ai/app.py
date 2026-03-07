@@ -26,10 +26,13 @@ def generate_recipes():
         return jsonify({"message": "Ingredients are required"}), 400
 
     selected_lower = [i.lower() for i in selected_ingredients]
+    # ADDED: extract servings and allergies to forward to GPT
+    servings = user_input.get("servings") or 1
+    allergies = user_input.get("allergies", [])
 
     user_input_for_rec = {
         "selectedIngredients": selected_ingredients,
-        "allergies": user_input.get("allergies", [])
+        "allergies": allergies,
     }
 
     recommended_recipes = recommend_with_filters(
@@ -50,7 +53,11 @@ def generate_recipes():
             "recipes": []
         }), 200
 
-    recipes_with_steps = get_recipe_instructions(recommended_recipes)
+    recipes_with_steps = get_recipe_instructions(
+        recommended_recipes,
+        servings=servings,
+        allergies=allergies
+    )
 
     if not recipes_with_steps:
         return jsonify({
@@ -67,18 +74,25 @@ def generate_recipes():
             "recipes": []
         }), 200
 
-    all_recipe_ingredients = set()
-    for r in recipes_with_steps:
-        for ing in r.get("ingredients", []):
-            all_recipe_ingredients.add(ing["name"].lower())
+    matched_scores = {
+        r.get("name", "").lower(): r.get("matchScore", 0)
+        for r in recommended_recipes
+    }
 
-    exact_match = any(
-        any(sel in recipe_ing for recipe_ing in all_recipe_ingredients)
-        for sel in selected_lower
-    )
+    for recipe in recipes_with_steps:
+        recipe_ings = [ing["name"].lower() for ing in recipe.get("ingredients", [])]
+        recipe["exactMatch"] = any(
+            sel in ing for sel in selected_lower for ing in recipe_ings
+        )
+        recipe["matchScore"] = matched_scores.get(
+            recipe.get("title", "").lower(),
+            matched_scores.get(recipe.get("name", "").lower(), 0)
+        )
+
+    overall_exact_match = any(r.get("exactMatch", False) for r in recipes_with_steps)
 
     return jsonify({
-        "exactMatch": exact_match,
+        "exactMatch": overall_exact_match,
         "recipes": recipes_with_steps
     })
 
