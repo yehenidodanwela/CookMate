@@ -3,48 +3,55 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 import numpy as np
 
+
 def recipe_to_text(recipe: dict) -> str:
     recipe = preprocess_recipe(recipe)
     ingredients = " ".join(recipe["ingredients"])
     cuisine = recipe["cuisine"]
     meal_type = recipe["meal_type"]
-    return f"{ingredients} {cuisine} {meal_type}"  #takes all ingredinets,cuisine etc and writes like that  (chicken garlic Italian dinner)"
+    return f"{ingredients} {cuisine} {meal_type}"
 
 
-def vectorize_recipes(recipes: list):  #where u train the model,learns the vocab and calculated IDF (log(totalr​ecipes/recipesw​ithw​ord) 
+def vectorize_recipes(recipes: list):
     """
-    Fit the vectorizer on all recipes once. 
+    Fit the vectorizer on all recipes once at startup.
     Return vectors and fitted vectorizer.
     """
-    texts = [recipe_to_text(recipe) for recipe in recipes]  #this is where the model  from the database
-    vectorizer = TfidfVectorizer(stop_words="english")  #removes the common words like "and", "the" etc which do not add much meaning to the text and can introduce noise in the similarity calculations.
-    vectors = vectorizer.fit_transform(texts)   #
-    return vectors, vectorizer  #A numeric representation of word importance for that recipe across the entire dataset vocabulary ([0, 0.6, 0.4, 0]).
+    texts = [recipe_to_text(recipe) for recipe in recipes]
+    vectorizer = TfidfVectorizer(stop_words="english")
+    vectors = vectorizer.fit_transform(texts)
+    return vectors, vectorizer
 
 
-def transform_recipes(recipes: list, vectorizer):  #eg new recipes not in the databse eg userinput convert into vectors
+def transform_recipes(recipes: list, vectorizer):
     """
-    Transform recipes using an existing vectorizer (do not fit again)
+    Transform recipes using an existing vectorizer (do not fit again).
     """
     texts = [recipe_to_text(recipe) for recipe in recipes]
-    vectors = vectorizer.transform(texts)  #
+    vectors = vectorizer.transform(texts)
     return vectors
 
 
-def recommend_from_user_input(user_input: dict,
-                              recipes: list,
-                              vectorizer,
-                              recipe_vectors,
-                              top_n=5):
-    ingredients = " ".join(user_input.get("selectedIngredients", []))
-    cuisine = user_input.get("cuisine", "")
-    meal_type = user_input.get("meal_type", "")
+def ingredient_overlap_score(recipe: dict, selected_ingredients: list) -> float:
+    """
+    Fraction of user-selected ingredients that appear in the recipe.
+    e.g. user selects [fish, coconut milk, onion], recipe has [fish, coconut milk] → 0.67
+    """
+    if not selected_ingredients:
+        return 0.0
+    recipe_ings = set(i.lower() for i in recipe.get("ingredients", []))
+    selected = set(i.lower() for i in selected_ingredients)
+    return len(recipe_ings & selected) / len(selected)
 
-    user_text = f"{ingredients} {cuisine} {meal_type}"
-    user_vec = vectorizer.transform([user_text])
-    scores = cosine_similarity(user_vec, recipe_vectors).flatten()
-    top_indices = np.argsort(scores)[::-1][:top_n]
-    return [recipes[i] for i in top_indices]
+
+def combined_score(recipe: dict, selected_ingredients: list, tfidf_score: float) -> float:
+    """
+    70% ingredient overlap + 30% TF-IDF cosine similarity.
+    Overlap weighted higher because matching the user's actual selections
+    matters more than general text similarity.
+    """
+    overlap = ingredient_overlap_score(recipe, selected_ingredients)
+    return (0.7 * overlap) + (0.3 * tfidf_score)
 
 
 def filter_allergens(recipes: list, allergies: list) -> list:
@@ -71,6 +78,41 @@ def filter_by_selected_ingredients(recipes: list, selected_ingredients: list) ->
     return filtered
 
 
+def recommend_from_user_input(user_input: dict,
+                              recipes: list,
+                              vectorizer,
+                              recipe_vectors,
+                              top_n=5):
+    """
+    Ranks recipes using combined overlap + TF-IDF score.
+    Attaches matchScore (0.0 to 1.0) to each recipe for frontend use.
+    """
+    selected_ingredients = user_input.get("selectedIngredients", [])
+    ingredients = " ".join(selected_ingredients)
+    cuisine = user_input.get("cuisine", "")
+    meal_type = user_input.get("meal_type", "")
+
+    user_text = f"{ingredients} {cuisine} {meal_type}"
+    user_vec = vectorizer.transform([user_text])
+    tfidf_scores = cosine_similarity(user_vec, recipe_vectors).flatten()
+
+    # combined score per recipe: 70% overlap + 30% tfidf
+    scores = [
+        combined_score(recipes[i], selected_ingredients, tfidf_scores[i])
+        for i in range(len(recipes))
+    ]
+
+    top_indices = np.argsort(scores)[::-1][:top_n]
+
+    results = []
+    for i in top_indices:
+        recipe = dict(recipes[i])
+        recipe["matchScore"] = round(float(scores[i]), 2)
+        results.append(recipe)
+
+    return results
+
+
 def recommend_with_filters(user_input: dict,
                            recipes: list,
                            vectorizer,
@@ -81,20 +123,22 @@ def recommend_with_filters(user_input: dict,
                            top_n=5):
     """
     Full recommendation pipeline:
-    1. Filter by meal_type, cuisine, diet_tag
+    1. Filter by meal_type, cuisine, diet_tag (kwargs only)
     2. Filter out allergens
     3. Filter by selected ingredients
-    4. Rank using TF-IDF similarity
+    4. Rank using combined overlap + TF-IDF score
+
+    user_input should only contain: selectedIngredients, allergies
+    meal_type, cuisine, diet_tag must be passed as kwargs
     """
     selected_ingredients = user_input.get("selectedIngredients", [])
     if not selected_ingredients:
-        return []  # no ingredients → return no recipes
+        return []
 
     user_meal_type = (meal_type or "").strip().lower()
     user_cuisine = (cuisine or "").strip().lower()
     user_diet_tag = (diet_tag or "").strip().lower()
 
-    # Step 1: Filter by meal_type, cuisine, diet_tag
     filtered = []
     for r in recipes:
         r_meal = r.get("meal_type", "").strip().lower()
@@ -106,23 +150,17 @@ def recommend_with_filters(user_input: dict,
            (not user_diet_tag or user_diet_tag in r_diet_tags):
             filtered.append(r)
 
-    # Step 2: Filter allergens
     filtered = filter_allergens(filtered, user_input.get("allergies", []))
-
-    # Step 3: Filter by selected ingredients
     filtered_by_ingredients = filter_by_selected_ingredients(filtered, selected_ingredients)
 
-    # If no recipes match ingredients and no strict cuisine/meal_type, return []
     if not filtered_by_ingredients and not user_cuisine and not user_meal_type:
         return []
-
-    # fallback to filtered (cuisine/meal_type) if available
     if not filtered_by_ingredients:
         filtered_by_ingredients = filtered
-
     if not filtered_by_ingredients:
         return []
 
-    # Step 4: Transform and rank using TF-IDF
     vectors_filtered = transform_recipes(filtered_by_ingredients, vectorizer)
-    return recommend_from_user_input(user_input, filtered_by_ingredients, vectorizer, vectors_filtered, top_n=top_n)
+    return recommend_from_user_input(
+        user_input, filtered_by_ingredients, vectorizer, vectors_filtered, top_n=top_n
+    )
