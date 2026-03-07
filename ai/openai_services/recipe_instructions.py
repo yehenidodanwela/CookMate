@@ -33,12 +33,14 @@ def get_recipe_instructions(recipes: list, servings: int = 1, allergies: list = 
         ai_output = re.sub(r"^```json\s*|\s*```$", "", ai_output, flags=re.MULTILINE)
 
         parsed = json5.loads(ai_output)
-        return parsed.get("recipes", [])
+        result = parsed.get("recipes", [])
 
-    except ValueError:
-        print("Invalid JSON returned from OpenAI. Returning empty list.")
-        return []
+        # warn if GPT silently dropped recipes so it shows in server logs
+        if len(result) < len(recipes):
+            print(f"Warning: GPT returned {len(result)} of {len(recipes)} recipes. Some were dropped.")
 
+        return result
+        
     except Exception as e:
-        print(f"OpenAI error: {e}")
+        print(f"OpenAI error or parse error: {e}")
         return []
