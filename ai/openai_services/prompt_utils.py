@@ -1,12 +1,12 @@
 import json
 
-def build_recipe_instruction_prompt(recipes: list, allergies: list = [], optional_ingredients: list = None, servings: int = 1) -> str:
-    """
-    Builds prompt to generate step-by-step instructions for OpenAI.
-    - Allergies are avoided
-    - Optional ingredients are allowed (like lime/lemon)
-    - Quantities adjusted for servings
-    """
+
+def build_recipe_instruction_prompt(
+    recipes: list,
+    allergies: list = [],
+    optional_ingredients: list = None,
+    servings: int = 1
+) -> str:
     recipes_json = json.dumps(recipes, indent=2)
     allergies = allergies or []
     optional_ingredients = optional_ingredients or []
@@ -17,7 +17,8 @@ I have some recipes with title, ingredients, cuisine, servings, and dietTags.
 For each recipe, provide detailed step-by-step cooking instructions in JSON format.
 - Do NOT add any new ingredients except optional ones: {optional_ingredients}
 - Avoid any ingredients in the allergy list: {allergies}
-- Adjust ingredient quantities for {servings} servings
+- The user wants {servings} servings
+- Decide appropriate ingredient quantities for exactly {servings} servings
 - Keep all original recipe data intact, just add "steps"
 
 Here are the recipes:
@@ -30,7 +31,7 @@ Output JSON should follow this schema:
       "title": "",
       "shortDescription": "",
       "cookTimeMinutes": 0,
-      "servings": 0,
+      "servings": {servings},
       "dietTags": [],
       "ingredients": [
         {{ "name": "", "quantity": "" }}
