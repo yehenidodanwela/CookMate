@@ -3,7 +3,7 @@ def validate_recipes(recipes: list, user_input: dict):
         return {"valid": False, "reason": "Recipes is not a list"}
 
     for i, recipe in enumerate(recipes):
-        # ✅ Schema check, but ignore servings if not provided
+        # Schema check, but ignore servings if not provided
         if (
             not isinstance(recipe.get("title"), str) or
             not isinstance(recipe.get("shortDescription"), str) or
@@ -15,12 +15,12 @@ def validate_recipes(recipes: list, user_input: dict):
         ):
             return {"valid": False, "reason": f"Recipe {i+1} has invalid schema"}
 
-        # ✅ Allergens check (ignore if user_input has no allergies)
+        # Allergens check (ignore if user_input has no allergies)
         for ing in recipe.get("ingredients", []):
             if ing.get("name") in user_input.get("allergies", []):
                 return {"valid": False, "reason": f"Recipe {i+1} contains allergen: {ing.get('name')}"}
 
-        # ✅ Steps check
+        # Steps check
         for step in recipe.get("steps", []):
             if (
                 not isinstance(step.get("stepNumber"), int) or
@@ -30,5 +30,5 @@ def validate_recipes(recipes: list, user_input: dict):
             ):
                 return {"valid": False, "reason": f"Recipe {i+1} has invalid step {step.get('stepNumber')}"}
 
-    # ✅ If all checks pass
+    # If all checks pass
     return {"valid": True}
