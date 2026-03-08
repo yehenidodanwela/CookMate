@@ -20,6 +20,20 @@ class VoiceService {
 		await this.speakMascotLine(text);
 	}
 
+	async speakCookingStep(stepText: string): Promise<void> {
+		const normalizedStep = stepText.trim();
+		if (!normalizedStep) {
+			return;
+		}
+
+		await this.speakMascotLine(normalizedStep);
+	}
+
+	async speakCookingCompletion(): Promise<void> {
+		const text = "Mission complete Master Chef! You've cooked your way to perfection. Time to enjoy your creation.";
+		await this.speakMascotLine(text);
+	}
+
 	private async speakMascotLine(text: string): Promise<void> {
 		try {
 			if (this.speaking) {
