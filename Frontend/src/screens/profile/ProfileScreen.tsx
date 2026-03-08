@@ -17,6 +17,17 @@ interface ProfileScreenProps {
 const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
   const [activeTab, setActiveTab] = useState('Profile');
 
+  const options = [
+    'Personal Details',
+    'Allergies',
+    'Connect CookMate Smart Sensor',
+    'Help & Support',
+    'About',
+    'Terms & Conditions',
+    'Sign Out',
+    'Delete My Account',
+  ];
+
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -30,7 +41,14 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
         <Text style={styles.title}>My Profile</Text>
       </View>
 
-      <ScrollView style={styles.optionsContainer} />
+      <ScrollView style={styles.optionsContainer} showsVerticalScrollIndicator={false}>
+        {options.map((label) => (
+          <TouchableOpacity key={label} style={styles.optionRow}>
+            <Text style={styles.optionText}>{label}</Text>
+            <MaterialCommunityIcons name="chevron-right" size={28} color={colors.headings} />
+          </TouchableOpacity>
+        ))}
+      </ScrollView>
 
       <BottomNav
         activeTab={activeTab}
@@ -69,5 +87,23 @@ const styles = StyleSheet.create({
   optionsContainer: {
     flex: 1,
     paddingHorizontal: 18,
+  },
+  optionRow: {
+    backgroundColor: colors.cardBackground,
+    borderRadius: 28,
+    borderWidth: 1,
+    borderColor: colors.secondaryBoarders,
+    minHeight: 64,
+    paddingHorizontal: 20,
+    marginBottom: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  optionText: {
+    fontSize: 18,
+    fontWeight: '500',
+    color: colors.bodyText,
+    maxWidth: '86%',
   },
 });
