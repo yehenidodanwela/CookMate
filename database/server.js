@@ -8,3 +8,10 @@ connectDB();
 const app = express();
 app.use(express.json());
 
+//allergies,ingredients,cuisine,mealtype,preference
+
+const allergyRoutes = require("./routes/allergyRoutes");
+const cuisineRoutes = require("./routes/cuisineRoutes");
+const ingredientRoutes = require("./routes/ingredientRoutes");
+const mealtypeRoutes = require("./routes/mealtypeRoutes");
+const preferenceRoutes = require("./routes/preferenceRoutes");
