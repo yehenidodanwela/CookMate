@@ -257,3 +257,34 @@ export const updateAllergies = async (
     res.status(500).json({ success: false, message: "Failed to update allergies." });
   }
 };
+
+// ─── Update FCM Token ─────────────────────────────────────────────────────────
+
+/**
+ * PUT /api/auth/fcm-token
+ * Protected route. Called by the app whenever the FCM push token refreshes.
+ * Body: { fcmToken: string }
+ */
+export const updateFcmToken = async (
+  req: AuthenticatedRequest,
+  res: Response<ApiResponse>
+): Promise<void> => {
+  const { fcmToken } = req.body as { fcmToken: string };
+
+  if (!fcmToken) {
+    res.status(400).json({ success: false, message: "fcmToken is required." });
+    return;
+  }
+
+  try {
+    await db.collection(USERS_COLLECTION).doc(req.uid!).update({
+      fcm_token: fcmToken,
+      updated_at: Date.now(),
+    });
+
+    res.status(200).json({ success: true, message: "FCM token updated." });
+  } catch (error) {
+    console.error("Update FCM token error:", error);
+    res.status(500).json({ success: false, message: "Failed to update FCM token." });
+  }
+};

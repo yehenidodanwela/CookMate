@@ -50,4 +50,11 @@ router.post("/forgot-password", forgotPassword);
  * Body: { allergies: string[] }
  */
 router.put("/allergies", verifyToken, updateAllergies);
+
+/**
+ * PUT /api/auth/fcm-token
+ * Updates the FCM push notification token.
+ * Body: { fcmToken: string }
+ */
+router.put("/fcm-token", verifyToken, updateFcmToken);
 export default router;
