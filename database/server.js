@@ -21,3 +21,9 @@ app.use("/api/cuisines", cuisineRoutes);
 app.use("/api/ingredients", ingredientRoutes);
 app.use("/api/mealtypes", mealtypeRoutes);
 app.use("/api/preferences", preferenceRoutes);
+
+//app.get("/", (req, res) => {
+ // res.send("API running...");
+//});
+
+const PORT = 5000;
