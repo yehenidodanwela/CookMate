@@ -13,6 +13,7 @@ import BottomNav from '../../components/common/BottomNav';
 import { colors } from '../../styles/colors';
 import { spacing } from '../../styles/spacing';
 import { buttonStyles } from '../../styles/buttonStyles';
+import { uiSounds } from '../../services/audio/uiSounds';
 
 interface CookingStepsScreenProps {
     route: any;
@@ -105,6 +106,21 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
         }
     };
 
+    const handleBackPress = async () => {
+        await uiSounds.playButtonClick();
+        handlePreviousStep();
+    };
+
+    const handleNextPress = async () => {
+        await uiSounds.playButtonClick();
+        handleNextStep();
+    };
+
+    const handleDonePress = async () => {
+        await uiSounds.playButtonClick();
+        onNavigate('Home');
+    };
+
     return (
         <View style={styles.container}>
             <ScrollView
@@ -160,14 +176,14 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                         <View style={styles.buttonsContainer}>
                             <TouchableOpacity
                                 style={[buttonStyles.button, styles.buttonStyle]}
-                                onPress={handlePreviousStep}
+                                onPress={handleBackPress}
                             >
                                 <Text style={buttonStyles.text}>Back</Text>
                             </TouchableOpacity>
 
                             <TouchableOpacity
                                 style={[buttonStyles.button, styles.buttonStyle]}
-                                onPress={() => onNavigate('Home')}
+                                onPress={handleDonePress}
                             >
                                 <Text style={buttonStyles.text}>Done</Text>
                             </TouchableOpacity>
@@ -221,7 +237,7 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                         <View style={styles.buttonsContainer}>
                             <TouchableOpacity
                                 style={[buttonStyles.button, styles.buttonStyle]}
-                                onPress={handlePreviousStep}
+                                onPress={handleBackPress}
                             >
                                 <Text style={buttonStyles.text}>Back</Text>
                             </TouchableOpacity>
@@ -231,7 +247,7 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                                     buttonStyles.button,
                                     styles.buttonStyle,
                                 ]}
-                                onPress={handleNextStep}
+                                onPress={handleNextPress}
                             >
                                 <Text style={buttonStyles.text}>
                                     Next

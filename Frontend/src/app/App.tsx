@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { SafeAreaView, ActivityIndicator, View, AppState } from 'react-native';
 import { useFonts } from 'expo-font';
 
@@ -18,6 +18,8 @@ import { ProfileScreen } from '../screens/profile';
 import NetInfo from '@react-native-community/netinfo';
 import NoInternetScreen from '../screens/auth/NoInternetScreen';
 import { backgroundMusic } from '../services/audio/backgroundMusic';
+import { uiSounds } from '../services/audio/uiSounds';
+import { voiceService } from '../services/voice';
 
 
 export default function App() {
@@ -28,8 +30,35 @@ export default function App() {
   const [currentScreen, setCurrentScreen] = useState<string>('Splash');
   const [selectedRecipe, setSelectedRecipe] = useState<any>(null);
   const [isConnected, setIsConnected] = useState<boolean | null>(null);
+  const hasSpokenHomeGreetingRef = useRef(false);
+  const navigationFlowIdRef = useRef(0);
+
   const handleNavigation = (screen: string, data?: any) => {
+    navigationFlowIdRef.current += 1;
+    const flowId = navigationFlowIdRef.current;
+
+    if (currentScreen === 'Home' && screen !== 'Home') {
+      void voiceService.stop();
+    }
+
     void backgroundMusic.resume();
+
+    if (screen === 'Home') {
+      void (async () => {
+        await uiSounds.playHomeSparkle();
+
+        // If user navigated away while sparkle was playing, skip TTS entirely.
+        if (navigationFlowIdRef.current !== flowId) {
+          return;
+        }
+
+        if (!hasSpokenHomeGreetingRef.current) {
+          hasSpokenHomeGreetingRef.current = true;
+          await voiceService.speakHomeGreeting('Yeheni');
+        }
+      })();
+    }
+
     if (screen === 'CookingSteps' && data?.recipe) {
       setSelectedRecipe(data.recipe);
     }
@@ -51,6 +80,7 @@ useEffect(() => {
 
 useEffect(() => {
   void backgroundMusic.start();
+  void uiSounds.preloadInteractionSounds();
 
   const subscription = AppState.addEventListener('change', (nextState) => {
     if (nextState === 'active') {

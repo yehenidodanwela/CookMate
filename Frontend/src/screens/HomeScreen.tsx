@@ -5,6 +5,7 @@ import AppButton from '../components/common/AppButton';
 import BottomNav from '../components/common/BottomNav';
 import { colors } from '../styles/colors';
 import { backgroundMusic } from '../services/audio/backgroundMusic';
+import { uiSounds } from '../services/audio/uiSounds';
 
 const { width } = Dimensions.get('window');
 
@@ -36,6 +37,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onNavigate }) => {
   }, []);
 
   const handleToggleMute = async () => {
+    void uiSounds.playButtonClick();
     const nextMuted = await backgroundMusic.toggleMuted();
     setIsMusicMuted(nextMuted);
   };

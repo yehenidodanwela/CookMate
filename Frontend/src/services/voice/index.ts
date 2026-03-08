@@ -1,0 +1,70 @@
+import * as Speech from 'expo-speech';
+
+class VoiceService {
+	private speaking = false;
+
+	async stop(): Promise<void> {
+		try {
+			await Speech.stop();
+		} catch {
+			// Ignore stop failures to avoid blocking navigation flow.
+		} finally {
+			this.speaking = false;
+		}
+	}
+
+	async speakHomeGreeting(name: string): Promise<void> {
+		const spokenName = name.trim() || 'Chef';
+		const text = `Hi ${spokenName}. Welcome to CookMate! I am your cooking assistant. What would you like to cook today?`;
+
+		await this.speakMascotLine(text);
+	}
+
+	private async speakMascotLine(text: string): Promise<void> {
+		try {
+			if (this.speaking) {
+				return;
+			}
+
+			this.speaking = true;
+			const mascotVoice = await this.pickMascotVoice();
+
+			await new Promise<void>((resolve) => {
+				Speech.speak(text, {
+					voice: mascotVoice,
+					rate: 1.03,
+					pitch: 1.28,
+					language: 'en-US',
+					onDone: () => resolve(),
+					onStopped: () => resolve(),
+					onError: () => resolve(),
+				});
+			});
+		} catch {
+			// Ignore TTS failures to avoid blocking screen flow.
+		} finally {
+			this.speaking = false;
+		}
+	}
+
+	private async pickMascotVoice(): Promise<string | undefined> {
+		try {
+			const voices = await Speech.getAvailableVoicesAsync();
+			if (!voices.length) {
+				return undefined;
+			}
+
+			const preferredNameHints = ['samantha', 'karen', 'moira', 'ava', 'female', 'en-us'];
+			const preferred = voices.find((voice) => {
+				const haystack = `${voice.name} ${voice.identifier} ${voice.language}`.toLowerCase();
+				return preferredNameHints.some((hint) => haystack.includes(hint));
+			});
+
+			return preferred?.identifier ?? voices[0]?.identifier;
+		} catch {
+			return undefined;
+		}
+	}
+}
+
+export const voiceService = new VoiceService();
