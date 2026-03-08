@@ -13,7 +13,7 @@ import CuisineTypesScreen from '../screens/cooking/CuisineTypesScreen';
 import ServingsScreen from '../screens/cooking/ServingsScreen';
 import RecipesScreen from '../screens/cooking/RecipesScreen';
 import { CookingStepsScreen } from '../screens/cooking';
-import { ProfileScreen } from '@screens/profile';
+import { ProfileScreen } from '../screens/profile';
 
 import NetInfo from '@react-native-community/netinfo';
 import NoInternetScreen from '../screens/auth/NoInternetScreen';
@@ -106,6 +106,8 @@ if (isConnected===false){
           route={{ params: { recipe: selectedRecipe } }} 
           onNavigate={handleNavigation} 
         />
+      ) : currentScreen === 'Profile' ? (
+        <ProfileScreen onNavigate={handleNavigation} />
       ) : null}
     </SafeAreaView>
   );
