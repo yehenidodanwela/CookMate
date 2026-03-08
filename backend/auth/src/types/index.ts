@@ -19,7 +19,25 @@ export interface UserDocument {
   updated_at: number;
 }
 
-
+export interface RecipeDocument {
+  _id: string;
+  title: string;
+  image_url?: string;
+  calories?: number;
+  cook_time_minutes: number;
+  ingredients: { name: string; quantity: string }[];
+  allergens: string[];
+  steps: {
+    step_number: number;
+    instruction: string;
+    target_temp?: number;
+    duration_sec?: number;
+  }[];
+  cuisine_type?: string;
+  meal_type?: string;
+  created_by?: string; // uid of user if user-generated
+  created_at: number;
+}
 
 // ─── Request Bodies ───────────────────────────────────────────────────────────
 
@@ -38,11 +56,20 @@ export interface SignInBody {
 export interface ForgotPasswordBody {
   email: string;
 }
+
 export interface UpdateProfileBody {
   firstName?: string;
   lastName?: string;
   currentPassword?: string;
   newPassword?: string;
+}
+
+export interface AddFavoriteBody {
+  recipeId: string;
+}
+
+export interface RemoveFavoriteBody {
+  recipeId: string;
 }
 
 // ─── Authenticated Request ────────────────────────────────────────────────────

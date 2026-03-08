@@ -130,6 +130,7 @@ export const getMe = async (
     res.status(500).json({ success: false, message: "Failed to retrieve profile." });
   }
 };
+
 // ─── Update Profile ───────────────────────────────────────────────────────────
 
 /**
@@ -189,6 +190,8 @@ export const updateProfile = async (
   }
 };
 
+// ─── Send Password Reset Email ────────────────────────────────────────────────
+
 /**
  * POST /api/auth/forgot-password
  * Public route.
@@ -209,7 +212,7 @@ export const forgotPassword = async (
 
   try {
     // Generate a password reset link (Firebase sends the email automatically
-    
+    // if you have Email/Password sign-in enabled in the Firebase console)
     await auth.generatePasswordResetLink(email);
 
     // Always return success to avoid email enumeration
@@ -317,4 +320,15 @@ export const deleteAccount = async (
     console.error("Delete account error:", error);
     res.status(500).json({ success: false, message: "Failed to delete account." });
   }
+};
+
+// ─── Helpers ──────────────────────────────────────────────────────────────────
+
+interface FirebaseError {
+  code: string;
+  message: string;
+}
+
+const isFirebaseError = (error: unknown): error is FirebaseError => {
+  return typeof error === "object" && error !== null && "code" in error;
 };
