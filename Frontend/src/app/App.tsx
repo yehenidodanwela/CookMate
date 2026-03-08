@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { SafeAreaView } from 'react-native';
+import { SafeAreaView, Text, TextInput } from 'react-native';
+import { useFonts } from 'expo-font';
 
 import SplashScreen from '../screens/auth/SplashScreen';
 import WelcomeScreen from '../screens/auth/WelcomeScreen';
@@ -20,6 +21,10 @@ import NoInternetScreen from '../screens/auth/NoInternetScreen';
 
 
 export default function App() {
+  const [fontsLoaded] = useFonts({
+    Poppins: require('../assets/fonts/poppins-regular.ttf'),
+  });
+
   const [currentScreen, setCurrentScreen] = useState<string>('Splash');
   const [selectedRecipe, setSelectedRecipe] = useState<any>(null);
   const [isConnected, setIsConnected] = useState<boolean | null>(null);
@@ -42,6 +47,8 @@ useEffect(() => {
 
   return () => unsubscribe();
 }, []);
+
+
 
 if (isConnected===false){
     return(

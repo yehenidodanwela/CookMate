@@ -62,7 +62,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onNavigate }) => {
       </View>
 
       {/* Bottom Nav */}
-      <BottomNav activeTab={activeTab} onTabPress={setActiveTab} />
+      <BottomNav activeTab={activeTab} onTabPress={setActiveTab} onNavigate={onNavigate} />
     </View>
   );
 };
