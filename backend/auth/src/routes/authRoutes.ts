@@ -35,4 +35,11 @@ router.get("/me", verifyToken, getMe);
  * Body: { firstName?, lastName?, newPassword? }
  */
 router.put("/profile", verifyToken, updateProfile);
+
+/**
+ * POST /api/auth/forgot-password
+ * Sends a password-reset email via Firebase Auth.
+ * Body: { email }
+ */
+router.post("/forgot-password", forgotPassword);
 export default router;

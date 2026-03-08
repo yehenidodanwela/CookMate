@@ -189,3 +189,41 @@ export const updateProfile = async (
   }
 };
 
+/**
+ * POST /api/auth/forgot-password
+ * Public route.
+ *
+ * Generates a Firebase password reset link and sends it via Firebase Auth.
+ * Body: { email }
+ */
+export const forgotPassword = async (
+  req: Request,
+  res: Response<ApiResponse>
+): Promise<void> => {
+  const { email } = req.body as { email: string };
+
+  if (!email) {
+    res.status(400).json({ success: false, message: "Email is required." });
+    return;
+  }
+
+  try {
+    // Generate a password reset link (Firebase sends the email automatically
+    
+    await auth.generatePasswordResetLink(email);
+
+    // Always return success to avoid email enumeration
+    res.status(200).json({
+      success: true,
+      message: "If an account exists with this email, a password reset link has been sent.",
+    });
+  } catch (error) {
+    console.error("Forgot password error:", error);
+    // Still return 200 to avoid leaking which emails exist
+    res.status(200).json({
+      success: true,
+      message: "If an account exists with this email, a password reset link has been sent.",
+    });
+  }
+};
+

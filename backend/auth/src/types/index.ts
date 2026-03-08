@@ -35,6 +35,9 @@ export interface SignInBody {
   password: string;
 }
 
+export interface ForgotPasswordBody {
+  email: string;
+}
 export interface UpdateProfileBody {
   firstName?: string;
   lastName?: string;
