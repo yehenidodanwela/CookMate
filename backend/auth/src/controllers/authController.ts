@@ -227,3 +227,33 @@ export const forgotPassword = async (
   }
 };
 
+// ─── Update Allergies ─────────────────────────────────────────────────────────
+
+/**
+ * PUT /api/auth/allergies
+ * Protected route.
+ * Body: { allergies: string[] }
+ */
+export const updateAllergies = async (
+  req: AuthenticatedRequest,
+  res: Response<ApiResponse>
+): Promise<void> => {
+  const { allergies } = req.body as { allergies: string[] };
+
+  if (!Array.isArray(allergies)) {
+    res.status(400).json({ success: false, message: "allergies must be an array." });
+    return;
+  }
+
+  try {
+    await db.collection(USERS_COLLECTION).doc(req.uid!).update({
+      allergies,
+      updated_at: Date.now(),
+    });
+
+    res.status(200).json({ success: true, message: "Allergies updated.", data: { allergies } });
+  } catch (error) {
+    console.error("Update allergies error:", error);
+    res.status(500).json({ success: false, message: "Failed to update allergies." });
+  }
+};

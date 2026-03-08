@@ -42,4 +42,12 @@ router.put("/profile", verifyToken, updateProfile);
  * Body: { email }
  */
 router.post("/forgot-password", forgotPassword);
+
+
+/**
+ * PUT /api/auth/allergies
+ * Replaces the user's allergy list.
+ * Body: { allergies: string[] }
+ */
+router.put("/allergies", verifyToken, updateAllergies);
 export default router;
