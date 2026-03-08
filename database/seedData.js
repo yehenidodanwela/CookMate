@@ -13,12 +13,8 @@ const Preference = require('./models/Preference');
 // Load environment variables from .env
 dotenv.config();
 
-
 const seedDB = async () => {
-
-    // Check if MONGO_URI exists in your .env file
-    
-    try {
+  try {
     // Check if MONGO_URI exists in your .env file
     if (!process.env.MONGO_URI) {
       throw new Error("MONGO_URI is missing in your .env file");
@@ -78,6 +74,10 @@ const seedDB = async () => {
     console.error("\n❌ Fatal Error during seeding:", err.message);
     process.exit(1);
   }
-  
 };
+
+
+
+
+
 
