@@ -7,11 +7,19 @@ type AppButtonProps = {
   title: string;
   onPress: () => void;
   style?: StyleProp<ViewStyle>;
+  playClickSound?: boolean;
 };
 
-const AppButton: React.FC<AppButtonProps> = ({ title, onPress, style }) => {
+const AppButton: React.FC<AppButtonProps> = ({
+  title,
+  onPress,
+  style,
+  playClickSound = true,
+}) => {
   const handlePress = () => {
-    void uiSounds.playButtonClick();
+    if (playClickSound) {
+      void uiSounds.playButtonClick();
+    }
     onPress();
   };
 

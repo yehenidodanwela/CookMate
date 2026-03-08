@@ -14,6 +14,7 @@ class UiSoundsService {
       await this.loadInteractionSound('expand', require('../../assets/audio/expand-click.mp3'), 0.65);
       await this.loadInteractionSound('select', require('../../assets/audio/select.mp3'), 0.7);
       await this.loadInteractionSound('deselect', require('../../assets/audio/remove.mp3'), 0.65);
+      await this.loadInteractionSound('error', require('../../assets/audio/error.mp3'), 1.0);
     })();
 
     return this.preloadPromise;
@@ -33,6 +34,10 @@ class UiSoundsService {
 
   async playDeselectClick(): Promise<void> {
     return this.playInteractionSound('deselect');
+  }
+
+  async playErrorClick(): Promise<void> {
+    return this.playInteractionSound('error');
   }
 
   async playHomeSparkle(): Promise<void> {
