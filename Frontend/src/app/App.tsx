@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { SafeAreaView, Text, TextInput } from 'react-native';
+import { SafeAreaView, ActivityIndicator, View } from 'react-native';
 import { useFonts } from 'expo-font';
 
 import SplashScreen from '../screens/auth/SplashScreen';
@@ -20,7 +20,7 @@ import NoInternetScreen from '../screens/auth/NoInternetScreen';
 
 
 export default function App() {
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     Poppins: require('../assets/fonts/poppins-regular.ttf'),
   });
 
@@ -47,26 +47,12 @@ useEffect(() => {
   return () => unsubscribe();
 }, []);
 
-useEffect(() => {
-  if (!fontsLoaded) {
-    return;
-  }
-
-  const textComponent = Text as typeof Text & { defaultProps?: { style?: any } };
-  const textInputComponent = TextInput as typeof TextInput & { defaultProps?: { style?: any } };
-
-  textComponent.defaultProps = textComponent.defaultProps || {};
-  textComponent.defaultProps.style = [{ fontFamily: 'Poppins' }, textComponent.defaultProps.style];
-
-  textInputComponent.defaultProps = textInputComponent.defaultProps || {};
-  textInputComponent.defaultProps.style = [
-    { fontFamily: 'Poppins' },
-    textInputComponent.defaultProps.style,
-  ];
-}, [fontsLoaded]);
-
-if (!fontsLoaded) {
-  return null;
+if (!fontsLoaded && !fontError) {
+  return (
+    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+      <ActivityIndicator size="large" color="#FD7E0F" />
+    </View>
+  );
 }
 
 if (isConnected===false){
