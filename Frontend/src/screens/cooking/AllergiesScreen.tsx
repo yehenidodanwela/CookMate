@@ -21,14 +21,21 @@ const AllergiesScreen: React.FC<AllergiesScreenProps> = ({ onNavigate }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedAllergies, setSelectedAllergies] = useState<string[]>([]);
 
+  const isNoneTag = (name: string) => {
+    const normalized = name.trim().toLowerCase();
+    return normalized === 'none' || normalized === 'non';
+  };
+
   // Filter allergies based on search query
   const filteredAllergies = useMemo(() => {
+    const validAllergies = selectionsData.allergies.filter((item) => !isNoneTag(item.name));
+
     if (!searchQuery.trim()) {
-      return selectionsData.allergies;
+      return validAllergies;
     }
 
     const query = searchQuery.toLowerCase();
-    return selectionsData.allergies.filter((item) =>
+    return validAllergies.filter((item) =>
       item.name.toLowerCase().includes(query)
     );
   }, [searchQuery]);
@@ -84,7 +91,7 @@ const AllergiesScreen: React.FC<AllergiesScreenProps> = ({ onNavigate }) => {
           style={styles.buttonWidth}
         />
         <AppButton
-          title="Next"
+          title={selectedAllergies.length > 0 ? 'Next' : 'Skip'}
           onPress={() => onNavigate?.('MealTypes')}
           style={styles.buttonWidth}
         />
