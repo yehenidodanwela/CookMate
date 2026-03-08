@@ -6,12 +6,13 @@ from openai_services.prompt_utils import build_recipe_instruction_prompt
 from dotenv import load_dotenv
 
 load_dotenv()
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 
 def get_recipe_instructions(recipes: list, servings: int = 1, allergies: list = []):
     if not recipes:
         return []
+        
+    client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
     prompt = build_recipe_instruction_prompt(
         recipes,
@@ -35,12 +36,11 @@ def get_recipe_instructions(recipes: list, servings: int = 1, allergies: list = 
         parsed = json5.loads(ai_output)
         result = parsed.get("recipes", [])
 
-        # warn if GPT silently dropped recipes so it shows in server logs
         if len(result) < len(recipes):
             print(f"Warning: GPT returned {len(result)} of {len(recipes)} recipes. Some were dropped.")
 
         return result
-        
+
     except Exception as e:
         print(f"OpenAI error or parse error: {e}")
         return []
