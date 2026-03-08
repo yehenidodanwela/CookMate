@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { SafeAreaView, ActivityIndicator, View } from 'react-native';
+import { SafeAreaView, ActivityIndicator, View, AppState } from 'react-native';
 import { useFonts } from 'expo-font';
 
 import SplashScreen from '../screens/auth/SplashScreen';
@@ -17,6 +17,7 @@ import { ProfileScreen } from '../screens/profile';
 
 import NetInfo from '@react-native-community/netinfo';
 import NoInternetScreen from '../screens/auth/NoInternetScreen';
+import { backgroundMusic } from '../services/audio/backgroundMusic';
 
 
 export default function App() {
@@ -28,6 +29,7 @@ export default function App() {
   const [selectedRecipe, setSelectedRecipe] = useState<any>(null);
   const [isConnected, setIsConnected] = useState<boolean | null>(null);
   const handleNavigation = (screen: string, data?: any) => {
+    void backgroundMusic.resume();
     if (screen === 'CookingSteps' && data?.recipe) {
       setSelectedRecipe(data.recipe);
     }
@@ -45,6 +47,23 @@ useEffect(() => {
   });
 
   return () => unsubscribe();
+}, []);
+
+useEffect(() => {
+  void backgroundMusic.start();
+
+  const subscription = AppState.addEventListener('change', (nextState) => {
+    if (nextState === 'active') {
+      void backgroundMusic.resume();
+    } else {
+      void backgroundMusic.pause();
+    }
+  });
+
+  return () => {
+    subscription.remove();
+    void backgroundMusic.stop();
+  };
 }, []);
 
 if (!fontsLoaded && !fontError) {
