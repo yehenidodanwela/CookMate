@@ -15,3 +15,9 @@ const cuisineRoutes = require("./routes/cuisineRoutes");
 const ingredientRoutes = require("./routes/ingredientRoutes");
 const mealtypeRoutes = require("./routes/mealtypeRoutes");
 const preferenceRoutes = require("./routes/preferenceRoutes");
+
+app.use("/api/allergies", allergyRoutes);
+app.use("/api/cuisines", cuisineRoutes);
+app.use("/api/ingredients", ingredientRoutes);
+app.use("/api/mealtypes", mealtypeRoutes);
+app.use("/api/preferences", preferenceRoutes);
