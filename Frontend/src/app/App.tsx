@@ -13,6 +13,7 @@ import CuisineTypesScreen from '../screens/cooking/CuisineTypesScreen';
 import ServingsScreen from '../screens/cooking/ServingsScreen';
 import RecipesScreen from '../screens/cooking/RecipesScreen';
 import { CookingStepsScreen } from '../screens/cooking';
+import { ProfileScreen } from '@screens/profile';
 
 import NetInfo from '@react-native-community/netinfo';
 import NoInternetScreen from '../screens/auth/NoInternetScreen';
