@@ -63,6 +63,52 @@ export const getFavorites = async (
   }
 };
 
+// ─── Add Favourite ────────────────────────────────────────────────────────────
+
+/**
+ * POST /api/recipes/favorites
+ * Protected route.
+ *
+ * Adds a recipe to the user's favourites list (idempotent — no duplicates).
+ * Body: { recipeId: string }
+ */
+export const addFavorite = async (
+  req: AuthenticatedRequest,
+  res: Response<ApiResponse>
+): Promise<void> => {
+  const { recipeId } = req.body as { recipeId: string };
+
+  if (!recipeId) {
+    res.status(400).json({ success: false, message: "recipeId is required." });
+    return;
+  }
+
+  try {
+    // Verify the recipe exists
+    const recipeSnap = await db.collection(RECIPES_COLLECTION).doc(recipeId).get();
+    if (!recipeSnap.exists) {
+      res.status(404).json({ success: false, message: "Recipe not found." });
+      return;
+    }
+
+    // arrayUnion safely prevents duplicate entries
+    await db.collection(USERS_COLLECTION).doc(req.uid!).update({
+      favorites: admin.firestore.FieldValue.arrayUnion(recipeId),
+      updated_at: Date.now(),
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Recipe added to favourites.",
+      data: { recipeId },
+    });
+  } catch (error) {
+    console.error("Add favourite error:", error);
+    res.status(500).json({ success: false, message: "Failed to add favourite." });
+  }
+};
+
+
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 const chunkArray = <T>(arr: T[], size: number): T[][] =>
