@@ -57,4 +57,12 @@ router.put("/allergies", verifyToken, updateAllergies);
  * Body: { fcmToken: string }
  */
 router.put("/fcm-token", verifyToken, updateFcmToken);
+
+/**
+ * DELETE /api/auth/account
+ * Permanently deletes the Firebase Auth user and their Firestore document.
+ * The client MUST call reauthenticateWithCredential() before this.
+ */
+router.delete("/account", verifyToken, deleteAccount);
+
 export default router;

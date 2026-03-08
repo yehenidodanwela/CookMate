@@ -288,3 +288,33 @@ export const updateFcmToken = async (
     res.status(500).json({ success: false, message: "Failed to update FCM token." });
   }
 };
+
+// ─── Delete Account ───────────────────────────────────────────────────────────
+
+/**
+ * DELETE /api/auth/account
+ * Protected route.
+ *
+ * Deletes the Firebase Auth user AND their Firestore document.
+ * The client must re-authenticate before calling this (reauthenticateWithCredential).
+ */
+export const deleteAccount = async (
+  req: AuthenticatedRequest,
+  res: Response<ApiResponse>
+): Promise<void> => {
+  try {
+    // Delete Firestore document first
+    await db.collection(USERS_COLLECTION).doc(req.uid!).delete();
+
+    // Delete Firebase Auth user
+    await auth.deleteUser(req.uid!);
+
+    res.status(200).json({
+      success: true,
+      message: "Account and all associated data have been permanently deleted.",
+    });
+  } catch (error) {
+    console.error("Delete account error:", error);
+    res.status(500).json({ success: false, message: "Failed to delete account." });
+  }
+};
