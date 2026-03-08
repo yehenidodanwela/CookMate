@@ -76,6 +76,8 @@ const seedDB = async () => {
   }
 };
 
+// Execute the script
+seedDB();
 
 
 
