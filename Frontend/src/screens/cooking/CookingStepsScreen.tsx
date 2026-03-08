@@ -134,7 +134,7 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
 
                         <View style={styles.contentWrapper}>
                             <Image
-                                source={require('../../assets/images/illustrations/backgrounds/Background.jpg')}
+                                source={require('../../assets/images/illustrations/backgrounds/Final_cooking_step_background.png')}
                                 style={styles.backgroundImage}
                             />
 
@@ -153,14 +153,13 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                             {/* Speech Bubble - Completion Message */}
                             <Animated.View
                                 style={[
-                                    styles.stepTextContainer,
-                                    styles.bubbleCenter,
+                                    styles.finalStepTextContainer,
                                     { opacity: stepTextOpacity },
                                 ]}
                             >
-                                <View style={styles.speechBubble}>
-                                    <Text style={styles.stepDescription} numberOfLines={8}>
-                                        Mission complete, Master Chef! You've cooked your way to perfection — time to enjoy your creation.
+                                <View style={[styles.speechBubble, styles.finalSpeechBubble]}>
+                                    <Text style={[styles.stepDescription, styles.finalStepDescription]}>
+                                        Mission complete, Master Chef! You've cooked your way to perfection - time to enjoy your creation.
                                     </Text>
                                     <View
                                         style={[
@@ -220,7 +219,7 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                                 ]}
                             >
                                 <View style={styles.speechBubble}>
-                                    <Text style={styles.stepDescription} numberOfLines={8}>
+                                    <Text style={styles.stepDescription}>
                                         {steps[currentStep]}
                                     </Text>
                                     <View
@@ -292,7 +291,6 @@ const styles = StyleSheet.create({
         height: 600,
         alignSelf: 'center',
         top: 20,
-        overflow: 'hidden',
         backgroundColor: colors.cardBackground,
         elevation: 4,
     },
@@ -310,7 +308,7 @@ const styles = StyleSheet.create({
     stepTextContainer: {
         position: 'absolute',
         top: spacing.xl,
-        maxWidth: '70%',
+        maxWidth: '88%',
     },
     bubbleRight: {
         right: spacing.lg,
@@ -319,15 +317,28 @@ const styles = StyleSheet.create({
         left: spacing.lg,
     },
     bubbleCenter: {
-        left: '50%',
-        transform: [{ translateX: -70 }],
+        left: spacing.lg,
+        right: spacing.lg,
+        alignSelf: 'center',
+    },
+    finalStepTextContainer: {
+        position: 'absolute',
+        top: spacing.lg,
+        left: spacing.md,
+        right: spacing.md,
     },
     speechBubble: {
-        top: 50,
+        top: 20,
         backgroundColor: 'rgba(255,255,255,0.97)',
         padding: spacing.lg,
         borderRadius: 16,
         elevation: 4,
+        alignSelf: 'stretch',
+        minHeight: 72,
+    },
+    finalSpeechBubble: {
+        top: 0,
+        minHeight: 96,
     },
     bubbleTail: {
         position: 'absolute',
@@ -349,10 +360,15 @@ const styles = StyleSheet.create({
         borderRightColor: 'transparent',
     },
     stepDescription: {
-        fontSize: 14,
-        lineHeight: 22,
+        fontFamily: 'Poppins',
+        fontSize: 18,
+        lineHeight: 28,
         color: colors.headings,
         flexWrap: 'wrap',
+        flexShrink: 1,
+    },
+    finalStepDescription: {
+        textAlign: 'center',
     },
     buttonsContainer: {
         flexDirection: 'row',
