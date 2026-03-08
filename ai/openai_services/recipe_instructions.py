@@ -7,12 +7,14 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+# NO global client here — removed completely
+
 
 def get_recipe_instructions(recipes: list, servings: int = 1, allergies: list = []):
     if not recipes:
         return []
-        
-    client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+
+    client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))  # only here
 
     prompt = build_recipe_instruction_prompt(
         recipes,
