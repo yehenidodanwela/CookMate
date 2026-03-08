@@ -17,11 +17,15 @@ const tabIcons: Record<string, { active: string; inactive: string }> = {
 
 const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onTabPress, onNavigate }) => {
   const tabs = ['Home', 'Favorite', 'Profile'];
+  const tabRoutes: Record<string, string> = {
+    Home: 'Home',
+    Profile: 'Profile',
+  };
 
   const handleTabPress = (tab: string) => {
     onTabPress(tab);
-    if (tab === 'Home' && onNavigate) {
-      onNavigate('Home');
+    if (onNavigate && tabRoutes[tab]) {
+      onNavigate(tabRoutes[tab]);
     }
   };
 

@@ -1,0 +1,73 @@
+import React, { useState } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  ScrollView,
+} from 'react-native';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import BottomNav from '../../components/common/BottomNav';
+import { colors } from '../../styles/colors';
+
+interface ProfileScreenProps {
+  onNavigate?: (screen: string) => void;
+}
+
+const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
+  const [activeTab, setActiveTab] = useState('Profile');
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.header}>
+        <TouchableOpacity
+          style={styles.backButton}
+          onPress={() => onNavigate?.('Home')}
+        >
+          <MaterialCommunityIcons name="chevron-left" size={30} color={colors.headings} />
+        </TouchableOpacity>
+
+        <Text style={styles.title}>My Profile</Text>
+      </View>
+
+      <ScrollView style={styles.optionsContainer} />
+
+      <BottomNav
+        activeTab={activeTab}
+        onTabPress={setActiveTab}
+        onNavigate={onNavigate}
+      />
+    </View>
+  );
+};
+
+export default ProfileScreen;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: colors.appBackground,
+  },
+  header: {
+    paddingTop: 52,
+    paddingHorizontal: 22,
+    marginBottom: 26,
+    position: 'relative',
+  },
+  backButton: {
+    position: 'absolute',
+    left: 18,
+    top: 46,
+    zIndex: 1,
+  },
+  title: {
+    fontSize: 36,
+    fontWeight: '700',
+    color: colors.headings,
+    textAlign: 'center',
+  },
+  optionsContainer: {
+    flex: 1,
+    paddingHorizontal: 18,
+  },
+});
