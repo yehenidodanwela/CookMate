@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   View,
   Text,
@@ -14,19 +14,27 @@ interface ProfileScreenProps {
   onNavigate?: (screen: string) => void;
 }
 
+type ProfileOption = {
+  label: string;
+  action: () => void;
+};
+
 const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
   const [activeTab, setActiveTab] = useState('Profile');
 
-  const options = [
-    'Personal Details',
-    'Allergies',
-    'Connect CookMate Smart Sensor',
-    'Help & Support',
-    'About',
-    'Terms & Conditions',
-    'Sign Out',
-    'Delete My Account',
-  ];
+  const options: ProfileOption[] = useMemo(
+    () => [
+      { label: 'Personal Details', action: () => {} },
+      { label: 'Allergies', action: () => onNavigate?.('Allergies') },
+      { label: 'Connect CookMate Smart Sensor', action: () => {} },
+      { label: 'Help & Support', action: () => {} },
+      { label: 'About', action: () => {} },
+      { label: 'Terms & Conditions', action: () => {} },
+      { label: 'Sign Out', action: () => onNavigate?.('Welcome') },
+      { label: 'Delete My Account', action: () => {} },
+    ],
+    [onNavigate]
+  );
 
   return (
     <View style={styles.container}>
@@ -34,6 +42,8 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
         <TouchableOpacity
           style={styles.backButton}
           onPress={() => onNavigate?.('Home')}
+          accessibilityRole="button"
+          accessibilityLabel="Go back to home"
         >
           <MaterialCommunityIcons name="chevron-left" size={30} color={colors.headings} />
         </TouchableOpacity>
@@ -42,9 +52,15 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
       </View>
 
       <ScrollView style={styles.optionsContainer} showsVerticalScrollIndicator={false}>
-        {options.map((label) => (
-          <TouchableOpacity key={label} style={styles.optionRow}>
-            <Text style={styles.optionText}>{label}</Text>
+        {options.map((option) => (
+          <TouchableOpacity
+            key={option.label}
+            style={styles.optionRow}
+            onPress={option.action}
+            accessibilityRole="button"
+            accessibilityLabel={option.label}
+          >
+            <Text style={styles.optionText}>{option.label}</Text>
             <MaterialCommunityIcons name="chevron-right" size={28} color={colors.headings} />
           </TouchableOpacity>
         ))}
