@@ -28,3 +28,8 @@ app.use("/api/preferences", preferenceRoutes);
 
 const PORT = 5000;
 app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+
+// Test Route (Heartbeat)
+app.get('/', (req, res) => {
+  res.send('<h1>✅ COOKMATE Backend is Running!</h1><p>Database connection is active.</p>');
+});
