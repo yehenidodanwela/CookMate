@@ -1,8 +1,10 @@
 import AppButton from '../../components/common/AppButton';
 import React, { useState } from 'react';
-import {View, Text,TextInput,TouchableOpacity,StyleSheet,Alert,ScrollView,} from 'react-native';
+import {View, Image, Text,TextInput,TouchableOpacity,StyleSheet,Modal,ScrollView,} from 'react-native';
 import {typography} from '../../themes';
 import Checkbox from 'expo-checkbox';
+import AlertModal from '../../components/common/AlertModal';
+
 
 //Defines tsx, what fields sign up form should have
 interface SignUpData {
@@ -54,77 +56,99 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
   //Whether the checkbox is checked
   const [isChecked, setChecked] = useState(false);
 
-
-//Helper function: returns common props for each text input, avoid repeating code
-const getInputProps = (field: keyof SignUpData, placeholder: string) => ({
-  style: [
-    styles.input,
-    focusedField === field ? styles.inputFocused : null,
-    !!errors[field] ? styles.inputError : null,
-  ],
-  underlineColorAndroid: 'transparent' as const, // removes Android default underline
-  placeholder,
-  placeholderTextColor: '#A0A0A0',
-  onFocus: () => setFocusedField(field), //saves currently selcted field for the moment
-  
-  
-});
-
-//Runs validation for allfields when create ac button ispressed
-const handleSubmit = () => {
-  validateField('firstName', formData.firstName);
-  validateField('lastName', formData.lastName);
-  validateField('email', formData.email);
-  validateField('password', formData.password);
-  validateField('confirmPswd', formData.confirmPswd);
-};
-
-//validating one field at a  time
-const validateField = (field: keyof SignUpData, value: string) => {
-  let message = '';
-
-  //first name cannot be empty
-  if (field === 'firstName' && !value.trim()) {
-    message = 'Required';
-  }
-
-  //last name cannot be empty
-  if (field === 'lastName' && !value.trim()) {
-    message = 'Required';
-  }
-
-  //must match the email pattern
-  if (field === 'email' && !emailRegex.test(value)) {
-    message = 'Valid email required';
-  }
+  //To show the successful account creatin message
+  const [showAlert, setShowAlert] = useState(false);
 
 
-  // Password must contain at least 6 characters
-  if (field === 'password' && value.length < 6) {
-    message = 'Password must be at least 6 characters';
-  }
+  //Helper function: returns common props for each text input, avoid repeating code
+  const getInputProps = (field: keyof SignUpData, placeholder: string) => ({
+    style: [
+      styles.input,
+      focusedField === field ? styles.inputFocused : null,
+      !!errors[field] ? styles.inputError : null,
+    ],
+    underlineColorAndroid: 'transparent' as const, // removes Android default underline
+    placeholder,
+    placeholderTextColor: '#A0A0A0',
+    onFocus: () => setFocusedField(field), //saves currently selcted field for the moment
+    
+    
+  });
 
-  if (field === 'confirmPswd' && value !== formData.password ) {
-    message = 'Passwords do not match!';
-  }
+  //Runs validation for allfields when create ac button ispressed
+  const handleSubmit = () => {
+    validateField('firstName', formData.firstName);
+    validateField('lastName', formData.lastName);
+    validateField('email', formData.email);
+    validateField('password', formData.password);
+    validateField('confirmPswd', formData.confirmPswd);
 
-  // Updates the errors object for the current field
-  setErrors(prev => ({
-    ...prev,
-    [field]: message || undefined,
-  }));
-};
+    // 2. The Easy Way: Extract your data so it's easy to read
+    const { firstName, lastName, email, password, confirmPswd } = formData;
+
+    // 3. Check everything in one clean line!
+    if (
+      firstName && lastName && emailRegex.test(email) && 
+      password.length >= 6 && password === confirmPswd && isChecked
+    ) {
+      // If all conditions are met, show the success modal!
+      setShowAlert(true);
+    }
+
+  };  
+
+  //validating one field at a  time
+  const validateField = (field: keyof SignUpData, value: string) => {
+    let message = '';
+
+    //first name cannot be empty
+    if (field === 'firstName' && !value.trim()) {
+      message = 'Required';
+    }
+
+    //last name cannot be empty
+    if (field === 'lastName' && !value.trim()) {
+      message = 'Required';
+    }
+
+      //must match the email pattern
+      if (field === 'email' && !emailRegex.test(value)) {
+        message = 'Valid email required';
+      }
+
+
+      // Password must contain at least 6 characters
+      if (field === 'password' && value.length < 6) {
+        message = 'Password must be at least 6 characters';
+      }
+
+      if (field === 'confirmPswd' && value !== formData.password ) {
+        message = 'Passwords do not match!';
+      }
+
+      // Updates the errors object for the current field
+      setErrors(prev => ({
+        ...prev,
+        [field]: message || undefined,
+      }));
+    };
 
   return (
     <ScrollView style={styles.container}>
+
+
 
       <View style={styles.headerRow}>
           <TouchableOpacity
             style={styles.headerSide}
             onPress={() => onNavigate('CreateAnAccount')}
           >
+
+            {/* Back arrow + SignUp */}
             <Text style={styles.backArrow}>{'‹'}</Text>
           </TouchableOpacity>
+
+
 
           <Text style={[typography.h1, styles.headerTitle]}>Sign Up</Text>
 
@@ -216,6 +240,8 @@ const validateField = (field: keyof SignUpData, value: string) => {
         color={isChecked ? '#FD7E0F' : undefined}
       />
 
+
+      {/* T&C */}
       <Text style={styles.baseText}>
         I agree to the{' '}
         <Text 
@@ -231,6 +257,23 @@ const validateField = (field: keyof SignUpData, value: string) => {
       style={styles.button}
       title="Create Account"
       onPress={handleSubmit}
+    />
+
+    {/* Alert Modal */}
+    <AlertModal
+        visible={showAlert}
+        title="Congratulations!"
+        message="Your account has been successfully created."
+        icon={
+        <Image
+          source={require('../../assets/images/icons/success.png')}
+          style={{ width: 80, height: 80 }}
+          resizeMode="contain"
+        />
+        }
+        onClose={() => setShowAlert(false)}
+        onConfirm={() => setShowAlert(false)}
+        confirmButtonText="Continue"
     />
 
     <View style={{ alignItems: 'center', marginTop:'10%', }}>
@@ -358,7 +401,7 @@ headerTitle: {
 
   linkText: {
     fontWeight: 'bold',
-    textDecorationLine: 'underline', // Adds the underline seen in your image
+    textDecorationLine: 'underline', 
     color: '#6D6D6D',
   },
 
