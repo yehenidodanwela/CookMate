@@ -4,11 +4,16 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { bottomNavStyles } from '../../styles/bottomNavStyles';
 import { backgroundMusic } from '../../services/audio/backgroundMusic';
 import { voiceService } from '../../services/voice';
+import AlertModal from './AlertModal';
 
 type BottomNavProps = {
   activeTab: string;
   onTabPress: (tab: string) => void;
   onNavigate?: (screen: string) => void;
+  requireExitConfirmation?: boolean;
+  exitConfirmationTitle?: string;
+  exitConfirmationMessage?: string;
+  exitConfirmationButtonText?: string;
 };
 
 const tabIcons: Record<string, { active: string; inactive: string }> = {
@@ -17,10 +22,20 @@ const tabIcons: Record<string, { active: string; inactive: string }> = {
   Profile: { active: 'account-circle', inactive: 'account-circle-outline' },
 };
 
-const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onTabPress, onNavigate }) => {
+const BottomNav: React.FC<BottomNavProps> = ({
+  activeTab,
+  onTabPress,
+  onNavigate,
+  requireExitConfirmation = false,
+  exitConfirmationTitle = 'Are you sure you want to leave this page?',
+  exitConfirmationMessage = 'If you go now, your current cooking flow will be interrupted and you may need to start again.',
+  exitConfirmationButtonText = 'Continue',
+}) => {
   const [isAudioExpanded, setIsAudioExpanded] = React.useState(false);
   const [isMusicMuted, setIsMusicMuted] = React.useState(backgroundMusic.isMuted());
   const [isTtsMuted, setIsTtsMuted] = React.useState(voiceService.isMuted());
+  const [showExitConfirmModal, setShowExitConfirmModal] = React.useState(false);
+  const [pendingTab, setPendingTab] = React.useState<string | null>(null);
 
   const tabs = ['Home', 'Favorite', 'Profile'];
   const tabRoutes: Record<string, string> = {
@@ -29,11 +44,35 @@ const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onTabPress, onNavigate
     Profile: 'Profile',
   };
 
-  const handleTabPress = (tab: string) => {
+  const navigateToTab = (tab: string) => {
     onTabPress(tab);
     if (onNavigate && tabRoutes[tab]) {
       onNavigate(tabRoutes[tab]);
     }
+  };
+
+  const handleTabPress = (tab: string) => {
+    if (!requireExitConfirmation) {
+      navigateToTab(tab);
+      return;
+    }
+
+    setPendingTab(tab);
+    setShowExitConfirmModal(true);
+  };
+
+  const handleConfirmExitNavigation = () => {
+    if (pendingTab) {
+      navigateToTab(pendingTab);
+    }
+
+    setPendingTab(null);
+    setShowExitConfirmModal(false);
+  };
+
+  const handleCloseExitModal = () => {
+    setPendingTab(null);
+    setShowExitConfirmModal(false);
   };
 
   const handleToggleAudioMenu = () => {
@@ -132,6 +171,15 @@ const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onTabPress, onNavigate
           Audio
         </Text>
       </TouchableOpacity>
+
+      <AlertModal
+        visible={showExitConfirmModal}
+        title={exitConfirmationTitle}
+        message={exitConfirmationMessage}
+        onClose={handleCloseExitModal}
+        onConfirm={handleConfirmExitNavigation}
+        confirmButtonText={exitConfirmationButtonText}
+      />
     </View>
   );
 };

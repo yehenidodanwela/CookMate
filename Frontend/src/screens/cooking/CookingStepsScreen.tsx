@@ -8,13 +8,17 @@ import {
     Animated,
     Dimensions,
     ScrollView,
+    Modal,
+    TextInput,
 } from 'react-native';
+import MaterialIcon from '@expo/vector-icons/MaterialCommunityIcons';
 import BottomNav from '../../components/common/BottomNav';
 import { colors } from '../../styles/colors';
 import { spacing } from '../../styles/spacing';
 import { buttonStyles } from '../../styles/buttonStyles';
 import { uiSounds } from '../../services/audio/uiSounds';
 import { voiceService } from '../../services/voice';
+import { submitRecipeFeedback } from '../../services/api';
 
 interface CookingStepsScreenProps {
     route: any;
@@ -30,6 +34,10 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
     const [currentStep, setCurrentStep] = useState(0);
     const [isCompleted, setIsCompleted] = useState(false);
     const [activeTab, setActiveTab] = useState('Cooking');
+    const [showFeedbackModal, setShowFeedbackModal] = useState(false);
+    const [rating, setRating] = useState(0);
+    const [feedbackComment, setFeedbackComment] = useState('');
+    const [isSubmittingFeedback, setIsSubmittingFeedback] = useState(false);
 
     // Animation refs
     const characterPosition = useRef(new Animated.Value(0)).current;
@@ -148,6 +156,25 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
 
     const handleDonePress = async () => {
         await uiSounds.playButtonClick();
+        setShowFeedbackModal(true);
+    };
+
+    const handleSubmitFeedback = async () => {
+        if (rating < 1 || isSubmittingFeedback) {
+            return;
+        }
+
+        setIsSubmittingFeedback(true);
+        await uiSounds.playButtonClick();
+
+        await submitRecipeFeedback({
+            recipeId: recipe.id,
+            rating,
+            comment: feedbackComment.trim(),
+        });
+
+        setIsSubmittingFeedback(false);
+        setShowFeedbackModal(false);
         onNavigate('Home');
     };
 
@@ -300,7 +327,67 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                 activeTab={activeTab}
                 onTabPress={setActiveTab}
                 onNavigate={onNavigate}
+                requireExitConfirmation
+                exitConfirmationTitle="Are you sure you want to go?"
+                exitConfirmationMessage="Once you leave this flow, you may need to start your cooking session again."
+                exitConfirmationButtonText="Continue"
             />
+
+            <Modal
+                visible={showFeedbackModal}
+                transparent
+                animationType="fade"
+                onRequestClose={() => {
+                    // Keep modal open until feedback is submitted.
+                }}
+            >
+                <View style={styles.feedbackOverlay}>
+                    <View style={styles.feedbackCard}>
+                        <Text style={styles.feedbackTitle}>How was your cooking experience today?</Text>
+                        <Text style={styles.feedbackSubtitle}>
+                            Your feedback helps us improve future recipes and features.
+                        </Text>
+
+                        <View style={styles.ratingRow}>
+                            {[1, 2, 3, 4, 5].map((star) => (
+                                <TouchableOpacity
+                                    key={star}
+                                    onPress={() => setRating(star)}
+                                    accessibilityRole="button"
+                                    accessibilityLabel={`Rate ${star} star${star > 1 ? 's' : ''}`}
+                                >
+                                    <MaterialIcon
+                                        name={rating >= star ? 'star' : 'star-outline'}
+                                        size={36}
+                                        color={colors.primary}
+                                    />
+                                </TouchableOpacity>
+                            ))}
+                        </View>
+
+                        <TextInput
+                            value={feedbackComment}
+                            onChangeText={setFeedbackComment}
+                            placeholder="Tell us how we can improve..."
+                            placeholderTextColor={colors.placeholdersAndMutedText}
+                            multiline
+                            style={styles.feedbackInput}
+                        />
+
+                        <TouchableOpacity
+                            style={[
+                                buttonStyles.button,
+                                styles.feedbackDoneButton,
+                                rating < 1 && styles.feedbackDoneButtonDisabled,
+                            ]}
+                            onPress={handleSubmitFeedback}
+                            disabled={rating < 1 || isSubmittingFeedback}
+                        >
+                            <Text style={buttonStyles.text}>{isSubmittingFeedback ? 'Saving...' : 'Done'}</Text>
+                        </TouchableOpacity>
+                    </View>
+                </View>
+            </Modal>
         </View>
     );
 };
@@ -436,5 +523,64 @@ const styles = StyleSheet.create({
     },
     nextButtonDisabledText: {
         color: colors.placeholdersAndMutedText,
+    },
+    feedbackOverlay: {
+        flex: 1,
+        backgroundColor: 'rgba(0, 0, 0, 0.4)',
+        alignItems: 'center',
+        justifyContent: 'center',
+        paddingHorizontal: spacing.md,
+    },
+    feedbackCard: {
+        width: '100%',
+        maxWidth: 340,
+        minHeight: 460,
+        backgroundColor: colors.appBackground,
+        borderRadius: 22,
+        paddingHorizontal: spacing.lg,
+        paddingVertical: spacing.lg,
+        alignItems: 'center',
+    },
+    feedbackTitle: {
+        fontSize: 18,
+        fontWeight: '700',
+        color: colors.headings,
+        textAlign: 'center',
+        marginBottom: spacing.md,
+    },
+    feedbackSubtitle: {
+        fontSize: 14,
+        color: colors.bodyText,
+        textAlign: 'center',
+        lineHeight: 20,
+        marginBottom: spacing.lg,
+    },
+    ratingRow: {
+        flexDirection: 'row',
+        justifyContent: 'center',
+        gap: spacing.sm,
+        marginBottom: spacing.lg,
+    },
+    feedbackInput: {
+        width: '100%',
+        minHeight: 116,
+        maxHeight: 150,
+        borderWidth: 1,
+        borderColor: colors.secondaryBoarders,
+        borderRadius: 20,
+        paddingHorizontal: spacing.md,
+        paddingVertical: spacing.sm,
+        textAlignVertical: 'top',
+        fontSize: 14,
+        color: colors.headings,
+        marginBottom: spacing.lg,
+        backgroundColor: colors.white,
+    },
+    feedbackDoneButton: {
+        width: 180,
+        alignSelf: 'center',
+    },
+    feedbackDoneButtonDisabled: {
+        opacity: 0.5,
     },
 });

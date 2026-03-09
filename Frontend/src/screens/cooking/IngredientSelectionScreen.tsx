@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import {
   View,
   ScrollView,
@@ -20,12 +20,18 @@ const { width } = Dimensions.get('window');
 
 interface IngredientSelectionScreenProps {
   onNavigate?: (screen: string) => void;
+  selectedIngredients?: string[];
+  onSelectedIngredientsChange?: (ingredients: string[]) => void;
 }
 
-const IngredientSelectionScreen: React.FC<IngredientSelectionScreenProps> = ({ onNavigate }) => {
+const IngredientSelectionScreen: React.FC<IngredientSelectionScreenProps> = ({
+  onNavigate,
+  selectedIngredients: initialSelectedIngredients = [],
+  onSelectedIngredientsChange,
+}) => {
   const [activeTab, setActiveTab] = useState('Cooking');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedIngredients, setSelectedIngredients] = useState<string[]>([]);
+  const [selectedIngredients, setSelectedIngredients] = useState<string[]>(initialSelectedIngredients);
   const [showAlert, setShowAlert] = useState(false);
 
   // Filter ingredients based on search query
@@ -54,6 +60,10 @@ const IngredientSelectionScreen: React.FC<IngredientSelectionScreenProps> = ({ o
       }
     });
   };
+
+  useEffect(() => {
+    onSelectedIngredientsChange?.(selectedIngredients);
+  }, [selectedIngredients, onSelectedIngredientsChange]);
 
   return (
     <View style={styles.container}>
@@ -118,7 +128,15 @@ const IngredientSelectionScreen: React.FC<IngredientSelectionScreenProps> = ({ o
       />
 
       {/* Bottom Navigation */}
-      <BottomNav activeTab={activeTab} onTabPress={setActiveTab} onNavigate={onNavigate} />
+      <BottomNav
+        activeTab={activeTab}
+        onTabPress={setActiveTab}
+        onNavigate={onNavigate}
+        requireExitConfirmation
+        exitConfirmationTitle="Are you sure you want to go?"
+        exitConfirmationMessage="Once you leave this flow, you may need to start your cooking session again."
+        exitConfirmationButtonText="Continue"
+      />
     </View>
   );
 };

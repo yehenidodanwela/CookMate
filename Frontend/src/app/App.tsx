@@ -34,6 +34,12 @@ export default function App() {
   const [selectedRecipe, setSelectedRecipe] = useState<any>(null);
   const [cookingBackScreen, setCookingBackScreen] = useState<string>('Recipes');
   const [favoriteRecipes, setFavoriteRecipes] = useState<any[]>([]);
+  const [selectedIngredients, setSelectedIngredients] = useState<string[]>([]);
+  const [selectedAllergies, setSelectedAllergies] = useState<string[]>([]);
+  const [selectedMealTypes, setSelectedMealTypes] = useState<string[]>([]);
+  const [selectedDietPreferences, setSelectedDietPreferences] = useState<string[]>([]);
+  const [selectedCuisineTypes, setSelectedCuisineTypes] = useState<string[]>([]);
+  const [servings, setServings] = useState<string>('1');
   const [isConnected, setIsConnected] = useState<boolean | null>(null);
   const hasSpokenHomeGreetingRef = useRef(false);
   const navigationFlowIdRef = useRef(0);
@@ -49,6 +55,13 @@ export default function App() {
     void backgroundMusic.resume();
 
     if (screen === 'Home') {
+      setSelectedIngredients([]);
+      setSelectedAllergies([]);
+      setSelectedMealTypes([]);
+      setSelectedDietPreferences([]);
+      setSelectedCuisineTypes([]);
+      setServings('1');
+
       void (async () => {
         // Start sparkle immediately, then begin TTS shortly after it starts.
         void uiSounds.playHomeSparkle();
@@ -160,17 +173,41 @@ if (isConnected===false){
       )  :currentScreen==='SignUp'?(
         <SignUpScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'IngredientSelection' ? (
-        <IngredientSelectionScreen onNavigate={handleNavigation} />
+        <IngredientSelectionScreen
+          onNavigate={handleNavigation}
+          selectedIngredients={selectedIngredients}
+          onSelectedIngredientsChange={setSelectedIngredients}
+        />
       ) : currentScreen === 'Allergies' ? (
-        <AllergiesScreen onNavigate={handleNavigation} />
+        <AllergiesScreen
+          onNavigate={handleNavigation}
+          selectedAllergies={selectedAllergies}
+          onSelectedAllergiesChange={setSelectedAllergies}
+        />
       ) : currentScreen === 'MealTypes' ? (
-        <MealTypesScreen onNavigate={handleNavigation} />
+        <MealTypesScreen
+          onNavigate={handleNavigation}
+          selectedMealTypes={selectedMealTypes}
+          onSelectedMealTypesChange={setSelectedMealTypes}
+        />
       ) : currentScreen === 'DietPreferences' ? (
-        <DietPreferencesScreen onNavigate={handleNavigation} />
+        <DietPreferencesScreen
+          onNavigate={handleNavigation}
+          selectedDietPreferences={selectedDietPreferences}
+          onSelectedDietPreferencesChange={setSelectedDietPreferences}
+        />
       ) : currentScreen === 'CuisineTypes' ? (
-        <CuisineTypesScreen onNavigate={handleNavigation} />
+        <CuisineTypesScreen
+          onNavigate={handleNavigation}
+          selectedCuisineTypes={selectedCuisineTypes}
+          onSelectedCuisineTypesChange={setSelectedCuisineTypes}
+        />
       ) : currentScreen === 'Servings' ? (
-        <ServingsScreen onNavigate={handleNavigation} />
+        <ServingsScreen
+          onNavigate={handleNavigation}
+          servings={servings}
+          onServingsChange={setServings}
+        />
       ) : currentScreen === 'Recipes' ? (
         <RecipesScreen
           onNavigate={handleNavigation}
