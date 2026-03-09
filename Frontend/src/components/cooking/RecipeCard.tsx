@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   View,
   Text,
@@ -15,15 +15,20 @@ type RecipeCardProps = {
   name: string;
   image: string;
   duration: string;
+  isFavorite?: boolean;
+  onToggleFavorite?: () => void;
   onPress?: () => void;
 };
 
-const RecipeCard: React.FC<RecipeCardProps> = ({ id, name, image, duration, onPress }) => {
-  const [isFavorite, setIsFavorite] = useState(false);
-
-  const toggleFavorite = () => {
-    setIsFavorite(!isFavorite);
-  };
+const RecipeCard: React.FC<RecipeCardProps> = ({
+  id,
+  name,
+  image,
+  duration,
+  isFavorite = false,
+  onToggleFavorite,
+  onPress,
+}) => {
 
   return (
     <TouchableOpacity style={styles.container} onPress={onPress}>
@@ -33,7 +38,7 @@ const RecipeCard: React.FC<RecipeCardProps> = ({ id, name, image, duration, onPr
       </Text>
       <View style={styles.footer}>
         <Text style={styles.duration}>{duration}</Text>
-        <TouchableOpacity onPress={toggleFavorite}>
+        <TouchableOpacity onPress={onToggleFavorite}>
           <MaterialCommunityIcons
             name={isFavorite ? 'heart' : 'heart-outline'}
             size={24}

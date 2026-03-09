@@ -8,6 +8,8 @@ import CreateAnAccount from '../screens/auth/CreateAnAccount';
 import SignUpScreen from "../screens/auth/SignUp";
 import HomeScreen from '../screens/HomeScreen';
 import { ProfileScreen } from '../screens/profile';
+import ProfileAllergiesScreen from '../screens/profile/ProfileAllergiesScreen';
+import DeleteAccountScreen from '../screens/profile/DeleteAccountScreen';
 import IngredientSelectionScreen from '../screens/cooking/IngredientSelectionScreen';
 import AllergiesScreen from '../screens/cooking/AllergiesScreen';
 import MealTypesScreen from '../screens/cooking/MealTypesScreen';
@@ -16,12 +18,17 @@ import CuisineTypesScreen from '../screens/cooking/CuisineTypesScreen';
 import ServingsScreen from '../screens/cooking/ServingsScreen';
 import RecipesScreen from '../screens/cooking/RecipesScreen';
 import { CookingStepsScreen } from '../screens/cooking';
+import FavoriteScreen from '../screens/FavoriteScreen';
 
 import NetInfo from '@react-native-community/netinfo';
 import NoInternetScreen from '../screens/auth/NoInternetScreen';
 import { backgroundMusic } from '../services/audio/backgroundMusic';
 import { uiSounds } from '../services/audio/uiSounds';
 import { voiceService } from '../services/voice';
+import { fetchUserAllergies, updateUserAllergies } from '../services/api';
+import { loadUserAllergies, saveUserAllergies } from '../services/storage';
+
+const DEFAULT_USER_ID = 'cookmate-default-user';
 
 
 export default function App() {
@@ -31,6 +38,14 @@ export default function App() {
 
   const [currentScreen, setCurrentScreen] = useState<string>('Splash');
   const [selectedRecipe, setSelectedRecipe] = useState<any>(null);
+  const [cookingBackScreen, setCookingBackScreen] = useState<string>('Recipes');
+  const [favoriteRecipes, setFavoriteRecipes] = useState<any[]>([]);
+  const [selectedIngredients, setSelectedIngredients] = useState<string[]>([]);
+  const [userAllergies, setUserAllergies] = useState<string[]>([]);
+  const [selectedMealTypes, setSelectedMealTypes] = useState<string[]>([]);
+  const [selectedDietPreferences, setSelectedDietPreferences] = useState<string[]>([]);
+  const [selectedCuisineTypes, setSelectedCuisineTypes] = useState<string[]>([]);
+  const [servings, setServings] = useState<string>('1');
   const [isConnected, setIsConnected] = useState<boolean | null>(null);
   const hasSpokenHomeGreetingRef = useRef(false);
   const navigationFlowIdRef = useRef(0);
@@ -46,10 +61,18 @@ export default function App() {
     void backgroundMusic.resume();
 
     if (screen === 'Home') {
-      void (async () => {
-        await uiSounds.playHomeSparkle();
+      setSelectedIngredients([]);
+      setSelectedMealTypes([]);
+      setSelectedDietPreferences([]);
+      setSelectedCuisineTypes([]);
+      setServings('1');
 
-        // If user navigated away while sparkle was playing, skip TTS entirely.
+      void (async () => {
+        // Start sparkle immediately, then begin TTS shortly after it starts.
+        void uiSounds.playHomeSparkle();
+        await new Promise<void>((resolve) => setTimeout(resolve, 120));
+
+        // If user navigated away while sparkle started, skip TTS entirely.
         if (navigationFlowIdRef.current !== flowId) {
           return;
         }
@@ -63,8 +86,30 @@ export default function App() {
 
     if (screen === 'CookingSteps' && data?.recipe) {
       setSelectedRecipe(data.recipe);
+      setCookingBackScreen(data?.backScreen ?? 'Recipes');
     }
     setCurrentScreen(screen);
+  };
+
+  const handleToggleFavoriteRecipe = (recipe: any) => {
+    setFavoriteRecipes((prev) => {
+      const exists = prev.some((favorite) => favorite.id === recipe.id);
+      if (exists) {
+        return prev.filter((favorite) => favorite.id !== recipe.id);
+      }
+
+      return [...prev, recipe];
+    });
+  };
+
+  const handleUserAllergiesChange = (allergies: string[]) => {
+    if (JSON.stringify(allergies) === JSON.stringify(userAllergies)) {
+      return;
+    }
+
+    setUserAllergies(allergies);
+    void saveUserAllergies(allergies);
+    void updateUserAllergies(DEFAULT_USER_ID, allergies);
   };
 
   
@@ -82,10 +127,27 @@ useEffect(() => {
 
 useEffect(() => {
   void (async () => {
+    const apiAllergies = await fetchUserAllergies(DEFAULT_USER_ID);
+    if (apiAllergies) {
+      setUserAllergies(apiAllergies);
+      await saveUserAllergies(apiAllergies);
+      return;
+    }
+
+    const storedAllergies = await loadUserAllergies();
+    setUserAllergies(storedAllergies);
+  })();
+}, []);
+
+useEffect(() => {
+  void (async () => {
     await backgroundMusic.start();
     await backgroundMusic.resume();
     await uiSounds.preloadInteractionSounds();
   })();
+
+  void voiceService.warmUp();
+  void voiceService.primeEngine();
 
   const subscription = AppState.addEventListener('change', (nextState) => {
     if (nextState === 'active') {
@@ -131,28 +193,71 @@ if (isConnected===false){
         <HomeScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'Profile' ? (
         <ProfileScreen onNavigate={handleNavigation} />
+      ) : currentScreen === 'ProfileAllergies' ? (
+        <ProfileAllergiesScreen
+          onNavigate={handleNavigation}
+          selectedAllergies={userAllergies}
+          onSelectedAllergiesChange={handleUserAllergiesChange}
+        />
+      ) : currentScreen === 'DeleteAccount' ? (
+        <DeleteAccountScreen onNavigate={handleNavigation} />
+      ) : currentScreen === 'Favorite' ? (
+        <FavoriteScreen
+          onNavigate={handleNavigation}
+          favoriteRecipes={favoriteRecipes}
+          onToggleFavorite={handleToggleFavoriteRecipe}
+        />
       )  :currentScreen==='SignUp'?(
         <SignUpScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'IngredientSelection' ? (
-        <IngredientSelectionScreen onNavigate={handleNavigation} />
+        <IngredientSelectionScreen
+          onNavigate={handleNavigation}
+          selectedIngredients={selectedIngredients}
+          onSelectedIngredientsChange={setSelectedIngredients}
+        />
       ) : currentScreen === 'Allergies' ? (
-        <AllergiesScreen onNavigate={handleNavigation} />
+        <AllergiesScreen
+          onNavigate={handleNavigation}
+          selectedAllergies={userAllergies}
+          onSelectedAllergiesChange={handleUserAllergiesChange}
+        />
       ) : currentScreen === 'MealTypes' ? (
-        <MealTypesScreen onNavigate={handleNavigation} />
+        <MealTypesScreen
+          onNavigate={handleNavigation}
+          selectedMealTypes={selectedMealTypes}
+          onSelectedMealTypesChange={setSelectedMealTypes}
+        />
       ) : currentScreen === 'DietPreferences' ? (
-        <DietPreferencesScreen onNavigate={handleNavigation} />
+        <DietPreferencesScreen
+          onNavigate={handleNavigation}
+          selectedDietPreferences={selectedDietPreferences}
+          onSelectedDietPreferencesChange={setSelectedDietPreferences}
+        />
       ) : currentScreen === 'CuisineTypes' ? (
-        <CuisineTypesScreen onNavigate={handleNavigation} />
+        <CuisineTypesScreen
+          onNavigate={handleNavigation}
+          selectedCuisineTypes={selectedCuisineTypes}
+          onSelectedCuisineTypesChange={setSelectedCuisineTypes}
+        />
       ) : currentScreen === 'Servings' ? (
-        <ServingsScreen onNavigate={handleNavigation} />
+        <ServingsScreen
+          onNavigate={handleNavigation}
+          servings={servings}
+          onServingsChange={setServings}
+        />
       ) : currentScreen === 'Recipes' ? (
-        <RecipesScreen onNavigate={handleNavigation} />
+        <RecipesScreen
+          onNavigate={handleNavigation}
+          favoriteRecipes={favoriteRecipes}
+          onToggleFavorite={handleToggleFavoriteRecipe}
+        />
       ) : currentScreen === 'CookingSteps' && selectedRecipe ? (
         <CookingStepsScreen 
-          route={{ params: { recipe: selectedRecipe } }} 
+          route={{ params: { recipe: selectedRecipe, backScreen: cookingBackScreen } }} 
           onNavigate={handleNavigation} 
         />
       ) : null}
+
     </SafeAreaView>
   );
 }

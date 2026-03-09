@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -14,12 +14,22 @@ import { uiSounds } from '../../services/audio/uiSounds';
 
 interface ServingsScreenProps {
   onNavigate?: (screen: string) => void;
+  servings?: string;
+  onServingsChange?: (servings: string) => void;
 }
 
-const ServingsScreen: React.FC<ServingsScreenProps> = ({ onNavigate }) => {
+const ServingsScreen: React.FC<ServingsScreenProps> = ({
+  onNavigate,
+  servings: initialServings = '1',
+  onServingsChange,
+}) => {
   const [activeTab, setActiveTab] = useState('Cooking');
-  const [servings, setServings] = useState<string>('1');
+  const [servings, setServings] = useState<string>(initialServings);
   const [isEditing, setIsEditing] = useState(false);
+
+  useEffect(() => {
+    onServingsChange?.(servings);
+  }, [servings, onServingsChange]);
 
   const handleDecrease = () => {
     const currentValue = parseInt(servings) || 1;
@@ -134,7 +144,15 @@ const ServingsScreen: React.FC<ServingsScreenProps> = ({ onNavigate }) => {
       </View>
 
       {/* Bottom Navigation */}
-      <BottomNav activeTab={activeTab} onTabPress={setActiveTab} onNavigate={onNavigate} />
+      <BottomNav
+        activeTab={activeTab}
+        onTabPress={setActiveTab}
+        onNavigate={onNavigate}
+        requireExitConfirmation
+        exitConfirmationTitle="Are you sure you want to go?"
+        exitConfirmationMessage="Once you leave this flow, you may need to start your cooking session again."
+        exitConfirmationButtonText="Continue"
+      />
     </View>
   );
 };

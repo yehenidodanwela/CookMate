@@ -1,11 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { View, Animated, Image, StyleSheet, Dimensions, TouchableOpacity } from 'react-native';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { View, Animated, Image, StyleSheet, Dimensions } from 'react-native';
 import AppButton from '../components/common/AppButton';
 import BottomNav from '../components/common/BottomNav';
 import { colors } from '../styles/colors';
-import { backgroundMusic } from '../services/audio/backgroundMusic';
-import { uiSounds } from '../services/audio/uiSounds';
 
 const { width } = Dimensions.get('window');
 
@@ -15,7 +12,6 @@ interface HomeScreenProps {
 
 const HomeScreen: React.FC<HomeScreenProps> = ({ onNavigate }) => {
   const [activeTab, setActiveTab] = useState('Home');
-  const [isMusicMuted, setIsMusicMuted] = useState(backgroundMusic.isMuted());
 
   // Animated values
   const greetingOpacity = useRef(new Animated.Value(0)).current;
@@ -36,28 +32,10 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onNavigate }) => {
     ]).start();
   }, []);
 
-  const handleToggleMute = async () => {
-    void uiSounds.playButtonClick();
-    const nextMuted = await backgroundMusic.toggleMuted();
-    setIsMusicMuted(nextMuted);
-  };
-
   return (
     <View style={styles.container}>
       {/* Top Texts */}
       <View style={styles.header}>
-        <TouchableOpacity
-          style={styles.muteButton}
-          onPress={handleToggleMute}
-          accessibilityRole="button"
-          accessibilityLabel={isMusicMuted ? 'Unmute background music' : 'Mute background music'}
-        >
-          <MaterialCommunityIcons
-            name={isMusicMuted ? 'volume-off' : 'volume-high'}
-            size={24}
-            color={colors.headings}
-          />
-        </TouchableOpacity>
         <Animated.Text style={[styles.greeting, { opacity: greetingOpacity }]}>
           Hi, Yeheni!
         </Animated.Text>
@@ -101,18 +79,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 60,
     position: 'relative',
-  },
-  muteButton: {
-    position: 'absolute',
-    right: 20,
-    top: 58,
-    zIndex: 2,
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#FFFFFFCC',
   },
   greeting: {
     fontSize: 26,
