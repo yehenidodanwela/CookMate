@@ -1,5 +1,9 @@
 {
+<<<<<<< HEAD
   "name": "CookMate",
+=======
+  "name": "cookmate",
+>>>>>>> 8da771d60f8c84fbcf47691e2a515f4e8da91434
   "version": "1.0.0",
   "description": "CookMate Backend API",
   "main": "dist/index.js",
