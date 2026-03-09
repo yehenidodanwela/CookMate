@@ -108,6 +108,42 @@ export const addFavorite = async (
   }
 };
 
+// ─── Remove Favourite ─────────────────────────────────────────────────────────
+
+/**
+ * DELETE /api/recipes/favorites/:recipeId
+ * Protected route.
+ *
+ * Removes a recipe from the user's favourites list.
+ */
+export const removeFavorite = async (
+  req: AuthenticatedRequest,
+  res: Response<ApiResponse>
+): Promise<void> => {
+  const { recipeId } = req.params;
+
+  if (!recipeId) {
+    res.status(400).json({ success: false, message: "recipeId is required." });
+    return;
+  }
+
+  try {
+    await db.collection(USERS_COLLECTION).doc(req.uid!).update({
+      favorites: admin.firestore.FieldValue.arrayRemove(recipeId),
+      updated_at: Date.now(),
+    });
+
+    res.status(200).json({
+      success: true,
+      message: "Recipe removed from favourites.",
+      data: { recipeId },
+    });
+  } catch (error) {
+    console.error("Remove favourite error:", error);
+    res.status(500).json({ success: false, message: "Failed to remove favourite." });
+  }
+};
+
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 

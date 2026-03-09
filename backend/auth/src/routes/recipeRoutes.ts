@@ -2,6 +2,7 @@ import { Router } from "express";
 import {
   getFavorites,
   addFavorite,
+  removeFavorite,
   
 } from "../controllers/favoritesController";
 import { verifyToken } from "../middleware/verifyToken";
@@ -23,5 +24,11 @@ router.get("/favorites", getFavorites);
  * Body: { recipeId: string }
  */
 router.post("/favorites", addFavorite);
+
+/**
+ * DELETE /api/recipes/favorites/:recipeId
+ * Removes a specific recipe from favourites.
+ */
+router.delete("/favorites/:recipeId", removeFavorite);
 
 export default router;
