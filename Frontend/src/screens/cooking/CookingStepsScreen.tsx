@@ -13,6 +13,8 @@ import BottomNav from '../../components/common/BottomNav';
 import { colors } from '../../styles/colors';
 import { spacing } from '../../styles/spacing';
 import { buttonStyles } from '../../styles/buttonStyles';
+import { uiSounds } from '../../services/audio/uiSounds';
+import { voiceService } from '../../services/voice';
 
 interface CookingStepsScreenProps {
     route: any;
@@ -45,8 +47,8 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
     const finalCharacterImage = require('../../assets/images/illustrations/character/Final_Cooking_Step_Character.png');
 
     // Target positions
-    const CHAR_1_OFFSET = 7;
-    const CHAR_2_OFFSET = 22;
+    const CHAR_1_OFFSET = 26;
+    const CHAR_2_OFFSET = 10;
 
     const CHARACTER_1_X = -width * 0.25 + CHAR_1_OFFSET; // 1/4 screen from left
     const CHARACTER_2_X = width * 0.25 - CHAR_2_OFFSET;  // 3/4 screen (relative to center)
@@ -86,6 +88,34 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
         }).start();
     }, [currentStep, isCompleted]);
 
+    useEffect(() => {
+        let cancelled = false;
+
+        void (async () => {
+            await voiceService.stop();
+            if (cancelled) {
+                return;
+            }
+
+            if (isCompleted) {
+                await voiceService.speakCookingCompletion();
+                return;
+            }
+
+            const currentStepText = `${steps[currentStep] ?? ''}`.trim();
+            if (!currentStepText) {
+                return;
+            }
+
+            await voiceService.speakCookingStep(currentStepText);
+        })();
+
+        return () => {
+            cancelled = true;
+            void voiceService.stop();
+        };
+    }, [currentStep, isCompleted, steps, totalSteps]);
+
     const handleNextStep = () => {
         if (currentStep < totalSteps - 1) {
             setCurrentStep(prev => prev + 1);
@@ -105,11 +135,27 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
         }
     };
 
+    const handleBackPress = async () => {
+        await uiSounds.playButtonClick();
+        handlePreviousStep();
+    };
+
+    const handleNextPress = async () => {
+        await uiSounds.playButtonClick();
+        handleNextStep();
+    };
+
+    const handleDonePress = async () => {
+        await uiSounds.playButtonClick();
+        onNavigate('Home');
+    };
+
     return (
         <View style={styles.container}>
             <ScrollView
                 showsVerticalScrollIndicator={false}
                 contentContainerStyle={styles.scrollContent}
+                nestedScrollEnabled
             >
                 {isCompleted ? (
                     // Final Completion Screen
@@ -118,7 +164,7 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
 
                         <View style={styles.contentWrapper}>
                             <Image
-                                source={require('../../assets/images/illustrations/backgrounds/Background.jpg')}
+                                source={require('../../assets/images/illustrations/backgrounds/Final_cooking_step_background.png')}
                                 style={styles.backgroundImage}
                             />
 
@@ -137,14 +183,13 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                             {/* Speech Bubble - Completion Message */}
                             <Animated.View
                                 style={[
-                                    styles.stepTextContainer,
-                                    styles.bubbleCenter,
+                                    styles.finalStepTextContainer,
                                     { opacity: stepTextOpacity },
                                 ]}
                             >
-                                <View style={styles.speechBubble}>
-                                    <Text style={styles.stepDescription} numberOfLines={8}>
-                                        Mission complete, Master Chef! You've cooked your way to perfection — time to enjoy your creation.
+                                <View style={[styles.speechBubble, styles.finalSpeechBubble]}>
+                                    <Text style={[styles.stepDescription, styles.finalStepDescription]}>
+                                        Mission complete, Master Chef! You've cooked your way to perfection - time to enjoy your creation.
                                     </Text>
                                     <View
                                         style={[
@@ -160,14 +205,14 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                         <View style={styles.buttonsContainer}>
                             <TouchableOpacity
                                 style={[buttonStyles.button, styles.buttonStyle]}
-                                onPress={handlePreviousStep}
+                                onPress={handleBackPress}
                             >
                                 <Text style={buttonStyles.text}>Back</Text>
                             </TouchableOpacity>
 
                             <TouchableOpacity
                                 style={[buttonStyles.button, styles.buttonStyle]}
-                                onPress={() => onNavigate('Home')}
+                                onPress={handleDonePress}
                             >
                                 <Text style={buttonStyles.text}>Done</Text>
                             </TouchableOpacity>
@@ -203,10 +248,18 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                                     { opacity: stepTextOpacity },
                                 ]}
                             >
-                                <View style={styles.speechBubble}>
-                                    <Text style={styles.stepDescription} numberOfLines={8}>
-                                        {steps[currentStep]}
-                                    </Text>
+                                <View style={[styles.speechBubble, styles.regularSpeechBubble]}>
+                                    <ScrollView
+                                        style={styles.bubbleTextScroll}
+                                        contentContainerStyle={styles.bubbleTextContent}
+                                        showsVerticalScrollIndicator
+                                        nestedScrollEnabled
+                                        persistentScrollbar
+                                    >
+                                        <Text style={styles.stepDescription}>
+                                            {steps[currentStep]}
+                                        </Text>
+                                    </ScrollView>
                                     <View
                                         style={[
                                             styles.bubbleTail,
@@ -221,7 +274,7 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                         <View style={styles.buttonsContainer}>
                             <TouchableOpacity
                                 style={[buttonStyles.button, styles.buttonStyle]}
-                                onPress={handlePreviousStep}
+                                onPress={handleBackPress}
                             >
                                 <Text style={buttonStyles.text}>Back</Text>
                             </TouchableOpacity>
@@ -231,7 +284,7 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                                     buttonStyles.button,
                                     styles.buttonStyle,
                                 ]}
-                                onPress={handleNextStep}
+                                onPress={handleNextPress}
                             >
                                 <Text style={buttonStyles.text}>
                                     Next
@@ -259,6 +312,7 @@ const styles = StyleSheet.create({
         backgroundColor: colors.background,
     },
     scrollContent: {
+        paddingTop: spacing.sm,
         paddingBottom: spacing.lg,
         paddingHorizontal: spacing.md,
     },
@@ -273,10 +327,9 @@ const styles = StyleSheet.create({
     contentWrapper: {
         position: 'relative',
         width: 350,
-        height: 600,
+        height: 575,
         alignSelf: 'center',
-        top: 20,
-        overflow: 'hidden',
+        top: 16,
         backgroundColor: colors.cardBackground,
         elevation: 4,
     },
@@ -286,15 +339,15 @@ const styles = StyleSheet.create({
     },
     character: {
         position: 'absolute',
-        top: 200,
-        width: 365,
-        height: 507,
+        top: 170,
+        width: 330,
+        height: 460,
         resizeMode: 'contain',
     },
     stepTextContainer: {
         position: 'absolute',
-        top: spacing.xl,
-        maxWidth: '70%',
+        top: spacing.lg,
+        maxWidth: '92%',
     },
     bubbleRight: {
         right: spacing.lg,
@@ -303,15 +356,38 @@ const styles = StyleSheet.create({
         left: spacing.lg,
     },
     bubbleCenter: {
-        left: '50%',
-        transform: [{ translateX: -70 }],
+        left: spacing.lg,
+        right: spacing.lg,
+        alignSelf: 'center',
+    },
+    finalStepTextContainer: {
+        position: 'absolute',
+        top: spacing.lg,
+        left: spacing.md,
+        right: spacing.md,
     },
     speechBubble: {
-        top: 50,
+        top: 20,
         backgroundColor: 'rgba(255,255,255,0.97)',
         padding: spacing.lg,
         borderRadius: 16,
         elevation: 4,
+        alignSelf: 'stretch',
+        minHeight: 72,
+    },
+    regularSpeechBubble: {
+        top: 8,
+        maxHeight: 320,
+    },
+    finalSpeechBubble: {
+        top: 0,
+        minHeight: 96,
+    },
+    bubbleTextScroll: {
+        maxHeight: 250,
+    },
+    bubbleTextContent: {
+        paddingBottom: spacing.xs,
     },
     bubbleTail: {
         position: 'absolute',
@@ -333,17 +409,22 @@ const styles = StyleSheet.create({
         borderRightColor: 'transparent',
     },
     stepDescription: {
-        fontSize: 14,
-        lineHeight: 22,
+        fontFamily: 'Poppins',
+        fontSize: 18,
+        lineHeight: 28,
         color: colors.headings,
         flexWrap: 'wrap',
+        flexShrink: 1,
+    },
+    finalStepDescription: {
+        textAlign: 'center',
     },
     buttonsContainer: {
         flexDirection: 'row',
         justifyContent: 'center',
         gap: spacing.md,
         marginVertical: spacing.md,
-        top: 20,
+        top: 16,
     },
     buttonStyle: {
         flexDirection: 'row',

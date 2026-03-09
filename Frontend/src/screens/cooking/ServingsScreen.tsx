@@ -10,6 +10,7 @@ import MaterialIcon from '@expo/vector-icons/MaterialCommunityIcons';
 import AppButton from '../../components/common/AppButton';
 import BottomNav from '../../components/common/BottomNav';
 import { colors } from '../../styles/colors';
+import { uiSounds } from '../../services/audio/uiSounds';
 
 interface ServingsScreenProps {
   onNavigate?: (screen: string) => void;
@@ -30,6 +31,16 @@ const ServingsScreen: React.FC<ServingsScreenProps> = ({ onNavigate }) => {
   const handleIncrease = () => {
     const currentValue = parseInt(servings) || 1;
     setServings((currentValue + 1).toString());
+  };
+
+  const handleDecreasePress = async () => {
+    await uiSounds.playButtonClick();
+    handleDecrease();
+  };
+
+  const handleIncreasePress = async () => {
+    await uiSounds.playButtonClick();
+    handleIncrease();
   };
 
   const handleInputChange = (text: string) => {
@@ -67,7 +78,7 @@ const ServingsScreen: React.FC<ServingsScreenProps> = ({ onNavigate }) => {
       <View style={styles.servingsCapsuleContainer}>
         <TouchableOpacity
           style={styles.decreaseButtonCapsule}
-          onPress={handleDecrease}
+          onPress={handleDecreasePress}
           activeOpacity={0.7}
         >
           <MaterialIcon name="minus" size={20} color={colors.white} />
@@ -95,7 +106,7 @@ const ServingsScreen: React.FC<ServingsScreenProps> = ({ onNavigate }) => {
 
         <TouchableOpacity
           style={styles.increaseButtonCapsule}
-          onPress={handleIncrease}
+          onPress={handleIncreasePress}
           activeOpacity={0.7}
         >
           <MaterialIcon name="plus" size={20} color={colors.white} />

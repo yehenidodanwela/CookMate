@@ -272,7 +272,10 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
         />
         }
         onClose={() => setShowAlert(false)}
-        onConfirm={() => setShowAlert(false)}
+        onConfirm={() => {
+          setShowAlert(false);
+          onNavigate('Home');
+        }}
         confirmButtonText="Continue"
     />
 
