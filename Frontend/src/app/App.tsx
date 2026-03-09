@@ -10,6 +10,8 @@ import HomeScreen from '../screens/HomeScreen';
 import { ProfileScreen } from '../screens/profile';
 import ProfileAllergiesScreen from '../screens/profile/ProfileAllergiesScreen';
 import DeleteAccountScreen from '../screens/profile/DeleteAccountScreen';
+import PersonalDetailsScreen from '../screens/profile/PersonalDetailsScreen';
+import EditPersonalDetailsScreen from '../screens/profile/EditPersonalDetailsScreen';
 import IngredientSelectionScreen from '../screens/cooking/IngredientSelectionScreen';
 import AllergiesScreen from '../screens/cooking/AllergiesScreen';
 import MealTypesScreen from '../screens/cooking/MealTypesScreen';
@@ -38,6 +40,10 @@ export default function App() {
 
   const [currentScreen, setCurrentScreen] = useState<string>('Splash');
   const [selectedRecipe, setSelectedRecipe] = useState<any>(null);
+  const [personalDetails, setPersonalDetails] = useState({
+    name: 'John Doe',
+    email: 'johndoe123@gmail.com',
+  });
   const [cookingBackScreen, setCookingBackScreen] = useState<string>('Recipes');
   const [favoriteRecipes, setFavoriteRecipes] = useState<any[]>([]);
   const [selectedIngredients, setSelectedIngredients] = useState<string[]>([]);
@@ -193,6 +199,17 @@ if (isConnected===false){
         <HomeScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'Profile' ? (
         <ProfileScreen onNavigate={handleNavigation} />
+      ) : currentScreen === 'PersonalDetails' ? (
+        <PersonalDetailsScreen
+          onNavigate={handleNavigation}
+          personalDetails={personalDetails}
+        />
+      ) : currentScreen === 'EditPersonalDetails' ? (
+        <EditPersonalDetailsScreen
+          onNavigate={handleNavigation}
+          personalDetails={personalDetails}
+          onSaveDetails={setPersonalDetails}
+        />
       ) : currentScreen === 'ProfileAllergies' ? (
         <ProfileAllergiesScreen
           onNavigate={handleNavigation}

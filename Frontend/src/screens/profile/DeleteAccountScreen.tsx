@@ -13,6 +13,7 @@ import {
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import AppButton from '../../components/common/AppButton';
 import AlertModal from '../../components/common/AlertModal';
+import BottomNav from '../../components/common/BottomNav';
 import { colors } from '../../styles/colors';
 
 interface DeleteAccountScreenProps {
@@ -28,6 +29,7 @@ const DeleteAccountScreen: React.FC<DeleteAccountScreenProps> = ({ onNavigate })
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [focusedField, setFocusedField] = useState<'email' | 'password' | null>(null);
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
+  const [activeTab, setActiveTab] = useState('Profile');
 
   const isValidCredentialShape = emailRegex.test(email.trim()) && password.trim().length >= 6;
 
@@ -146,6 +148,14 @@ const DeleteAccountScreen: React.FC<DeleteAccountScreenProps> = ({ onNavigate })
           }}
           confirmButtonText="Continue"
         />
+
+        {!isKeyboardVisible && (
+          <BottomNav
+            activeTab={activeTab}
+            onTabPress={setActiveTab}
+            onNavigate={onNavigate}
+          />
+        )}
       </View>
     </TouchableWithoutFeedback>
   );
