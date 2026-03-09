@@ -25,7 +25,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
   const options: ProfileOption[] = useMemo(
     () => [
       { label: 'Personal Details', action: () => {} },
-      { label: 'Allergies', action: () => onNavigate?.('Allergies') },
+      { label: 'Allergies', action: () => onNavigate?.('ProfileAllergies') },
       { label: 'Connect CookMate Smart Sensor', action: () => {} },
       { label: 'Help & Support', action: () => {} },
       { label: 'About', action: () => {} },

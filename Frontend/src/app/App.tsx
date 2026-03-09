@@ -8,6 +8,7 @@ import CreateAnAccount from '../screens/auth/CreateAnAccount';
 import SignUpScreen from "../screens/auth/SignUp";
 import HomeScreen from '../screens/HomeScreen';
 import { ProfileScreen } from '../screens/profile';
+import ProfileAllergiesScreen from '../screens/profile/ProfileAllergiesScreen';
 import IngredientSelectionScreen from '../screens/cooking/IngredientSelectionScreen';
 import AllergiesScreen from '../screens/cooking/AllergiesScreen';
 import MealTypesScreen from '../screens/cooking/MealTypesScreen';
@@ -23,6 +24,10 @@ import NoInternetScreen from '../screens/auth/NoInternetScreen';
 import { backgroundMusic } from '../services/audio/backgroundMusic';
 import { uiSounds } from '../services/audio/uiSounds';
 import { voiceService } from '../services/voice';
+import { fetchUserAllergies, updateUserAllergies } from '../services/api';
+import { loadUserAllergies, saveUserAllergies } from '../services/storage';
+
+const DEFAULT_USER_ID = 'cookmate-default-user';
 
 
 export default function App() {
@@ -35,7 +40,7 @@ export default function App() {
   const [cookingBackScreen, setCookingBackScreen] = useState<string>('Recipes');
   const [favoriteRecipes, setFavoriteRecipes] = useState<any[]>([]);
   const [selectedIngredients, setSelectedIngredients] = useState<string[]>([]);
-  const [selectedAllergies, setSelectedAllergies] = useState<string[]>([]);
+  const [userAllergies, setUserAllergies] = useState<string[]>([]);
   const [selectedMealTypes, setSelectedMealTypes] = useState<string[]>([]);
   const [selectedDietPreferences, setSelectedDietPreferences] = useState<string[]>([]);
   const [selectedCuisineTypes, setSelectedCuisineTypes] = useState<string[]>([]);
@@ -56,7 +61,6 @@ export default function App() {
 
     if (screen === 'Home') {
       setSelectedIngredients([]);
-      setSelectedAllergies([]);
       setSelectedMealTypes([]);
       setSelectedDietPreferences([]);
       setSelectedCuisineTypes([]);
@@ -97,6 +101,16 @@ export default function App() {
     });
   };
 
+  const handleUserAllergiesChange = (allergies: string[]) => {
+    if (JSON.stringify(allergies) === JSON.stringify(userAllergies)) {
+      return;
+    }
+
+    setUserAllergies(allergies);
+    void saveUserAllergies(allergies);
+    void updateUserAllergies(DEFAULT_USER_ID, allergies);
+  };
+
   
 
   //If NO Internet ---> block app and show NoInternet
@@ -108,6 +122,20 @@ useEffect(() => {
   });
 
   return () => unsubscribe();
+}, []);
+
+useEffect(() => {
+  void (async () => {
+    const apiAllergies = await fetchUserAllergies(DEFAULT_USER_ID);
+    if (apiAllergies) {
+      setUserAllergies(apiAllergies);
+      await saveUserAllergies(apiAllergies);
+      return;
+    }
+
+    const storedAllergies = await loadUserAllergies();
+    setUserAllergies(storedAllergies);
+  })();
 }, []);
 
 useEffect(() => {
@@ -164,6 +192,12 @@ if (isConnected===false){
         <HomeScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'Profile' ? (
         <ProfileScreen onNavigate={handleNavigation} />
+      ) : currentScreen === 'ProfileAllergies' ? (
+        <ProfileAllergiesScreen
+          onNavigate={handleNavigation}
+          selectedAllergies={userAllergies}
+          onSelectedAllergiesChange={handleUserAllergiesChange}
+        />
       ) : currentScreen === 'Favorite' ? (
         <FavoriteScreen
           onNavigate={handleNavigation}
@@ -181,8 +215,8 @@ if (isConnected===false){
       ) : currentScreen === 'Allergies' ? (
         <AllergiesScreen
           onNavigate={handleNavigation}
-          selectedAllergies={selectedAllergies}
-          onSelectedAllergiesChange={setSelectedAllergies}
+          selectedAllergies={userAllergies}
+          onSelectedAllergiesChange={handleUserAllergiesChange}
         />
       ) : currentScreen === 'MealTypes' ? (
         <MealTypesScreen

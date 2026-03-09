@@ -57,6 +57,10 @@ const AllergiesScreen: React.FC<AllergiesScreenProps> = ({
   };
 
   useEffect(() => {
+    setSelectedAllergies(initialSelectedAllergies);
+  }, [initialSelectedAllergies]);
+
+  useEffect(() => {
     onSelectedAllergiesChange?.(selectedAllergies);
   }, [selectedAllergies, onSelectedAllergiesChange]);
 
