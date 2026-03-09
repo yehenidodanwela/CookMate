@@ -5,6 +5,7 @@ import {
   StyleSheet,
   TouchableOpacity,
   Text,
+  ViewStyle,
 } from 'react-native';
 import MaterialIcon from '@expo/vector-icons/MaterialCommunityIcons';
 import AppButton from './AppButton';
@@ -18,6 +19,7 @@ interface AlertModalProps {
   onClose: () => void;
   onConfirm: () => void;
   confirmButtonText?: string;
+  cardStyle?: ViewStyle;
 }
 
 const AlertModal: React.FC<AlertModalProps> = ({
@@ -28,6 +30,7 @@ const AlertModal: React.FC<AlertModalProps> = ({
   onClose,
   onConfirm,
   confirmButtonText = 'Continue',
+  cardStyle,
 }) => {
   return (
     <Modal
@@ -39,7 +42,7 @@ const AlertModal: React.FC<AlertModalProps> = ({
       {/* Overlay */}
       <View style={styles.overlay}>
         {/* Alert Card */}
-        <View style={styles.card}>
+        <View style={[styles.card, cardStyle]}>
           {/* Close Button */}
           <TouchableOpacity
             style={styles.closeButton}

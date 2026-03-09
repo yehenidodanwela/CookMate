@@ -19,9 +19,15 @@ import recipesData from '../../data/recipesData.json';
 
 type RecipesScreenProps = {
   onNavigate: (screen: string, data?: any) => void;
+  favoriteRecipes: any[];
+  onToggleFavorite: (recipe: any) => void;
 };
 
-const RecipesScreen: React.FC<RecipesScreenProps> = ({ onNavigate }) => {
+const RecipesScreen: React.FC<RecipesScreenProps> = ({
+  onNavigate,
+  favoriteRecipes,
+  onToggleFavorite,
+}) => {
   const [recipes, setRecipes] = useState(recipesData.slice(0, 6));
   const [activeTab, setActiveTab] = useState('Home');
   const [selectedRecipe, setSelectedRecipe] = useState<any>(null);
@@ -44,7 +50,7 @@ const RecipesScreen: React.FC<RecipesScreenProps> = ({ onNavigate }) => {
   const handleStartCooking = (recipe: any) => {
     setModalVisible(false);
     setSelectedRecipe(null);
-    onNavigate('CookingSteps', { recipe });
+    onNavigate('CookingSteps', { recipe, backScreen: 'Recipes' });
   };
 
   return (
@@ -67,6 +73,8 @@ const RecipesScreen: React.FC<RecipesScreenProps> = ({ onNavigate }) => {
                 name={item.name}
                 image={item.image}
                 duration={item.duration}
+                isFavorite={favoriteRecipes.some((recipe) => recipe.id === item.id)}
+                onToggleFavorite={() => onToggleFavorite(item)}
                 onPress={() => {
                   setSelectedRecipe(item);
                   setModalVisible(true);

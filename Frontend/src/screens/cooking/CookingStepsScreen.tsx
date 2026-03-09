@@ -25,6 +25,7 @@ const { width } = Dimensions.get('window');
 
 const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNavigate }) => {
     const { recipe } = route.params;
+    const backScreen = route.params?.backScreen ?? 'Recipes';
 
     const [currentStep, setCurrentStep] = useState(0);
     const [isCompleted, setIsCompleted] = useState(false);
@@ -131,7 +132,7 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
         } else if (currentStep > 0) {
             setCurrentStep(prev => prev - 1);
         } else {
-            onNavigate('Recipes');
+            onNavigate(backScreen);
         }
     };
 

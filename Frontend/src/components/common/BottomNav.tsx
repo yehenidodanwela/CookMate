@@ -19,6 +19,7 @@ const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onTabPress, onNavigate
   const tabs = ['Home', 'Favorite', 'Profile'];
   const tabRoutes: Record<string, string> = {
     Home: 'Home',
+    Favorite: 'Favorite',
     Profile: 'Profile',
   };
 

@@ -16,6 +16,7 @@ import CuisineTypesScreen from '../screens/cooking/CuisineTypesScreen';
 import ServingsScreen from '../screens/cooking/ServingsScreen';
 import RecipesScreen from '../screens/cooking/RecipesScreen';
 import { CookingStepsScreen } from '../screens/cooking';
+import FavoriteScreen from '../screens/FavoriteScreen';
 
 import NetInfo from '@react-native-community/netinfo';
 import NoInternetScreen from '../screens/auth/NoInternetScreen';
@@ -31,6 +32,8 @@ export default function App() {
 
   const [currentScreen, setCurrentScreen] = useState<string>('Splash');
   const [selectedRecipe, setSelectedRecipe] = useState<any>(null);
+  const [cookingBackScreen, setCookingBackScreen] = useState<string>('Recipes');
+  const [favoriteRecipes, setFavoriteRecipes] = useState<any[]>([]);
   const [isConnected, setIsConnected] = useState<boolean | null>(null);
   const hasSpokenHomeGreetingRef = useRef(false);
   const navigationFlowIdRef = useRef(0);
@@ -65,8 +68,20 @@ export default function App() {
 
     if (screen === 'CookingSteps' && data?.recipe) {
       setSelectedRecipe(data.recipe);
+      setCookingBackScreen(data?.backScreen ?? 'Recipes');
     }
     setCurrentScreen(screen);
+  };
+
+  const handleToggleFavoriteRecipe = (recipe: any) => {
+    setFavoriteRecipes((prev) => {
+      const exists = prev.some((favorite) => favorite.id === recipe.id);
+      if (exists) {
+        return prev.filter((favorite) => favorite.id !== recipe.id);
+      }
+
+      return [...prev, recipe];
+    });
   };
 
   
@@ -136,6 +151,12 @@ if (isConnected===false){
         <HomeScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'Profile' ? (
         <ProfileScreen onNavigate={handleNavigation} />
+      ) : currentScreen === 'Favorite' ? (
+        <FavoriteScreen
+          onNavigate={handleNavigation}
+          favoriteRecipes={favoriteRecipes}
+          onToggleFavorite={handleToggleFavoriteRecipe}
+        />
       )  :currentScreen==='SignUp'?(
         <SignUpScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'IngredientSelection' ? (
@@ -151,10 +172,14 @@ if (isConnected===false){
       ) : currentScreen === 'Servings' ? (
         <ServingsScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'Recipes' ? (
-        <RecipesScreen onNavigate={handleNavigation} />
+        <RecipesScreen
+          onNavigate={handleNavigation}
+          favoriteRecipes={favoriteRecipes}
+          onToggleFavorite={handleToggleFavoriteRecipe}
+        />
       ) : currentScreen === 'CookingSteps' && selectedRecipe ? (
         <CookingStepsScreen 
-          route={{ params: { recipe: selectedRecipe } }} 
+          route={{ params: { recipe: selectedRecipe, backScreen: cookingBackScreen } }} 
           onNavigate={handleNavigation} 
         />
       ) : null}
