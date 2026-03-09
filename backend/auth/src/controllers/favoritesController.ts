@@ -180,6 +180,31 @@ export const checkFavorite = async (
   }
 };
 
+// ─── Clear All Favourites ─────────────────────────────────────────────────────
+
+/**
+ * DELETE /api/recipes/favorites
+ * Protected route.
+ *
+ * Clears all favourites for the user (useful for testing / account cleanup).
+ */
+export const clearFavorites = async (
+  req: AuthenticatedRequest,
+  res: Response<ApiResponse>
+): Promise<void> => {
+  try {
+    await db.collection(USERS_COLLECTION).doc(req.uid!).update({
+      favorites: [],
+      updated_at: Date.now(),
+    });
+
+    res.status(200).json({ success: true, message: "All favourites cleared." });
+  } catch (error) {
+    console.error("Clear favourites error:", error);
+    res.status(500).json({ success: false, message: "Failed to clear favourites." });
+  }
+};
+
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 const chunkArray = <T>(arr: T[], size: number): T[][] =>

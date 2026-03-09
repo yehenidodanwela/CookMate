@@ -4,6 +4,7 @@ import {
   addFavorite,
   removeFavorite,
   checkFavorite,
+  clearFavorites,
   
 } from "../controllers/favoritesController";
 import { verifyToken } from "../middleware/verifyToken";
@@ -38,5 +39,11 @@ router.get("/favorites/check/:recipeId", checkFavorite);
  * Removes a specific recipe from favourites.
  */
 router.delete("/favorites/:recipeId", removeFavorite);
+
+/**
+ * DELETE /api/recipes/favorites
+ * Clears ALL favourites for the current user.
+ */
+router.delete("/favorites", clearFavorites);
 
 export default router;
