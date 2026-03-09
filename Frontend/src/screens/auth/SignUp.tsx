@@ -133,6 +133,8 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
       }));
     };
 
+    
+
   return (
     <ScrollView style={styles.container}>
 
@@ -272,7 +274,10 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
         />
         }
         onClose={() => setShowAlert(false)}
-        onConfirm={() => setShowAlert(false)}
+        onConfirm={() => {
+          setShowAlert(false);
+          onNavigate ('SensorAD');
+        }}
         confirmButtonText="Continue"
     />
 

@@ -6,6 +6,7 @@ import SplashScreen from '../screens/auth/SplashScreen';
 import WelcomeScreen from '../screens/auth/WelcomeScreen';
 import CreateAnAccount from '../screens/auth/CreateAnAccount';
 import SignUpScreen from "../screens/auth/SignUp";
+import AdScreen from "../screens/SensorAD";
 import HomeScreen from '../screens/HomeScreen';
 import IngredientSelectionScreen from '../screens/cooking/IngredientSelectionScreen';
 import AllergiesScreen from '../screens/cooking/AllergiesScreen';
@@ -68,6 +69,8 @@ if (isConnected===false){
         <WelcomeScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'CreateAnAccount' ? (  
         <CreateAnAccount onNavigate={handleNavigation} />
+      ) : currentScreen === 'SensorAD' ? (  
+        <AdScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'Home' ? (
         <HomeScreen onNavigate={handleNavigation} />
       )  :currentScreen==='SignUp'?(
