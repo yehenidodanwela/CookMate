@@ -42,7 +42,7 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onNavigate }) => {
 
       <AppButton style={styles.button}
           title="Start Cooking"
-          onPress={() => onNavigate?.('Home')}
+          onPress={() => onNavigate?.('CreateAnAccount')}
       />
       
     </View>
@@ -57,6 +57,7 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({ onNavigate }) => {
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: -70,
+    backgroundColor: '#F9F7F2',
     },
 
     title:{

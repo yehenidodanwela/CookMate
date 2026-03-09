@@ -4,6 +4,8 @@ import { useFonts } from 'expo-font';
 
 import SplashScreen from '../screens/auth/SplashScreen';
 import WelcomeScreen from '../screens/auth/WelcomeScreen';
+import CreateAnAccount from '../screens/auth/CreateAnAccount';
+import SignUpScreen from "../screens/auth/SignUp";
 import HomeScreen from '../screens/HomeScreen';
 import IngredientSelectionScreen from '../screens/cooking/IngredientSelectionScreen';
 import AllergiesScreen from '../screens/cooking/AllergiesScreen';
@@ -13,7 +15,6 @@ import CuisineTypesScreen from '../screens/cooking/CuisineTypesScreen';
 import ServingsScreen from '../screens/cooking/ServingsScreen';
 import RecipesScreen from '../screens/cooking/RecipesScreen';
 import { CookingStepsScreen } from '../screens/cooking';
-import { ProfileScreen } from '../screens/profile';
 
 import NetInfo from '@react-native-community/netinfo';
 import NoInternetScreen from '../screens/auth/NoInternetScreen';
@@ -47,27 +48,7 @@ useEffect(() => {
   return () => unsubscribe();
 }, []);
 
-useEffect(() => {
-  if (!fontsLoaded) {
-    return;
-  }
 
-  const textComponent = Text as typeof Text & { defaultProps?: { style?: any } };
-  const textInputComponent = TextInput as typeof TextInput & { defaultProps?: { style?: any } };
-
-  textComponent.defaultProps = textComponent.defaultProps || {};
-  textComponent.defaultProps.style = [{ fontFamily: 'Poppins' }, textComponent.defaultProps.style];
-
-  textInputComponent.defaultProps = textInputComponent.defaultProps || {};
-  textInputComponent.defaultProps.style = [
-    { fontFamily: 'Poppins' },
-    textInputComponent.defaultProps.style,
-  ];
-}, [fontsLoaded]);
-
-if (!fontsLoaded) {
-  return null;
-}
 
 if (isConnected===false){
     return(
@@ -85,8 +66,12 @@ if (isConnected===false){
         <SplashScreen onNavigate={() => handleNavigation('Welcome')} />
       ) : currentScreen === 'Welcome' ? (
         <WelcomeScreen onNavigate={handleNavigation} />
+      ) : currentScreen === 'CreateAnAccount' ? (  
+        <CreateAnAccount onNavigate={handleNavigation} />
       ) : currentScreen === 'Home' ? (
         <HomeScreen onNavigate={handleNavigation} />
+      )  :currentScreen==='SignUp'?(
+        <SignUpScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'IngredientSelection' ? (
         <IngredientSelectionScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'Allergies' ? (
@@ -106,8 +91,6 @@ if (isConnected===false){
           route={{ params: { recipe: selectedRecipe } }} 
           onNavigate={handleNavigation} 
         />
-      ) : currentScreen === 'Profile' ? (
-        <ProfileScreen onNavigate={handleNavigation} />
       ) : null}
     </SafeAreaView>
   );
