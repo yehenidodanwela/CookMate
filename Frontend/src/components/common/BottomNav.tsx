@@ -2,6 +2,8 @@ import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { bottomNavStyles } from '../../styles/bottomNavStyles';
+import { backgroundMusic } from '../../services/audio/backgroundMusic';
+import { voiceService } from '../../services/voice';
 
 type BottomNavProps = {
   activeTab: string;
@@ -16,6 +18,10 @@ const tabIcons: Record<string, { active: string; inactive: string }> = {
 };
 
 const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onTabPress, onNavigate }) => {
+  const [isAudioExpanded, setIsAudioExpanded] = React.useState(false);
+  const [isMusicMuted, setIsMusicMuted] = React.useState(backgroundMusic.isMuted());
+  const [isTtsMuted, setIsTtsMuted] = React.useState(voiceService.isMuted());
+
   const tabs = ['Home', 'Favorite', 'Profile'];
   const tabRoutes: Record<string, string> = {
     Home: 'Home',
@@ -30,8 +36,56 @@ const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onTabPress, onNavigate
     }
   };
 
+  const handleToggleAudioMenu = () => {
+    setIsAudioExpanded((prev) => !prev);
+  };
+
+  const handleToggleMusicMuted = async () => {
+    const nextMuted = await backgroundMusic.toggleMuted();
+    setIsMusicMuted(nextMuted);
+  };
+
+  const handleToggleTtsMuted = async () => {
+    const nextMuted = await voiceService.toggleMuted();
+    setIsTtsMuted(nextMuted);
+  };
+
   return (
     <View style={bottomNavStyles.container}>
+      {isAudioExpanded && (
+        <View style={bottomNavStyles.audioActionsContainer}>
+          <TouchableOpacity
+            style={bottomNavStyles.audioActionButton}
+            onPress={() => {
+              void handleToggleTtsMuted();
+            }}
+            accessibilityRole="button"
+            accessibilityLabel={isTtsMuted ? 'Unmute text to speech' : 'Mute text to speech'}
+          >
+            <MaterialCommunityIcons
+              name={isTtsMuted ? 'microphone-off' : 'microphone'}
+              size={20}
+              color="#FFFFFF"
+            />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={bottomNavStyles.audioActionButton}
+            onPress={() => {
+              void handleToggleMusicMuted();
+            }}
+            accessibilityRole="button"
+            accessibilityLabel={isMusicMuted ? 'Unmute music' : 'Mute music'}
+          >
+            <MaterialCommunityIcons
+              name={isMusicMuted ? 'music-note-off' : 'music-note'}
+              size={20}
+              color="#FFFFFF"
+            />
+          </TouchableOpacity>
+        </View>
+      )}
+
       {tabs.map(tab => {
         const iconName = activeTab === tab ? tabIcons[tab].active : tabIcons[tab].inactive;
 
@@ -57,6 +111,27 @@ const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onTabPress, onNavigate
           </TouchableOpacity>
         );
       })}
+
+      <TouchableOpacity
+        style={bottomNavStyles.item}
+        onPress={handleToggleAudioMenu}
+        accessibilityRole="button"
+        accessibilityLabel={isAudioExpanded ? 'Close audio menu' : 'Open audio menu'}
+      >
+        <MaterialCommunityIcons
+          name={isAudioExpanded ? 'close' : 'tune-variant'}
+          size={28}
+          color={isAudioExpanded ? 'black' : 'gray'}
+        />
+        <Text
+          style={[
+            bottomNavStyles.text,
+            isAudioExpanded && bottomNavStyles.activeText,
+          ]}
+        >
+          Audio
+        </Text>
+      </TouchableOpacity>
     </View>
   );
 };

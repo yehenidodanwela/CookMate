@@ -20,6 +20,7 @@ interface AlertModalProps {
   onConfirm: () => void;
   confirmButtonText?: string;
   cardStyle?: ViewStyle;
+  buttonContainerStyle?: ViewStyle;
 }
 
 const AlertModal: React.FC<AlertModalProps> = ({
@@ -31,6 +32,7 @@ const AlertModal: React.FC<AlertModalProps> = ({
   onConfirm,
   confirmButtonText = 'Continue',
   cardStyle,
+  buttonContainerStyle,
 }) => {
   return (
     <Modal
@@ -69,7 +71,7 @@ const AlertModal: React.FC<AlertModalProps> = ({
           <Text style={styles.message}>{message}</Text>
 
           {/* Continue Button */}
-          <View style={styles.buttonContainer}>
+          <View style={[styles.buttonContainer, buttonContainerStyle]}>
             <AppButton
               title={confirmButtonText}
               onPress={onConfirm}

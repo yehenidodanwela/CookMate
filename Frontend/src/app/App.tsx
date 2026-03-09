@@ -183,6 +183,7 @@ if (isConnected===false){
           onNavigate={handleNavigation} 
         />
       ) : null}
+
     </SafeAreaView>
   );
 }

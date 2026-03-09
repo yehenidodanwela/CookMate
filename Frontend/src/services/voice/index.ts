@@ -2,8 +2,26 @@ import * as Speech from 'expo-speech';
 
 class VoiceService {
 	private speaking = false;
+	private muted = false;
 	private mascotVoice: string | undefined;
 	private mascotVoicePromise: Promise<string | undefined> | null = null;
+
+	isMuted(): boolean {
+		return this.muted;
+	}
+
+	async setMuted(nextMuted: boolean): Promise<void> {
+		this.muted = nextMuted;
+		if (nextMuted) {
+			await this.stop();
+		}
+	}
+
+	async toggleMuted(): Promise<boolean> {
+		const nextMuted = !this.muted;
+		await this.setMuted(nextMuted);
+		return nextMuted;
+	}
 
 	async warmUp(): Promise<void> {
 		await this.pickMascotVoice();
@@ -60,6 +78,10 @@ class VoiceService {
 
 	private async speakMascotLine(text: string): Promise<void> {
 		try {
+			if (this.muted) {
+				return;
+			}
+
 			if (this.speaking) {
 				return;
 			}
