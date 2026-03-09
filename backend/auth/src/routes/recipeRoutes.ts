@@ -3,6 +3,7 @@ import {
   getFavorites,
   addFavorite,
   removeFavorite,
+  checkFavorite,
   
 } from "../controllers/favoritesController";
 import { verifyToken } from "../middleware/verifyToken";
@@ -24,6 +25,13 @@ router.get("/favorites", getFavorites);
  * Body: { recipeId: string }
  */
 router.post("/favorites", addFavorite);
+
+/**
+ * GET /api/recipes/favorites/check/:recipeId
+ * Returns whether a specific recipe is in the user's favourites.
+ 
+ */
+router.get("/favorites/check/:recipeId", checkFavorite);
 
 /**
  * DELETE /api/recipes/favorites/:recipeId

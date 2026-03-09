@@ -144,6 +144,41 @@ export const removeFavorite = async (
   }
 };
 
+// ─── Check if Recipe is Favourited ───────────────────────────────────────────
+
+/**
+ * GET /api/recipes/favorites/check/:recipeId
+ * Protected route.
+ *
+ * Quickly checks whether a specific recipe is in the user's favourites.
+ * Returns: { isFavorite: boolean }
+ */
+export const checkFavorite = async (
+  req: AuthenticatedRequest,
+  res: Response<ApiResponse>
+): Promise<void> => {
+  const { recipeId } = req.params;
+
+  try {
+    const userSnap = await db.collection(USERS_COLLECTION).doc(req.uid!).get();
+
+    if (!userSnap.exists) {
+      res.status(404).json({ success: false, message: "User not found." });
+      return;
+    }
+
+    const { favorites = [] } = userSnap.data() as UserDocument;
+
+    res.status(200).json({
+      success: true,
+      message: "Favourite status retrieved.",
+      data: { isFavorite: favorites.includes(recipeId) },
+    });
+  } catch (error) {
+    console.error("Check favourite error:", error);
+    res.status(500).json({ success: false, message: "Failed to check favourite status." });
+  }
+};
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
