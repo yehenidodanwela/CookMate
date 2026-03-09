@@ -24,6 +24,7 @@ type ProfileOption = {
 const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
   const [activeTab, setActiveTab] = useState('Profile');
   const [showSignOutModal, setShowSignOutModal] = useState(false);
+  const [showDeleteWarningModal, setShowDeleteWarningModal] = useState(false);
 
   const options: ProfileOption[] = useMemo(
     () => [
@@ -34,7 +35,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
       { label: 'About', action: () => {} },
       { label: 'Terms & Conditions', action: () => {} },
       { label: 'Sign Out', action: () => setShowSignOutModal(true) },
-      { label: 'Delete My Account', action: () => {} },
+      { label: 'Delete My Account', action: () => setShowDeleteWarningModal(true) },
     ],
     []
   );
@@ -93,6 +94,25 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
         }}
         confirmButtonText="Continue"
       />
+
+      <AlertModal
+        visible={showDeleteWarningModal}
+        title="Are you sure you want to Delete your account?"
+        message="Deleting your account will permanently remove all your data, including your favorite recipes and preferences. This action cannot be undone."
+        icon={(
+          <Image
+            source={require('../../assets/images/icons/warning.png')}
+            style={styles.deleteWarningIcon}
+            resizeMode="contain"
+          />
+        )}
+        onClose={() => setShowDeleteWarningModal(false)}
+        onConfirm={() => {
+          setShowDeleteWarningModal(false);
+          onNavigate?.('DeleteAccount');
+        }}
+        confirmButtonText="Continue"
+      />
     </View>
   );
 };
@@ -145,6 +165,10 @@ const styles = StyleSheet.create({
     maxWidth: '86%',
   },
   signOutIcon: {
+    width: 56,
+    height: 56,
+  },
+  deleteWarningIcon: {
     width: 56,
     height: 56,
   },

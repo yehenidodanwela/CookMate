@@ -9,6 +9,7 @@ import SignUpScreen from "../screens/auth/SignUp";
 import HomeScreen from '../screens/HomeScreen';
 import { ProfileScreen } from '../screens/profile';
 import ProfileAllergiesScreen from '../screens/profile/ProfileAllergiesScreen';
+import DeleteAccountScreen from '../screens/profile/DeleteAccountScreen';
 import IngredientSelectionScreen from '../screens/cooking/IngredientSelectionScreen';
 import AllergiesScreen from '../screens/cooking/AllergiesScreen';
 import MealTypesScreen from '../screens/cooking/MealTypesScreen';
@@ -198,6 +199,8 @@ if (isConnected===false){
           selectedAllergies={userAllergies}
           onSelectedAllergiesChange={handleUserAllergiesChange}
         />
+      ) : currentScreen === 'DeleteAccount' ? (
+        <DeleteAccountScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'Favorite' ? (
         <FavoriteScreen
           onNavigate={handleNavigation}
