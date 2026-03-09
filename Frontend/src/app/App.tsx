@@ -4,7 +4,10 @@ import { useFonts } from 'expo-font';
 
 import SplashScreen from '../screens/auth/SplashScreen';
 import WelcomeScreen from '../screens/auth/WelcomeScreen';
+import CreateAnAccount from '../screens/auth/CreateAnAccount';
+import SignUpScreen from "../screens/auth/SignUp";
 import HomeScreen from '../screens/HomeScreen';
+import { ProfileScreen } from '../screens/profile';
 import IngredientSelectionScreen from '../screens/cooking/IngredientSelectionScreen';
 import AllergiesScreen from '../screens/cooking/AllergiesScreen';
 import MealTypesScreen from '../screens/cooking/MealTypesScreen';
@@ -13,7 +16,6 @@ import CuisineTypesScreen from '../screens/cooking/CuisineTypesScreen';
 import ServingsScreen from '../screens/cooking/ServingsScreen';
 import RecipesScreen from '../screens/cooking/RecipesScreen';
 import { CookingStepsScreen } from '../screens/cooking';
-import { ProfileScreen } from '../screens/profile';
 
 import NetInfo from '@react-native-community/netinfo';
 import NoInternetScreen from '../screens/auth/NoInternetScreen';
@@ -79,8 +81,11 @@ useEffect(() => {
 }, []);
 
 useEffect(() => {
-  void backgroundMusic.start();
-  void uiSounds.preloadInteractionSounds();
+  void (async () => {
+    await backgroundMusic.start();
+    await backgroundMusic.resume();
+    await uiSounds.preloadInteractionSounds();
+  })();
 
   const subscription = AppState.addEventListener('change', (nextState) => {
     if (nextState === 'active') {
@@ -120,8 +125,14 @@ if (isConnected===false){
         <SplashScreen onNavigate={() => handleNavigation('Welcome')} />
       ) : currentScreen === 'Welcome' ? (
         <WelcomeScreen onNavigate={handleNavigation} />
+      ) : currentScreen === 'CreateAnAccount' ? (  
+        <CreateAnAccount onNavigate={handleNavigation} />
       ) : currentScreen === 'Home' ? (
         <HomeScreen onNavigate={handleNavigation} />
+      ) : currentScreen === 'Profile' ? (
+        <ProfileScreen onNavigate={handleNavigation} />
+      )  :currentScreen==='SignUp'?(
+        <SignUpScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'IngredientSelection' ? (
         <IngredientSelectionScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'Allergies' ? (
@@ -141,8 +152,6 @@ if (isConnected===false){
           route={{ params: { recipe: selectedRecipe } }} 
           onNavigate={handleNavigation} 
         />
-      ) : currentScreen === 'Profile' ? (
-        <ProfileScreen onNavigate={handleNavigation} />
       ) : null}
     </SafeAreaView>
   );

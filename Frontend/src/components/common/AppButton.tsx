@@ -1,5 +1,5 @@
 import React from 'react';
-import { Text, TouchableOpacity, StyleProp, ViewStyle } from 'react-native';
+import { Text, TouchableOpacity, StyleProp, ViewStyle, Image, TextStyle, ImageSourcePropType } from 'react-native';
 import { buttonStyles } from '../../styles/buttonStyles';
 import { uiSounds } from '../../services/audio/uiSounds';
 
@@ -7,6 +7,8 @@ type AppButtonProps = {
   title: string;
   onPress: () => void;
   style?: StyleProp<ViewStyle>;
+  textStyle?: StyleProp<TextStyle>;
+  image?: ImageSourcePropType;
   playClickSound?: boolean;
 };
 
@@ -14,6 +16,8 @@ const AppButton: React.FC<AppButtonProps> = ({
   title,
   onPress,
   style,
+  textStyle,
+  image,
   playClickSound = true,
 }) => {
   const handlePress = () => {
@@ -25,7 +29,8 @@ const AppButton: React.FC<AppButtonProps> = ({
 
   return (
     <TouchableOpacity style={[buttonStyles.button, style]} onPress={handlePress}>
-      <Text style={buttonStyles.text}>{title}</Text>
+      {image ? <Image source={image} style={buttonStyles.icon} /> : null}
+      <Text style={[buttonStyles.text, textStyle]}>{title}</Text>
     </TouchableOpacity>
   );
 };
