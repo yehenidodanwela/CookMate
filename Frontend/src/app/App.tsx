@@ -47,9 +47,11 @@ export default function App() {
 
     if (screen === 'Home') {
       void (async () => {
-        await uiSounds.playHomeSparkle();
+        // Start sparkle immediately, then begin TTS shortly after it starts.
+        void uiSounds.playHomeSparkle();
+        await new Promise<void>((resolve) => setTimeout(resolve, 120));
 
-        // If user navigated away while sparkle was playing, skip TTS entirely.
+        // If user navigated away while sparkle started, skip TTS entirely.
         if (navigationFlowIdRef.current !== flowId) {
           return;
         }
@@ -86,6 +88,9 @@ useEffect(() => {
     await backgroundMusic.resume();
     await uiSounds.preloadInteractionSounds();
   })();
+
+  void voiceService.warmUp();
+  void voiceService.primeEngine();
 
   const subscription = AppState.addEventListener('change', (nextState) => {
     if (nextState === 'active') {
