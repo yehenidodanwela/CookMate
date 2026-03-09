@@ -4,9 +4,11 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  Image,
 } from 'react-native';
 import AppButton from '../../components/common/AppButton';
 import BottomNav from '../../components/common/BottomNav';
+import AlertModal from '../../components/common/AlertModal';
 import SearchBar from '../../components/cooking/SearchBar';
 import SelectionCard from '../../components/cooking/SelectionCard';
 import selectionsData from '../../data/selectionsData.json';
@@ -26,6 +28,7 @@ const ProfileAllergiesScreen: React.FC<ProfileAllergiesScreenProps> = ({
   const [activeTab, setActiveTab] = useState('Profile');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedAllergies, setSelectedAllergies] = useState<string[]>(initialSelectedAllergies);
+  const [showSuccessAlert, setShowSuccessAlert] = useState(false);
 
   const isNoneTag = (name: string) => {
     const normalized = name.trim().toLowerCase();
@@ -101,10 +104,29 @@ const ProfileAllergiesScreen: React.FC<ProfileAllergiesScreenProps> = ({
         />
         <AppButton
           title="Save"
-          onPress={() => onNavigate?.('Profile')}
+          onPress={() => setShowSuccessAlert(true)}
           style={styles.buttonWidth}
         />
       </View>
+
+      <AlertModal
+        visible={showSuccessAlert}
+        title="Allergies updated!"
+        message="Your allergy updates are saved - we’ll keep your recipes safe for you."
+        icon={(
+          <Image
+            source={require('../../assets/images/icons/success.png')}
+            style={styles.successIcon}
+            resizeMode="contain"
+          />
+        )}
+        onClose={() => setShowSuccessAlert(false)}
+        onConfirm={() => {
+          setShowSuccessAlert(false);
+          onNavigate?.('Profile');
+        }}
+        confirmButtonText="Continue"
+      />
 
       <BottomNav
         activeTab={activeTab}
@@ -162,5 +184,9 @@ const styles = StyleSheet.create({
   },
   buttonWidth: {
     width: 150,
+  },
+  successIcon: {
+    width: 68,
+    height: 68,
   },
 });
