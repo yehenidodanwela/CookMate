@@ -16,6 +16,20 @@ const ingredientRoutes = require("./routes/ingredientRoutes");
 const mealtypeRoutes = require("./routes/mealtypeRoutes");
 const preferenceRoutes = require("./routes/preferenceRoutes");
 
+
+console.log("allergyRoutes:", typeof allergyRoutes);
+console.log("cuisineRoutes:", typeof cuisineRoutes);
+console.log("ingredientRoutes:", typeof ingredientRoutes);
+console.log("mealtypeRoutes:", typeof mealtypeRoutes);
+console.log("preferenceRoutes:", typeof preferenceRoutes);
+
+
+
+
+
+
+
+
 app.use("/api/allergies", allergyRoutes);
 app.use("/api/cuisines", cuisineRoutes);
 app.use("/api/ingredients", ingredientRoutes);

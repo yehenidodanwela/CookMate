@@ -1,41 +1,41 @@
-const Cuisine = require("../models/Cuisine");
+const Ingredient = require("../models/Ingredient");
 
-// GET all cuisines
-exports.getAllCuisines = async (req, res) => {
+// GET all ingredients
+exports.getAllIngredients = async (req, res) => {
   try {
-    const cuisines = await Cuisine.find().sort({ name: 1 });
-    return res.status(200).json(cuisines);
+    const ingredients = await Ingredient.find().sort({ name: 1 });
+    return res.status(200).json(ingredients);
   } catch (error) {
     return res.status(500).json({ message: error.message });
   }
 };
 
-// CREATE cuisine
-exports.createCuisine = async (req, res) => {
+// CREATE ingredient
+exports.createIngredient = async (req, res) => {
   try {
-    const { name } = req.body;
+    const { name, category } = req.body;
 
     if (!name) {
       return res.status(400).json({ message: "name is required" });
     }
 
-    const created = await Cuisine.create({ name });
+    const created = await Ingredient.create({ name, category });
     return res.status(201).json(created);
   } catch (error) {
     return res.status(400).json({ message: error.message });
   }
 };
 
-// DELETE cuisine
-exports.deleteCuisine = async (req, res) => {
+// DELETE ingredient
+exports.deleteIngredient = async (req, res) => {
   try {
-    const deleted = await Cuisine.findByIdAndDelete(req.params.id);
+    const deleted = await Ingredient.findByIdAndDelete(req.params.id);
 
     if (!deleted) {
-      return res.status(404).json({ message: "Cuisine not found" });
+      return res.status(404).json({ message: "Ingredient not found" });
     }
 
-    return res.status(200).json({ message: "Cuisine deleted" });
+    return res.status(200).json({ message: "Ingredient deleted" });
   } catch (error) {
     return res.status(500).json({ message: error.message });
   }
