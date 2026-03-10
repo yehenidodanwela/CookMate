@@ -4,10 +4,10 @@ import {
   Text,
   StyleSheet,
   TouchableOpacity,
-  FlatList,
 } from 'react-native';
 import MaterialIcon from '@expo/vector-icons/MaterialCommunityIcons';
 import { colors } from '../../styles/colors';
+import { uiSounds } from '../../services/audio/uiSounds';
 
 interface Ingredient {
   id: string;
@@ -33,6 +33,21 @@ const IngredientCard: React.FC<IngredientCardProps> = ({
 }) => {
   const [isExpanded, setIsExpanded] = useState(false);
 
+  const handleExpandPress = () => {
+    void uiSounds.playExpandClick();
+    setIsExpanded((prev) => !prev);
+  };
+
+  const handleIngredientPress = (ingredientId: string) => {
+    const isRemoving = selectedIngredients.includes(ingredientId);
+    if (isRemoving) {
+      void uiSounds.playDeselectClick();
+    } else {
+      void uiSounds.playSelectClick();
+    }
+    onSelectIngredient(ingredientId);
+  };
+
   const displayedIngredients = isExpanded
     ? category.ingredients
     : category.ingredients.slice(0, 10);
@@ -43,7 +58,7 @@ const IngredientCard: React.FC<IngredientCardProps> = ({
       <View style={styles.cardHeader}>
         <Text style={styles.categoryTitle}>{category.name}</Text>
         <TouchableOpacity
-          onPress={() => setIsExpanded(!isExpanded)}
+          onPress={handleExpandPress}
           style={styles.expandButton}
         >
           <MaterialIcon
@@ -62,7 +77,7 @@ const IngredientCard: React.FC<IngredientCardProps> = ({
         {displayedIngredients.map((ingredient) => (
           <TouchableOpacity
             key={ingredient.id}
-            onPress={() => onSelectIngredient(ingredient.id)}
+            onPress={() => handleIngredientPress(ingredient.id)}
             style={[
               styles.ingredientButton,
               selectedIngredients.includes(ingredient.id) && styles.ingredientButtonSelected,

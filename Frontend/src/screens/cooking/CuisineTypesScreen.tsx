@@ -21,14 +21,21 @@ const CuisineTypesScreen: React.FC<CuisineTypesScreenProps> = ({ onNavigate }) =
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCuisineTypes, setSelectedCuisineTypes] = useState<string[]>([]);
 
+  const isNoneTag = (name: string) => {
+    const normalized = name.trim().toLowerCase();
+    return normalized === 'none' || normalized === 'non';
+  };
+
   // Filter cuisine types based on search query
   const filteredCuisineTypes = useMemo(() => {
+    const validCuisineTypes = selectionsData.cuisineTypes.filter((item) => !isNoneTag(item.name));
+
     if (!searchQuery.trim()) {
-      return selectionsData.cuisineTypes;
+      return validCuisineTypes;
     }
 
     const query = searchQuery.toLowerCase();
-    return selectionsData.cuisineTypes.filter((item) =>
+    return validCuisineTypes.filter((item) =>
       item.name.toLowerCase().includes(query)
     );
   }, [searchQuery]);
@@ -84,7 +91,7 @@ const CuisineTypesScreen: React.FC<CuisineTypesScreenProps> = ({ onNavigate }) =
           style={styles.buttonWidth}
         />
         <AppButton
-          title="Next"
+          title={selectedCuisineTypes.length > 0 ? 'Next' : 'Skip'}
           onPress={() => {
             console.log('All preferences selected:', {
               cuisineTypes: selectedCuisineTypes,

@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { SafeAreaView, Text, TextInput } from 'react-native';
+import React, { useState, useEffect, useRef } from 'react';
+import { SafeAreaView, ActivityIndicator, View, AppState } from 'react-native';
 import { useFonts } from 'expo-font';
 
 import SplashScreen from '../screens/auth/SplashScreen';
@@ -8,6 +8,7 @@ import CreateAnAccount from '../screens/auth/CreateAnAccount';
 import SignUpScreen from "../screens/auth/SignUp";
 import AdScreen from "../screens/SensorAD";
 import HomeScreen from '../screens/HomeScreen';
+import { ProfileScreen } from '../screens/profile';
 import IngredientSelectionScreen from '../screens/cooking/IngredientSelectionScreen';
 import AllergiesScreen from '../screens/cooking/AllergiesScreen';
 import MealTypesScreen from '../screens/cooking/MealTypesScreen';
@@ -19,17 +20,48 @@ import { CookingStepsScreen } from '../screens/cooking';
 
 import NetInfo from '@react-native-community/netinfo';
 import NoInternetScreen from '../screens/auth/NoInternetScreen';
+import { backgroundMusic } from '../services/audio/backgroundMusic';
+import { uiSounds } from '../services/audio/uiSounds';
+import { voiceService } from '../services/voice';
 
 
 export default function App() {
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     Poppins: require('../assets/fonts/poppins-regular.ttf'),
   });
 
   const [currentScreen, setCurrentScreen] = useState<string>('Splash');
   const [selectedRecipe, setSelectedRecipe] = useState<any>(null);
   const [isConnected, setIsConnected] = useState<boolean | null>(null);
+  const hasSpokenHomeGreetingRef = useRef(false);
+  const navigationFlowIdRef = useRef(0);
+
   const handleNavigation = (screen: string, data?: any) => {
+    navigationFlowIdRef.current += 1;
+    const flowId = navigationFlowIdRef.current;
+
+    if (currentScreen === 'Home' && screen !== 'Home') {
+      void voiceService.stop();
+    }
+
+    void backgroundMusic.resume();
+
+    if (screen === 'Home') {
+      void (async () => {
+        await uiSounds.playHomeSparkle();
+
+        // If user navigated away while sparkle was playing, skip TTS entirely.
+        if (navigationFlowIdRef.current !== flowId) {
+          return;
+        }
+
+        if (!hasSpokenHomeGreetingRef.current) {
+          hasSpokenHomeGreetingRef.current = true;
+          await voiceService.speakHomeGreeting('Yeheni');
+        }
+      })();
+    }
+
     if (screen === 'CookingSteps' && data?.recipe) {
       setSelectedRecipe(data.recipe);
     }
@@ -49,7 +81,34 @@ useEffect(() => {
   return () => unsubscribe();
 }, []);
 
+useEffect(() => {
+  void (async () => {
+    await backgroundMusic.start();
+    await backgroundMusic.resume();
+    await uiSounds.preloadInteractionSounds();
+  })();
 
+  const subscription = AppState.addEventListener('change', (nextState) => {
+    if (nextState === 'active') {
+      void backgroundMusic.resume();
+    } else {
+      void backgroundMusic.pause();
+    }
+  });
+
+  return () => {
+    subscription.remove();
+    void backgroundMusic.stop();
+  };
+}, []);
+
+if (!fontsLoaded && !fontError) {
+  return (
+    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+      <ActivityIndicator size="large" color="#FD7E0F" />
+    </View>
+  );
+}
 
 if (isConnected===false){
     return(
@@ -73,6 +132,8 @@ if (isConnected===false){
         <AdScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'Home' ? (
         <HomeScreen onNavigate={handleNavigation} />
+      ) : currentScreen === 'Profile' ? (
+        <ProfileScreen onNavigate={handleNavigation} />
       )  :currentScreen==='SignUp'?(
         <SignUpScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'IngredientSelection' ? (

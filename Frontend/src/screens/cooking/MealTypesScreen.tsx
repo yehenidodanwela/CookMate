@@ -21,14 +21,21 @@ const MealTypesScreen: React.FC<MealTypesScreenProps> = ({ onNavigate }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedMealTypes, setSelectedMealTypes] = useState<string[]>([]);
 
+  const isNoneTag = (name: string) => {
+    const normalized = name.trim().toLowerCase();
+    return normalized === 'none' || normalized === 'non';
+  };
+
   // Filter meal types based on search query
   const filteredMealTypes = useMemo(() => {
+    const validMealTypes = selectionsData.mealTypes.filter((item) => !isNoneTag(item.name));
+
     if (!searchQuery.trim()) {
-      return selectionsData.mealTypes;
+      return validMealTypes;
     }
 
     const query = searchQuery.toLowerCase();
-    return selectionsData.mealTypes.filter((item) =>
+    return validMealTypes.filter((item) =>
       item.name.toLowerCase().includes(query)
     );
   }, [searchQuery]);
@@ -84,7 +91,7 @@ const MealTypesScreen: React.FC<MealTypesScreenProps> = ({ onNavigate }) => {
           style={styles.buttonWidth}
         />
         <AppButton
-          title="Next"
+          title={selectedMealTypes.length > 0 ? 'Next' : 'Skip'}
           onPress={() => onNavigate?.('DietPreferences')}
           style={styles.buttonWidth}
         />

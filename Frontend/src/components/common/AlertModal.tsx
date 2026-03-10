@@ -93,6 +93,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.appBackground,
     borderRadius: 16,
     padding: 24,
+    paddingBottom: 50,
     alignItems: 'center',
     width: '100%',
     maxWidth: 320,
@@ -107,6 +108,8 @@ const styles = StyleSheet.create({
   icon: {
     width: 80,
     height: 80,
+    alignItems: 'center',
+    justifyContent: 'center',
     marginTop: 20,
     marginBottom: 16,
   },

@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { colors } from '../../styles/colors';
+import { uiSounds } from '../../services/audio/uiSounds';
 
 interface SelectionItem {
   id: string;
@@ -25,6 +26,16 @@ const SelectionCard: React.FC<SelectionCardProps> = ({
   selectedItems,
   onSelectItem,
 }) => {
+  const handleItemPress = (itemId: string) => {
+    const isRemoving = selectedItems.includes(itemId);
+    if (isRemoving) {
+      void uiSounds.playDeselectClick();
+    } else {
+      void uiSounds.playSelectClick();
+    }
+    onSelectItem(itemId);
+  };
+
   return (
     <View style={styles.card}>
       {/* Card Title */}
@@ -38,7 +49,7 @@ const SelectionCard: React.FC<SelectionCardProps> = ({
         {items.map((item) => (
           <TouchableOpacity
             key={item.id}
-            onPress={() => onSelectItem(item.id)}
+            onPress={() => handleItemPress(item.id)}
             style={[
               styles.itemButton,
               selectedItems.includes(item.id) && styles.itemButtonSelected,

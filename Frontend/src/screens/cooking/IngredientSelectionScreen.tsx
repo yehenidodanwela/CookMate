@@ -5,6 +5,7 @@ import {
   StyleSheet,
   Dimensions,
   Text,
+  Image,
 } from 'react-native';
 import AppButton from '../../components/common/AppButton';
 import AlertModal from '../../components/common/AlertModal';
@@ -13,6 +14,7 @@ import SearchBar from '../../components/cooking/SearchBar';
 import IngredientCard from '../../components/cooking/IngredientCard';
 import ingredientsData from '../../data/ingredientsData.json';
 import { colors } from '../../styles/colors';
+import { uiSounds } from '../../services/audio/uiSounds';
 
 const { width } = Dimensions.get('window');
 
@@ -89,10 +91,13 @@ const IngredientSelectionScreen: React.FC<IngredientSelectionScreenProps> = ({ o
         />
         <AppButton
           title="Next"
-          onPress={() => {
+          playClickSound={false}
+          onPress={async () => {
             if (selectedIngredients.length === 0) {
+              await uiSounds.playErrorClick();
               setShowAlert(true);
             } else {
+              await uiSounds.playButtonClick();
               console.log('Selected ingredients:', selectedIngredients);
               onNavigate?.('Allergies');
             }
@@ -106,6 +111,7 @@ const IngredientSelectionScreen: React.FC<IngredientSelectionScreenProps> = ({ o
         visible={showAlert}
         title="No Ingredients Selected"
         message="Please select at least one item to continue."
+        icon={<Image source={require('../../assets/images/icons/warning.png')} style={styles.warningIcon} resizeMode="contain" />}
         onClose={() => setShowAlert(false)}
         onConfirm={() => setShowAlert(false)}
         confirmButtonText="Continue"
@@ -148,5 +154,9 @@ const styles = StyleSheet.create({
   },
   buttonWidth: {
     width: 150,
+  },
+  warningIcon: {
+    width: 56,
+    height: 56,
   },
 });
