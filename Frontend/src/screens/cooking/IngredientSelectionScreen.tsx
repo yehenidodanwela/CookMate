@@ -1,10 +1,11 @@
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import {
   View,
   ScrollView,
   StyleSheet,
   Dimensions,
   Text,
+  Image,
 } from 'react-native';
 import AppButton from '../../components/common/AppButton';
 import AlertModal from '../../components/common/AlertModal';
@@ -13,17 +14,24 @@ import SearchBar from '../../components/cooking/SearchBar';
 import IngredientCard from '../../components/cooking/IngredientCard';
 import ingredientsData from '../../data/ingredientsData.json';
 import { colors } from '../../styles/colors';
+import { uiSounds } from '../../services/audio/uiSounds';
 
 const { width } = Dimensions.get('window');
 
 interface IngredientSelectionScreenProps {
   onNavigate?: (screen: string) => void;
+  selectedIngredients?: string[];
+  onSelectedIngredientsChange?: (ingredients: string[]) => void;
 }
 
-const IngredientSelectionScreen: React.FC<IngredientSelectionScreenProps> = ({ onNavigate }) => {
+const IngredientSelectionScreen: React.FC<IngredientSelectionScreenProps> = ({
+  onNavigate,
+  selectedIngredients: initialSelectedIngredients = [],
+  onSelectedIngredientsChange,
+}) => {
   const [activeTab, setActiveTab] = useState('Cooking');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedIngredients, setSelectedIngredients] = useState<string[]>([]);
+  const [selectedIngredients, setSelectedIngredients] = useState<string[]>(initialSelectedIngredients);
   const [showAlert, setShowAlert] = useState(false);
 
   // Filter ingredients based on search query
@@ -52,6 +60,10 @@ const IngredientSelectionScreen: React.FC<IngredientSelectionScreenProps> = ({ o
       }
     });
   };
+
+  useEffect(() => {
+    onSelectedIngredientsChange?.(selectedIngredients);
+  }, [selectedIngredients, onSelectedIngredientsChange]);
 
   return (
     <View style={styles.container}>
@@ -89,10 +101,13 @@ const IngredientSelectionScreen: React.FC<IngredientSelectionScreenProps> = ({ o
         />
         <AppButton
           title="Next"
-          onPress={() => {
+          playClickSound={false}
+          onPress={async () => {
             if (selectedIngredients.length === 0) {
+              await uiSounds.playErrorClick();
               setShowAlert(true);
             } else {
+              await uiSounds.playButtonClick();
               console.log('Selected ingredients:', selectedIngredients);
               onNavigate?.('Allergies');
             }
@@ -106,13 +121,22 @@ const IngredientSelectionScreen: React.FC<IngredientSelectionScreenProps> = ({ o
         visible={showAlert}
         title="No Ingredients Selected"
         message="Please select at least one item to continue."
+        icon={<Image source={require('../../assets/images/icons/warning.png')} style={styles.warningIcon} resizeMode="contain" />}
         onClose={() => setShowAlert(false)}
         onConfirm={() => setShowAlert(false)}
         confirmButtonText="Continue"
       />
 
       {/* Bottom Navigation */}
-      <BottomNav activeTab={activeTab} onTabPress={setActiveTab} onNavigate={onNavigate} />
+      <BottomNav
+        activeTab={activeTab}
+        onTabPress={setActiveTab}
+        onNavigate={onNavigate}
+        requireExitConfirmation
+        exitConfirmationTitle="Are you sure you want to go?"
+        exitConfirmationMessage="Once you leave this flow, you may need to start your cooking session again."
+        exitConfirmationButtonText="Continue"
+      />
     </View>
   );
 };
@@ -148,5 +172,9 @@ const styles = StyleSheet.create({
   },
   buttonWidth: {
     width: 150,
+  },
+  warningIcon: {
+    width: 56,
+    height: 56,
   },
 });

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import {
   View,
   ScrollView,
@@ -14,21 +14,34 @@ import { colors } from '../../styles/colors';
 
 interface CuisineTypesScreenProps {
   onNavigate?: (screen: string) => void;
+  selectedCuisineTypes?: string[];
+  onSelectedCuisineTypesChange?: (cuisineTypes: string[]) => void;
 }
 
-const CuisineTypesScreen: React.FC<CuisineTypesScreenProps> = ({ onNavigate }) => {
+const CuisineTypesScreen: React.FC<CuisineTypesScreenProps> = ({
+  onNavigate,
+  selectedCuisineTypes: initialSelectedCuisineTypes = [],
+  onSelectedCuisineTypesChange,
+}) => {
   const [activeTab, setActiveTab] = useState('Cooking');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCuisineTypes, setSelectedCuisineTypes] = useState<string[]>([]);
+  const [selectedCuisineTypes, setSelectedCuisineTypes] = useState<string[]>(initialSelectedCuisineTypes);
+
+  const isNoneTag = (name: string) => {
+    const normalized = name.trim().toLowerCase();
+    return normalized === 'none' || normalized === 'non';
+  };
 
   // Filter cuisine types based on search query
   const filteredCuisineTypes = useMemo(() => {
+    const validCuisineTypes = selectionsData.cuisineTypes.filter((item) => !isNoneTag(item.name));
+
     if (!searchQuery.trim()) {
-      return selectionsData.cuisineTypes;
+      return validCuisineTypes;
     }
 
     const query = searchQuery.toLowerCase();
-    return selectionsData.cuisineTypes.filter((item) =>
+    return validCuisineTypes.filter((item) =>
       item.name.toLowerCase().includes(query)
     );
   }, [searchQuery]);
@@ -42,6 +55,10 @@ const CuisineTypesScreen: React.FC<CuisineTypesScreenProps> = ({ onNavigate }) =
       }
     });
   };
+
+  useEffect(() => {
+    onSelectedCuisineTypesChange?.(selectedCuisineTypes);
+  }, [selectedCuisineTypes, onSelectedCuisineTypesChange]);
 
   return (
     <View style={styles.container}>
@@ -84,19 +101,27 @@ const CuisineTypesScreen: React.FC<CuisineTypesScreenProps> = ({ onNavigate }) =
           style={styles.buttonWidth}
         />
         <AppButton
-          title="Next"
+          title={selectedCuisineTypes.length > 0 ? 'Next' : 'Skip'}
           onPress={() => {
             console.log('All preferences selected:', {
               cuisineTypes: selectedCuisineTypes,
             });
-            onNavigate?.('Recipes');
+            onNavigate?.('Servings');
           }}
           style={styles.buttonWidth}
         />
       </View>
 
       {/* Bottom Navigation */}
-      <BottomNav activeTab={activeTab} onTabPress={setActiveTab} onNavigate={onNavigate} />
+      <BottomNav
+        activeTab={activeTab}
+        onTabPress={setActiveTab}
+        onNavigate={onNavigate}
+        requireExitConfirmation
+        exitConfirmationTitle="Are you sure you want to go?"
+        exitConfirmationMessage="Once you leave this flow, you may need to start your cooking session again."
+        exitConfirmationButtonText="Continue"
+      />
     </View>
   );
 };

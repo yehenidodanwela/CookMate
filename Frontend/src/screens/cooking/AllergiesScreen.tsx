@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import {
   View,
   ScrollView,
@@ -14,21 +14,34 @@ import { colors } from '../../styles/colors';
 
 interface AllergiesScreenProps {
   onNavigate?: (screen: string) => void;
+  selectedAllergies?: string[];
+  onSelectedAllergiesChange?: (allergies: string[]) => void;
 }
 
-const AllergiesScreen: React.FC<AllergiesScreenProps> = ({ onNavigate }) => {
+const AllergiesScreen: React.FC<AllergiesScreenProps> = ({
+  onNavigate,
+  selectedAllergies: initialSelectedAllergies = [],
+  onSelectedAllergiesChange,
+}) => {
   const [activeTab, setActiveTab] = useState('Cooking');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedAllergies, setSelectedAllergies] = useState<string[]>([]);
+  const [selectedAllergies, setSelectedAllergies] = useState<string[]>(initialSelectedAllergies);
+
+  const isNoneTag = (name: string) => {
+    const normalized = name.trim().toLowerCase();
+    return normalized === 'none' || normalized === 'non';
+  };
 
   // Filter allergies based on search query
   const filteredAllergies = useMemo(() => {
+    const validAllergies = selectionsData.allergies.filter((item) => !isNoneTag(item.name));
+
     if (!searchQuery.trim()) {
-      return selectionsData.allergies;
+      return validAllergies;
     }
 
     const query = searchQuery.toLowerCase();
-    return selectionsData.allergies.filter((item) =>
+    return validAllergies.filter((item) =>
       item.name.toLowerCase().includes(query)
     );
   }, [searchQuery]);
@@ -42,6 +55,14 @@ const AllergiesScreen: React.FC<AllergiesScreenProps> = ({ onNavigate }) => {
       }
     });
   };
+
+  useEffect(() => {
+    setSelectedAllergies(initialSelectedAllergies);
+  }, [initialSelectedAllergies]);
+
+  useEffect(() => {
+    onSelectedAllergiesChange?.(selectedAllergies);
+  }, [selectedAllergies, onSelectedAllergiesChange]);
 
   return (
     <View style={styles.container}>
@@ -84,14 +105,22 @@ const AllergiesScreen: React.FC<AllergiesScreenProps> = ({ onNavigate }) => {
           style={styles.buttonWidth}
         />
         <AppButton
-          title="Next"
+          title={selectedAllergies.length > 0 ? 'Next' : 'Skip'}
           onPress={() => onNavigate?.('MealTypes')}
           style={styles.buttonWidth}
         />
       </View>
 
       {/* Bottom Navigation */}
-      <BottomNav activeTab={activeTab} onTabPress={setActiveTab} onNavigate={onNavigate} />
+      <BottomNav
+        activeTab={activeTab}
+        onTabPress={setActiveTab}
+        onNavigate={onNavigate}
+        requireExitConfirmation
+        exitConfirmationTitle="Are you sure you want to go?"
+        exitConfirmationMessage="Once you leave this flow, you may need to start your cooking session again."
+        exitConfirmationButtonText="Continue"
+      />
     </View>
   );
 };
