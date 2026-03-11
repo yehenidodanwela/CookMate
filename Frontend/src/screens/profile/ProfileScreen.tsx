@@ -27,18 +27,18 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
   const [showDeleteWarningModal, setShowDeleteWarningModal] = useState(false);
 
   const options: ProfileOption[] = useMemo(
-    () => [
-      { label: 'Personal Details', action: () => onNavigate?.('PersonalDetails') },
-      { label: 'Allergies', action: () => onNavigate?.('ProfileAllergies') },
-      { label: 'Connect CookMate Smart Sensor', action: () => {} },
-      { label: 'Help & Support', action: () => {} },
-      { label: 'About', action: () => {} },
-      { label: 'Terms & Conditions', action: () => {} },
-      { label: 'Sign Out', action: () => setShowSignOutModal(true) },
-      { label: 'Delete My Account', action: () => setShowDeleteWarningModal(true) },
-    ],
-    [onNavigate]
-  );
+  () => [
+    { label: 'Personal Details', action: () => {} },
+    { label: 'Allergies', action: () => onNavigate?.('ProfileAllergies') },
+    { label: 'Connect CookMate Smart Sensor', action: () => {} },
+    { label: 'Help & Support', action: () => onNavigate?.('HelpSupport') },
+    { label: 'About', action: () => onNavigate?.('About') },
+    { label: 'Terms & Conditions', action: () => onNavigate?.('TermsConditions') },
+    { label: 'Sign Out', action: () => setShowSignOutModal(true) },
+    { label: 'Delete My Account', action: () => setShowDeleteWarningModal(true) },
+  ],
+  [onNavigate]
+);
 
   return (
     <View style={styles.container}>
