@@ -11,6 +11,7 @@ import { ProfileScreen } from '../screens/profile';
 import ProfileAllergiesScreen from '../screens/profile/ProfileAllergiesScreen';
 import DeleteAccountScreen from '../screens/profile/DeleteAccountScreen';
 import TermsConditionsScreen from '../screens/profile/TermsConditionsScreen';
+import AboutScreen from '../screens/profile/AboutScreen';
 import PersonalDetailsScreen from '../screens/profile/PersonalDetailsScreen';
 import EditPersonalDetailsScreen from '../screens/profile/EditPersonalDetailsScreen';
 import IngredientSelectionScreen from '../screens/cooking/IngredientSelectionScreen';
@@ -221,6 +222,8 @@ if (isConnected===false){
         <DeleteAccountScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'TermsConditions' ? (
         <TermsConditionsScreen onNavigate={handleNavigation} />
+      ) : currentScreen === 'About' ? (
+        <AboutScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'Favorite' ? (
         <FavoriteScreen
           onNavigate={handleNavigation}
