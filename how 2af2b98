@@ -1,0 +1,15 @@
+[33m2af2b98[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeature/yeheni-frontend[m[33m, [m[1;31morigin/feature/yeheni-frontend[m[33m)[m feat: connect allergies, meal types, diet preferences, and cuisine types to database API
+[33m61dd3db[m[33m ([m[1;31morigin/feature/yeheni-backend[m[33m, [m[1;32mfeature/yeheni-backend[m[33m)[m feat: add ingredient category normalization script (singular to plural)
+[33ma590cb0[m feat: integrate ingredients from database and add parent-child hierarchy with expandable UI
+[33md60cbf6[m[33m ([m[1;31morigin/dev[m[33m, [m[1;32mdev[m[33m)[m Merge pull request #30 from yehenidodanwela/feature/januki-frontend
+[33m3206d29[m feat(profile): add contact section and improve FAQ interactions in Help & Support screen
+[33mfc6e239[m feat(profile): add Help & Support screen with FAQ section
+[33m6853fd8[m feat(profile): add services and technical details sections to About screen
+[33md5ac41a[m feat(profile): create About screen layout and CookMate description section
+[33m80f11f3[m feat(profile): add Terms & Conditions screen and navigation
+[33mb749987[m Merge pull request #26 from yehenidodanwela/feature/dewmi-backend
+[33m057732a[m[33m ([m[1;31morigin/feature/yashendri-auth[m[33m, [m[1;32mfeature/yashendri-auth[m[33m)[m Merge branch 'feature/yashendri-auth' of https://github.com/yehenidodanwela/CookMate into feature/yashendri-auth
+[33meac22df[m add axios API service with backend base URL configuration
+[33mbf6f5c7[m[33m ([m[1;31morigin/feature/dewmi-backend[m[33m, [m[1;32mfeature/dewmi-backend[m[33m)[m feat: initialize database backend with meal types data and server setup
+[33m6150bf9[m align ingredient controller with schema and add nodemon dev dependency
+[33m1b9ed77[m remove .env from repo and respect .gitignore
