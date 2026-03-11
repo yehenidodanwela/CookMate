@@ -25,19 +25,25 @@ const faqItems: FaqItem[] = [
     id: 1,
     question: 'How does CookMate personalize my recipes?',
     answer:
-      'CookMate uses AI to learn your allergies, preferences, and ingredients you have at home.',
+      'CookMate uses AI to learn your allergies, preferences, and ingredients you have at home. Based on this, it recommends recipes that best match your needs.',
   },
   {
     id: 2,
     question: 'How do I connect the CookMate Smart Sensor?',
     answer:
-      'Go to Profile, tap "Connect CookMate Smart Sensor", then follow the pairing instructions.',
+      'Go to Profile, tap "Connect CookMate Smart Sensor", then follow the pairing instructions to connect your sensor over Bluetooth or Wi-Fi.',
   },
   {
     id: 3,
     question: 'How do I reset my password?',
     answer:
-      'Use the Sign In screen and tap "Forgot Password".',
+      'Use the Sign In screen and tap "Forgot Password". We will send a reset link to your registered email address.',
+  },
+  {
+    id: 4,
+    question: 'How do I update my allergies?',
+    answer:
+      'Go to Profile, open "Allergies", update your selections, and tap Save. Your future cooking sessions will use the latest allergy settings.',
   },
 ];
 
@@ -55,6 +61,8 @@ const HelpSupportScreen: React.FC<HelpSupportScreenProps> = ({ onNavigate }) => 
         <TouchableOpacity
           style={styles.backButton}
           onPress={() => onNavigate?.('Profile')}
+          accessibilityRole="button"
+          accessibilityLabel="Go back to profile"
         >
           <MaterialCommunityIcons name="chevron-left" size={30} color={colors.headings} />
         </TouchableOpacity>
@@ -70,7 +78,7 @@ const HelpSupportScreen: React.FC<HelpSupportScreenProps> = ({ onNavigate }) => 
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Frequently Asked Questions</Text>
 
-          {faqItems.map((item) => {
+          {faqItems.map((item, index) => {
             const isExpanded = expandedFaqId === item.id;
 
             return (
@@ -78,14 +86,33 @@ const HelpSupportScreen: React.FC<HelpSupportScreenProps> = ({ onNavigate }) => 
                 <TouchableOpacity
                   style={styles.faqRow}
                   onPress={() => handleToggleFaq(item.id)}
+                  accessibilityRole="button"
+                  accessibilityLabel={item.question}
                 >
-                  <Text style={styles.faqQuestion}>{item.question}</Text>
+                  <Text style={styles.faqQuestion}>{`${item.id}. ${item.question}`}</Text>
+                  <MaterialCommunityIcons
+                    name={isExpanded ? 'chevron-up' : 'chevron-down'}
+                    size={24}
+                    color={colors.headings}
+                  />
                 </TouchableOpacity>
 
                 {isExpanded && <Text style={styles.faqAnswer}>{item.answer}</Text>}
+
+                {index < faqItems.length - 1 && <View style={styles.divider} />}
               </View>
             );
           })}
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Contact Us</Text>
+
+          <Text style={styles.contactLabel}>Email Support</Text>
+          <Text style={styles.contactValue}>cookmate.lk@gmail.com</Text>
+
+          <Text style={[styles.contactLabel, styles.contactSpacing]}>Website</Text>
+          <Text style={styles.contactValue}>cookmate.lk</Text>
         </View>
       </ScrollView>
 
@@ -99,3 +126,94 @@ const HelpSupportScreen: React.FC<HelpSupportScreenProps> = ({ onNavigate }) => 
 };
 
 export default HelpSupportScreen;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: colors.appBackground,
+  },
+  header: {
+    paddingTop: 52,
+    paddingHorizontal: 22,
+    marginBottom: 22,
+    position: 'relative',
+  },
+  backButton: {
+    position: 'absolute',
+    left: 18,
+    top: 46,
+    zIndex: 1,
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: '700',
+    color: colors.headings,
+    textAlign: 'center',
+  },
+  scrollContainer: {
+    flex: 1,
+  },
+  scrollContent: {
+    paddingHorizontal: 24,
+    paddingBottom: 16,
+    gap: 16,
+  },
+  card: {
+    backgroundColor: colors.cardBackground,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: colors.secondaryBoarders,
+    paddingHorizontal: 18,
+    paddingVertical: 16,
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 4,
+    elevation: 2,
+  },
+  cardTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: colors.headings,
+    marginBottom: 12,
+  },
+  faqRow: {
+    minHeight: 54,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  faqQuestion: {
+    flex: 1,
+    fontSize: 14,
+    fontWeight: '600',
+    color: colors.bodyText,
+    lineHeight: 24,
+  },
+  faqAnswer: {
+    fontSize: 13,
+    color: colors.bodyText,
+    lineHeight: 22,
+    marginBottom: 12,
+    paddingRight: 6,
+  },
+  divider: {
+    height: 1,
+    backgroundColor: colors.primaryBoarders,
+    marginBottom: 10,
+  },
+  contactLabel: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: colors.bodyText,
+  },
+  contactValue: {
+    fontSize: 16,
+    color: colors.bodyText,
+    marginTop: 2,
+  },
+  contactSpacing: {
+    marginTop: 18,
+  },
+});
