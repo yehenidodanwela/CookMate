@@ -13,13 +13,17 @@ exports.getAllIngredients = async (req, res) => {
 // CREATE ingredient
 exports.createIngredient = async (req, res) => {
   try {
-    const { name, category } = req.body;
+    const { name, category, origin, parentIngredient } = req.body;
 
-    if (!name) {
-      return res.status(400).json({ message: "name is required" });
+    // required fields according to schema
+    if (!name || !category || !origin) {
+      return res.status(400).json({ message: "name, category and origin are required" });
     }
 
-    const created = await Ingredient.create({ name, category });
+    const payload = { name, category, origin };
+    if (parentIngredient) payload.parentIngredient = parentIngredient;
+
+    const created = await Ingredient.create(payload);
     return res.status(201).json(created);
   } catch (error) {
     return res.status(400).json({ message: error.message });
