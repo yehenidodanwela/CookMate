@@ -42,7 +42,7 @@ const CreateAnAccount: React.FC<LoginProps>=({onNavigate})=>{
 
 
             <Text style={styles.text2}>Already have an account? 
-                <Text style={styles.SignIn} onPress={()=> onNavigate?.('SignIn')}>Sign In</Text>
+                <Text style={styles.SignIn} onPress={()=> onNavigate?.('SignInScreen')}>Sign In</Text>
                 
             </Text>
 

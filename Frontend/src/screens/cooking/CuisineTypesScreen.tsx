@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import {
   View,
   ScrollView,
@@ -14,12 +14,18 @@ import { colors } from '../../styles/colors';
 
 interface CuisineTypesScreenProps {
   onNavigate?: (screen: string) => void;
+  selectedCuisineTypes?: string[];
+  onSelectedCuisineTypesChange?: (cuisineTypes: string[]) => void;
 }
 
-const CuisineTypesScreen: React.FC<CuisineTypesScreenProps> = ({ onNavigate }) => {
+const CuisineTypesScreen: React.FC<CuisineTypesScreenProps> = ({
+  onNavigate,
+  selectedCuisineTypes: initialSelectedCuisineTypes = [],
+  onSelectedCuisineTypesChange,
+}) => {
   const [activeTab, setActiveTab] = useState('Cooking');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCuisineTypes, setSelectedCuisineTypes] = useState<string[]>([]);
+  const [selectedCuisineTypes, setSelectedCuisineTypes] = useState<string[]>(initialSelectedCuisineTypes);
 
   const isNoneTag = (name: string) => {
     const normalized = name.trim().toLowerCase();
@@ -49,6 +55,10 @@ const CuisineTypesScreen: React.FC<CuisineTypesScreenProps> = ({ onNavigate }) =
       }
     });
   };
+
+  useEffect(() => {
+    onSelectedCuisineTypesChange?.(selectedCuisineTypes);
+  }, [selectedCuisineTypes, onSelectedCuisineTypesChange]);
 
   return (
     <View style={styles.container}>
@@ -103,7 +113,15 @@ const CuisineTypesScreen: React.FC<CuisineTypesScreenProps> = ({ onNavigate }) =
       </View>
 
       {/* Bottom Navigation */}
-      <BottomNav activeTab={activeTab} onTabPress={setActiveTab} onNavigate={onNavigate} />
+      <BottomNav
+        activeTab={activeTab}
+        onTabPress={setActiveTab}
+        onNavigate={onNavigate}
+        requireExitConfirmation
+        exitConfirmationTitle="Are you sure you want to go?"
+        exitConfirmationMessage="Once you leave this flow, you may need to start your cooking session again."
+        exitConfirmationButtonText="Continue"
+      />
     </View>
   );
 };

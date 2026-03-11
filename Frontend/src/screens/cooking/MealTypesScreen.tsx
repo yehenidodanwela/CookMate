@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import {
   View,
   ScrollView,
@@ -14,12 +14,18 @@ import { colors } from '../../styles/colors';
 
 interface MealTypesScreenProps {
   onNavigate?: (screen: string) => void;
+  selectedMealTypes?: string[];
+  onSelectedMealTypesChange?: (mealTypes: string[]) => void;
 }
 
-const MealTypesScreen: React.FC<MealTypesScreenProps> = ({ onNavigate }) => {
+const MealTypesScreen: React.FC<MealTypesScreenProps> = ({
+  onNavigate,
+  selectedMealTypes: initialSelectedMealTypes = [],
+  onSelectedMealTypesChange,
+}) => {
   const [activeTab, setActiveTab] = useState('Cooking');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedMealTypes, setSelectedMealTypes] = useState<string[]>([]);
+  const [selectedMealTypes, setSelectedMealTypes] = useState<string[]>(initialSelectedMealTypes);
 
   const isNoneTag = (name: string) => {
     const normalized = name.trim().toLowerCase();
@@ -49,6 +55,10 @@ const MealTypesScreen: React.FC<MealTypesScreenProps> = ({ onNavigate }) => {
       }
     });
   };
+
+  useEffect(() => {
+    onSelectedMealTypesChange?.(selectedMealTypes);
+  }, [selectedMealTypes, onSelectedMealTypesChange]);
 
   return (
     <View style={styles.container}>
@@ -98,7 +108,15 @@ const MealTypesScreen: React.FC<MealTypesScreenProps> = ({ onNavigate }) => {
       </View>
 
       {/* Bottom Navigation */}
-      <BottomNav activeTab={activeTab} onTabPress={setActiveTab} onNavigate={onNavigate} />
+      <BottomNav
+        activeTab={activeTab}
+        onTabPress={setActiveTab}
+        onNavigate={onNavigate}
+        requireExitConfirmation
+        exitConfirmationTitle="Are you sure you want to go?"
+        exitConfirmationMessage="Once you leave this flow, you may need to start your cooking session again."
+        exitConfirmationButtonText="Continue"
+      />
     </View>
   );
 };

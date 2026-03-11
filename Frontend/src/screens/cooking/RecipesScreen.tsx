@@ -12,6 +12,7 @@ import RecipeCard from '../../components/cooking/RecipeCard';
 import BottomNav from '../../components/common/BottomNav';
 import AppButton from '../../components/common/AppButton';
 import RecipeDetailsModal from '../../components/cooking/RecipeDetailsModal';
+import AlertModal from '../../components/common/AlertModal';
 import { colors } from '../../styles/colors';
 import { spacing } from '../../styles/spacing';
 import { buttonStyles } from '../../styles/buttonStyles';
@@ -19,13 +20,21 @@ import recipesData from '../../data/recipesData.json';
 
 type RecipesScreenProps = {
   onNavigate: (screen: string, data?: any) => void;
+  favoriteRecipes: any[];
+  onToggleFavorite: (recipe: any) => void;
 };
 
-const RecipesScreen: React.FC<RecipesScreenProps> = ({ onNavigate }) => {
+const RecipesScreen: React.FC<RecipesScreenProps> = ({
+  onNavigate,
+  favoriteRecipes,
+  onToggleFavorite,
+}) => {
   const [recipes, setRecipes] = useState(recipesData.slice(0, 6));
   const [activeTab, setActiveTab] = useState('Home');
   const [selectedRecipe, setSelectedRecipe] = useState<any>(null);
   const [modalVisible, setModalVisible] = useState(false);
+  const [removeModalVisible, setRemoveModalVisible] = useState(false);
+  const [recipeToRemove, setRecipeToRemove] = useState<any>(null);
 
   const handleTabPress = (tab: string) => {
     setActiveTab(tab);
@@ -44,7 +53,33 @@ const RecipesScreen: React.FC<RecipesScreenProps> = ({ onNavigate }) => {
   const handleStartCooking = (recipe: any) => {
     setModalVisible(false);
     setSelectedRecipe(null);
-    onNavigate('CookingSteps', { recipe });
+    onNavigate('CookingSteps', { recipe, backScreen: 'Recipes' });
+  };
+
+  const handleRecipeFavoritePress = (recipe: any) => {
+    const isFavorite = favoriteRecipes.some((favorite) => favorite.id === recipe.id);
+
+    if (!isFavorite) {
+      onToggleFavorite(recipe);
+      return;
+    }
+
+    setRecipeToRemove(recipe);
+    setRemoveModalVisible(true);
+  };
+
+  const handleConfirmRemoveFavorite = () => {
+    if (recipeToRemove) {
+      onToggleFavorite(recipeToRemove);
+    }
+
+    setRecipeToRemove(null);
+    setRemoveModalVisible(false);
+  };
+
+  const handleCloseRemoveModal = () => {
+    setRecipeToRemove(null);
+    setRemoveModalVisible(false);
   };
 
   return (
@@ -67,6 +102,8 @@ const RecipesScreen: React.FC<RecipesScreenProps> = ({ onNavigate }) => {
                 name={item.name}
                 image={item.image}
                 duration={item.duration}
+                isFavorite={favoriteRecipes.some((recipe) => recipe.id === item.id)}
+                onToggleFavorite={() => handleRecipeFavoritePress(item)}
                 onPress={() => {
                   setSelectedRecipe(item);
                   setModalVisible(true);
@@ -105,6 +142,17 @@ const RecipesScreen: React.FC<RecipesScreenProps> = ({ onNavigate }) => {
           setSelectedRecipe(null);
         }}
         onStartCooking={handleStartCooking}
+      />
+
+      <AlertModal
+        visible={removeModalVisible}
+        title="Are you sure you want to remove this from your favorites?"
+        message="Once you remove this from your favorites you can’t see this recipe in My Favorites page. Don’t worry you can add more recipes again."
+        onClose={handleCloseRemoveModal}
+        onConfirm={handleConfirmRemoveFavorite}
+        confirmButtonText="Remove"
+        cardStyle={styles.removeAlertCard}
+        buttonContainerStyle={styles.removeAlertButtonContainer}
       />
     </View>
   );
@@ -153,6 +201,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingTop: 20,
     paddingBottom: 10,
+  },
+  removeAlertCard: {
+    minHeight: 380,
+    justifyContent: 'center',
+  },
+  removeAlertButtonContainer: {
+    marginTop: 12,
   },
 });
 

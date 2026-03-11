@@ -15,6 +15,7 @@ class UiSoundsService {
       await this.loadInteractionSound('select', require('../../assets/audio/select.mp3'), 0.7);
       await this.loadInteractionSound('deselect', require('../../assets/audio/remove.mp3'), 0.65);
       await this.loadInteractionSound('error', require('../../assets/audio/error.mp3'), 1.0);
+      await this.loadInteractionSound('homeSparkle', require('../../assets/audio/glitter-sparkle.mp3'), 0.9);
     })();
 
     return this.preloadPromise;
@@ -41,7 +42,7 @@ class UiSoundsService {
   }
 
   async playHomeSparkle(): Promise<void> {
-    return this.playOneShotSound(require('../../assets/audio/glitter-sparkle.mp3'), 0.9);
+    return this.playInteractionSoundAndWait('homeSparkle');
   }
 
   private async loadInteractionSound(key: string, source: number, volume: number): Promise<void> {
@@ -66,6 +67,31 @@ class UiSoundsService {
       }
 
       await sound.replayAsync();
+    } catch {
+      // Ignore transient SFX playback failures to keep navigation smooth.
+    }
+  }
+
+  private async playInteractionSoundAndWait(key: string): Promise<void> {
+    try {
+      await this.preloadInteractionSounds();
+      const sound = this.interactionSounds.get(key);
+      if (!sound) {
+        return;
+      }
+
+      await new Promise<void>((resolve) => {
+        sound.setOnPlaybackStatusUpdate((status: AVPlaybackStatus) => {
+          if (!status.isLoaded || !status.didJustFinish) {
+            return;
+          }
+
+          sound.setOnPlaybackStatusUpdate(null);
+          resolve();
+        });
+
+        void sound.replayAsync();
+      });
     } catch {
       // Ignore transient SFX playback failures to keep navigation smooth.
     }

@@ -2,6 +2,48 @@ import * as Speech from 'expo-speech';
 
 class VoiceService {
 	private speaking = false;
+	private muted = false;
+	private mascotVoice: string | undefined;
+	private mascotVoicePromise: Promise<string | undefined> | null = null;
+
+	isMuted(): boolean {
+		return this.muted;
+	}
+
+	async setMuted(nextMuted: boolean): Promise<void> {
+		this.muted = nextMuted;
+		if (nextMuted) {
+			await this.stop();
+		}
+	}
+
+	async toggleMuted(): Promise<boolean> {
+		const nextMuted = !this.muted;
+		await this.setMuted(nextMuted);
+		return nextMuted;
+	}
+
+	async warmUp(): Promise<void> {
+		await this.pickMascotVoice();
+	}
+
+	async primeEngine(): Promise<void> {
+		try {
+			// Empty utterance is used to wake the TTS engine with no audible speech.
+			await new Promise<void>((resolve) => {
+				Speech.speak('', {
+					rate: 1,
+					pitch: 1,
+					language: 'en-US',
+					onDone: () => resolve(),
+					onStopped: () => resolve(),
+					onError: () => resolve(),
+				});
+			});
+		} catch {
+			// Ignore priming failures to avoid startup disruption.
+		}
+	}
 
 	async stop(): Promise<void> {
 		try {
@@ -36,12 +78,19 @@ class VoiceService {
 
 	private async speakMascotLine(text: string): Promise<void> {
 		try {
+			if (this.muted) {
+				return;
+			}
+
 			if (this.speaking) {
 				return;
 			}
 
 			this.speaking = true;
-			const mascotVoice = await this.pickMascotVoice();
+			const mascotVoice = this.mascotVoice;
+			if (!mascotVoice) {
+				void this.warmUp();
+			}
 
 			await new Promise<void>((resolve) => {
 				Speech.speak(text, {
@@ -62,6 +111,15 @@ class VoiceService {
 	}
 
 	private async pickMascotVoice(): Promise<string | undefined> {
+		if (typeof this.mascotVoice !== 'undefined') {
+			return this.mascotVoice;
+		}
+
+		if (this.mascotVoicePromise) {
+			return this.mascotVoicePromise;
+		}
+
+		this.mascotVoicePromise = (async () => {
 		try {
 			const voices = await Speech.getAvailableVoicesAsync();
 			if (!voices.length) {
@@ -77,7 +135,13 @@ class VoiceService {
 			return preferred?.identifier ?? voices[0]?.identifier;
 		} catch {
 			return undefined;
+		} finally {
+			this.mascotVoicePromise = null;
 		}
+		})();
+
+		this.mascotVoice = await this.mascotVoicePromise;
+		return this.mascotVoice;
 	}
 }
 
