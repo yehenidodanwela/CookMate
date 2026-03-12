@@ -4,6 +4,26 @@ export type RecipeFeedbackPayload = {
 	comment?: string;
 };
 
+export type IngredientItem = {
+	id: string;
+	name: string;
+	children?: IngredientItem[];
+};
+
+export type IngredientCategory = {
+	id: string;
+	name: string;
+	ingredients: IngredientItem[];
+};
+
+type IngredientApiResponse = {
+	_id?: string;
+	name?: string;
+	category?: string;
+	parentIngredient?: string | null;
+	origin?: string;
+};
+
 export const submitRecipeFeedback = async (
 	payload: RecipeFeedbackPayload
 ): Promise<void> => {
@@ -56,6 +76,106 @@ export const fetchUserAllergies = async (userId: string): Promise<string[] | nul
 	} catch {
 		return null;
 	}
+};
+
+export const fetchIngredientCategories = async (): Promise<IngredientCategory[]> => {
+	const baseUrl = (process.env.EXPO_PUBLIC_API_BASE_URL ?? '').trim();
+	if (!baseUrl) {
+		throw new Error('API base URL is not configured. Set EXPO_PUBLIC_API_BASE_URL.');
+	}
+
+	const endpoint = `${baseUrl}/api/ingredients`;
+	const response = await fetch(endpoint, {
+		method: 'GET',
+		headers: {
+			'Content-Type': 'application/json',
+		},
+	});
+
+	if (!response.ok) {
+		throw new Error(`Ingredients fetch failed: ${response.status}`);
+	}
+
+	const data = (await response.json()) as IngredientApiResponse[];
+	if (!Array.isArray(data)) {
+		return [];
+	}
+
+	const grouped = new Map<string, Array<{ id: string; name: string; parentName: string | null }>>();
+
+	for (const item of data) {
+		if (!item || typeof item.name !== 'string' || !item.name.trim()) {
+			continue;
+		}
+
+		const categoryName =
+			typeof item.category === 'string' && item.category.trim()
+				? item.category.trim()
+				: 'Other';
+
+		const ingredient = {
+			id:
+				typeof item._id === 'string' && item._id.trim()
+					? item._id
+					: `${categoryName}-${item.name}`,
+			name: item.name.trim(),
+			parentName:
+				typeof item.parentIngredient === 'string' && item.parentIngredient.trim()
+					? item.parentIngredient.trim()
+					: null,
+		};
+
+		const existing = grouped.get(categoryName) ?? [];
+		existing.push(ingredient);
+		grouped.set(categoryName, existing);
+	}
+
+	const sortIngredientTree = (items: IngredientItem[]): IngredientItem[] => {
+		return items
+			.map((item) => ({
+				...item,
+				children: item.children ? sortIngredientTree(item.children) : undefined,
+			}))
+			.sort((a, b) => a.name.localeCompare(b.name));
+	};
+
+	const buildIngredientTree = (
+		flatIngredients: Array<{ id: string; name: string; parentName: string | null }>
+	): IngredientItem[] => {
+		const normalizedNameToNode = new Map<string, IngredientItem>();
+		const nodesWithParent = flatIngredients.map((item) => ({
+			node: { id: item.id, name: item.name, children: [] as IngredientItem[] },
+			parentName: item.parentName,
+		}));
+
+		for (const { node } of nodesWithParent) {
+			normalizedNameToNode.set(node.name.toLowerCase(), node);
+		}
+
+		const roots: IngredientItem[] = [];
+
+		for (const { node, parentName } of nodesWithParent) {
+			if (parentName) {
+				const parentNode = normalizedNameToNode.get(parentName.toLowerCase());
+				if (parentNode && parentNode.id !== node.id) {
+					(parentNode.children ??= []).push(node);
+					continue;
+				}
+			}
+
+			roots.push(node);
+		}
+
+		return sortIngredientTree(roots);
+	};
+
+	return Array.from(grouped.entries())
+		.sort(([a], [b]) => a.localeCompare(b))
+		.map(([name, ingredients], index) => ({
+			id: `${index + 1}`,
+			name,
+			ingredients: buildIngredientTree(ingredients),
+		}));
 };
 
 export const updateUserAllergies = async (

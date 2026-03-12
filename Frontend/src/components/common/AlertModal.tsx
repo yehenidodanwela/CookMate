@@ -19,6 +19,7 @@ interface AlertModalProps {
   onClose: () => void;
   onConfirm: () => void;
   confirmButtonText?: string;
+  confirmPlayClickSound?: boolean;
   cardStyle?: ViewStyle;
   buttonContainerStyle?: ViewStyle;
 }
@@ -31,6 +32,7 @@ const AlertModal: React.FC<AlertModalProps> = ({
   onClose,
   onConfirm,
   confirmButtonText = 'Continue',
+  confirmPlayClickSound = true,
   cardStyle,
   buttonContainerStyle,
 }) => {
@@ -74,6 +76,7 @@ const AlertModal: React.FC<AlertModalProps> = ({
           <View style={[styles.buttonContainer, buttonContainerStyle]}>
             <AppButton
               title={confirmButtonText}
+              playClickSound={confirmPlayClickSound}
               onPress={onConfirm}
               style={{ alignSelf: 'center' }}
             />

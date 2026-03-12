@@ -30,7 +30,7 @@ import NoInternetScreen from '../screens/auth/NoInternetScreen';
 import { backgroundMusic } from '../services/audio/backgroundMusic';
 import { uiSounds } from '../services/audio/uiSounds';
 import { voiceService } from '../services/voice';
-import { fetchUserAllergies, updateUserAllergies } from '../services/api';
+import { fetchIngredientCategories, fetchUserAllergies, IngredientCategory, updateUserAllergies } from '../services/api';
 import { loadUserAllergies, saveUserAllergies } from '../services/storage';
 
 const DEFAULT_USER_ID = 'cookmate-default-user';
@@ -50,6 +50,7 @@ export default function App() {
   const [cookingBackScreen, setCookingBackScreen] = useState<string>('Recipes');
   const [favoriteRecipes, setFavoriteRecipes] = useState<any[]>([]);
   const [selectedIngredients, setSelectedIngredients] = useState<string[]>([]);
+  const [prefetchedIngredientCategories, setPrefetchedIngredientCategories] = useState<IngredientCategory[]>([]);
   const [userAllergies, setUserAllergies] = useState<string[]>([]);
   const [selectedMealTypes, setSelectedMealTypes] = useState<string[]>([]);
   const [selectedDietPreferences, setSelectedDietPreferences] = useState<string[]>([]);
@@ -136,6 +137,13 @@ useEffect(() => {
 
 useEffect(() => {
   void (async () => {
+    try {
+      const categories = await fetchIngredientCategories();
+      setPrefetchedIngredientCategories(categories);
+    } catch {
+      // Ingredient screen has its own retry/error handling.
+    }
+
     const apiAllergies = await fetchUserAllergies(DEFAULT_USER_ID);
     if (apiAllergies) {
       setUserAllergies(apiAllergies);
@@ -240,6 +248,8 @@ if (isConnected===false){
           onNavigate={handleNavigation}
           selectedIngredients={selectedIngredients}
           onSelectedIngredientsChange={setSelectedIngredients}
+          initialIngredientCategories={prefetchedIngredientCategories}
+          onIngredientCategoriesLoaded={setPrefetchedIngredientCategories}
         />
       ) : currentScreen === 'Allergies' ? (
         <AllergiesScreen

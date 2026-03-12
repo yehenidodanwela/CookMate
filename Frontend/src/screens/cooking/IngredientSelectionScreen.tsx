@@ -1,57 +1,152 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo, useCallback } from 'react';
 import {
   View,
-  ScrollView,
   StyleSheet,
   Dimensions,
   Text,
   Image,
+  FlatList,
 } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import AppButton from '../../components/common/AppButton';
 import AlertModal from '../../components/common/AlertModal';
 import BottomNav from '../../components/common/BottomNav';
 import SearchBar from '../../components/cooking/SearchBar';
 import IngredientCard from '../../components/cooking/IngredientCard';
-import ingredientsData from '../../data/ingredientsData.json';
+import { fetchIngredientCategories, IngredientCategory } from '../../services/api';
 import { colors } from '../../styles/colors';
 import { uiSounds } from '../../services/audio/uiSounds';
 
 const { width } = Dimensions.get('window');
+const INGREDIENT_CACHE_KEY = 'cookmate_ingredient_categories_cache_v1';
 
 interface IngredientSelectionScreenProps {
   onNavigate?: (screen: string) => void;
   selectedIngredients?: string[];
   onSelectedIngredientsChange?: (ingredients: string[]) => void;
+  initialIngredientCategories?: IngredientCategory[];
+  onIngredientCategoriesLoaded?: (categories: IngredientCategory[]) => void;
 }
 
 const IngredientSelectionScreen: React.FC<IngredientSelectionScreenProps> = ({
   onNavigate,
   selectedIngredients: initialSelectedIngredients = [],
   onSelectedIngredientsChange,
+  initialIngredientCategories = [],
+  onIngredientCategoriesLoaded,
 }) => {
   const [activeTab, setActiveTab] = useState('Cooking');
   const [searchQuery, setSearchQuery] = useState('');
+  const [ingredientCategories, setIngredientCategories] = useState<IngredientCategory[]>(initialIngredientCategories);
+  const [ingredientsError, setIngredientsError] = useState<string | null>(null);
+  const [hasCompletedInitialIngredientLoad, setHasCompletedInitialIngredientLoad] = useState(false);
+  const [categorySelectionVersion, setCategorySelectionVersion] = useState<Record<string, number>>({});
   const [selectedIngredients, setSelectedIngredients] = useState<string[]>(initialSelectedIngredients);
   const [showAlert, setShowAlert] = useState(false);
 
+  const loadIngredients = async () => {
+    setIngredientsError(null);
+
+    try {
+      const categories = await fetchIngredientCategories();
+      setIngredientCategories(categories);
+      onIngredientCategoriesLoaded?.(categories);
+      await AsyncStorage.setItem(INGREDIENT_CACHE_KEY, JSON.stringify(categories));
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Failed to load ingredients.';
+      if (ingredientCategories.length === 0) {
+        setIngredientsError(message);
+      }
+    } finally {
+      setHasCompletedInitialIngredientLoad(true);
+    }
+  };
+
+  useEffect(() => {
+    if (initialIngredientCategories.length > 0) {
+      setIngredientCategories(initialIngredientCategories);
+      setHasCompletedInitialIngredientLoad(true);
+    }
+  }, [initialIngredientCategories]);
+
+  useEffect(() => {
+    const hydrateAndRefresh = async () => {
+      try {
+        const cached = await AsyncStorage.getItem(INGREDIENT_CACHE_KEY);
+        if (cached) {
+          const parsed = JSON.parse(cached) as IngredientCategory[];
+          if (Array.isArray(parsed)) {
+            setIngredientCategories(parsed);
+          }
+        }
+      } catch {
+        // Ignore cache parsing errors and continue with API fetch.
+      }
+
+      await loadIngredients();
+    };
+
+    void hydrateAndRefresh();
+  }, []);
+
+  useEffect(() => {
+    setSelectedIngredients(initialSelectedIngredients);
+  }, [initialSelectedIngredients]);
+
   // Filter ingredients based on search query
   const filteredCategories = useMemo(() => {
+    const filterIngredientTree = (ingredients: IngredientCategory['ingredients'], query: string): IngredientCategory['ingredients'] => {
+      const filtered: IngredientCategory['ingredients'] = [];
+
+      for (const ingredient of ingredients) {
+        const filteredChildren = ingredient.children
+          ? filterIngredientTree(ingredient.children, query)
+          : [];
+        const selfMatches = ingredient.name.toLowerCase().includes(query);
+
+        if (selfMatches || filteredChildren.length > 0) {
+          filtered.push({
+            ...ingredient,
+            children: filteredChildren.length > 0 ? filteredChildren : undefined,
+          });
+        }
+      }
+
+      return filtered;
+    };
+
     if (!searchQuery.trim()) {
-      return ingredientsData.categories;
+      return ingredientCategories;
     }
 
     const query = searchQuery.toLowerCase();
-    return ingredientsData.categories
-      .map((category: any) => ({
+    return ingredientCategories
+      .map((category) => ({
         ...category,
-        ingredients: category.ingredients.filter((ingredient: any) =>
-          ingredient.name.toLowerCase().includes(query)
-        ),
+        ingredients: filterIngredientTree(category.ingredients, query),
       }))
-      .filter((category: any) => category.ingredients.length > 0);
-  }, [searchQuery]);
+      .filter((category) => category.ingredients.length > 0);
+  }, [searchQuery, ingredientCategories]);
 
-  const handleSelectIngredient = (ingredientId: string) => {
+  const selectedIngredientIds = useMemo(() => new Set(selectedIngredients), [selectedIngredients]);
+  const ingredientIdToCategoryId = useMemo(() => {
+    const index = new Map<string, string>();
+    const visitIngredients = (ingredients: IngredientCategory['ingredients'], categoryId: string) => {
+      for (const ingredient of ingredients) {
+        index.set(ingredient.id, categoryId);
+        if (ingredient.children?.length) {
+          visitIngredients(ingredient.children, categoryId);
+        }
+      }
+    };
+
+    for (const category of ingredientCategories) {
+      visitIngredients(category.ingredients, category.id);
+    }
+    return index;
+  }, [ingredientCategories]);
+
+  const handleSelectIngredient = useCallback((ingredientId: string) => {
     setSelectedIngredients((prev) => {
       if (prev.includes(ingredientId)) {
         return prev.filter((id) => id !== ingredientId);
@@ -59,7 +154,15 @@ const IngredientSelectionScreen: React.FC<IngredientSelectionScreenProps> = ({
         return [...prev, ingredientId];
       }
     });
-  };
+
+    const categoryId = ingredientIdToCategoryId.get(ingredientId);
+    if (categoryId) {
+      setCategorySelectionVersion((prev) => ({
+        ...prev,
+        [categoryId]: (prev[categoryId] ?? 0) + 1,
+      }));
+    }
+  }, [ingredientIdToCategoryId]);
 
   useEffect(() => {
     onSelectedIngredientsChange?.(selectedIngredients);
@@ -77,20 +180,44 @@ const IngredientSelectionScreen: React.FC<IngredientSelectionScreenProps> = ({
       </View>
 
       {/* Ingredient Categories */}
-      <ScrollView
-        style={styles.scrollContainer}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
-      >
-        {filteredCategories.map((category: any) => (
-          <IngredientCard
-            key={category.id}
-            category={category}
-            selectedIngredients={selectedIngredients}
-            onSelectIngredient={handleSelectIngredient}
+      {ingredientsError ? (
+        <View style={[styles.scrollContainer, styles.centerStateContainer, styles.scrollContent]}>
+          <Text style={styles.stateErrorText}>Could not load ingredients.</Text>
+          <Text style={styles.stateText}>{ingredientsError}</Text>
+          <AppButton
+            title="Retry"
+            onPress={() => {
+              void loadIngredients();
+            }}
+            style={styles.retryButton}
           />
-        ))}
-      </ScrollView>
+        </View>
+      ) : hasCompletedInitialIngredientLoad && filteredCategories.length === 0 ? (
+        <View style={[styles.scrollContainer, styles.centerStateContainer, styles.scrollContent]}>
+          <Text style={styles.stateText}>No ingredients found.</Text>
+        </View>
+      ) : (
+        <FlatList
+          data={filteredCategories}
+          keyExtractor={(item) => item.id}
+          renderItem={({ item }) => (
+            <IngredientCard
+              category={item}
+              selectedIngredientIds={selectedIngredientIds}
+              categorySelectionVersion={categorySelectionVersion[item.id] ?? 0}
+              onSelectIngredient={handleSelectIngredient}
+            />
+          )}
+          style={styles.scrollContainer}
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
+          initialNumToRender={6}
+          maxToRenderPerBatch={8}
+          windowSize={7}
+          removeClippedSubviews
+          keyboardShouldPersistTaps="handled"
+        />
+      )}
 
       {/* Back and Next Buttons */}
       <View style={styles.buttonContainer}>
@@ -102,12 +229,12 @@ const IngredientSelectionScreen: React.FC<IngredientSelectionScreenProps> = ({
         <AppButton
           title="Next"
           playClickSound={false}
-          onPress={async () => {
+          onPress={() => {
             if (selectedIngredients.length === 0) {
-              await uiSounds.playErrorClick();
+              void uiSounds.playErrorClick();
               setShowAlert(true);
             } else {
-              await uiSounds.playButtonClick();
+              void uiSounds.playButtonClick();
               console.log('Selected ingredients:', selectedIngredients);
               onNavigate?.('Allergies');
             }
@@ -176,5 +303,25 @@ const styles = StyleSheet.create({
   warningIcon: {
     width: 56,
     height: 56,
+  },
+  centerStateContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 24,
+    gap: 10,
+  },
+  stateText: {
+    color: colors.bodyText,
+    textAlign: 'center',
+    fontSize: 14,
+  },
+  stateErrorText: {
+    color: colors.warningsAndErrors,
+    textAlign: 'center',
+    fontSize: 15,
+    fontWeight: '600',
+  },
+  retryButton: {
+    width: 120,
   },
 });
