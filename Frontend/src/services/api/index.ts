@@ -1,3 +1,36 @@
+export type CuisineTypeItem = {
+	id: string;
+	name: string;
+};
+
+export const fetchAllCuisineTypes = async (): Promise<CuisineTypeItem[]> => {
+	const baseUrl = (process.env.EXPO_PUBLIC_API_BASE_URL ?? '').trim();
+	if (!baseUrl) {
+		throw new Error('API base URL is not configured. Set EXPO_PUBLIC_API_BASE_URL.');
+	}
+
+	const endpoint = `${baseUrl}/api/cuisines`;
+	const response = await fetch(endpoint, {
+		method: 'GET',
+		headers: {
+			'Content-Type': 'application/json',
+		},
+	});
+
+	if (!response.ok) {
+		throw new Error(`Cuisine types fetch failed: ${response.status}`);
+	}
+
+	const data = await response.json();
+	if (!Array.isArray(data)) {
+		return [];
+	}
+
+	return data.map((item: any, idx: number) => ({
+		id: item._id ? String(item._id) : `c${idx}`,
+		name: item.name || '',
+	})).filter((item: CuisineTypeItem) => item.name && item.name.trim());
+};
 export type DietPreferenceItem = {
 	id: string;
 	name: string;
