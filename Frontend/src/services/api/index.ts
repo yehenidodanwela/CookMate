@@ -1,3 +1,36 @@
+export type AllergyItem = {
+	id: string;
+	name: string;
+};
+
+export const fetchAllAllergies = async (): Promise<AllergyItem[]> => {
+	const baseUrl = (process.env.EXPO_PUBLIC_API_BASE_URL ?? '').trim();
+	if (!baseUrl) {
+		throw new Error('API base URL is not configured. Set EXPO_PUBLIC_API_BASE_URL.');
+	}
+
+	const endpoint = `${baseUrl}/api/allergies`;
+	const response = await fetch(endpoint, {
+		method: 'GET',
+		headers: {
+			'Content-Type': 'application/json',
+		},
+	});
+
+	if (!response.ok) {
+		throw new Error(`Allergies fetch failed: ${response.status}`);
+	}
+
+	const data = await response.json();
+	if (!Array.isArray(data)) {
+		return [];
+	}
+
+	return data.map((item: any, idx: number) => ({
+		id: item._id ? String(item._id) : `a${idx}`,
+		name: item.allergy_name || item.name || '',
+	})).filter((item: AllergyItem) => item.name && item.name.trim());
+};
 export type RecipeFeedbackPayload = {
 	recipeId: string | number;
 	rating: number;

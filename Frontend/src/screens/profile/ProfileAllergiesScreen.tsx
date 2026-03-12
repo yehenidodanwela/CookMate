@@ -11,7 +11,8 @@ import BottomNav from '../../components/common/BottomNav';
 import AlertModal from '../../components/common/AlertModal';
 import SearchBar from '../../components/cooking/SearchBar';
 import SelectionCard from '../../components/cooking/SelectionCard';
-import selectionsData from '../../data/selectionsData.json';
+import { fetchAllAllergies, AllergyItem } from '../../services/api/index';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { colors } from '../../styles/colors';
 
 type ProfileAllergiesScreenProps = {
@@ -28,6 +29,9 @@ const ProfileAllergiesScreen: React.FC<ProfileAllergiesScreenProps> = ({
   const [activeTab, setActiveTab] = useState('Profile');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedAllergies, setSelectedAllergies] = useState<string[]>(initialSelectedAllergies);
+  const [allergyList, setAllergyList] = useState<AllergyItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [showSuccessAlert, setShowSuccessAlert] = useState(false);
 
   const isNoneTag = (name: string) => {
@@ -35,18 +39,37 @@ const ProfileAllergiesScreen: React.FC<ProfileAllergiesScreenProps> = ({
     return normalized === 'none' || normalized === 'non';
   };
 
+  useEffect(() => {
+    (async () => {
+      let cachedList: AllergyItem[] = [];
+      try {
+        const cached = await AsyncStorage.getItem('allergyList');
+        if (cached) {
+          cachedList = JSON.parse(cached);
+        }
+      } catch {}
+      setAllergyList(cachedList);
+      fetchAllAllergies()
+        .then((data) => {
+          setAllergyList(Array.isArray(data) ? data.filter((item) => !isNoneTag(item.name)) : []);
+          AsyncStorage.setItem('allergyList', JSON.stringify(data));
+          setError(null);
+        })
+        .catch(() => {
+          setError('Failed to load allergies');
+        });
+    })();
+  }, []);
+
   const filteredAllergies = useMemo(() => {
-    const validAllergies = selectionsData.allergies.filter((item) => !isNoneTag(item.name));
-
     if (!searchQuery.trim()) {
-      return validAllergies;
+      return allergyList;
     }
-
     const query = searchQuery.toLowerCase();
-    return validAllergies.filter((item) =>
+    return allergyList.filter((item) =>
       item.name.toLowerCase().includes(query)
     );
-  }, [searchQuery]);
+  }, [searchQuery, allergyList]);
 
   useEffect(() => {
     setSelectedAllergies(initialSelectedAllergies);
