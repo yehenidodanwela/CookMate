@@ -83,6 +83,11 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
     validateField('password', formData.password);
     validateField('confirmPswd', formData.confirmPswd);
 
+    setErrors(prev => ({
+    ...prev,
+    agreeTerms: !isChecked ? '*Please agree to the Terms & Conditions' : undefined,
+  }))
+
     // 2. The Easy Way: Extract your data so it's easy to read
     const { firstName, lastName, email, password, confirmPswd } = formData;
 
@@ -126,12 +131,15 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
         message = 'Passwords do not match!';
       }
 
+      
       // Updates the errors object for the current field
       setErrors(prev => ({
         ...prev,
         [field]: message || undefined,
       }));
     };
+
+    
 
   return (
     <ScrollView style={styles.container}>
@@ -236,7 +244,13 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
       <Checkbox
         style={styles.checkbox}
         value={isChecked}
-        onValueChange={setChecked}
+        onValueChange={(value) => {
+          setChecked(value);
+          setErrors(prev => ({
+            ...prev,
+            agreeTerms: value ? undefined : prev.agreeTerms,
+          }));
+  }}
         color={isChecked ? '#FD7E0F' : undefined}
       />
 
@@ -250,7 +264,13 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
           Terms & Conditions
         </Text>
       </Text>
+     
+
     </View>
+
+     {!!errors.agreeTerms && (
+      <Text style={styles.errorText}>{errors.agreeTerms}</Text>
+     )}
     
 
     <AppButton
@@ -274,7 +294,7 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
         onClose={() => setShowAlert(false)}
         onConfirm={() => {
           setShowAlert(false);
-          onNavigate('Home');
+          onNavigate ('SensorAD');
         }}
         confirmButtonText="Continue"
     />
@@ -332,6 +352,7 @@ backArrow: {
 
 headerTitle: {
   textAlign: 'center',
+  fontSize:22
 },
 
   input: {
@@ -366,7 +387,7 @@ headerTitle: {
     fontSize: 14, 
     marginTop: '-5%', 
     marginBottom: '2%',
-    marginLeft: '10%'
+    marginLeft: '15%'
   
   },
 
@@ -386,7 +407,7 @@ headerTitle: {
     alignItems: 'center',
     width: '80%',
     alignSelf: 'center',
-    marginBottom: 16,
+    marginBottom: '15%',
     marginTop:'5%'
   },
 
@@ -413,12 +434,7 @@ headerTitle: {
     marginTop: '20%' ,
   },
 
-  createButtonText: { 
-    color: 'white', 
-    fontSize: 18, 
-    fontWeight: '600' 
-  },
-
+ 
   
 });
 
