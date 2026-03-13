@@ -8,7 +8,7 @@ import {
   StyleSheet,
   SafeAreaView,
 } from 'react-native';
-
+import {typography} from '../../themes';
 import {colors} from '../../styles/colors';
 
 type ForgotPassword2ScreenProps = {
@@ -41,7 +41,7 @@ const ForgotPassword2Screen = ({onNavigate}: ForgotPassword2ScreenProps) => {
   const isValid = validate();
 
   if (isValid) {
-    onNavigate?.('ForgotPassword2');
+    onNavigate?.('NewPassword');
   }
 };
 
@@ -53,12 +53,12 @@ const ForgotPassword2Screen = ({onNavigate}: ForgotPassword2ScreenProps) => {
           <Text style={styles.backArrow}>‹</Text>
         </TouchableOpacity>
 
-        <Text style={styles.headerTitle}>Forgot Your Password?</Text>
+        <Text style={[styles.headerTitle,typography.h3]}>Forgot Your Password?</Text>
       </View>
 
       {/* Text section */}
       <View style={styles.textSection}>
-        <Text style={styles.title}>You've Got Mail</Text>
+        <Text style={styles.title}>Enter verification code</Text>
         <Text style={styles.subtitle}>
             A verification code has been sent to your email. Please enter it below.         
         </Text>

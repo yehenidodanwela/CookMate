@@ -10,6 +10,7 @@ import SignInScreen from "../screens/auth/SignIn";
 import AdScreen from "../screens/SensorAD";
 import ForgotPassword1Screen from '../screens/auth/ForgotPassword1';
 import ForgotPassword2Screen from '../screens/auth/ForgotPassword2';
+import NewPasswordScreen from '../screens/auth/NewPassword';
 import HomeScreen from '../screens/HomeScreen';
 import { ProfileScreen } from '../screens/profile';
 import ProfileAllergiesScreen from '../screens/profile/ProfileAllergiesScreen';
@@ -43,7 +44,7 @@ export default function App() {
     Poppins: require('../assets/fonts/poppins-regular.ttf'),
   });
 
-  const [currentScreen, setCurrentScreen] = useState<string>('ForgotPassword1');
+  const [currentScreen, setCurrentScreen] = useState<string>('Splash');
   const [selectedRecipe, setSelectedRecipe] = useState<any>(null);
   const [personalDetails, setPersonalDetails] = useState({
     name: 'John Doe',
@@ -208,6 +209,8 @@ if (isConnected===false){
         <ForgotPassword1Screen onNavigate={handleNavigation} />
       ) : currentScreen === 'ForgotPassword2' ? (  
         <ForgotPassword2Screen onNavigate={handleNavigation} />
+      ) : currentScreen === 'NewPassword' ? (  
+        <NewPasswordScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'Home' ? (
         <HomeScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'Profile' ? (

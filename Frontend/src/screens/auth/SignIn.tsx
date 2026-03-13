@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
   },
 
   subtitle: {
-    fontSize: 15,
+    fontSize: 16,
     color: '#7A7A7A',
     lineHeight: 22,
     width: '90%',
@@ -191,7 +191,7 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     backgroundColor: 'white',
     paddingHorizontal: 18,
-    fontSize: 15,
+    fontSize: 16,
     color: '#222',
     marginBottom: 15,
     outlineStyle: 'none'  //if nott he outline border would be black when focused
@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
 
   errorText: {
     color: '#F04A4A',
-    fontSize: 15,
+    fontSize: 16,
     marginLeft: 6,
     marginBottom: 12,
   },
@@ -213,6 +213,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-end',
     marginTop: '5%',
     color: colors.bodyText,
+    fontSize: 15
   },
 
 
@@ -232,7 +233,7 @@ const styles = StyleSheet.create({
   signupRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    fontSize:14,
+    fontSize:16,
     
   },
 

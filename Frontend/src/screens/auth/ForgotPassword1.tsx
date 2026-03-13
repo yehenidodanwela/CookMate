@@ -8,7 +8,8 @@ import {
   StyleSheet,
   SafeAreaView,
 } from 'react-native';
-
+import {typography} from '../../themes';
+import ForgotPassword2Screen from './ForgotPassword2';
 type ForgotPassword1ScreenProps = {
   onNavigate?: (screen: string) => void;
 };
@@ -26,14 +27,23 @@ const ForgotPassword1Screen = ({onNavigate}: ForgotPassword1ScreenProps) => {
     let message = '';
 
     if (!value.trim()) {
-        message = 'Email is required';
+        message = 'Email is required!';
     } else if (!emailRegex.test(value)) {
-        message = 'Valid email required';
+        message = 'Valid email required!';
     }
 
     setEmailError(message);
     return message === '';
   };
+
+  const handleContinue=() => {
+    const isValid = validateEmail(email);
+
+    if (isValid) {
+      onNavigate?.('ForgotPassword2');
+    }
+  };
+  
 
   return (
     <SafeAreaView style={styles.container}>
@@ -75,13 +85,13 @@ const ForgotPassword1Screen = ({onNavigate}: ForgotPassword1ScreenProps) => {
         onBlur={() => setFocusedField(null)}
       />
 
-      {emailError ? <Text style={styles.errorText}>{emailError}</Text> : null}
+      {emailError ? <Text style={[styles.errorText]}>{emailError}</Text> : null}
 
       {/* Button */}
       <View style={styles.bottomSection}>
         <AppButton
           style={styles.continueButton}
-          onPress={() => onNavigate?.('ForgotPassword2')}
+          onPress={handleContinue}
           title="Continue"
         />
       </View>
