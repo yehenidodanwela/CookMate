@@ -9,7 +9,8 @@ import AppButton from '../../components/common/AppButton';
 import BottomNav from '../../components/common/BottomNav';
 import SearchBar from '../../components/cooking/SearchBar';
 import SelectionCard from '../../components/cooking/SelectionCard';
-import selectionsData from '../../data/selectionsData.json';
+import { fetchAllMealTypes, MealTypeItem } from '../../services/api/index';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { colors } from '../../styles/colors';
 
 interface MealTypesScreenProps {
@@ -26,6 +27,7 @@ const MealTypesScreen: React.FC<MealTypesScreenProps> = ({
   const [activeTab, setActiveTab] = useState('Cooking');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedMealTypes, setSelectedMealTypes] = useState<string[]>(initialSelectedMealTypes);
+  const [mealTypeList, setMealTypeList] = useState<MealTypeItem[]>([]);
 
   const isNoneTag = (name: string) => {
     const normalized = name.trim().toLowerCase();
@@ -33,18 +35,36 @@ const MealTypesScreen: React.FC<MealTypesScreenProps> = ({
   };
 
   // Filter meal types based on search query
+  useEffect(() => {
+    (async () => {
+      let cachedList: MealTypeItem[] = [];
+      try {
+        const cached = await AsyncStorage.getItem('mealTypeList');
+        if (cached) {
+          cachedList = JSON.parse(cached);
+        }
+      } catch {}
+      setMealTypeList(cachedList);
+      fetchAllMealTypes()
+        .then((data) => {
+          setMealTypeList(Array.isArray(data) ? data.filter((item) => !isNoneTag(item.name)) : []);
+          AsyncStorage.setItem('mealTypeList', JSON.stringify(data));
+        })
+        .catch(() => {
+          // fallback: keep previous mealTypeList
+        });
+    })();
+  }, []);
+
   const filteredMealTypes = useMemo(() => {
-    const validMealTypes = selectionsData.mealTypes.filter((item) => !isNoneTag(item.name));
-
     if (!searchQuery.trim()) {
-      return validMealTypes;
+      return mealTypeList;
     }
-
     const query = searchQuery.toLowerCase();
-    return validMealTypes.filter((item) =>
+    return mealTypeList.filter((item) =>
       item.name.toLowerCase().includes(query)
     );
-  }, [searchQuery]);
+  }, [searchQuery, mealTypeList]);
 
   const handleSelectMealType = (mealTypeId: string) => {
     setSelectedMealTypes((prev) => {

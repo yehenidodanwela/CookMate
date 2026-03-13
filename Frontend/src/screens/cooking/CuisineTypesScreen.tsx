@@ -9,7 +9,8 @@ import AppButton from '../../components/common/AppButton';
 import BottomNav from '../../components/common/BottomNav';
 import SearchBar from '../../components/cooking/SearchBar';
 import SelectionCard from '../../components/cooking/SelectionCard';
-import selectionsData from '../../data/selectionsData.json';
+import { fetchAllCuisineTypes, CuisineTypeItem } from '../../services/api/index';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { colors } from '../../styles/colors';
 
 interface CuisineTypesScreenProps {
@@ -26,6 +27,7 @@ const CuisineTypesScreen: React.FC<CuisineTypesScreenProps> = ({
   const [activeTab, setActiveTab] = useState('Cooking');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCuisineTypes, setSelectedCuisineTypes] = useState<string[]>(initialSelectedCuisineTypes);
+  const [cuisineTypeList, setCuisineTypeList] = useState<CuisineTypeItem[]>([]);
 
   const isNoneTag = (name: string) => {
     const normalized = name.trim().toLowerCase();
@@ -33,18 +35,36 @@ const CuisineTypesScreen: React.FC<CuisineTypesScreenProps> = ({
   };
 
   // Filter cuisine types based on search query
+  useEffect(() => {
+    (async () => {
+      let cachedList: CuisineTypeItem[] = [];
+      try {
+        const cached = await AsyncStorage.getItem('cuisineTypeList');
+        if (cached) {
+          cachedList = JSON.parse(cached);
+        }
+      } catch {}
+      setCuisineTypeList(cachedList);
+      fetchAllCuisineTypes()
+        .then((data) => {
+          setCuisineTypeList(Array.isArray(data) ? data.filter((item) => !isNoneTag(item.name)) : []);
+          AsyncStorage.setItem('cuisineTypeList', JSON.stringify(data));
+        })
+        .catch(() => {
+          // fallback: keep previous cuisineTypeList
+        });
+    })();
+  }, []);
+
   const filteredCuisineTypes = useMemo(() => {
-    const validCuisineTypes = selectionsData.cuisineTypes.filter((item) => !isNoneTag(item.name));
-
     if (!searchQuery.trim()) {
-      return validCuisineTypes;
+      return cuisineTypeList;
     }
-
     const query = searchQuery.toLowerCase();
-    return validCuisineTypes.filter((item) =>
+    return cuisineTypeList.filter((item) =>
       item.name.toLowerCase().includes(query)
     );
-  }, [searchQuery]);
+  }, [searchQuery, cuisineTypeList]);
 
   const handleSelectCuisineType = (cuisineTypeId: string) => {
     setSelectedCuisineTypes((prev) => {

@@ -1,0 +1,1247 @@
+[
+  {
+    "allergy_name": "Peanut Allergy"
+  },
+  {
+    "allergy_name": "Shellfish Allergy"
+  },
+  {
+    "allergy_name": "Milk Allergy"
+  },
+  {
+    "allergy_name": "Egg Allergy"
+  },
+  {
+    "allergy_name": "Wheat Allergy"
+  },
+  {
+    "allergy_name": "Soy Allergy"
+  },
+  {
+    "allergy_name": "Fish Allergy"
+  },
+  {
+    "allergy_name": "Tree Nut Allergy"
+  },
+  {
+    "allergy_name": "Coconut Allergy"
+  },
+  {
+    "allergy_name": "Sesame Allergy"
+  },
+  {
+    "allergy_name": "Mustard Allergy"
+  },
+  {
+    "allergy_name": "Prawn Allergy"
+  },
+  {
+    "allergy_name": "Crab Allergy"
+  },
+  {
+    "allergy_name": "Lentil Allergy"
+  },
+  {
+    "allergy_name": "Chickpea Allergy"
+  },
+  {
+    "allergy_name": "Mango Allergy"
+  },
+  {
+    "allergy_name": "Pineapple Allergy"
+  },
+  {
+    "allergy_name": "Papaya Allergy"
+  },
+  {
+    "allergy_name": "Cinnamon Sensitivity"
+  },
+  {
+    "allergy_name": "Turmeric Sensitivity"
+  },
+  {
+    "allergy_name": "Garlic Sensitivity"
+  },
+  {
+    "allergy_name": "Onion Sensitivity"
+  },
+  {
+    "allergy_name": "Chili Pepper Sensitivity"
+  },
+  {
+    "allergy_name": "Black Pepper Sensitivity"
+  },
+  {
+    "allergy_name": "Ginger Sensitivity"
+  },
+  {
+    "allergy_name": "Rice Allergy"
+  },
+  {
+    "allergy_name": "Corn Allergy"
+  },
+  {
+    "allergy_name": "Banana Allergy"
+  },
+  {
+    "allergy_name": "Apple Allergy"
+  },
+  {
+    "allergy_name": "Strawberry Allergy"
+  },
+  {
+    "allergy_name": "Kiwi Allergy"
+  },
+  {
+    "allergy_name": "Tomato Allergy"
+  },
+  {
+    "allergy_name": "Carrot Allergy"
+  },
+  {
+    "allergy_name": "Lettuce Allergy"
+  },
+  {
+    "allergy_name": "Spinach Allergy"
+  },
+  {
+    "allergy_name": "Broccoli Allergy"
+  },
+  {
+    "allergy_name": "Cabbage Allergy"
+  },
+  {
+    "allergy_name": "Mushroom Allergy"
+  },
+  {
+    "allergy_name": "Potato Allergy"
+  },
+  {
+    "allergy_name": "Avocado Allergy"
+  },
+  {
+    "allergy_name": "Olive Allergy"
+  },
+  {
+    "allergy_name": "Almond Allergy"
+  },
+  {
+    "allergy_name": "Cashew Allergy"
+  },
+  {
+    "allergy_name": "Walnut Allergy"
+  },
+  {
+    "allergy_name": "Pecan Allergy"
+  },
+  {
+    "allergy_name": "Hazelnut Allergy"
+  },
+  {
+    "allergy_name": "Pistachio Allergy"
+  },
+  {
+    "allergy_name": "Brazil Nut Allergy"
+  },
+  {
+    "allergy_name": "Macadamia Nut Allergy"
+  },
+  {
+    "allergy_name": "Pine Nut Allergy"
+  },
+  {
+    "allergy_name": "Salmon Allergy"
+  },
+  {
+    "allergy_name": "Tuna Allergy"
+  },
+  {
+    "allergy_name": "Cod Allergy"
+  },
+  {
+    "allergy_name": "Mackerel Allergy"
+  },
+  {
+    "allergy_name": "Trout Allergy"
+  },
+  {
+    "allergy_name": "Catfish Allergy"
+  },
+  {
+    "allergy_name": "Tilapia Allergy"
+  },
+  {
+    "allergy_name": "Herring Allergy"
+  },
+  {
+    "allergy_name": "Anchovy Allergy"
+  },
+  {
+    "allergy_name": "Sardine Allergy"
+  },
+  {
+    "allergy_name": "Mussels Allergy"
+  },
+  {
+    "allergy_name": "Clam Allergy"
+  },
+  {
+    "allergy_name": "Oyster Allergy"
+  },
+  {
+    "allergy_name": "Scallop Allergy"
+  },
+  {
+    "allergy_name": "Squid Allergy"
+  },
+  {
+    "allergy_name": "Octopus Allergy"
+  },
+  {
+    "allergy_name": "Crayfish Allergy"
+  },
+  {
+    "allergy_name": "Lobster Allergy"
+  },
+  {
+    "allergy_name": "Beef Allergy"
+  },
+  {
+    "allergy_name": "Pork Allergy"
+  },
+  {
+    "allergy_name": "Chicken Allergy"
+  },
+  {
+    "allergy_name": "Turkey Allergy"
+  },
+  {
+    "allergy_name": "Duck Allergy"
+  },
+  {
+    "allergy_name": "Lamb Allergy"
+  },
+  {
+    "allergy_name": "Rabbit Allergy"
+  },
+  {
+    "allergy_name": "Venison Allergy"
+  },
+  {
+    "allergy_name": "Yogurt Allergy"
+  },
+  {
+    "allergy_name": "Cheese Allergy"
+  },
+  {
+    "allergy_name": "Butter Allergy"
+  },
+  {
+    "allergy_name": "Cream Allergy"
+  },
+  {
+    "allergy_name": "Lactose Intolerance"
+  },
+  {
+    "allergy_name": "Honey Allergy"
+  },
+  {
+    "allergy_name": "Histamine Intolerance"
+  },
+  {
+    "allergy_name": "Salicylate Sensitivity"
+  },
+  {
+    "allergy_name": "Fructose Malabsorption"
+  },
+  {
+    "allergy_name": "Celiac Disease"
+  },
+  {
+    "allergy_name": "Non-Celiac Gluten Sensitivity"
+  },
+  {
+    "allergy_name": "Coffee Allergy"
+  },
+  {
+    "allergy_name": "Tea Allergy"
+  },
+  {
+    "allergy_name": "Chocolate Allergy"
+  },
+  {
+    "allergy_name": "Cacao Allergy"
+  },
+  {
+    "allergy_name": "Alcohol Allergy"
+  },
+  {
+    "allergy_name": "Grape Allergy"
+  },
+  {
+    "allergy_name": "Orange Allergy"
+  },
+  {
+    "allergy_name": "Lemon Allergy"
+  },
+  {
+    "allergy_name": "Lime Allergy"
+  },
+  {
+    "allergy_name": "Grapefruit Allergy"
+  },
+  {
+    "allergy_name": "Peach Allergy"
+  },
+  {
+    "allergy_name": "Plum Allergy"
+  },
+  {
+    "allergy_name": "Cherry Allergy"
+  },
+  {
+    "allergy_name": "Apricot Allergy"
+  },
+  {
+    "allergy_name": "Raspberry Allergy"
+  },
+  {
+    "allergy_name": "Blueberry Allergy"
+  },
+  {
+    "allergy_name": "Blackberry Allergy"
+  },
+  {
+    "allergy_name": "Watermelon Allergy"
+  },
+  {
+    "allergy_name": "Cantaloupe Allergy"
+  },
+  {
+    "allergy_name": "Cucumber Allergy"
+  },
+  {
+    "allergy_name": "Bell Pepper Allergy"
+  },
+  {
+    "allergy_name": "Green Bean Allergy"
+  },
+  {
+    "allergy_name": "Zucchini Allergy"
+  },
+  {
+    "allergy_name": "Eggplant Allergy"
+  },
+  {
+    "allergy_name": "Cauliflower Allergy"
+  },
+  {
+    "allergy_name": "Sweet Potato Allergy"
+  },
+  {
+    "allergy_name": "Beet Allergy"
+  },
+  {
+    "allergy_name": "Turnip Allergy"
+  },
+  {
+    "allergy_name": "Radish Allergy"
+  },
+  {
+    "allergy_name": "Asparagus Allergy"
+  },
+  {
+    "allergy_name": "Artichoke Allergy"
+  },
+  {
+    "allergy_name": "Pumpkin Allergy"
+  },
+  {
+    "allergy_name": "Squash Allergy"
+  },
+  {
+    "allergy_name": "Coconut Water Allergy"
+  },
+  {
+    "allergy_name": "Coconut Meat Allergy"
+  },
+  {
+    "allergy_name": "Yeast Allergy"
+  },
+  {
+    "allergy_name": "Mold Allergy"
+  },
+  {
+    "allergy_name": "Pickled Food Sensitivity"
+  },
+  {
+    "allergy_name": "Fermented Food Sensitivity"
+  },
+  {
+    "allergy_name": "Shellfish Protein Allergy"
+  },
+  {
+    "allergy_name": "Crustacean Allergy"
+  },
+  {
+    "allergy_name": "Mollusc Allergy"
+  },
+  {
+    "allergy_name": "Fish Protein Allergy"
+  },
+  {
+    "allergy_name": "Lupin Allergy"
+  },
+  {
+    "allergy_name": "Celery Allergy"
+  },
+  {
+    "allergy_name": "Millet Allergy"
+  },
+  {
+    "allergy_name": "Barley Allergy"
+  },
+  {
+    "allergy_name": "Rye Allergy"
+  },
+  {
+    "allergy_name": "Oat Allergy"
+  },
+  {
+    "allergy_name": "Buckwheat Allergy"
+  },
+  {
+    "allergy_name": "Quinoa Allergy"
+  },
+  {
+    "allergy_name": "Cumin Sensitivity"
+  },
+  {
+    "allergy_name": "Coriander Sensitivity"
+  },
+  {
+    "allergy_name": "Fenugreek Sensitivity"
+  },
+  {
+    "allergy_name": "Aniseed Sensitivity"
+  },
+  {
+    "allergy_name": "Clove Sensitivity"
+  },
+  {
+    "allergy_name": "Cardamom Sensitivity"
+  },
+  {
+    "allergy_name": "Mustard Seed Sensitivity"
+  },
+  {
+    "allergy_name": "Mace and Nutmeg Sensitivity"
+  },
+  {
+    "allergy_name": "Passion Fruit Allergy"
+  },
+  {
+    "allergy_name": "Guava Allergy"
+  },
+  {
+    "allergy_name": "Jackfruit Allergy"
+  },
+  {
+    "allergy_name": "Rambutan Allergy"
+  },
+  {
+    "allergy_name": "Custard Apple Allergy"
+  },
+  {
+    "allergy_name": "Durian Allergy"
+  },
+  {
+    "allergy_name": "Tamarind Allergy"
+  },
+  {
+    "allergy_name": "Chestnut Allergy"
+  },
+  {
+    "allergy_name": "Legume Allergy"
+  },
+  {
+    "allergy_name": "Kidney Bean Allergy"
+  },
+  {
+    "allergy_name": "Pea Allergy"
+  },
+  {
+    "allergy_name": "Black Eyed Pea Allergy"
+  },
+  {
+    "allergy_name": "Parsley Allergy"
+  },
+  {
+    "allergy_name": "Dill Allergy"
+  },
+  {
+    "allergy_name": "Cilantro Allergy"
+  },
+  {
+    "allergy_name": "Basil Allergy"
+  },
+  {
+    "allergy_name": "Thyme Allergy"
+  },
+  {
+    "allergy_name": "Oregano Allergy"
+  },
+  {
+    "allergy_name": "Rosemary Allergy"
+  },
+  {
+    "allergy_name": "Sage Allergy"
+  },
+  {
+    "allergy_name": "Mint Allergy"
+  },
+  {
+    "allergy_name": "Lemongrass Allergy"
+  },
+  {
+    "allergy_name": "Kale Allergy"
+  },
+  {
+    "allergy_name": "Arugula Allergy"
+  },
+  {
+    "allergy_name": "Mustard Greens Allergy"
+  },
+  {
+    "allergy_name": "Collard Greens Allergy"
+  },
+  {
+    "allergy_name": "Swiss Chard Allergy"
+  },
+  {
+    "allergy_name": "Bok Choy Allergy"
+  },
+  {
+    "allergy_name": "Celery Root Allergy"
+  },
+  {
+    "allergy_name": "Parsnip Allergy"
+  },
+  {
+    "allergy_name": "Rutabaga Allergy"
+  },
+  {
+    "allergy_name": "Kohlrabi Allergy"
+  },
+  {
+    "allergy_name": "Fennel Allergy"
+  },
+  {
+    "allergy_name": "Jicama Allergy"
+  },
+  {
+    "allergy_name": "Okra Allergy"
+  },
+  {
+    "allergy_name": "Taro Allergy"
+  },
+  {
+    "allergy_name": "Cassava Allergy"
+  },
+  {
+    "allergy_name": "Yam Allergy"
+  },
+  {
+    "allergy_name": "Horseradish Allergy"
+  },
+  {
+    "allergy_name": "Wasabi Sensitivity"
+  },
+  {
+    "allergy_name": "Maple Syrup Allergy"
+  },
+  {
+    "allergy_name": "Agave Syrup Allergy"
+  },
+  {
+    "allergy_name": "Stevia Allergy"
+  },
+  {
+    "allergy_name": "Sorbitol Sensitivity"
+  },
+  {
+    "allergy_name": "Xylitol Sensitivity"
+  },
+  {
+    "allergy_name": "Aspartame Sensitivity"
+  },
+  {
+    "allergy_name": "Sucralose Sensitivity"
+  },
+  {
+    "allergy_name": "Caramel Coloring Sensitivity"
+  },
+  {
+    "allergy_name": "Food Dye Sensitivity"
+  },
+  {
+    "allergy_name": "Benzoate Sensitivity"
+  },
+  {
+    "allergy_name": "Sulfite Sensitivity"
+  },
+  {
+    "allergy_name": "Nitrite Sensitivity"
+  },
+  {
+    "allergy_name": "Preservative Sensitivity"
+  },
+  {
+    "allergy_name": "Amaranth Allergy"
+  },
+  {
+    "allergy_name": "Sorghum Allergy"
+  },
+  {
+    "allergy_name": "Teff Allergy"
+  },
+  {
+    "allergy_name": "Spelt Allergy"
+  },
+  {
+    "allergy_name": "Kamut Allergy"
+  },
+  {
+    "allergy_name": "Emmer Allergy"
+  },
+  {
+    "allergy_name": "Einkorn Allergy"
+  },
+  {
+    "allergy_name": "Triticale Allergy"
+  },
+  {
+    "allergy_name": "Chia Seeds Allergy"
+  },
+  {
+    "allergy_name": "Flax Seeds Allergy"
+  },
+  {
+    "allergy_name": "Pumpkin Seeds Allergy"
+  },
+  {
+    "allergy_name": "Sunflower Seeds Allergy"
+  },
+  {
+    "allergy_name": "Hemp Seeds Allergy"
+  },
+  {
+    "allergy_name": "Poppy Seeds Allergy"
+  },
+  {
+    "allergy_name": "Canola Oil Sensitivity"
+  },
+  {
+    "allergy_name": "Sunflower Oil Sensitivity"
+  },
+  {
+    "allergy_name": "Peanut Oil Sensitivity"
+  },
+  {
+    "allergy_name": "Sesame Oil Sensitivity"
+  },
+  {
+    "allergy_name": "Walnut Oil Sensitivity"
+  },
+  {
+    "allergy_name": "Almond Milk Allergy"
+  },
+  {
+    "allergy_name": "Soy Milk Allergy"
+  },
+  {
+    "allergy_name": "Oat Milk Allergy"
+  },
+  {
+    "allergy_name": "Rice Milk Allergy"
+  },
+  {
+    "allergy_name": "Coconut Milk Allergy"
+  },
+  {
+    "allergy_name": "Cashew Milk Allergy"
+  },
+  {
+    "allergy_name": "Chestnut Milk Allergy"
+  },
+  {
+    "allergy_name": "Hazelnut Milk Allergy"
+  },
+  {
+    "allergy_name": "Linseed Allergy"
+  },
+  {
+    "allergy_name": "Safflower Oil Sensitivity"
+  },
+  {
+    "allergy_name": "Grape Seed Oil Sensitivity"
+  },
+  {
+    "allergy_name": "Avocado Oil Sensitivity"
+  },
+  {
+    "allergy_name": "Apricot Kernel Oil Sensitivity"
+  },
+  {
+    "allergy_name": "Coconut Oil Sensitivity"
+  },
+  {
+    "allergy_name": "Palm Oil Sensitivity"
+  },
+  {
+    "allergy_name": "Palm Kernel Oil Sensitivity"
+  },
+  {
+    "allergy_name": "Pumpkin Oil Sensitivity"
+  },
+  {
+    "allergy_name": "Argan Oil Sensitivity"
+  },
+  {
+    "allergy_name": "Jojoba Oil Sensitivity"
+  },
+  {
+    "allergy_name": "Grapeseed Extract Allergy"
+  },
+  {
+    "allergy_name": "Propolis Allergy"
+  },
+  {
+    "allergy_name": "Royal Jelly Allergy"
+  },
+  {
+    "allergy_name": "Bee Pollen Allergy"
+  },
+  {
+    "allergy_name": "Spirulina Allergy"
+  },
+  {
+    "allergy_name": "Chlorella Allergy"
+  },
+  {
+    "allergy_name": "Nutritional Yeast Allergy"
+  },
+  {
+    "allergy_name": "Brewer's Yeast Allergy"
+  },
+  {
+    "allergy_name": "Probiotic Allergy"
+  },
+  {
+    "allergy_name": "Lecithin Sensitivity"
+  },
+  {
+    "allergy_name": "Gelatin Allergy"
+  },
+  {
+    "allergy_name": "Guar Gum Sensitivity"
+  },
+  {
+    "allergy_name": "Xanthan Gum Sensitivity"
+  },
+  {
+    "allergy_name": "Carrageenan Sensitivity"
+  },
+  {
+    "allergy_name": "Agar Sensitivity"
+  },
+  {
+    "allergy_name": "Pectin Sensitivity"
+  },
+  {
+    "allergy_name": "Cellulose Sensitivity"
+  },
+  {
+    "allergy_name": "Modified Starch Sensitivity"
+  },
+  {
+    "allergy_name": "Maltodextrin Sensitivity"
+  },
+  {
+    "allergy_name": "Dextrose Sensitivity"
+  },
+  {
+    "allergy_name": "High Fructose Corn Syrup Sensitivity"
+  },
+  {
+    "allergy_name": "Corn Syrup Sensitivity"
+  },
+  {
+    "allergy_name": "Rice Syrup Sensitivity"
+  },
+  {
+    "allergy_name": "Barley Malt Syrup Sensitivity"
+  },
+  {
+    "allergy_name": "Tapioca Starch Sensitivity"
+  },
+  {
+    "allergy_name": "Potato Starch Sensitivity"
+  },
+  {
+    "allergy_name": "Cornstarch Sensitivity"
+  },
+  {
+    "allergy_name": "Arrowroot Sensitivity"
+  },
+  {
+    "allergy_name": "Water Chestnut Allergy"
+  },
+  {
+    "allergy_name": "Bamboo Shoots Allergy"
+  },
+  {
+    "allergy_name": "Lotus Root Allergy"
+  },
+  {
+    "allergy_name": "Sago Allergy"
+  },
+  {
+    "allergy_name": "Poi Allergy"
+  },
+  {
+    "allergy_name": "Breadfruit Allergy"
+  },
+  {
+    "allergy_name": "Plantain Allergy"
+  },
+  {
+    "allergy_name": "Green Banana Allergy"
+  },
+  {
+    "allergy_name": "Fig Allergy"
+  },
+  {
+    "allergy_name": "Date Allergy"
+  },
+  {
+    "allergy_name": "Mulberry Allergy"
+  },
+  {
+    "allergy_name": "Persimmon Allergy"
+  },
+  {
+    "allergy_name": "Pomegranate Allergy"
+  },
+  {
+    "allergy_name": "Prickly Pear Allergy"
+  },
+  {
+    "allergy_name": "Starfruit Allergy"
+  },
+  {
+    "allergy_name": "Dragon Fruit Allergy"
+  },
+  {
+    "allergy_name": "Lychee Allergy"
+  },
+  {
+    "allergy_name": "Longan Allergy"
+  },
+  {
+    "allergy_name": "Mangosteen Allergy"
+  },
+  {
+    "allergy_name": "White Mulberry Allergy"
+  },
+  {
+    "allergy_name": "Jujube Allergy"
+  },
+  {
+    "allergy_name": "Cherimoya Allergy"
+  },
+  {
+    "allergy_name": "Soursop Allergy"
+  },
+  {
+    "allergy_name": "Sugar Apple Allergy"
+  },
+  {
+    "allergy_name": "Ackee Allergy"
+  },
+  {
+    "allergy_name": "Carambola Allergy"
+  },
+  {
+    "allergy_name": "Feijoa Allergy"
+  },
+  {
+    "allergy_name": "Yuzu Allergy"
+  },
+  {
+    "allergy_name": "Bergamot Allergy"
+  },
+  {
+    "allergy_name": "Pomelo Allergy"
+  },
+  {
+    "allergy_name": "Citron Allergy"
+  },
+  {
+    "allergy_name": "Tangelo Allergy"
+  },
+  {
+    "allergy_name": "Tangerine Allergy"
+  },
+  {
+    "allergy_name": "Clementine Allergy"
+  },
+  {
+    "allergy_name": "Satsuma Allergy"
+  },
+  {
+    "allergy_name": "Mandarin Orange Allergy"
+  },
+  {
+    "allergy_name": "Bitter Orange Allergy"
+  },
+  {
+    "allergy_name": "Seville Orange Allergy"
+  },
+  {
+    "allergy_name": "Sour Orange Allergy"
+  },
+  {
+    "allergy_name": "Blood Orange Allergy"
+  },
+  {
+    "allergy_name": "Navel Orange Allergy"
+  },
+  {
+    "allergy_name": "Valencia Orange Allergy"
+  },
+  {
+    "allergy_name": "Jaffa Orange Allergy"
+  },
+  {
+    "allergy_name": "Tangor Allergy"
+  },
+  {
+    "allergy_name": "Tangrain Allergy"
+  },
+  {
+    "allergy_name": "Ortanique Allergy"
+  },
+  {
+    "allergy_name": "Temple Orange Allergy"
+  },
+  {
+    "allergy_name": "Ponkan Allergy"
+  },
+  {
+    "allergy_name": "Daidai Allergy"
+  },
+  {
+    "allergy_name": "Calamondin Allergy"
+  },
+  {
+    "allergy_name": "Marmalade Orange Allergy"
+  },
+  {
+    "allergy_name": "Pummelo Allergy"
+  },
+  {
+    "allergy_name": "Pomfret Allergy"
+  },
+  {
+    "allergy_name": "Sunburst Tangerine Allergy"
+  },
+  {
+    "allergy_name": "Honey Tangerine Allergy"
+  },
+  {
+    "allergy_name": "Murcott Tangerine Allergy"
+  },
+  {
+    "allergy_name": "Fairchild Tangerine Allergy"
+  },
+  {
+    "allergy_name": "Fortune Tangerine Allergy"
+  },
+  {
+    "allergy_name": "Kinnow Allergy"
+  },
+  {
+    "allergy_name": "Ponkan Orange Allergy"
+  },
+  {
+    "allergy_name": "Dancy Tangerine Allergy"
+  },
+  {
+    "allergy_name": "Satsuma Tangerine Allergy"
+  },
+  {
+    "allergy_name": "Ponkan Mandarin Allergy"
+  },
+  {
+    "allergy_name": "Citrus Allergy"
+  },
+  {
+    "allergy_name": "Citrus Aurantium Allergy"
+  },
+  {
+    "allergy_name": "Citrus Limon Allergy"
+  },
+  {
+    "allergy_name": "Citrus Reticulata Allergy"
+  },
+  {
+    "allergy_name": "Citrus Sinensis Allergy"
+  },
+  {
+    "allergy_name": "Citrus Paradisi Allergy"
+  },
+  {
+    "allergy_name": "Citrus Bergamia Allergy"
+  },
+  {
+    "allergy_name": "Citrus Medica Allergy"
+  },
+  {
+    "allergy_name": "Prickly Pear Cactus Allergy"
+  },
+  {
+    "allergy_name": "Nopal Allergy"
+  },
+  {
+    "allergy_name": "Opuntia Allergy"
+  },
+  {
+    "allergy_name": "Maca Root Allergy"
+  },
+  {
+    "allergy_name": "Goji Berry Allergy"
+  },
+  {
+    "allergy_name": "Acai Berry Allergy"
+  },
+  {
+    "allergy_name": "Gac Fruit Allergy"
+  },
+  {
+    "allergy_name": "Baobab Fruit Allergy"
+  },
+  {
+    "allergy_name": "Carob Allergy"
+  },
+  {
+    "allergy_name": "Mesquite Allergy"
+  },
+  {
+    "allergy_name": "Moringa Allergy"
+  },
+  {
+    "allergy_name": "Tempeh Allergy"
+  },
+  {
+    "allergy_name": "Seitan Allergy"
+  },
+  {
+    "allergy_name": "Tofu Allergy"
+  },
+  {
+    "allergy_name": "Miso Allergy"
+  },
+  {
+    "allergy_name": "Tamari Allergy"
+  },
+  {
+    "allergy_name": "Worcestershire Sauce Allergy"
+  },
+  {
+    "allergy_name": "Soy Sauce Allergy"
+  },
+  {
+    "allergy_name": "Fish Sauce Allergy"
+  },
+  {
+    "allergy_name": "Oyster Sauce Allergy"
+  },
+  {
+    "allergy_name": "Anchovy Sauce Allergy"
+  },
+  {
+    "allergy_name": "Shrimp Paste Allergy"
+  },
+  {
+    "allergy_name": "Malt Vinegar Allergy"
+  },
+  {
+    "allergy_name": "Apple Cider Vinegar Allergy"
+  },
+  {
+    "allergy_name": "Rice Vinegar Allergy"
+  },
+  {
+    "allergy_name": "White Vinegar Allergy"
+  },
+  {
+    "allergy_name": "Balsamic Vinegar Allergy"
+  },
+  {
+    "allergy_name": "Wine Vinegar Allergy"
+  },
+  {
+    "allergy_name": "Distilled Vinegar Allergy"
+  },
+  {
+    "allergy_name": "Kombucha Allergy"
+  },
+  {
+    "allergy_name": "Kefir Allergy"
+  },
+  {
+    "allergy_name": "Sour Cream Allergy"
+  },
+  {
+    "allergy_name": "Cr\u00e8me Fra\u00eeche Allergy"
+  },
+  {
+    "allergy_name": "Greek Yogurt Allergy"
+  },
+  {
+    "allergy_name": "Lassi Allergy"
+  },
+  {
+    "allergy_name": "Buttermilk Allergy"
+  },
+  {
+    "allergy_name": "Ghee Allergy"
+  },
+  {
+    "allergy_name": "Ghee Sensitivity"
+  },
+  {
+    "allergy_name": "Clarified Butter Allergy"
+  },
+  {
+    "allergy_name": "Lard Allergy"
+  },
+  {
+    "allergy_name": "Tallow Allergy"
+  },
+  {
+    "allergy_name": "Schmaltz Allergy"
+  },
+  {
+    "allergy_name": "Dairy-Free Cheese Allergy"
+  },
+  {
+    "allergy_name": "Vegan Cheese Allergy"
+  },
+  {
+    "allergy_name": "Lactose-Free Milk Allergy"
+  },
+  {
+    "allergy_name": "A2 Milk Allergy"
+  },
+  {
+    "allergy_name": "Goat Milk Allergy"
+  },
+  {
+    "allergy_name": "Sheep Milk Allergy"
+  },
+  {
+    "allergy_name": "Buffalo Milk Allergy"
+  },
+  {
+    "allergy_name": "Camel Milk Allergy"
+  },
+  {
+    "allergy_name": "Reindeer Milk Allergy"
+  },
+  {
+    "allergy_name": "Moose Milk Allergy"
+  },
+  {
+    "allergy_name": "Llama Milk Allergy"
+  },
+  {
+    "allergy_name": "Alpaca Milk Allergy"
+  },
+  {
+    "allergy_name": "Processed Meat Allergy"
+  },
+  {
+    "allergy_name": "Cured Meat Allergy"
+  },
+  {
+    "allergy_name": "Smoked Meat Allergy"
+  },
+  {
+    "allergy_name": "Ground Meat Allergy"
+  },
+  {
+    "allergy_name": "Organ Meat Allergy"
+  },
+  {
+    "allergy_name": "Bone Broth Sensitivity"
+  },
+  {
+    "allergy_name": "Gelatin from Fish Allergy"
+  },
+  {
+    "allergy_name": "Gelatin from Beef Allergy"
+  },
+  {
+    "allergy_name": "Gelatin from Pork Allergy"
+  },
+  {
+    "allergy_name": "Isinglass Sensitivity"
+  },
+  {
+    "allergy_name": "Casein Allergy"
+  },
+  {
+    "allergy_name": "Whey Allergy"
+  },
+  {
+    "allergy_name": "Milk Protein Allergy"
+  },
+  {
+    "allergy_name": "Milk Sugar Allergy"
+  },
+  {
+    "allergy_name": "Butter Allergy Specific"
+  },
+  {
+    "allergy_name": "Margarine Allergy"
+  },
+  {
+    "allergy_name": "Shortening Allergy"
+  },
+  {
+    "allergy_name": "Vegetable Oil Blend Allergy"
+  },
+  {
+    "allergy_name": "Lard Sensitivity"
+  },
+  {
+    "allergy_name": "Processed Food Additive Allergy"
+  },
+  {
+    "allergy_name": "Artificial Flavor Allergy"
+  },
+  {
+    "allergy_name": "Natural Flavor Allergy"
+  },
+  {
+    "allergy_name": "MSG Sensitivity"
+  },
+  {
+    "allergy_name": "Yeast Extract Sensitivity"
+  },
+  {
+    "allergy_name": "Monosodium Glutamate Sensitivity"
+  }
+]

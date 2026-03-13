@@ -15,6 +15,9 @@ import HomeScreen from '../screens/HomeScreen';
 import { ProfileScreen } from '../screens/profile';
 import ProfileAllergiesScreen from '../screens/profile/ProfileAllergiesScreen';
 import DeleteAccountScreen from '../screens/profile/DeleteAccountScreen';
+import TermsConditionsScreen from '../screens/profile/TermsConditionsScreen';
+import AboutScreen from '../screens/profile/AboutScreen';
+import HelpSupportScreen from '../screens/profile/HelpSupportScreen';
 import PersonalDetailsScreen from '../screens/profile/PersonalDetailsScreen';
 import EditPersonalDetailsScreen from '../screens/profile/EditPersonalDetailsScreen';
 import IngredientSelectionScreen from '../screens/cooking/IngredientSelectionScreen';
@@ -32,7 +35,7 @@ import NoInternetScreen from '../screens/auth/NoInternetScreen';
 import { backgroundMusic } from '../services/audio/backgroundMusic';
 import { uiSounds } from '../services/audio/uiSounds';
 import { voiceService } from '../services/voice';
-import { fetchUserAllergies, updateUserAllergies } from '../services/api';
+import { fetchIngredientCategories, fetchUserAllergies, IngredientCategory, updateUserAllergies } from '../services/api';
 import { loadUserAllergies, saveUserAllergies } from '../services/storage';
 
 
@@ -44,7 +47,7 @@ export default function App() {
     Poppins: require('../assets/fonts/poppins-regular.ttf'),
   });
 
-  const [currentScreen, setCurrentScreen] = useState<string>('Splash');
+  const [currentScreen, setCurrentScreen] = useState<string>('SignUp');
   const [selectedRecipe, setSelectedRecipe] = useState<any>(null);
   const [personalDetails, setPersonalDetails] = useState({
     name: 'John Doe',
@@ -53,6 +56,7 @@ export default function App() {
   const [cookingBackScreen, setCookingBackScreen] = useState<string>('Recipes');
   const [favoriteRecipes, setFavoriteRecipes] = useState<any[]>([]);
   const [selectedIngredients, setSelectedIngredients] = useState<string[]>([]);
+  const [prefetchedIngredientCategories, setPrefetchedIngredientCategories] = useState<IngredientCategory[]>([]);
   const [userAllergies, setUserAllergies] = useState<string[]>([]);
   const [selectedMealTypes, setSelectedMealTypes] = useState<string[]>([]);
   const [selectedDietPreferences, setSelectedDietPreferences] = useState<string[]>([]);
@@ -139,6 +143,13 @@ useEffect(() => {
 
 useEffect(() => {
   void (async () => {
+    try {
+      const categories = await fetchIngredientCategories();
+      setPrefetchedIngredientCategories(categories);
+    } catch {
+      // Ingredient screen has its own retry/error handling.
+    }
+
     const apiAllergies = await fetchUserAllergies(DEFAULT_USER_ID);
     if (apiAllergies) {
       setUserAllergies(apiAllergies);
@@ -234,6 +245,12 @@ if (isConnected===false){
         />
       ) : currentScreen === 'DeleteAccount' ? (
         <DeleteAccountScreen onNavigate={handleNavigation} />
+      ) : currentScreen === 'TermsConditions' ? (
+        <TermsConditionsScreen onNavigate={handleNavigation} />
+      ) : currentScreen === 'About' ? (
+        <AboutScreen onNavigate={handleNavigation} />
+      ) : currentScreen === 'HelpSupport' ? (
+        <HelpSupportScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'Favorite' ? (
         <FavoriteScreen
           onNavigate={handleNavigation}
@@ -247,6 +264,8 @@ if (isConnected===false){
           onNavigate={handleNavigation}
           selectedIngredients={selectedIngredients}
           onSelectedIngredientsChange={setSelectedIngredients}
+          initialIngredientCategories={prefetchedIngredientCategories}
+          onIngredientCategoriesLoaded={setPrefetchedIngredientCategories}
         />
       ) : currentScreen === 'Allergies' ? (
         <AllergiesScreen
