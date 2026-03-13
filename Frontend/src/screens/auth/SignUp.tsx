@@ -79,42 +79,6 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
 
   
 
-  /*const handleSubmit = async () => {
-    validateField('firstName', formData.firstName);
-    validateField('lastName', formData.lastName);
-    validateField('email', formData.email);
-    validateField('password', formData.password);
-    validateField('confirmPswd', formData.confirmPswd);
-
-    const { firstName, lastName, email, password, confirmPswd } = formData;
-
-    if (
-      firstName && lastName && emailRegex.test(email) && 
-      password.length >= 6 && password === confirmPswd && isChecked
-    ) {
-      try {
-        alert('Calling: ' + 'http://YOUR_IP:5001/api/auth/signup');
-        
-        const response = await api.post('/api/auth/signup', {
-          firstName,
-          lastName,
-          email,
-          password,
-        });
-
-        alert('Response: ' + JSON.stringify(response.data));
-        setShowAlert(true);
-
-      } catch (error: any) {
-        alert(
-          'FULL ERROR:\n' +
-          'Message: ' + error.message + '\n' +
-          'Code: ' + error.code + '\n' +
-          'Response: ' + JSON.stringify(error.response?.data)
-        );
-      }
-    }
-};*/
 const handleSubmit = async () => {
     validateField('firstName', formData.firstName);
     validateField('lastName', formData.lastName);
