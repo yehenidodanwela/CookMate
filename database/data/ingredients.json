@@ -5570,6 +5570,4506 @@
     "category": "Seafood",
     "parentIngredient": "Dry Fish",
     "origin": "Local"
+  },
+  {
+    "name": "Beef",
+    "category": "Meats",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Beef Chuck",
+    "category": "Meats",
+    "parentIngredient": "Beef",
+    "origin": "Local"
+  },
+  {
+    "name": "Beef Sirloin",
+    "category": "Meats",
+    "parentIngredient": "Beef",
+    "origin": "Local"
+  },
+  {
+    "name": "Beef Brisket",
+    "category": "Meats",
+    "parentIngredient": "Beef",
+    "origin": "Local"
+  },
+  {
+    "name": "Beef Ribs",
+    "category": "Meats",
+    "parentIngredient": "Beef",
+    "origin": "Local"
+  },
+  {
+    "name": "Ground Beef",
+    "category": "Meats",
+    "parentIngredient": "Beef",
+    "origin": "Local"
+  },
+  {
+    "name": "Beef Tenderloin",
+    "category": "Meats",
+    "parentIngredient": "Beef",
+    "origin": "Local"
+  },
+  {
+    "name": "Beef Tongue",
+    "category": "Meats",
+    "parentIngredient": "Beef",
+    "origin": "Local"
+  },
+  {
+    "name": "Beef Liver",
+    "category": "Meats",
+    "parentIngredient": "Beef",
+    "origin": "Local"
+  },
+  {
+    "name": "Beef Tripe",
+    "category": "Meats",
+    "parentIngredient": "Beef",
+    "origin": "Local"
+  },
+  {
+    "name": "Beef Heart",
+    "category": "Meats",
+    "parentIngredient": "Beef",
+    "origin": "Local"
+  },
+  {
+    "name": "Beef Kidney",
+    "category": "Meats",
+    "parentIngredient": "Beef",
+    "origin": "Local"
+  },
+  {
+    "name": "Ox Tail",
+    "category": "Meats",
+    "parentIngredient": "Beef",
+    "origin": "Local"
+  },
+  {
+    "name": "Beef Bone",
+    "category": "Meats",
+    "parentIngredient": "Beef",
+    "origin": "Local"
+  },
+  {
+    "name": "Bone Marrow",
+    "category": "Meats",
+    "parentIngredient": "Beef",
+    "origin": "Local"
+  },
+  {
+    "name": "Beef Lung",
+    "category": "Meats",
+    "parentIngredient": "Beef",
+    "origin": "Local"
+  },
+  {
+    "name": "Buffalo",
+    "category": "Meats",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Buffalo Meat",
+    "category": "Meats",
+    "parentIngredient": "Buffalo",
+    "origin": "Local"
+  },
+  {
+    "name": "Buffalo Ribs",
+    "category": "Meats",
+    "parentIngredient": "Buffalo",
+    "origin": "Local"
+  },
+  {
+    "name": "Water Buffalo Meat",
+    "category": "Meats",
+    "parentIngredient": "Buffalo",
+    "origin": "Local"
+  },
+  {
+    "name": "Mutton",
+    "category": "Meats",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Mutton Chop",
+    "category": "Meats",
+    "parentIngredient": "Mutton",
+    "origin": "Local"
+  },
+  {
+    "name": "Mutton Leg",
+    "category": "Meats",
+    "parentIngredient": "Mutton",
+    "origin": "Local"
+  },
+  {
+    "name": "Mutton Shoulder",
+    "category": "Meats",
+    "parentIngredient": "Mutton",
+    "origin": "Local"
+  },
+  {
+    "name": "Ground Mutton",
+    "category": "Meats",
+    "parentIngredient": "Mutton",
+    "origin": "Local"
+  },
+  {
+    "name": "Mutton Liver",
+    "category": "Meats",
+    "parentIngredient": "Mutton",
+    "origin": "Local"
+  },
+  {
+    "name": "Mutton Kidney",
+    "category": "Meats",
+    "parentIngredient": "Mutton",
+    "origin": "Local"
+  },
+  {
+    "name": "Mutton Tripe",
+    "category": "Meats",
+    "parentIngredient": "Mutton",
+    "origin": "Local"
+  },
+  {
+    "name": "Mutton Bone",
+    "category": "Meats",
+    "parentIngredient": "Mutton",
+    "origin": "Local"
+  },
+  {
+    "name": "Mutton Brain",
+    "category": "Meats",
+    "parentIngredient": "Mutton",
+    "origin": "Local"
+  },
+  {
+    "name": "Mutton Tongue",
+    "category": "Meats",
+    "parentIngredient": "Mutton",
+    "origin": "Local"
+  },
+  {
+    "name": "Mutton Trotters",
+    "category": "Meats",
+    "parentIngredient": "Mutton",
+    "origin": "Local"
+  },
+  {
+    "name": "Goat",
+    "category": "Meats",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Goat Meat",
+    "category": "Meats",
+    "parentIngredient": "Goat",
+    "origin": "Local"
+  },
+  {
+    "name": "Goat Liver",
+    "category": "Meats",
+    "parentIngredient": "Goat",
+    "origin": "Local"
+  },
+  {
+    "name": "Goat Kidney",
+    "category": "Meats",
+    "parentIngredient": "Goat",
+    "origin": "Local"
+  },
+  {
+    "name": "Goat Trotters",
+    "category": "Meats",
+    "parentIngredient": "Goat",
+    "origin": "Local"
+  },
+  {
+    "name": "Goat Brain",
+    "category": "Meats",
+    "parentIngredient": "Goat",
+    "origin": "Local"
+  },
+  {
+    "name": "Goat Ribs",
+    "category": "Meats",
+    "parentIngredient": "Goat",
+    "origin": "Local"
+  },
+  {
+    "name": "Pork",
+    "category": "Meats",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Pork Belly",
+    "category": "Meats",
+    "parentIngredient": "Pork",
+    "origin": "Local"
+  },
+  {
+    "name": "Pork Chop",
+    "category": "Meats",
+    "parentIngredient": "Pork",
+    "origin": "Local"
+  },
+  {
+    "name": "Pork Ribs",
+    "category": "Meats",
+    "parentIngredient": "Pork",
+    "origin": "Local"
+  },
+  {
+    "name": "Ground Pork",
+    "category": "Meats",
+    "parentIngredient": "Pork",
+    "origin": "Local"
+  },
+  {
+    "name": "Pork Shoulder",
+    "category": "Meats",
+    "parentIngredient": "Pork",
+    "origin": "Local"
+  },
+  {
+    "name": "Pork Loin",
+    "category": "Meats",
+    "parentIngredient": "Pork",
+    "origin": "Local"
+  },
+  {
+    "name": "Pork Liver",
+    "category": "Meats",
+    "parentIngredient": "Pork",
+    "origin": "Local"
+  },
+  {
+    "name": "Pork Kidney",
+    "category": "Meats",
+    "parentIngredient": "Pork",
+    "origin": "Local"
+  },
+  {
+    "name": "Pork Tripe",
+    "category": "Meats",
+    "parentIngredient": "Pork",
+    "origin": "Local"
+  },
+  {
+    "name": "Pork Tongue",
+    "category": "Meats",
+    "parentIngredient": "Pork",
+    "origin": "Local"
+  },
+  {
+    "name": "Pork Trotters",
+    "category": "Meats",
+    "parentIngredient": "Pork",
+    "origin": "Local"
+  },
+  {
+    "name": "Pork Ear",
+    "category": "Meats",
+    "parentIngredient": "Pork",
+    "origin": "Local"
+  },
+  {
+    "name": "Pork Skin",
+    "category": "Meats",
+    "parentIngredient": "Pork",
+    "origin": "Local"
+  },
+  {
+    "name": "Pork Blood",
+    "category": "Meats",
+    "parentIngredient": "Pork",
+    "origin": "Local"
+  },
+  {
+    "name": "Pork Sausage",
+    "category": "Meats",
+    "parentIngredient": "Pork",
+    "origin": "Local"
+  },
+  {
+    "name": "Bacon",
+    "category": "Meats",
+    "parentIngredient": "Pork",
+    "origin": "Imported"
+  },
+  {
+    "name": "Chicken",
+    "category": "Meats",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Chicken Breast",
+    "category": "Meats",
+    "parentIngredient": "Chicken",
+    "origin": "Local"
+  },
+  {
+    "name": "Chicken Thigh",
+    "category": "Meats",
+    "parentIngredient": "Chicken",
+    "origin": "Local"
+  },
+  {
+    "name": "Chicken Drumstick",
+    "category": "Meats",
+    "parentIngredient": "Chicken",
+    "origin": "Local"
+  },
+  {
+    "name": "Chicken Wings",
+    "category": "Meats",
+    "parentIngredient": "Chicken",
+    "origin": "Local"
+  },
+  {
+    "name": "Chicken Liver",
+    "category": "Meats",
+    "parentIngredient": "Chicken",
+    "origin": "Local"
+  },
+  {
+    "name": "Chicken Gizzard",
+    "category": "Meats",
+    "parentIngredient": "Chicken",
+    "origin": "Local"
+  },
+  {
+    "name": "Chicken Heart",
+    "category": "Meats",
+    "parentIngredient": "Chicken",
+    "origin": "Local"
+  },
+  {
+    "name": "Chicken Neck",
+    "category": "Meats",
+    "parentIngredient": "Chicken",
+    "origin": "Local"
+  },
+  {
+    "name": "Chicken Feet",
+    "category": "Meats",
+    "parentIngredient": "Chicken",
+    "origin": "Local"
+  },
+  {
+    "name": "Chicken Back",
+    "category": "Meats",
+    "parentIngredient": "Chicken",
+    "origin": "Local"
+  },
+  {
+    "name": "Ground Chicken",
+    "category": "Meats",
+    "parentIngredient": "Chicken",
+    "origin": "Local"
+  },
+  {
+    "name": "Chicken Skin",
+    "category": "Meats",
+    "parentIngredient": "Chicken",
+    "origin": "Local"
+  },
+  {
+    "name": "Chicken Carcass",
+    "category": "Meats",
+    "parentIngredient": "Chicken",
+    "origin": "Local"
+  },
+  {
+    "name": "Whole Chicken",
+    "category": "Meats",
+    "parentIngredient": "Chicken",
+    "origin": "Local"
+  },
+  {
+    "name": "Free Range Chicken",
+    "category": "Meats",
+    "parentIngredient": "Chicken",
+    "origin": "Local"
+  },
+  {
+    "name": "Country Chicken",
+    "category": "Meats",
+    "parentIngredient": "Chicken",
+    "origin": "Local"
+  },
+  {
+    "name": "Broiler Chicken",
+    "category": "Meats",
+    "parentIngredient": "Chicken",
+    "origin": "Local"
+  },
+  {
+    "name": "Duck",
+    "category": "Meats",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Duck Breast",
+    "category": "Meats",
+    "parentIngredient": "Duck",
+    "origin": "Local"
+  },
+  {
+    "name": "Duck Leg",
+    "category": "Meats",
+    "parentIngredient": "Duck",
+    "origin": "Local"
+  },
+  {
+    "name": "Duck Liver",
+    "category": "Meats",
+    "parentIngredient": "Duck",
+    "origin": "Local"
+  },
+  {
+    "name": "Duck Egg",
+    "category": "Meats",
+    "parentIngredient": "Duck",
+    "origin": "Local"
+  },
+  {
+    "name": "Duck Fat",
+    "category": "Meats",
+    "parentIngredient": "Duck",
+    "origin": "Local"
+  },
+  {
+    "name": "Rabbit",
+    "category": "Meats",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Rabbit Leg",
+    "category": "Meats",
+    "parentIngredient": "Rabbit",
+    "origin": "Local"
+  },
+  {
+    "name": "Rabbit Loin",
+    "category": "Meats",
+    "parentIngredient": "Rabbit",
+    "origin": "Local"
+  },
+  {
+    "name": "Wild Boar",
+    "category": "Meats",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Wild Boar Meat",
+    "category": "Meats",
+    "parentIngredient": "Wild Boar",
+    "origin": "Local"
+  },
+  {
+    "name": "Wild Boar Ribs",
+    "category": "Meats",
+    "parentIngredient": "Wild Boar",
+    "origin": "Local"
+  },
+  {
+    "name": "Venison",
+    "category": "Meats",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Deer Meat",
+    "category": "Meats",
+    "parentIngredient": "Venison",
+    "origin": "Local"
+  },
+  {
+    "name": "Turkey",
+    "category": "Meats",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Turkey Breast",
+    "category": "Meats",
+    "parentIngredient": "Turkey",
+    "origin": "Imported"
+  },
+  {
+    "name": "Turkey Leg",
+    "category": "Meats",
+    "parentIngredient": "Turkey",
+    "origin": "Imported"
+  },
+  {
+    "name": "Quail",
+    "category": "Meats",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Quail Meat",
+    "category": "Meats",
+    "parentIngredient": "Quail",
+    "origin": "Local"
+  },
+  {
+    "name": "Quail Egg",
+    "category": "Meats",
+    "parentIngredient": "Quail",
+    "origin": "Local"
+  },
+  {
+    "name": "Pigeon",
+    "category": "Meats",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Pigeon Meat",
+    "category": "Meats",
+    "parentIngredient": "Pigeon",
+    "origin": "Local"
+  },
+  {
+    "name": "Snail",
+    "category": "Meats",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Frog",
+    "category": "Meats",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Frog Legs",
+    "category": "Meats",
+    "parentIngredient": "Frog",
+    "origin": "Local"
+  },
+  {
+    "name": "Dhal",
+    "category": "Legumes",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Red Lentil",
+    "category": "Legumes",
+    "parentIngredient": "Dhal",
+    "origin": "Local"
+  },
+  {
+    "name": "Parippu",
+    "category": "Legumes",
+    "parentIngredient": "Dhal",
+    "origin": "Local"
+  },
+  {
+    "name": "Split Red Lentil",
+    "category": "Legumes",
+    "parentIngredient": "Dhal",
+    "origin": "Local"
+  },
+  {
+    "name": "Whole Red Lentil",
+    "category": "Legumes",
+    "parentIngredient": "Dhal",
+    "origin": "Local"
+  },
+  {
+    "name": "Yellow Lentil",
+    "category": "Legumes",
+    "parentIngredient": "Dhal",
+    "origin": "Local"
+  },
+  {
+    "name": "Green Lentil",
+    "category": "Legumes",
+    "parentIngredient": "Dhal",
+    "origin": "Local"
+  },
+  {
+    "name": "Black Lentil",
+    "category": "Legumes",
+    "parentIngredient": "Dhal",
+    "origin": "Local"
+  },
+  {
+    "name": "Brown Lentil",
+    "category": "Legumes",
+    "parentIngredient": "Dhal",
+    "origin": "Local"
+  },
+  {
+    "name": "Masoor Dhal",
+    "category": "Legumes",
+    "parentIngredient": "Dhal",
+    "origin": "Local"
+  },
+  {
+    "name": "Chana Dhal",
+    "category": "Legumes",
+    "parentIngredient": "Dhal",
+    "origin": "Local"
+  },
+  {
+    "name": "Toor Dhal",
+    "category": "Legumes",
+    "parentIngredient": "Dhal",
+    "origin": "Local"
+  },
+  {
+    "name": "Moong Dhal",
+    "category": "Legumes",
+    "parentIngredient": "Dhal",
+    "origin": "Local"
+  },
+  {
+    "name": "Urad Dhal",
+    "category": "Legumes",
+    "parentIngredient": "Dhal",
+    "origin": "Local"
+  },
+  {
+    "name": "Green Gram",
+    "category": "Legumes",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Mung Bean",
+    "category": "Legumes",
+    "parentIngredient": "Green Gram",
+    "origin": "Local"
+  },
+  {
+    "name": "Sprouted Mung Bean",
+    "category": "Legumes",
+    "parentIngredient": "Green Gram",
+    "origin": "Local"
+  },
+  {
+    "name": "Split Mung Bean",
+    "category": "Legumes",
+    "parentIngredient": "Green Gram",
+    "origin": "Local"
+  },
+  {
+    "name": "Whole Mung Bean",
+    "category": "Legumes",
+    "parentIngredient": "Green Gram",
+    "origin": "Local"
+  },
+  {
+    "name": "Black Gram",
+    "category": "Legumes",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Urad Bean",
+    "category": "Legumes",
+    "parentIngredient": "Black Gram",
+    "origin": "Local"
+  },
+  {
+    "name": "Split Black Gram",
+    "category": "Legumes",
+    "parentIngredient": "Black Gram",
+    "origin": "Local"
+  },
+  {
+    "name": "Whole Black Gram",
+    "category": "Legumes",
+    "parentIngredient": "Black Gram",
+    "origin": "Local"
+  },
+  {
+    "name": "Chickpea",
+    "category": "Legumes",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "White Chickpea",
+    "category": "Legumes",
+    "parentIngredient": "Chickpea",
+    "origin": "Local"
+  },
+  {
+    "name": "Black Chickpea",
+    "category": "Legumes",
+    "parentIngredient": "Chickpea",
+    "origin": "Local"
+  },
+  {
+    "name": "Split Chickpea",
+    "category": "Legumes",
+    "parentIngredient": "Chickpea",
+    "origin": "Local"
+  },
+  {
+    "name": "Chickpea Flour",
+    "category": "Legumes",
+    "parentIngredient": "Chickpea",
+    "origin": "Local"
+  },
+  {
+    "name": "Roasted Chickpea",
+    "category": "Legumes",
+    "parentIngredient": "Chickpea",
+    "origin": "Local"
+  },
+  {
+    "name": "Cowpea",
+    "category": "Legumes",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Black Eyed Pea",
+    "category": "Legumes",
+    "parentIngredient": "Cowpea",
+    "origin": "Local"
+  },
+  {
+    "name": "White Cowpea",
+    "category": "Legumes",
+    "parentIngredient": "Cowpea",
+    "origin": "Local"
+  },
+  {
+    "name": "Red Cowpea",
+    "category": "Legumes",
+    "parentIngredient": "Cowpea",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Cowpea",
+    "category": "Legumes",
+    "parentIngredient": "Cowpea",
+    "origin": "Local"
+  },
+  {
+    "name": "Horse Gram",
+    "category": "Legumes",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Horse Gram",
+    "category": "Legumes",
+    "parentIngredient": "Horse Gram",
+    "origin": "Local"
+  },
+  {
+    "name": "Horse Gram Flour",
+    "category": "Legumes",
+    "parentIngredient": "Horse Gram",
+    "origin": "Local"
+  },
+  {
+    "name": "Pigeon Pea",
+    "category": "Legumes",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Tur Dal",
+    "category": "Legumes",
+    "parentIngredient": "Pigeon Pea",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Pigeon Pea",
+    "category": "Legumes",
+    "parentIngredient": "Pigeon Pea",
+    "origin": "Local"
+  },
+  {
+    "name": "Field Pea",
+    "category": "Legumes",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Field Pea",
+    "category": "Legumes",
+    "parentIngredient": "Field Pea",
+    "origin": "Local"
+  },
+  {
+    "name": "Split Field Pea",
+    "category": "Legumes",
+    "parentIngredient": "Field Pea",
+    "origin": "Local"
+  },
+  {
+    "name": "Kidney Bean",
+    "category": "Legumes",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Red Kidney Bean",
+    "category": "Legumes",
+    "parentIngredient": "Kidney Bean",
+    "origin": "Local"
+  },
+  {
+    "name": "White Kidney Bean",
+    "category": "Legumes",
+    "parentIngredient": "Kidney Bean",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Kidney Bean",
+    "category": "Legumes",
+    "parentIngredient": "Kidney Bean",
+    "origin": "Local"
+  },
+  {
+    "name": "Black Bean",
+    "category": "Legumes",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Black Bean",
+    "category": "Legumes",
+    "parentIngredient": "Black Bean",
+    "origin": "Local"
+  },
+  {
+    "name": "Soybean",
+    "category": "Legumes",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Soybean",
+    "category": "Legumes",
+    "parentIngredient": "Soybean",
+    "origin": "Local"
+  },
+  {
+    "name": "Soy Flour",
+    "category": "Legumes",
+    "parentIngredient": "Soybean",
+    "origin": "Local"
+  },
+  {
+    "name": "Peanut",
+    "category": "Legumes",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Dry Roasted Peanut",
+    "category": "Legumes",
+    "parentIngredient": "Peanut",
+    "origin": "Local"
+  },
+  {
+    "name": "Raw Peanut",
+    "category": "Legumes",
+    "parentIngredient": "Peanut",
+    "origin": "Local"
+  },
+  {
+    "name": "Boiled Peanut",
+    "category": "Legumes",
+    "parentIngredient": "Peanut",
+    "origin": "Local"
+  },
+  {
+    "name": "Peanut Flour",
+    "category": "Legumes",
+    "parentIngredient": "Peanut",
+    "origin": "Local"
+  },
+  {
+    "name": "Peanut Paste",
+    "category": "Legumes",
+    "parentIngredient": "Peanut",
+    "origin": "Local"
+  },
+  {
+    "name": "Fava Bean",
+    "category": "Legumes",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Lima Bean",
+    "category": "Legumes",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Navy Bean",
+    "category": "Legumes",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Cannellini Bean",
+    "category": "Legumes",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Pinto Bean",
+    "category": "Legumes",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Adzuki Bean",
+    "category": "Legumes",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Moth Bean",
+    "category": "Legumes",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Bambara Groundnut",
+    "category": "Legumes",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Jack Bean",
+    "category": "Legumes",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Rice",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Samba Rice",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Kekulu Rice",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Nadu Rice",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Red Raw Rice",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "White Raw Rice",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Parboiled Rice",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Kaluheenati Rice",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Pokkali Rice",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Pachchaperumal Rice",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Kuruluthuda Rice",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Madathawalu Rice",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Kahata Wee Rice",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Sulai Rice",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Sudu Wee",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Goda Wee",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Rathu Samba",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Sudu Samba",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Mudu Samba",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Kalubalawee",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Ranawara Wee",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Dik Wee",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Anguruwella Rice",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Basmati Rice",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Imported"
+  },
+  {
+    "name": "Jasmine Rice",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Imported"
+  },
+  {
+    "name": "Sticky Rice",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Black Rice",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Red Yeast Rice",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Puffed Rice",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Rice Flakes",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Beaten Rice",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Roasted Rice Flour",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Rice Flour",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Red Rice Flour",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "White Rice Flour",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Glutinous Rice Flour",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "String Hopper Flour",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Pittu Flour",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Kurakkan",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Finger Millet",
+    "category": "Grains",
+    "parentIngredient": "Kurakkan",
+    "origin": "Local"
+  },
+  {
+    "name": "Kurakkan Flour",
+    "category": "Grains",
+    "parentIngredient": "Kurakkan",
+    "origin": "Local"
+  },
+  {
+    "name": "Kurakkan Flakes",
+    "category": "Grains",
+    "parentIngredient": "Kurakkan",
+    "origin": "Local"
+  },
+  {
+    "name": "Sorghum",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Sorghum Flour",
+    "category": "Grains",
+    "parentIngredient": "Sorghum",
+    "origin": "Local"
+  },
+  {
+    "name": "Pearl Millet",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Bajra",
+    "category": "Grains",
+    "parentIngredient": "Pearl Millet",
+    "origin": "Local"
+  },
+  {
+    "name": "Pearl Millet Flour",
+    "category": "Grains",
+    "parentIngredient": "Pearl Millet",
+    "origin": "Local"
+  },
+  {
+    "name": "Maize",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Corn Flour",
+    "category": "Grains",
+    "parentIngredient": "Maize",
+    "origin": "Local"
+  },
+  {
+    "name": "Corn Meal",
+    "category": "Grains",
+    "parentIngredient": "Maize",
+    "origin": "Local"
+  },
+  {
+    "name": "Polenta",
+    "category": "Grains",
+    "parentIngredient": "Maize",
+    "origin": "Imported"
+  },
+  {
+    "name": "Wheat",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Whole Wheat",
+    "category": "Grains",
+    "parentIngredient": "Wheat",
+    "origin": "Imported"
+  },
+  {
+    "name": "All Purpose Flour",
+    "category": "Grains",
+    "parentIngredient": "Wheat",
+    "origin": "Imported"
+  },
+  {
+    "name": "Bread Flour",
+    "category": "Grains",
+    "parentIngredient": "Wheat",
+    "origin": "Imported"
+  },
+  {
+    "name": "Cake Flour",
+    "category": "Grains",
+    "parentIngredient": "Wheat",
+    "origin": "Imported"
+  },
+  {
+    "name": "Semolina",
+    "category": "Grains",
+    "parentIngredient": "Wheat",
+    "origin": "Imported"
+  },
+  {
+    "name": "Rava",
+    "category": "Grains",
+    "parentIngredient": "Semolina",
+    "origin": "Imported"
+  },
+  {
+    "name": "Barley",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Pearl Barley",
+    "category": "Grains",
+    "parentIngredient": "Barley",
+    "origin": "Imported"
+  },
+  {
+    "name": "Oats",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Rolled Oats",
+    "category": "Grains",
+    "parentIngredient": "Oats",
+    "origin": "Imported"
+  },
+  {
+    "name": "Steel Cut Oats",
+    "category": "Grains",
+    "parentIngredient": "Oats",
+    "origin": "Imported"
+  },
+  {
+    "name": "Buckwheat",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Buckwheat Flour",
+    "category": "Grains",
+    "parentIngredient": "Buckwheat",
+    "origin": "Imported"
+  },
+  {
+    "name": "Quinoa",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Amaranth",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Amaranth Grain",
+    "category": "Grains",
+    "parentIngredient": "Amaranth",
+    "origin": "Local"
+  },
+  {
+    "name": "Amaranth Flour",
+    "category": "Grains",
+    "parentIngredient": "Amaranth",
+    "origin": "Local"
+  },
+  {
+    "name": "Tapioca",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Tapioca Pearls",
+    "category": "Grains",
+    "parentIngredient": "Tapioca",
+    "origin": "Local"
+  },
+  {
+    "name": "Tapioca Flour",
+    "category": "Grains",
+    "parentIngredient": "Tapioca",
+    "origin": "Local"
+  },
+  {
+    "name": "Cassava Flour (Grain Use)",
+    "category": "Grains",
+    "parentIngredient": "Tapioca",
+    "origin": "Local"
+  },
+  {
+    "name": "Sago",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Sago Pearls",
+    "category": "Grains",
+    "parentIngredient": "Sago",
+    "origin": "Local"
+  },
+  {
+    "name": "Kithul Sago",
+    "category": "Grains",
+    "parentIngredient": "Sago",
+    "origin": "Local"
+  },
+  {
+    "name": "Arrowroot",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Arrowroot Flour",
+    "category": "Grains",
+    "parentIngredient": "Arrowroot",
+    "origin": "Local"
+  },
+  {
+    "name": "Lotus Seed Flour",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Jack Seed Flour",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Breadfruit Flour",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Coconut Flour",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Coconut Milk",
+    "category": "Dairy",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Thick Coconut Milk",
+    "category": "Dairy",
+    "parentIngredient": "Coconut Milk",
+    "origin": "Local"
+  },
+  {
+    "name": "Thin Coconut Milk",
+    "category": "Dairy",
+    "parentIngredient": "Coconut Milk",
+    "origin": "Local"
+  },
+  {
+    "name": "Coconut Cream",
+    "category": "Dairy",
+    "parentIngredient": "Coconut Milk",
+    "origin": "Local"
+  },
+  {
+    "name": "Canned Coconut Milk",
+    "category": "Dairy",
+    "parentIngredient": "Coconut Milk",
+    "origin": "Local"
+  },
+  {
+    "name": "Homemade Coconut Milk",
+    "category": "Dairy",
+    "parentIngredient": "Coconut Milk",
+    "origin": "Local"
+  },
+  {
+    "name": "Coconut Milk Powder",
+    "category": "Dairy",
+    "parentIngredient": "Coconut Milk",
+    "origin": "Local"
+  },
+  {
+    "name": "Cow Milk",
+    "category": "Dairy",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Fresh Cow Milk",
+    "category": "Dairy",
+    "parentIngredient": "Cow Milk",
+    "origin": "Local"
+  },
+  {
+    "name": "Pasteurised Cow Milk",
+    "category": "Dairy",
+    "parentIngredient": "Cow Milk",
+    "origin": "Local"
+  },
+  {
+    "name": "Full Cream Milk",
+    "category": "Dairy",
+    "parentIngredient": "Cow Milk",
+    "origin": "Local"
+  },
+  {
+    "name": "Skimmed Milk",
+    "category": "Dairy",
+    "parentIngredient": "Cow Milk",
+    "origin": "Local"
+  },
+  {
+    "name": "Evaporated Milk",
+    "category": "Dairy",
+    "parentIngredient": "Cow Milk",
+    "origin": "Local"
+  },
+  {
+    "name": "Condensed Milk",
+    "category": "Dairy",
+    "parentIngredient": "Cow Milk",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Milk Powder",
+    "category": "Dairy",
+    "parentIngredient": "Cow Milk",
+    "origin": "Local"
+  },
+  {
+    "name": "Buttermilk",
+    "category": "Dairy",
+    "parentIngredient": "Cow Milk",
+    "origin": "Local"
+  },
+  {
+    "name": "Curd",
+    "category": "Dairy",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Buffalo Curd",
+    "category": "Dairy",
+    "parentIngredient": "Curd",
+    "origin": "Local"
+  },
+  {
+    "name": "Cow Curd",
+    "category": "Dairy",
+    "parentIngredient": "Curd",
+    "origin": "Local"
+  },
+  {
+    "name": "Coconut Curd",
+    "category": "Dairy",
+    "parentIngredient": "Curd",
+    "origin": "Local"
+  },
+  {
+    "name": "Goat Curd",
+    "category": "Dairy",
+    "parentIngredient": "Curd",
+    "origin": "Local"
+  },
+  {
+    "name": "Yoghurt",
+    "category": "Dairy",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Plain Yoghurt",
+    "category": "Dairy",
+    "parentIngredient": "Yoghurt",
+    "origin": "Local"
+  },
+  {
+    "name": "Greek Yoghurt",
+    "category": "Dairy",
+    "parentIngredient": "Yoghurt",
+    "origin": "Imported"
+  },
+  {
+    "name": "Fruit Yoghurt",
+    "category": "Dairy",
+    "parentIngredient": "Yoghurt",
+    "origin": "Local"
+  },
+  {
+    "name": "Probiotic Yoghurt",
+    "category": "Dairy",
+    "parentIngredient": "Yoghurt",
+    "origin": "Local"
+  },
+  {
+    "name": "Cheese",
+    "category": "Dairy",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Cheddar Cheese",
+    "category": "Dairy",
+    "parentIngredient": "Cheese",
+    "origin": "Imported"
+  },
+  {
+    "name": "Mozzarella Cheese",
+    "category": "Dairy",
+    "parentIngredient": "Cheese",
+    "origin": "Imported"
+  },
+  {
+    "name": "Parmesan Cheese",
+    "category": "Dairy",
+    "parentIngredient": "Cheese",
+    "origin": "Imported"
+  },
+  {
+    "name": "Cream Cheese",
+    "category": "Dairy",
+    "parentIngredient": "Cheese",
+    "origin": "Imported"
+  },
+  {
+    "name": "Cottage Cheese",
+    "category": "Dairy",
+    "parentIngredient": "Cheese",
+    "origin": "Imported"
+  },
+  {
+    "name": "Paneer",
+    "category": "Dairy",
+    "parentIngredient": "Cheese",
+    "origin": "Local"
+  },
+  {
+    "name": "Butter",
+    "category": "Dairy",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Salted Butter",
+    "category": "Dairy",
+    "parentIngredient": "Butter",
+    "origin": "Local"
+  },
+  {
+    "name": "Unsalted Butter",
+    "category": "Dairy",
+    "parentIngredient": "Butter",
+    "origin": "Local"
+  },
+  {
+    "name": "Ghee",
+    "category": "Dairy",
+    "parentIngredient": "Butter",
+    "origin": "Local"
+  },
+  {
+    "name": "Coconut Ghee",
+    "category": "Dairy",
+    "parentIngredient": "Ghee",
+    "origin": "Local"
+  },
+  {
+    "name": "Cream",
+    "category": "Dairy",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Heavy Cream",
+    "category": "Dairy",
+    "parentIngredient": "Cream",
+    "origin": "Imported"
+  },
+  {
+    "name": "Whipping Cream",
+    "category": "Dairy",
+    "parentIngredient": "Cream",
+    "origin": "Imported"
+  },
+  {
+    "name": "Sour Cream",
+    "category": "Dairy",
+    "parentIngredient": "Cream",
+    "origin": "Imported"
+  },
+  {
+    "name": "Kithul Curd",
+    "category": "Dairy",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Pol Thal (Coconut Residue Dairy)",
+    "category": "Dairy",
+    "parentIngredient": "Coconut Milk",
+    "origin": "Local"
+  },
+  {
+    "name": "Coconut Oil",
+    "category": "Oils",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Cold Pressed Coconut Oil",
+    "category": "Oils",
+    "parentIngredient": "Coconut Oil",
+    "origin": "Local"
+  },
+  {
+    "name": "Virgin Coconut Oil",
+    "category": "Oils",
+    "parentIngredient": "Coconut Oil",
+    "origin": "Local"
+  },
+  {
+    "name": "Refined Coconut Oil",
+    "category": "Oils",
+    "parentIngredient": "Coconut Oil",
+    "origin": "Local"
+  },
+  {
+    "name": "Desiccated Coconut Oil",
+    "category": "Oils",
+    "parentIngredient": "Coconut Oil",
+    "origin": "Local"
+  },
+  {
+    "name": "Coconut Cooking Oil",
+    "category": "Oils",
+    "parentIngredient": "Coconut Oil",
+    "origin": "Local"
+  },
+  {
+    "name": "Sesame Oil",
+    "category": "Oils",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Gingelly Oil",
+    "category": "Oils",
+    "parentIngredient": "Sesame Oil",
+    "origin": "Local"
+  },
+  {
+    "name": "Til Oil",
+    "category": "Oils",
+    "parentIngredient": "Sesame Oil",
+    "origin": "Local"
+  },
+  {
+    "name": "Toasted Sesame Oil",
+    "category": "Oils",
+    "parentIngredient": "Sesame Oil",
+    "origin": "Imported"
+  },
+  {
+    "name": "Mustard Oil",
+    "category": "Oils",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Groundnut Oil",
+    "category": "Oils",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Sunflower Oil",
+    "category": "Oils",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Palm Oil",
+    "category": "Oils",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Rice Bran Oil",
+    "category": "Oils",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Vegetable Oil",
+    "category": "Oils",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Olive Oil",
+    "category": "Oils",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Kithul Oil",
+    "category": "Oils",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Neem Oil",
+    "category": "Oils",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Moringa Oil",
+    "category": "Oils",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Kithul Treacle",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Kithul Jaggery",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Coconut Treacle",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Coconut Sugar",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Coconut Jaggery",
+    "category": "Condiments",
+    "parentIngredient": "Coconut Sugar",
+    "origin": "Local"
+  },
+  {
+    "name": "Kithul Flour",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Palm Sugar",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Palm Jaggery",
+    "category": "Condiments",
+    "parentIngredient": "Palm Sugar",
+    "origin": "Local"
+  },
+  {
+    "name": "Cane Sugar",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Brown Sugar",
+    "category": "Condiments",
+    "parentIngredient": "Cane Sugar",
+    "origin": "Local"
+  },
+  {
+    "name": "White Sugar",
+    "category": "Condiments",
+    "parentIngredient": "Cane Sugar",
+    "origin": "Local"
+  },
+  {
+    "name": "Unrefined Cane Sugar",
+    "category": "Condiments",
+    "parentIngredient": "Cane Sugar",
+    "origin": "Local"
+  },
+  {
+    "name": "Honey",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Wild Honey",
+    "category": "Condiments",
+    "parentIngredient": "Honey",
+    "origin": "Local"
+  },
+  {
+    "name": "Bee Honey",
+    "category": "Condiments",
+    "parentIngredient": "Honey",
+    "origin": "Local"
+  },
+  {
+    "name": "Stingless Bee Honey",
+    "category": "Condiments",
+    "parentIngredient": "Honey",
+    "origin": "Local"
+  },
+  {
+    "name": "Bee Wax",
+    "category": "Condiments",
+    "parentIngredient": "Honey",
+    "origin": "Local"
+  },
+  {
+    "name": "Treacle",
+    "category": "Condiments",
+    "parentIngredient": "Kithul Treacle",
+    "origin": "Local"
+  },
+  {
+    "name": "Molasses",
+    "category": "Condiments",
+    "parentIngredient": "Cane Sugar",
+    "origin": "Local"
+  },
+  {
+    "name": "Pol Sambol",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Lunu Miris",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Katta Sambol",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Seeni Sambol",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Gotukola Sambol",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Mukunuwenna Sambol",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Dry Fish Sambol",
+    "category": "Condiments",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Prawn Sambol",
+    "category": "Condiments",
+    "parentIngredient": "Prawn",
+    "origin": "Local"
+  },
+  {
+    "name": "Mango Pickle (Sri Lankan)",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Lime Pickle",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Ambarella Achcharu",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Raw Mango Achcharu",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Mixed Vegetable Achcharu",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Wambatu Moju",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Mango Chutney (Local)",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Coconut Chutney",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Tomato Chutney (Local)",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Green Chili Paste",
+    "category": "Condiments",
+    "parentIngredient": "Chili",
+    "origin": "Local"
+  },
+  {
+    "name": "Red Chili Paste",
+    "category": "Condiments",
+    "parentIngredient": "Chili",
+    "origin": "Local"
+  },
+  {
+    "name": "Garlic Paste (Local)",
+    "category": "Condiments",
+    "parentIngredient": "Garlic",
+    "origin": "Local"
+  },
+  {
+    "name": "Ginger Paste (Local)",
+    "category": "Condiments",
+    "parentIngredient": "Ginger",
+    "origin": "Local"
+  },
+  {
+    "name": "Ginger Garlic Paste",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Soy Sauce",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Fish Sauce",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Oyster Sauce",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Coconut Vinegar",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Kithul Vinegar",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Rice Vinegar",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "White Vinegar",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Apple Cider Vinegar",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Tomato Sauce (Bottled)",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Chili Sauce",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Worcestershire Sauce",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Tamarind Concentrate",
+    "category": "Condiments",
+    "parentIngredient": "Tamarind",
+    "origin": "Local"
+  },
+  {
+    "name": "Coconut Milk Vinegar",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Lime Juice Concentrate",
+    "category": "Condiments",
+    "parentIngredient": "Lime",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Lime Salt",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Rock Salt",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Sea Salt",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Iodised Salt",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Pink Himalayan Salt",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Black Salt",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Salty Lime (Dehi)",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Pol Pani",
+    "category": "Condiments",
+    "parentIngredient": "Coconut Milk",
+    "origin": "Local"
+  },
+  {
+    "name": "Kiri Hodi",
+    "category": "Condiments",
+    "parentIngredient": "Coconut Milk",
+    "origin": "Local"
+  },
+  {
+    "name": "Chicken Egg",
+    "category": "Meats",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Free Range Chicken Egg",
+    "category": "Meats",
+    "parentIngredient": "Chicken Egg",
+    "origin": "Local"
+  },
+  {
+    "name": "Organic Egg",
+    "category": "Meats",
+    "parentIngredient": "Chicken Egg",
+    "origin": "Local"
+  },
+  {
+    "name": "Quail Egg (Cooking)",
+    "category": "Meats",
+    "parentIngredient": "Quail Egg",
+    "origin": "Local"
+  },
+  {
+    "name": "Duck Egg (Cooking)",
+    "category": "Meats",
+    "parentIngredient": "Duck Egg",
+    "origin": "Local"
+  },
+  {
+    "name": "Salted Duck Egg",
+    "category": "Meats",
+    "parentIngredient": "Duck Egg",
+    "origin": "Local"
+  },
+  {
+    "name": "Jak Seed Curry Base",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Pol Roti Flour",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Kiribath Rice",
+    "category": "Grains",
+    "parentIngredient": "Samba Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Wattalappan Base",
+    "category": "Condiments",
+    "parentIngredient": "Coconut Milk",
+    "origin": "Local"
+  },
+  {
+    "name": "Kavum Mix",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Kokis Mix",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Aluwa Base",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Pani Walalu Base",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Athirasa Mix",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Konde Kevum Mix",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Lavariya Mix",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Undu Walalu Base",
+    "category": "Legumes",
+    "parentIngredient": "Black Gram",
+    "origin": "Local"
+  },
+  {
+    "name": "Seeni Bola Mix",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Mung Kavum Mix",
+    "category": "Legumes",
+    "parentIngredient": "Green Gram",
+    "origin": "Local"
+  },
+  {
+    "name": "Thalaguli Mix",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Aggala Mix",
+    "category": "Grains",
+    "parentIngredient": "Kurakkan",
+    "origin": "Local"
+  },
+  {
+    "name": "Kalu Dodol Base",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Bibikkan Mix",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Kewum Mix",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Halapa Base",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Pittu Flour Blend",
+    "category": "Grains",
+    "parentIngredient": "Pittu Flour",
+    "origin": "Local"
+  },
+  {
+    "name": "Hoppers Flour Blend",
+    "category": "Grains",
+    "parentIngredient": "Rice Flour",
+    "origin": "Local"
+  },
+  {
+    "name": "String Hopper Flour Blend",
+    "category": "Grains",
+    "parentIngredient": "String Hopper Flour",
+    "origin": "Local"
+  },
+  {
+    "name": "Indiappa Mix",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Kottu Roti Base",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Lamprais Banana Leaf",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Ambul Thiyal Base",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Black Curry Base",
+    "category": "Condiments",
+    "parentIngredient": "Black Curry Masala",
+    "origin": "Local"
+  },
+  {
+    "name": "White Curry Base",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Polos Curry Base",
+    "category": "Condiments",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Jak Fruit Curry Base",
+    "category": "Condiments",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Dhal Curry Base",
+    "category": "Condiments",
+    "parentIngredient": "Dhal",
+    "origin": "Local"
+  },
+  {
+    "name": "Parippu Curry Base",
+    "category": "Condiments",
+    "parentIngredient": "Parippu",
+    "origin": "Local"
+  },
+  {
+    "name": "Tempered Dried Fish Base",
+    "category": "Condiments",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Prawn Curry Base",
+    "category": "Condiments",
+    "parentIngredient": "Prawn",
+    "origin": "Local"
+  },
+  {
+    "name": "Crab Curry Base",
+    "category": "Condiments",
+    "parentIngredient": "Crab",
+    "origin": "Local"
+  },
+  {
+    "name": "Fish Curry Paste",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Devilled Sauce Base",
+    "category": "Condiments",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Jaggery Syrup",
+    "category": "Condiments",
+    "parentIngredient": "Kithul Jaggery",
+    "origin": "Local"
+  },
+  {
+    "name": "Coconut Milk Gravy",
+    "category": "Condiments",
+    "parentIngredient": "Coconut Milk",
+    "origin": "Local"
+  },
+  {
+    "name": "Pol Kiri",
+    "category": "Condiments",
+    "parentIngredient": "Coconut Milk",
+    "origin": "Local"
+  },
+  {
+    "name": "Lunumiris Paste",
+    "category": "Condiments",
+    "parentIngredient": "Lunu Miris",
+    "origin": "Local"
+  },
+  {
+    "name": "Raw Coconut Sambol",
+    "category": "Condiments",
+    "parentIngredient": "Coconut Flesh",
+    "origin": "Local"
+  },
+  {
+    "name": "Smoked Coconut",
+    "category": "Condiments",
+    "parentIngredient": "Coconut Flesh",
+    "origin": "Local"
+  },
+  {
+    "name": "Roasted Curry Paste",
+    "category": "Condiments",
+    "parentIngredient": "Sri Lankan Roasted Curry Powder",
+    "origin": "Local"
+  },
+  {
+    "name": "Jaffna Curry Leaf",
+    "category": "Spices",
+    "parentIngredient": "Curry Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Mountain Pepper",
+    "category": "Spices",
+    "parentIngredient": "Black Pepper",
+    "origin": "Local"
+  },
+  {
+    "name": "Gal Miris",
+    "category": "Spices",
+    "parentIngredient": "Black Pepper",
+    "origin": "Local"
+  },
+  {
+    "name": "Kaliveli Powder",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Galangal Powder",
+    "category": "Spices",
+    "parentIngredient": "Galangal",
+    "origin": "Local"
+  },
+  {
+    "name": "Zedoary",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "White Zedoary",
+    "category": "Spices",
+    "parentIngredient": "Zedoary",
+    "origin": "Local"
+  },
+  {
+    "name": "Fingerroot",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Chinese Keys",
+    "category": "Spices",
+    "parentIngredient": "Fingerroot",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Fingerroot",
+    "category": "Spices",
+    "parentIngredient": "Fingerroot",
+    "origin": "Local"
+  },
+  {
+    "name": "Sand Ginger",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Kencur",
+    "category": "Spices",
+    "parentIngredient": "Sand Ginger",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Kencur",
+    "category": "Spices",
+    "parentIngredient": "Sand Ginger",
+    "origin": "Local"
+  },
+  {
+    "name": "Ceylon Pepper Extract",
+    "category": "Spices",
+    "parentIngredient": "Black Pepper",
+    "origin": "Local"
+  },
+  {
+    "name": "Green Pepper Brine",
+    "category": "Spices",
+    "parentIngredient": "Green Pepper",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Green Pepper",
+    "category": "Spices",
+    "parentIngredient": "Green Pepper",
+    "origin": "Local"
+  },
+  {
+    "name": "Long Pepper",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Pippali",
+    "category": "Spices",
+    "parentIngredient": "Long Pepper",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Long Pepper",
+    "category": "Spices",
+    "parentIngredient": "Long Pepper",
+    "origin": "Local"
+  },
+  {
+    "name": "Pepper Berry",
+    "category": "Spices",
+    "parentIngredient": "Black Pepper",
+    "origin": "Local"
+  },
+  {
+    "name": "Red Clove",
+    "category": "Spices",
+    "parentIngredient": "Cloves",
+    "origin": "Local"
+  },
+  {
+    "name": "Cream of Tartar",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Citric Acid",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Tartaric Acid",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Asafoetida Resin",
+    "category": "Spices",
+    "parentIngredient": "Asafoetida",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Fenugreek Seed",
+    "category": "Spices",
+    "parentIngredient": "Fenugreek",
+    "origin": "Local"
+  },
+  {
+    "name": "Methi",
+    "category": "Spices",
+    "parentIngredient": "Fenugreek",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Mustard Leaf",
+    "category": "Spices",
+    "parentIngredient": "Mustard Seeds",
+    "origin": "Local"
+  },
+  {
+    "name": "Wild Mustard Seeds",
+    "category": "Spices",
+    "parentIngredient": "Mustard Seeds",
+    "origin": "Local"
+  },
+  {
+    "name": "Pepper Vinegar",
+    "category": "Condiments",
+    "parentIngredient": "Black Pepper",
+    "origin": "Local"
+  },
+  {
+    "name": "Cinnamon Honey",
+    "category": "Condiments",
+    "parentIngredient": "Sri Lankan Cinnamon",
+    "origin": "Local"
+  },
+  {
+    "name": "Pepper Honey",
+    "category": "Condiments",
+    "parentIngredient": "Black Pepper",
+    "origin": "Local"
+  },
+  {
+    "name": "Cardamom Honey",
+    "category": "Condiments",
+    "parentIngredient": "Cardamom",
+    "origin": "Local"
+  },
+  {
+    "name": "Ginger Honey",
+    "category": "Condiments",
+    "parentIngredient": "Ginger",
+    "origin": "Local"
+  },
+  {
+    "name": "Turmeric Honey",
+    "category": "Condiments",
+    "parentIngredient": "Turmeric",
+    "origin": "Local"
+  },
+  {
+    "name": "Clove Honey",
+    "category": "Condiments",
+    "parentIngredient": "Cloves",
+    "origin": "Local"
+  },
+  {
+    "name": "Goraka Concentrate",
+    "category": "Spices",
+    "parentIngredient": "Goraka",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Goraka Strips",
+    "category": "Spices",
+    "parentIngredient": "Goraka",
+    "origin": "Local"
+  },
+  {
+    "name": "Gamboge Resin",
+    "category": "Spices",
+    "parentIngredient": "Goraka",
+    "origin": "Local"
+  },
+  {
+    "name": "Kodampuli",
+    "category": "Spices",
+    "parentIngredient": "Goraka",
+    "origin": "Local"
+  },
+  {
+    "name": "Malabar Tamarind",
+    "category": "Spices",
+    "parentIngredient": "Goraka",
+    "origin": "Local"
+  },
+  {
+    "name": "Fish Tamarind",
+    "category": "Spices",
+    "parentIngredient": "Goraka",
+    "origin": "Local"
+  },
+  {
+    "name": "Sour Curry Paste",
+    "category": "Condiments",
+    "parentIngredient": "Goraka",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Curry Leaf Oil",
+    "category": "Spices",
+    "parentIngredient": "Curry Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Pandan Oil",
+    "category": "Oils",
+    "parentIngredient": "Pandan Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Cinnamon Bark Oil",
+    "category": "Oils",
+    "parentIngredient": "Sri Lankan Cinnamon",
+    "origin": "Local"
+  },
+  {
+    "name": "Pepper Oil",
+    "category": "Oils",
+    "parentIngredient": "Black Pepper",
+    "origin": "Local"
+  },
+  {
+    "name": "Cardamom Oil",
+    "category": "Oils",
+    "parentIngredient": "Cardamom",
+    "origin": "Local"
+  },
+  {
+    "name": "Clove Bud Oil",
+    "category": "Oils",
+    "parentIngredient": "Cloves",
+    "origin": "Local"
+  },
+  {
+    "name": "Nutmeg Oil",
+    "category": "Oils",
+    "parentIngredient": "Nutmeg",
+    "origin": "Local"
+  },
+  {
+    "name": "Turmeric Oil",
+    "category": "Oils",
+    "parentIngredient": "Turmeric",
+    "origin": "Local"
+  },
+  {
+    "name": "Lemongrass Oil",
+    "category": "Oils",
+    "parentIngredient": "Lemongrass",
+    "origin": "Local"
+  },
+  {
+    "name": "Ginger Oil",
+    "category": "Oils",
+    "parentIngredient": "Ginger",
+    "origin": "Local"
+  },
+  {
+    "name": "Curry Leaf Oil",
+    "category": "Oils",
+    "parentIngredient": "Curry Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Fennel Oil",
+    "category": "Oils",
+    "parentIngredient": "Fennel Seeds",
+    "origin": "Local"
+  },
+  {
+    "name": "Cumin Oil",
+    "category": "Oils",
+    "parentIngredient": "Cumin",
+    "origin": "Local"
+  },
+  {
+    "name": "Moringa Oil (Cooking)",
+    "category": "Oils",
+    "parentIngredient": "Moringa Leaves",
+    "origin": "Local"
+  },
+  {
+    "name": "Neem Oil (Culinary)",
+    "category": "Oils",
+    "parentIngredient": "Neem Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Coconut Flavour Oil",
+    "category": "Oils",
+    "parentIngredient": "Coconut Oil",
+    "origin": "Local"
+  },
+  {
+    "name": "Roasted Coconut Oil",
+    "category": "Oils",
+    "parentIngredient": "Coconut Oil",
+    "origin": "Local"
+  },
+  {
+    "name": "Butter Oil",
+    "category": "Oils",
+    "parentIngredient": "Butter",
+    "origin": "Local"
+  },
+  {
+    "name": "Anise Seed",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Anise",
+    "category": "Spices",
+    "parentIngredient": "Anise Seed",
+    "origin": "Local"
+  },
+  {
+    "name": "Anise Powder",
+    "category": "Spices",
+    "parentIngredient": "Anise Seed",
+    "origin": "Local"
+  },
+  {
+    "name": "Vanilla (Local Cultivated)",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Vanilla Orchid Flower",
+    "category": "Spices",
+    "parentIngredient": "Vanilla (Local Cultivated)",
+    "origin": "Local"
+  },
+  {
+    "name": "Citronella",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Citronella",
+    "category": "Spices",
+    "parentIngredient": "Citronella",
+    "origin": "Local"
+  },
+  {
+    "name": "Heen Naran Leaf",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Soorankola Leaf",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Gongura Powder",
+    "category": "Spices",
+    "parentIngredient": "Gongura",
+    "origin": "Local"
+  },
+  {
+    "name": "Kokum",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Black Salt Powder",
+    "category": "Spices",
+    "parentIngredient": "Black Salt",
+    "origin": "Local"
+  },
+  {
+    "name": "Smoked Salt",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Bamboo Salt",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Lime Salt",
+    "category": "Spices",
+    "parentIngredient": "Lime",
+    "origin": "Local"
+  },
+  {
+    "name": "Pandan Salt",
+    "category": "Spices",
+    "parentIngredient": "Pandan Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Seaweed Salt",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Spice Blend No 1",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Spice Blend No 2",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Unakka Sambol Masala",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Tempered Spice Base",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Goraka Masala",
+    "category": "Spices",
+    "parentIngredient": "Goraka",
+    "origin": "Local"
+  },
+  {
+    "name": "Coriander Cumin Mix",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Pepper Turmeric Mix",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Cinnamon Cardamom Mix",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Dry Roasted Coriander",
+    "category": "Spices",
+    "parentIngredient": "Coriander Seeds",
+    "origin": "Local"
+  },
+  {
+    "name": "Dry Roasted Cumin",
+    "category": "Spices",
+    "parentIngredient": "Cumin",
+    "origin": "Local"
+  },
+  {
+    "name": "Dry Roasted Fennel",
+    "category": "Spices",
+    "parentIngredient": "Fennel Seeds",
+    "origin": "Local"
+  },
+  {
+    "name": "Dry Roasted Fenugreek",
+    "category": "Spices",
+    "parentIngredient": "Fenugreek",
+    "origin": "Local"
+  },
+  {
+    "name": "Dry Roasted Mustard",
+    "category": "Spices",
+    "parentIngredient": "Mustard Seeds",
+    "origin": "Local"
+  },
+  {
+    "name": "Dry Roasted Cloves",
+    "category": "Spices",
+    "parentIngredient": "Cloves",
+    "origin": "Local"
+  },
+  {
+    "name": "Dry Roasted Cardamom",
+    "category": "Spices",
+    "parentIngredient": "Cardamom",
+    "origin": "Local"
+  },
+  {
+    "name": "Dry Roasted Pepper",
+    "category": "Spices",
+    "parentIngredient": "Black Pepper",
+    "origin": "Local"
+  },
+  {
+    "name": "Dry Roasted Chili",
+    "category": "Spices",
+    "parentIngredient": "Chili",
+    "origin": "Local"
+  },
+  {
+    "name": "Dry Roasted Cinnamon",
+    "category": "Spices",
+    "parentIngredient": "Sri Lankan Cinnamon",
+    "origin": "Local"
+  },
+  {
+    "name": "Dry Roasted Turmeric",
+    "category": "Spices",
+    "parentIngredient": "Turmeric",
+    "origin": "Local"
+  },
+  {
+    "name": "Whole Spice Mix",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Ground Spice Mix",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Wet Spice Paste",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Aromatic Spice Bundle",
+    "category": "Spices",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Katussa Stem",
+    "category": "Herbs",
+    "parentIngredient": "Katussa Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Wild Sorrel",
+    "category": "Herbs",
+    "parentIngredient": "Sorrel",
+    "origin": "Local"
+  },
+  {
+    "name": "Roselle Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Roselle",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Roselle",
+    "category": "Herbs",
+    "parentIngredient": "Roselle",
+    "origin": "Local"
+  },
+  {
+    "name": "Roselle Powder",
+    "category": "Herbs",
+    "parentIngredient": "Roselle",
+    "origin": "Local"
+  },
+  {
+    "name": "Roselle Petals",
+    "category": "Herbs",
+    "parentIngredient": "Roselle",
+    "origin": "Local"
+  },
+  {
+    "name": "Soursop Leaf Tea",
+    "category": "Herbs",
+    "parentIngredient": "Soursop Leaves",
+    "origin": "Local"
+  },
+  {
+    "name": "Papaya Leaf Tea",
+    "category": "Herbs",
+    "parentIngredient": "Papaya Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Passion Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Passion Fruit Leaves",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Passion Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Passion Fruit Leaves",
+    "origin": "Local"
+  },
+  {
+    "name": "Hibiscus Flower Dried",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Hibiscus Petals",
+    "category": "Herbs",
+    "parentIngredient": "Hibiscus Flower Dried",
+    "origin": "Local"
+  },
+  {
+    "name": "Hibiscus Powder",
+    "category": "Herbs",
+    "parentIngredient": "Hibiscus Flower Dried",
+    "origin": "Local"
+  },
+  {
+    "name": "Ceylon Vervain",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Brahmi",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Bacopa",
+    "category": "Herbs",
+    "parentIngredient": "Brahmi",
+    "origin": "Local"
+  },
+  {
+    "name": "Bacopa Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Brahmi",
+    "origin": "Local"
+  },
+  {
+    "name": "Vetiver Root",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Vetiver Dried",
+    "category": "Herbs",
+    "parentIngredient": "Vetiver Root",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Lemon Balm",
+    "category": "Herbs",
+    "parentIngredient": "Lemon Balm",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Pennywort",
+    "category": "Herbs",
+    "parentIngredient": "Pennywort",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Betel Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Betel Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Fresh Sesbania Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Sesbania",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Sesbania Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Sesbania",
+    "origin": "Local"
+  },
+  {
+    "name": "Kathurumurunga Dried Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Kathurumurunga",
+    "origin": "Local"
+  },
+  {
+    "name": "Agathi Dried Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Agathi Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Wild Watercress",
+    "category": "Herbs",
+    "parentIngredient": "Watercress",
+    "origin": "Local"
+  },
+  {
+    "name": "Ceylon Fern",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Polypodium Fern",
+    "category": "Herbs",
+    "parentIngredient": "Ceylon Fern",
+    "origin": "Local"
+  },
+  {
+    "name": "Wild Basil",
+    "category": "Herbs",
+    "parentIngredient": "Basil",
+    "origin": "Local"
+  },
+  {
+    "name": "Tulsi",
+    "category": "Herbs",
+    "parentIngredient": "Holy Basil",
+    "origin": "Local"
+  },
+  {
+    "name": "Tulsi Dried",
+    "category": "Herbs",
+    "parentIngredient": "Tulsi",
+    "origin": "Local"
+  },
+  {
+    "name": "Tulsi Powder",
+    "category": "Herbs",
+    "parentIngredient": "Tulsi",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Moringa Powder",
+    "category": "Herbs",
+    "parentIngredient": "Moringa Leaves",
+    "origin": "Local"
+  },
+  {
+    "name": "Moringa Seed Powder",
+    "category": "Herbs",
+    "parentIngredient": "Moringa Leaves",
+    "origin": "Local"
+  },
+  {
+    "name": "Moringa Pod Flour",
+    "category": "Herbs",
+    "parentIngredient": "Drumstick",
+    "origin": "Local"
+  },
+  {
+    "name": "Neem Flower",
+    "category": "Herbs",
+    "parentIngredient": "Neem Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Neem Seed",
+    "category": "Herbs",
+    "parentIngredient": "Neem Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Margosa Bark",
+    "category": "Herbs",
+    "parentIngredient": "Margosa Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Kohomba Bark",
+    "category": "Herbs",
+    "parentIngredient": "Kohomba Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Wild Mint",
+    "category": "Herbs",
+    "parentIngredient": "Mint",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Wild Mint",
+    "category": "Herbs",
+    "parentIngredient": "Mint",
+    "origin": "Local"
+  },
+  {
+    "name": "Spearmint Dried",
+    "category": "Herbs",
+    "parentIngredient": "Spearmint",
+    "origin": "Local"
+  },
+  {
+    "name": "Peppermint Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Mint",
+    "origin": "Imported"
+  },
+  {
+    "name": "Fresh Dill Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Dill",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Coriander Stem",
+    "category": "Herbs",
+    "parentIngredient": "Coriander Leaves",
+    "origin": "Local"
+  },
+  {
+    "name": "Micro Coriander",
+    "category": "Herbs",
+    "parentIngredient": "Coriander Leaves",
+    "origin": "Local"
+  },
+  {
+    "name": "Micro Basil",
+    "category": "Herbs",
+    "parentIngredient": "Basil",
+    "origin": "Local"
+  },
+  {
+    "name": "Micro Mint",
+    "category": "Herbs",
+    "parentIngredient": "Mint",
+    "origin": "Local"
+  },
+  {
+    "name": "Micro Gotukola",
+    "category": "Herbs",
+    "parentIngredient": "Gotukola",
+    "origin": "Local"
+  },
+  {
+    "name": "Micro Mukunuwenna",
+    "category": "Herbs",
+    "parentIngredient": "Mukunuwenna",
+    "origin": "Local"
+  },
+  {
+    "name": "Lemongrass White Part",
+    "category": "Herbs",
+    "parentIngredient": "Lemongrass",
+    "origin": "Local"
+  },
+  {
+    "name": "Lemongrass Green Part",
+    "category": "Herbs",
+    "parentIngredient": "Lemongrass",
+    "origin": "Local"
+  },
+  {
+    "name": "Kaffir Lime Zest",
+    "category": "Herbs",
+    "parentIngredient": "Kaffir Lime Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Kaffir Lime Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Kaffir Lime Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Pandan Tied Knot",
+    "category": "Herbs",
+    "parentIngredient": "Pandan Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Curry Leaf Fried",
+    "category": "Herbs",
+    "parentIngredient": "Curry Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Curry Leaf Tempered",
+    "category": "Herbs",
+    "parentIngredient": "Curry Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Wild Curry Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Curry Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Ceylon Spice Leaf Mix",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Olu Kola",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Olu Kola Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Olu Kola",
+    "origin": "Local"
+  },
+  {
+    "name": "Aquatic Herb Mix",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Riverine Herb Mix",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Gotukola Fresh Juice",
+    "category": "Herbs",
+    "parentIngredient": "Gotukola",
+    "origin": "Local"
+  },
+  {
+    "name": "Mukunuwenna Juice",
+    "category": "Herbs",
+    "parentIngredient": "Mukunuwenna",
+    "origin": "Local"
+  },
+  {
+    "name": "Pennywort Juice",
+    "category": "Herbs",
+    "parentIngredient": "Pennywort",
+    "origin": "Local"
+  },
+  {
+    "name": "Brahmi Juice",
+    "category": "Herbs",
+    "parentIngredient": "Brahmi",
+    "origin": "Local"
+  },
+  {
+    "name": "Rampe Fresh",
+    "category": "Herbs",
+    "parentIngredient": "Pandan Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Artocarpus Leaf",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Jackfruit Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Artocarpus Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Breadfruit Leaf",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Drumstick Bark",
+    "category": "Herbs",
+    "parentIngredient": "Drumstick",
+    "origin": "Local"
+  },
+  {
+    "name": "Moringa Root",
+    "category": "Herbs",
+    "parentIngredient": "Moringa Leaves",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Rooibos",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Ceylon Tea Bush Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Tea",
+    "origin": "Local"
+  },
+  {
+    "name": "Green Tea Leaf Fresh",
+    "category": "Herbs",
+    "parentIngredient": "Tea",
+    "origin": "Local"
+  },
+  {
+    "name": "Hibiscus Calyx",
+    "category": "Herbs",
+    "parentIngredient": "Hibiscus Flower Dried",
+    "origin": "Local"
+  },
+  {
+    "name": "Tamarind Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Tamarind",
+    "origin": "Local"
+  },
+  {
+    "name": "Mango Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Mango",
+    "origin": "Local"
+  },
+  {
+    "name": "Guava Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Guava",
+    "origin": "Local"
+  },
+  {
+    "name": "Star Fruit Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Star Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Wood Apple Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Wood Apple",
+    "origin": "Local"
+  },
+  {
+    "name": "Soursop Bark",
+    "category": "Herbs",
+    "parentIngredient": "Soursop",
+    "origin": "Local"
+  },
+  {
+    "name": "Avocado Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Avocado",
+    "origin": "Local"
+  },
+  {
+    "name": "Coconut Leaf (Young)",
+    "category": "Herbs",
+    "parentIngredient": "Coconut",
+    "origin": "Local"
+  },
+  {
+    "name": "Banana Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Banana",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Banana Leaf Powder",
+    "category": "Herbs",
+    "parentIngredient": "Banana",
+    "origin": "Local"
+  },
+  {
+    "name": "Lotus Petal",
+    "category": "Herbs",
+    "parentIngredient": "Lotus Root",
+    "origin": "Local"
+  },
+  {
+    "name": "Lotus Stamen",
+    "category": "Herbs",
+    "parentIngredient": "Lotus Root",
+    "origin": "Local"
+  },
+  {
+    "name": "Raw Jak Seed",
+    "category": "Vegetables",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Boiled Jak Seed",
+    "category": "Vegetables",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Roasted Jak Seed",
+    "category": "Vegetables",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Jak Seed",
+    "category": "Vegetables",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Pounded Jak Seed",
+    "category": "Vegetables",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Jak Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Raw Breadfruit Boiled",
+    "category": "Vegetables",
+    "parentIngredient": "Breadfruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Breadfruit Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Breadfruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Breadfruit Chips (Raw)",
+    "category": "Vegetables",
+    "parentIngredient": "Breadfruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Plantain Ripe",
+    "category": "Fruits",
+    "parentIngredient": "Ash Plantain",
+    "origin": "Local"
+  },
+  {
+    "name": "Plantain Chips (Green)",
+    "category": "Vegetables",
+    "parentIngredient": "Ash Plantain",
+    "origin": "Local"
+  },
+  {
+    "name": "Plantain Crisps",
+    "category": "Vegetables",
+    "parentIngredient": "Ash Plantain",
+    "origin": "Local"
+  },
+  {
+    "name": "Plantain Flour",
+    "category": "Grains",
+    "parentIngredient": "Ash Plantain",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Plantain",
+    "category": "Vegetables",
+    "parentIngredient": "Ash Plantain",
+    "origin": "Local"
+  },
+  {
+    "name": "Batter Fried Plantain",
+    "category": "Vegetables",
+    "parentIngredient": "Ash Plantain",
+    "origin": "Local"
+  },
+  {
+    "name": "Plantain Peel (Cooked)",
+    "category": "Vegetables",
+    "parentIngredient": "Ash Plantain",
+    "origin": "Local"
+  },
+  {
+    "name": "Banana Stem Salad Base",
+    "category": "Vegetables",
+    "parentIngredient": "Plantain Stem",
+    "origin": "Local"
+  },
+  {
+    "name": "Banana Stem Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Plantain Stem",
+    "origin": "Local"
+  },
+  {
+    "name": "Banana Blossom Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Plantain Flower",
+    "origin": "Local"
+  },
+  {
+    "name": "Banana Blossom Salad Base",
+    "category": "Vegetables",
+    "parentIngredient": "Plantain Flower",
+    "origin": "Local"
+  },
+  {
+    "name": "Kos Katta",
+    "category": "Vegetables",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Polos",
+    "category": "Vegetables",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Del Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Breadfruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Raw Jak Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Kohila Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Kohila",
+    "origin": "Local"
+  },
+  {
+    "name": "Gotu Kola Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Gotukola",
+    "origin": "Local"
+  },
+  {
+    "name": "Mukunuwenna Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Mukunuwenna",
+    "origin": "Local"
+  },
+  {
+    "name": "Thampala Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Thampala",
+    "origin": "Local"
+  },
+  {
+    "name": "Nivithi Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Nivithi",
+    "origin": "Local"
+  },
+  {
+    "name": "Kathurumurunga Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Kathurumurunga",
+    "origin": "Local"
+  },
+  {
+    "name": "Agathi Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Agathi Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Sesbania Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Sesbania",
+    "origin": "Local"
+  },
+  {
+    "name": "Watercress Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Watercress",
+    "origin": "Local"
+  },
+  {
+    "name": "Pol Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Coconut Flesh",
+    "origin": "Local"
+  },
+  {
+    "name": "Carrot Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Carrot",
+    "origin": "Local"
+  },
+  {
+    "name": "Cabbage Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Cabbage",
+    "origin": "Local"
+  },
+  {
+    "name": "Leek Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Leek",
+    "origin": "Local"
+  },
+  {
+    "name": "Beetroot Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Beetroot",
+    "origin": "Local"
+  },
+  {
+    "name": "Green Bean Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "French Bean",
+    "origin": "Local"
+  },
+  {
+    "name": "Long Bean Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Long Beans",
+    "origin": "Local"
+  },
+  {
+    "name": "Ash Plantain Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Ash Plantain",
+    "origin": "Local"
+  },
+  {
+    "name": "Sweet Potato Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Sweet Potato",
+    "origin": "Local"
+  },
+  {
+    "name": "Taro Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Taro",
+    "origin": "Local"
+  },
+  {
+    "name": "Yam Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Yam",
+    "origin": "Local"
+  },
+  {
+    "name": "Cassava Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Cassava",
+    "origin": "Local"
+  },
+  {
+    "name": "Okra Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Okra",
+    "origin": "Local"
+  },
+  {
+    "name": "Eggplant Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Eggplant",
+    "origin": "Local"
+  },
+  {
+    "name": "Bitter Gourd Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Bitter Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Snake Gourd Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Snake Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Ridge Gourd Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Ridge Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Drumstick Mallung",
+    "category": "Vegetables",
+    "parentIngredient": "Drumstick",
+    "origin": "Local"
+  },
+  {
+    "name": "Drumstick Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Drumstick",
+    "origin": "Local"
+  },
+  {
+    "name": "Drumstick Stir Fry",
+    "category": "Vegetables",
+    "parentIngredient": "Drumstick",
+    "origin": "Local"
+  },
+  {
+    "name": "Drumstick Soup Base",
+    "category": "Vegetables",
+    "parentIngredient": "Drumstick",
+    "origin": "Local"
+  },
+  {
+    "name": "Moringa Pod Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Drumstick",
+    "origin": "Local"
+  },
+  {
+    "name": "Bitter Gourd Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Bitter Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Wambatu Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Eggplant",
+    "origin": "Local"
+  },
+  {
+    "name": "Wambatu Pahi",
+    "category": "Vegetables",
+    "parentIngredient": "Eggplant",
+    "origin": "Local"
+  },
+  {
+    "name": "Potatoe Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Potato",
+    "origin": "Local"
+  },
+  {
+    "name": "Potato Frikkadel",
+    "category": "Vegetables",
+    "parentIngredient": "Potato",
+    "origin": "Local"
+  },
+  {
+    "name": "Tempered Leek",
+    "category": "Vegetables",
+    "parentIngredient": "Leek",
+    "origin": "Local"
+  },
+  {
+    "name": "Stir Fried Cabbage",
+    "category": "Vegetables",
+    "parentIngredient": "Cabbage",
+    "origin": "Local"
+  },
+  {
+    "name": "Devilled Cashew",
+    "category": "Legumes",
+    "parentIngredient": "Cashew Nut",
+    "origin": "Local"
+  },
+  {
+    "name": "Devilled Potato",
+    "category": "Vegetables",
+    "parentIngredient": "Potato",
+    "origin": "Local"
+  },
+  {
+    "name": "Devilled Eggplant",
+    "category": "Vegetables",
+    "parentIngredient": "Eggplant",
+    "origin": "Local"
+  },
+  {
+    "name": "Devilled Okra",
+    "category": "Vegetables",
+    "parentIngredient": "Okra",
+    "origin": "Local"
+  },
+  {
+    "name": "Devilled Mushroom",
+    "category": "Vegetables",
+    "parentIngredient": "Mushroom",
+    "origin": "Local"
+  },
+  {
+    "name": "Devilled Tofu",
+    "category": "Legumes",
+    "parentIngredient": "Tofu",
+    "origin": "Imported"
+  },
+  {
+    "name": "Gotu Kola Juice",
+    "category": "Herbs",
+    "parentIngredient": "Gotukola",
+    "origin": "Local"
+  },
+  {
+    "name": "Moringa Soup",
+    "category": "Vegetables",
+    "parentIngredient": "Drumstick",
+    "origin": "Local"
+  },
+  {
+    "name": "Jackfruit Burger Patty",
+    "category": "Vegetables",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Jackfruit Pulled Vegan",
+    "category": "Vegetables",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Jackfruit Seed Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Breadfruit Porridge",
+    "category": "Grains",
+    "parentIngredient": "Breadfruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Cassava Porridge",
+    "category": "Grains",
+    "parentIngredient": "Cassava",
+    "origin": "Local"
+  },
+  {
+    "name": "Kurakkan Porridge",
+    "category": "Grains",
+    "parentIngredient": "Kurakkan",
+    "origin": "Local"
+  },
+  {
+    "name": "Rice Porridge",
+    "category": "Grains",
+    "parentIngredient": "Rice",
+    "origin": "Local"
+  },
+  {
+    "name": "Kola Kanda",
+    "category": "Grains",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Kola Kanda Mix",
+    "category": "Grains",
+    "parentIngredient": "Kola Kanda",
+    "origin": "Local"
+  },
+  {
+    "name": "Gotukola Kola Kanda",
+    "category": "Grains",
+    "parentIngredient": "Kola Kanda",
+    "origin": "Local"
+  },
+  {
+    "name": "Moringa Kola Kanda",
+    "category": "Grains",
+    "parentIngredient": "Kola Kanda",
+    "origin": "Local"
+  },
+  {
+    "name": "Green Herb Kola Kanda Mix",
+    "category": "Grains",
+    "parentIngredient": "Kola Kanda",
+    "origin": "Local"
+  },
+  {
+    "name": "Taro Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Taro",
+    "origin": "Local"
+  },
+  {
+    "name": "Taro Chips",
+    "category": "Vegetables",
+    "parentIngredient": "Taro",
+    "origin": "Local"
+  },
+  {
+    "name": "Taro Fritters",
+    "category": "Vegetables",
+    "parentIngredient": "Taro",
+    "origin": "Local"
+  },
+  {
+    "name": "Elephant Yam Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Elephant Foot Yam",
+    "origin": "Local"
+  },
+  {
+    "name": "Yam Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Yam",
+    "origin": "Local"
+  },
+  {
+    "name": "Purple Yam Ice Cream Base",
+    "category": "Dairy",
+    "parentIngredient": "Purple Yam",
+    "origin": "Local"
+  },
+  {
+    "name": "Kohila Stir Fry",
+    "category": "Vegetables",
+    "parentIngredient": "Kohila",
+    "origin": "Local"
+  },
+  {
+    "name": "Unripe Papaya Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Young Papaya",
+    "origin": "Local"
+  },
+  {
+    "name": "Unripe Mango Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Raw Mango (Vegetable Use)",
+    "origin": "Local"
+  },
+  {
+    "name": "Unripe Ambarella Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Raw Ambarella",
+    "origin": "Local"
+  },
+  {
+    "name": "Pumpkin Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Pumpkin",
+    "origin": "Local"
+  },
+  {
+    "name": "Ash Gourd Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Ash Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Snake Gourd Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Snake Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Bottle Gourd Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Bottle Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Bitter Gourd Stir Fry",
+    "category": "Vegetables",
+    "parentIngredient": "Bitter Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Ridge Gourd Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Ridge Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Ivy Gourd Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Ivy Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Wax Gourd Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Wax Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Winged Bean Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Winged Bean",
+    "origin": "Local"
+  },
+  {
+    "name": "Long Bean Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Long Beans",
+    "origin": "Local"
+  },
+  {
+    "name": "Cluster Bean Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Cluster Bean",
+    "origin": "Local"
+  },
+  {
+    "name": "Sword Bean Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Sword Bean",
+    "origin": "Local"
+  },
+  {
+    "name": "Dolichos Bean Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Dolichos Bean",
+    "origin": "Local"
+  },
+  {
+    "name": "Flat Bean Stir Fry",
+    "category": "Vegetables",
+    "parentIngredient": "Flat Bean",
+    "origin": "Local"
+  },
+  {
+    "name": "French Bean Stir Fry",
+    "category": "Vegetables",
+    "parentIngredient": "French Bean",
+    "origin": "Local"
+  },
+  {
+    "name": "Lotus Root Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Lotus Root",
+    "origin": "Local"
+  },
+  {
+    "name": "Water Lily Stir Fry",
+    "category": "Vegetables",
+    "parentIngredient": "Water Lily Root",
+    "origin": "Local"
+  },
+  {
+    "name": "Bamboo Shoot Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Bamboo Shoots",
+    "origin": "Local"
+  },
+  {
+    "name": "Heart of Palm Salad",
+    "category": "Vegetables",
+    "parentIngredient": "Heart of Palm",
+    "origin": "Local"
+  },
+  {
+    "name": "Fiddlehead Fern Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Fiddlehead Fern",
+    "origin": "Local"
+  },
+  {
+    "name": "Gongura Curry",
+    "category": "Vegetables",
+    "parentIngredient": "Gongura",
+    "origin": "Local"
+  },
+  {
+    "name": "Roselle Chutney",
+    "category": "Condiments",
+    "parentIngredient": "Roselle",
+    "origin": "Local"
+  },
+  {
+    "name": "Roselle Jam",
+    "category": "Condiments",
+    "parentIngredient": "Roselle",
+    "origin": "Local"
+  },
+  {
+    "name": "Gongura Dal",
+    "category": "Vegetables",
+    "parentIngredient": "Gongura",
+    "origin": "Local"
+  },
+  {
+    "name": "Wild Pepper Leaf Salad",
+    "category": "Vegetables",
+    "parentIngredient": "Wild Pepper Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Watercress Salad",
+    "category": "Vegetables",
+    "parentIngredient": "Watercress Greens",
+    "origin": "Local"
+  },
+  {
+    "name": "Aquatic Mint Salad",
+    "category": "Vegetables",
+    "parentIngredient": "Aquatic Mint",
+    "origin": "Local"
+  },
+  {
+    "name": "Jackfruit Seed Hummus",
+    "category": "Legumes",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Breadfruit Mash",
+    "category": "Vegetables",
+    "parentIngredient": "Breadfruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Cassava Mash",
+    "category": "Vegetables",
+    "parentIngredient": "Cassava",
+    "origin": "Local"
+  },
+  {
+    "name": "Taro Mash",
+    "category": "Vegetables",
+    "parentIngredient": "Taro",
+    "origin": "Local"
+  },
+  {
+    "name": "Sweet Potato Mash",
+    "category": "Vegetables",
+    "parentIngredient": "Sweet Potato",
+    "origin": "Local"
+  },
+  {
+    "name": "Yam Mash",
+    "category": "Vegetables",
+    "parentIngredient": "Yam",
+    "origin": "Local"
+  },
+  {
+    "name": "Elephant Yam Mash",
+    "category": "Vegetables",
+    "parentIngredient": "Elephant Foot Yam",
+    "origin": "Local"
+  },
+  {
+    "name": "Pumpkin Mash",
+    "category": "Vegetables",
+    "parentIngredient": "Pumpkin",
+    "origin": "Local"
+  },
+  {
+    "name": "Pumpkin Soup",
+    "category": "Vegetables",
+    "parentIngredient": "Pumpkin",
+    "origin": "Local"
+  },
+  {
+    "name": "Ash Gourd Soup",
+    "category": "Vegetables",
+    "parentIngredient": "Ash Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Drumstick Leaf Soup",
+    "category": "Vegetables",
+    "parentIngredient": "Drumstick",
+    "origin": "Local"
+  },
+  {
+    "name": "Gotukola Soup",
+    "category": "Herbs",
+    "parentIngredient": "Gotukola",
+    "origin": "Local"
+  },
+  {
+    "name": "Moringa Leaf Soup",
+    "category": "Herbs",
+    "parentIngredient": "Moringa Leaves",
+    "origin": "Local"
   }
 
 
