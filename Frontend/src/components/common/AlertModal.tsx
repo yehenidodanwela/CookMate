@@ -5,6 +5,7 @@ import {
   StyleSheet,
   TouchableOpacity,
   Text,
+  ViewStyle,
 } from 'react-native';
 import MaterialIcon from '@expo/vector-icons/MaterialCommunityIcons';
 import AppButton from './AppButton';
@@ -18,6 +19,9 @@ interface AlertModalProps {
   onClose: () => void;
   onConfirm: () => void;
   confirmButtonText?: string;
+  confirmPlayClickSound?: boolean;
+  cardStyle?: ViewStyle;
+  buttonContainerStyle?: ViewStyle;
 }
 
 const AlertModal: React.FC<AlertModalProps> = ({
@@ -28,6 +32,9 @@ const AlertModal: React.FC<AlertModalProps> = ({
   onClose,
   onConfirm,
   confirmButtonText = 'Continue',
+  confirmPlayClickSound = true,
+  cardStyle,
+  buttonContainerStyle,
 }) => {
   return (
     <Modal
@@ -39,7 +46,7 @@ const AlertModal: React.FC<AlertModalProps> = ({
       {/* Overlay */}
       <View style={styles.overlay}>
         {/* Alert Card */}
-        <View style={styles.card}>
+        <View style={[styles.card, cardStyle]}>
           {/* Close Button */}
           <TouchableOpacity
             style={styles.closeButton}
@@ -66,9 +73,10 @@ const AlertModal: React.FC<AlertModalProps> = ({
           <Text style={styles.message}>{message}</Text>
 
           {/* Continue Button */}
-          <View style={styles.buttonContainer}>
+          <View style={[styles.buttonContainer, buttonContainerStyle]}>
             <AppButton
               title={confirmButtonText}
+              playClickSound={confirmPlayClickSound}
               onPress={onConfirm}
               style={{ alignSelf: 'center' }}
             />
@@ -93,6 +101,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.appBackground,
     borderRadius: 16,
     padding: 24,
+    paddingBottom: 50,
     alignItems: 'center',
     width: '100%',
     maxWidth: 320,
@@ -107,6 +116,8 @@ const styles = StyleSheet.create({
   icon: {
     width: 80,
     height: 80,
+    alignItems: 'center',
+    justifyContent: 'center',
     marginTop: 20,
     marginBottom: 16,
   },

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import {
   View,
   ScrollView,
@@ -9,29 +9,62 @@ import AppButton from '../../components/common/AppButton';
 import BottomNav from '../../components/common/BottomNav';
 import SearchBar from '../../components/cooking/SearchBar';
 import SelectionCard from '../../components/cooking/SelectionCard';
-import selectionsData from '../../data/selectionsData.json';
+import { fetchAllMealTypes, MealTypeItem } from '../../services/api/index';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { colors } from '../../styles/colors';
 
 interface MealTypesScreenProps {
   onNavigate?: (screen: string) => void;
+  selectedMealTypes?: string[];
+  onSelectedMealTypesChange?: (mealTypes: string[]) => void;
 }
 
-const MealTypesScreen: React.FC<MealTypesScreenProps> = ({ onNavigate }) => {
+const MealTypesScreen: React.FC<MealTypesScreenProps> = ({
+  onNavigate,
+  selectedMealTypes: initialSelectedMealTypes = [],
+  onSelectedMealTypesChange,
+}) => {
   const [activeTab, setActiveTab] = useState('Cooking');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedMealTypes, setSelectedMealTypes] = useState<string[]>([]);
+  const [selectedMealTypes, setSelectedMealTypes] = useState<string[]>(initialSelectedMealTypes);
+  const [mealTypeList, setMealTypeList] = useState<MealTypeItem[]>([]);
+
+  const isNoneTag = (name: string) => {
+    const normalized = name.trim().toLowerCase();
+    return normalized === 'none' || normalized === 'non';
+  };
 
   // Filter meal types based on search query
+  useEffect(() => {
+    (async () => {
+      let cachedList: MealTypeItem[] = [];
+      try {
+        const cached = await AsyncStorage.getItem('mealTypeList');
+        if (cached) {
+          cachedList = JSON.parse(cached);
+        }
+      } catch {}
+      setMealTypeList(cachedList);
+      fetchAllMealTypes()
+        .then((data) => {
+          setMealTypeList(Array.isArray(data) ? data.filter((item) => !isNoneTag(item.name)) : []);
+          AsyncStorage.setItem('mealTypeList', JSON.stringify(data));
+        })
+        .catch(() => {
+          // fallback: keep previous mealTypeList
+        });
+    })();
+  }, []);
+
   const filteredMealTypes = useMemo(() => {
     if (!searchQuery.trim()) {
-      return selectionsData.mealTypes;
+      return mealTypeList;
     }
-
     const query = searchQuery.toLowerCase();
-    return selectionsData.mealTypes.filter((item) =>
+    return mealTypeList.filter((item) =>
       item.name.toLowerCase().includes(query)
     );
-  }, [searchQuery]);
+  }, [searchQuery, mealTypeList]);
 
   const handleSelectMealType = (mealTypeId: string) => {
     setSelectedMealTypes((prev) => {
@@ -42,6 +75,10 @@ const MealTypesScreen: React.FC<MealTypesScreenProps> = ({ onNavigate }) => {
       }
     });
   };
+
+  useEffect(() => {
+    onSelectedMealTypesChange?.(selectedMealTypes);
+  }, [selectedMealTypes, onSelectedMealTypesChange]);
 
   return (
     <View style={styles.container}>
@@ -84,14 +121,22 @@ const MealTypesScreen: React.FC<MealTypesScreenProps> = ({ onNavigate }) => {
           style={styles.buttonWidth}
         />
         <AppButton
-          title="Next"
+          title={selectedMealTypes.length > 0 ? 'Next' : 'Skip'}
           onPress={() => onNavigate?.('DietPreferences')}
           style={styles.buttonWidth}
         />
       </View>
 
       {/* Bottom Navigation */}
-      <BottomNav activeTab={activeTab} onTabPress={setActiveTab} onNavigate={onNavigate} />
+      <BottomNav
+        activeTab={activeTab}
+        onTabPress={setActiveTab}
+        onNavigate={onNavigate}
+        requireExitConfirmation
+        exitConfirmationTitle="Are you sure you want to go?"
+        exitConfirmationMessage="Once you leave this flow, you may need to start your cooking session again."
+        exitConfirmationButtonText="Continue"
+      />
     </View>
   );
 };

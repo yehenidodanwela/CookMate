@@ -1,0 +1,255 @@
+import React, { useEffect, useState } from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  TextInput,
+  Image,
+  ScrollView,
+  Keyboard,
+  TouchableWithoutFeedback,
+} from 'react-native';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import AppButton from '../../components/common/AppButton';
+import AlertModal from '../../components/common/AlertModal';
+import BottomNav from '../../components/common/BottomNav';
+import { colors } from '../../styles/colors';
+
+interface DeleteAccountScreenProps {
+  onNavigate?: (screen: string) => void;
+}
+
+const emailRegex = /\S+@\S+\.\S+/;
+
+const DeleteAccountScreen: React.FC<DeleteAccountScreenProps> = ({ onNavigate }) => {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showCredentialError, setShowCredentialError] = useState(false);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [focusedField, setFocusedField] = useState<'email' | 'password' | null>(null);
+  const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
+  const [activeTab, setActiveTab] = useState('Profile');
+
+  const isValidCredentialShape = emailRegex.test(email.trim()) && password.trim().length >= 6;
+
+  useEffect(() => {
+    const showSubscription = Keyboard.addListener('keyboardDidShow', () => setIsKeyboardVisible(true));
+    const hideSubscription = Keyboard.addListener('keyboardDidHide', () => setIsKeyboardVisible(false));
+
+    return () => {
+      showSubscription.remove();
+      hideSubscription.remove();
+    };
+  }, []);
+
+  const handleDeleteAccount = () => {
+    if (!isValidCredentialShape) {
+      setShowCredentialError(true);
+      return;
+    }
+
+    setShowCredentialError(false);
+    setShowSuccessModal(true);
+  };
+
+  return (
+    <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+      <View style={styles.container}>
+        <ScrollView
+          contentContainerStyle={styles.scrollContent}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          <View style={styles.header}>
+            <TouchableOpacity
+              style={styles.backButton}
+              onPress={() => onNavigate?.('Profile')}
+              accessibilityRole="button"
+              accessibilityLabel="Go back to profile"
+            >
+              <MaterialCommunityIcons name="chevron-left" size={30} color={colors.headings} />
+            </TouchableOpacity>
+
+            <Text style={styles.title}>Delete Account</Text>
+            <View style={styles.headerSpacer} />
+          </View>
+
+          <View style={styles.content}>
+            <Text style={styles.heading}>Confirm Your Identity</Text>
+            <Text style={styles.subheading}>
+              Please enter your email and password to permanently delete your account. This helps us ensure it&apos;s really you.
+            </Text>
+
+            <TextInput
+              style={[styles.input, focusedField === 'email' && styles.inputFocused]}
+              value={email}
+              onChangeText={(text) => {
+                setEmail(text);
+                if (showCredentialError) {
+                  setShowCredentialError(false);
+                }
+              }}
+              onFocus={() => setFocusedField('email')}
+              onBlur={() => setFocusedField(null)}
+              placeholder="Email"
+              placeholderTextColor={colors.placeholdersAndMutedText}
+              keyboardType="email-address"
+              autoCapitalize="none"
+            />
+
+            <TextInput
+              style={[styles.input, focusedField === 'password' && styles.inputFocused]}
+              value={password}
+              onChangeText={(text) => {
+                setPassword(text);
+                if (showCredentialError) {
+                  setShowCredentialError(false);
+                }
+              }}
+              onFocus={() => setFocusedField('password')}
+              onBlur={() => setFocusedField(null)}
+              placeholder="Password"
+              placeholderTextColor={colors.placeholdersAndMutedText}
+              secureTextEntry
+            />
+
+            {showCredentialError && (
+              <Text style={styles.errorText}>Incorrect username or password.</Text>
+            )}
+          </View>
+
+          {!isKeyboardVisible && (
+            <View style={styles.deleteButtonContainer}>
+              <AppButton
+                title="Delete Account"
+                onPress={handleDeleteAccount}
+                style={styles.deleteButton}
+              />
+            </View>
+          )}
+        </ScrollView>
+
+        <AlertModal
+          visible={showSuccessModal}
+          title="Account Deleted!"
+          message="Your account and all associated data have been permanently deleted. We&apos;re sorry to see you go!"
+          icon={(
+            <Image
+              source={require('../../assets/images/icons/success.png')}
+              style={styles.successIcon}
+              resizeMode="contain"
+            />
+          )}
+          onClose={() => setShowSuccessModal(false)}
+          onConfirm={() => {
+            setShowSuccessModal(false);
+            onNavigate?.('Welcome');
+          }}
+          confirmButtonText="Continue"
+        />
+
+        {!isKeyboardVisible && (
+          <BottomNav
+            activeTab={activeTab}
+            onTabPress={setActiveTab}
+            onNavigate={onNavigate}
+          />
+        )}
+      </View>
+    </TouchableWithoutFeedback>
+  );
+};
+
+export default DeleteAccountScreen;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#F9F7F2',
+  },
+  scrollContent: {
+    flexGrow: 1,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '100%',
+    paddingHorizontal: 20,
+    marginTop: '12%',
+    marginBottom: '10%',
+  },
+  backButton: {
+    width: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: '700',
+    color: colors.headings,
+    textAlign: 'center',
+  },
+  headerSpacer: {
+    width: 32,
+  },
+  content: {
+    paddingHorizontal: 22,
+  },
+  heading: {
+    fontSize: 22,
+    fontWeight: '700',
+    color: colors.headings,
+    marginBottom: 8,
+    width: '88%',
+    alignSelf: 'center',
+  },
+  subheading: {
+    fontSize: 14,
+    color: colors.bodyText,
+    lineHeight: 20,
+    marginBottom: 24,
+    width: '88%',
+    alignSelf: 'center',
+    textAlign: 'left',
+  },
+  input: {
+    backgroundColor: 'white',
+    borderWidth: 1,
+    borderColor: '#E4E2DE',
+    borderRadius: 15,
+    paddingHorizontal: 16,
+    paddingVertical: 16,
+    height: 58,
+    fontSize: 16,
+    color: colors.headings,
+    marginBottom: '7%',
+    width: '88%',
+    alignSelf: 'center',
+  },
+  inputFocused: {
+    borderColor: '#FD7E0F',
+    borderWidth: 2,
+  },
+  errorText: {
+    color: '#e74c3c',
+    fontSize: 14,
+    marginTop: '-5%',
+    marginBottom: '2%',
+    marginLeft: '6%',
+  },
+  deleteButtonContainer: {
+    marginTop: 'auto',
+    marginBottom: 70,
+    alignItems: 'center',
+  },
+  deleteButton: {
+    width: '88%',
+    alignSelf: 'center',
+  },
+  successIcon: {
+    width: 64,
+    height: 64,
+  },
+});

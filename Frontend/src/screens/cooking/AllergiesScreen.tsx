@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import {
   View,
   ScrollView,
@@ -9,29 +9,60 @@ import AppButton from '../../components/common/AppButton';
 import BottomNav from '../../components/common/BottomNav';
 import SearchBar from '../../components/cooking/SearchBar';
 import SelectionCard from '../../components/cooking/SelectionCard';
-import selectionsData from '../../data/selectionsData.json';
+import { fetchAllAllergies, AllergyItem } from '../../services/api/index';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { colors } from '../../styles/colors';
 
 interface AllergiesScreenProps {
   onNavigate?: (screen: string) => void;
+  selectedAllergies?: string[];
+  onSelectedAllergiesChange?: (allergies: string[]) => void;
 }
 
-const AllergiesScreen: React.FC<AllergiesScreenProps> = ({ onNavigate }) => {
+const AllergiesScreen: React.FC<AllergiesScreenProps> = ({
+  onNavigate,
+  selectedAllergies: initialSelectedAllergies = [],
+  onSelectedAllergiesChange,
+}) => {
   const [activeTab, setActiveTab] = useState('Cooking');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedAllergies, setSelectedAllergies] = useState<string[]>([]);
+  const [selectedAllergies, setSelectedAllergies] = useState<string[]>(initialSelectedAllergies);
+  const [allergyList, setAllergyList] = useState<AllergyItem[]>([]);
+
+  const isNoneTag = (name: string) => {
+    const normalized = name.trim().toLowerCase();
+    return normalized === 'none' || normalized === 'non';
+  };
 
   // Filter allergies based on search query
+  useEffect(() => {
+    (async () => {
+      try {
+        const cached = await AsyncStorage.getItem('allergyList');
+        if (cached) {
+          setAllergyList(JSON.parse(cached));
+        }
+      } catch {}
+      fetchAllAllergies()
+        .then((data) => {
+          setAllergyList(Array.isArray(data) ? data.filter((item) => !isNoneTag(item.name)) : []);
+          AsyncStorage.setItem('allergyList', JSON.stringify(data));
+        })
+        .catch(() => {
+          // fallback: keep previous allergyList
+        });
+    })();
+  }, []);
+
   const filteredAllergies = useMemo(() => {
     if (!searchQuery.trim()) {
-      return selectionsData.allergies;
+      return allergyList;
     }
-
     const query = searchQuery.toLowerCase();
-    return selectionsData.allergies.filter((item) =>
+    return allergyList.filter((item) =>
       item.name.toLowerCase().includes(query)
     );
-  }, [searchQuery]);
+  }, [searchQuery, allergyList]);
 
   const handleSelectAllergy = (allergyId: string) => {
     setSelectedAllergies((prev) => {
@@ -42,6 +73,14 @@ const AllergiesScreen: React.FC<AllergiesScreenProps> = ({ onNavigate }) => {
       }
     });
   };
+
+  useEffect(() => {
+    setSelectedAllergies(initialSelectedAllergies);
+  }, [initialSelectedAllergies]);
+
+  useEffect(() => {
+    onSelectedAllergiesChange?.(selectedAllergies);
+  }, [selectedAllergies, onSelectedAllergiesChange]);
 
   return (
     <View style={styles.container}>
@@ -84,14 +123,22 @@ const AllergiesScreen: React.FC<AllergiesScreenProps> = ({ onNavigate }) => {
           style={styles.buttonWidth}
         />
         <AppButton
-          title="Next"
+          title={selectedAllergies.length > 0 ? 'Next' : 'Skip'}
           onPress={() => onNavigate?.('MealTypes')}
           style={styles.buttonWidth}
         />
       </View>
 
       {/* Bottom Navigation */}
-      <BottomNav activeTab={activeTab} onTabPress={setActiveTab} onNavigate={onNavigate} />
+      <BottomNav
+        activeTab={activeTab}
+        onTabPress={setActiveTab}
+        onNavigate={onNavigate}
+        requireExitConfirmation
+        exitConfirmationTitle="Are you sure you want to go?"
+        exitConfirmationMessage="Once you leave this flow, you may need to start your cooking session again."
+        exitConfirmationButtonText="Continue"
+      />
     </View>
   );
 };
