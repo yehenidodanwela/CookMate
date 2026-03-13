@@ -4,6 +4,10 @@ import {typography} from '../../themes';
 import AppButton from '../../components/common/AppButton';
 import {colors} from '../../styles/colors';
 
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '../../services/firebase';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
 type SignInScreenProps = {
   onNavigate: (screen: string, data?: any) => void;
 };
@@ -18,17 +22,41 @@ const SignInScreen = ({ onNavigate }: SignInScreenProps) => {
   const [errorMessage, setErrorMessage] = useState('');
     
 
-  const handleSignIn = () => {
+
+///Add loading indicator
+const [loading, setLoading] = useState(false);
+
+const handleSignIn = async () => {
   if (!email.trim() || !password.trim()) {
-    setErrorMessage('Please fill all fields');
+    setErrorMessage('Please fill in all fields.');
     return;
   }
 
-  if (email === 'test@gmail.com' && password === '123456') {
+  setLoading(true);
+  try {
+    const userCredential = await signInWithEmailAndPassword(auth, email, password);
+    const idToken = await userCredential.user.getIdToken();
+    await AsyncStorage.setItem('idToken', idToken);
+    await AsyncStorage.setItem('uid', userCredential.user.uid);
     setErrorMessage('');
     onNavigate('SensorAD');
-  } else {
-    setErrorMessage('Incorrect username or password');
+  } catch (error: any) {
+    const code = error?.code;
+    if (
+      code === 'auth/user-not-found' ||
+      code === 'auth/wrong-password' ||
+      code === 'auth/invalid-credential'
+    ) {
+      setErrorMessage('Incorrect email or password. Please try again.');
+    } else if (code === 'auth/too-many-requests') {
+      setErrorMessage('Too many attempts. Please try again later.');
+    } else if (code === 'auth/network-request-failed') {
+      setErrorMessage('No internet connection. Please check your connection.');
+    } else {
+      setErrorMessage('Something went wrong. Please try again.');
+    }
+  } finally {
+    setLoading(false);
   }
 };
 
@@ -100,10 +128,11 @@ const SignInScreen = ({ onNavigate }: SignInScreenProps) => {
 
       {/* Bottom section */}
       <View style={styles.bottomContainer}>
-        <AppButton 
-          style={styles.signInButton} 
-          title="Sign In"
+        <AppButton
+          style={styles.signInButton}
+          title={loading ? "Signing in..." : "Sign In"}
           onPress={handleSignIn}
+          disabled={loading}
         />
 
         <View style={styles.signupRow}>
