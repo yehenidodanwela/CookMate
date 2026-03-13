@@ -1374,6 +1374,1807 @@
     "category": "Herbs",
     "parentIngredient": "Kohomba Leaf",
     "origin": "Local"
+  },
+
+   {
+    "name": "Jack Fruit",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Young Jack Fruit",
+    "category": "Vegetables",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Ripe Jack Fruit",
+    "category": "Vegetables",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Jack Fruit Seeds",
+    "category": "Vegetables",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Pickled Jack Fruit",
+    "category": "Vegetables",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Jack Fruit",
+    "category": "Vegetables",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Jack Fruit Flour",
+    "category": "Vegetables",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Breadfruit",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Young Breadfruit",
+    "category": "Vegetables",
+    "parentIngredient": "Breadfruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Ripe Breadfruit",
+    "category": "Vegetables",
+    "parentIngredient": "Breadfruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Drumstick",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Drumstick Pod",
+    "category": "Vegetables",
+    "parentIngredient": "Drumstick",
+    "origin": "Local"
+  },
+  {
+    "name": "Drumstick Flower",
+    "category": "Vegetables",
+    "parentIngredient": "Drumstick",
+    "origin": "Local"
+  },
+  {
+    "name": "Drumstick Seed",
+    "category": "Vegetables",
+    "parentIngredient": "Drumstick",
+    "origin": "Local"
+  },
+  {
+    "name": "Bitter Gourd",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Ceylon Bitter Gourd",
+    "category": "Vegetables",
+    "parentIngredient": "Bitter Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Indian Bitter Gourd",
+    "category": "Vegetables",
+    "parentIngredient": "Bitter Gourd",
+    "origin": "Imported"
+  },
+  {
+    "name": "White Bitter Gourd",
+    "category": "Vegetables",
+    "parentIngredient": "Bitter Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Bitter Gourd",
+    "category": "Vegetables",
+    "parentIngredient": "Bitter Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Snake Gourd",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Long Snake Gourd",
+    "category": "Vegetables",
+    "parentIngredient": "Snake Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Short Snake Gourd",
+    "category": "Vegetables",
+    "parentIngredient": "Snake Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Ash Plantain",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Plantain Flower",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Banana Blossom",
+    "category": "Vegetables",
+    "parentIngredient": "Plantain Flower",
+    "origin": "Local"
+  },
+  {
+    "name": "Plantain Stem",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Plantain Pith",
+    "category": "Vegetables",
+    "parentIngredient": "Plantain Stem",
+    "origin": "Local"
+  },
+  {
+    "name": "Young Plantain",
+    "category": "Vegetables",
+    "parentIngredient": "Ash Plantain",
+    "origin": "Local"
+  },
+  {
+    "name": "Cooking Banana",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Yam",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "White Yam",
+    "category": "Vegetables",
+    "parentIngredient": "Yam",
+    "origin": "Local"
+  },
+  {
+    "name": "Purple Yam",
+    "category": "Vegetables",
+    "parentIngredient": "Yam",
+    "origin": "Local"
+  },
+  {
+    "name": "Wild Yam",
+    "category": "Vegetables",
+    "parentIngredient": "Yam",
+    "origin": "Local"
+  },
+  {
+    "name": "Elephant Foot Yam",
+    "category": "Vegetables",
+    "parentIngredient": "Yam",
+    "origin": "Local"
+  },
+  {
+    "name": "Water Yam",
+    "category": "Vegetables",
+    "parentIngredient": "Yam",
+    "origin": "Local"
+  },
+  {
+    "name": "Winged Yam",
+    "category": "Vegetables",
+    "parentIngredient": "Yam",
+    "origin": "Local"
+  },
+  {
+    "name": "Yellow Yam",
+    "category": "Vegetables",
+    "parentIngredient": "Yam",
+    "origin": "Local"
+  },
+  {
+    "name": "Taro",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Kalu Ala",
+    "category": "Vegetables",
+    "parentIngredient": "Taro",
+    "origin": "Local"
+  },
+  {
+    "name": "Sudu Ala",
+    "category": "Vegetables",
+    "parentIngredient": "Taro",
+    "origin": "Local"
+  },
+  {
+    "name": "Taro Root",
+    "category": "Vegetables",
+    "parentIngredient": "Taro",
+    "origin": "Local"
+  },
+  {
+    "name": "Taro Leaves",
+    "category": "Vegetables",
+    "parentIngredient": "Taro",
+    "origin": "Local"
+  },
+  {
+    "name": "Taro Stem",
+    "category": "Vegetables",
+    "parentIngredient": "Taro",
+    "origin": "Local"
+  },
+  {
+    "name": "Baby Taro",
+    "category": "Vegetables",
+    "parentIngredient": "Taro",
+    "origin": "Local"
+  },
+  {
+    "name": "Cassava",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Cassava Root",
+    "category": "Vegetables",
+    "parentIngredient": "Cassava",
+    "origin": "Local"
+  },
+  {
+    "name": "Cassava Flour",
+    "category": "Vegetables",
+    "parentIngredient": "Cassava",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Cassava",
+    "category": "Vegetables",
+    "parentIngredient": "Cassava",
+    "origin": "Local"
+  },
+  {
+    "name": "Sweet Potato",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Orange Sweet Potato",
+    "category": "Vegetables",
+    "parentIngredient": "Sweet Potato",
+    "origin": "Local"
+  },
+  {
+    "name": "Purple Sweet Potato",
+    "category": "Vegetables",
+    "parentIngredient": "Sweet Potato",
+    "origin": "Local"
+  },
+  {
+    "name": "White Sweet Potato",
+    "category": "Vegetables",
+    "parentIngredient": "Sweet Potato",
+    "origin": "Local"
+  },
+  {
+    "name": "Yellow Sweet Potato",
+    "category": "Vegetables",
+    "parentIngredient": "Sweet Potato",
+    "origin": "Local"
+  },
+  {
+    "name": "Pumpkin",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Sri Lankan Pumpkin",
+    "category": "Vegetables",
+    "parentIngredient": "Pumpkin",
+    "origin": "Local"
+  },
+  {
+    "name": "Yellow Pumpkin",
+    "category": "Vegetables",
+    "parentIngredient": "Pumpkin",
+    "origin": "Local"
+  },
+  {
+    "name": "Mini Pumpkin",
+    "category": "Vegetables",
+    "parentIngredient": "Pumpkin",
+    "origin": "Local"
+  },
+  {
+    "name": "Pumpkin Flowers",
+    "category": "Vegetables",
+    "parentIngredient": "Pumpkin",
+    "origin": "Local"
+  },
+  {
+    "name": "Pumpkin Seeds",
+    "category": "Vegetables",
+    "parentIngredient": "Pumpkin",
+    "origin": "Local"
+  },
+  {
+    "name": "Ash Gourd",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "White Pumpkin",
+    "category": "Vegetables",
+    "parentIngredient": "Ash Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Giant Ash Gourd",
+    "category": "Vegetables",
+    "parentIngredient": "Ash Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Ridge Gourd",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Smooth Loofah",
+    "category": "Vegetables",
+    "parentIngredient": "Ridge Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Angled Loofah",
+    "category": "Vegetables",
+    "parentIngredient": "Ridge Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Bottle Gourd",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Long Bottle Gourd",
+    "category": "Vegetables",
+    "parentIngredient": "Bottle Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Round Bottle Gourd",
+    "category": "Vegetables",
+    "parentIngredient": "Bottle Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Ivy Gourd",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Baby Ivy Gourd",
+    "category": "Vegetables",
+    "parentIngredient": "Ivy Gourd",
+    "origin": "Local"
+  },
+  {
+    "name": "Wax Gourd",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Long Beans",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Snake Beans",
+    "category": "Vegetables",
+    "parentIngredient": "Long Beans",
+    "origin": "Local"
+  },
+  {
+    "name": "Green Long Beans",
+    "category": "Vegetables",
+    "parentIngredient": "Long Beans",
+    "origin": "Local"
+  },
+  {
+    "name": "Purple Long Beans",
+    "category": "Vegetables",
+    "parentIngredient": "Long Beans",
+    "origin": "Local"
+  },
+  {
+    "name": "Winged Bean",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Winged Bean Pod",
+    "category": "Vegetables",
+    "parentIngredient": "Winged Bean",
+    "origin": "Local"
+  },
+  {
+    "name": "Winged Bean Leaves",
+    "category": "Vegetables",
+    "parentIngredient": "Winged Bean",
+    "origin": "Local"
+  },
+  {
+    "name": "Winged Bean Root",
+    "category": "Vegetables",
+    "parentIngredient": "Winged Bean",
+    "origin": "Local"
+  },
+  {
+    "name": "Cluster Bean",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Flat Bean",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "French Bean",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Runner Bean",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Butter Bean (Fresh)",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Yard Long Bean",
+    "category": "Vegetables",
+    "parentIngredient": "Long Beans",
+    "origin": "Local"
+  },
+  {
+    "name": "Okra",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Green Okra",
+    "category": "Vegetables",
+    "parentIngredient": "Okra",
+    "origin": "Local"
+  },
+  {
+    "name": "Red Okra",
+    "category": "Vegetables",
+    "parentIngredient": "Okra",
+    "origin": "Local"
+  },
+  {
+    "name": "Baby Okra",
+    "category": "Vegetables",
+    "parentIngredient": "Okra",
+    "origin": "Local"
+  },
+  {
+    "name": "Eggplant",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Purple Eggplant",
+    "category": "Vegetables",
+    "parentIngredient": "Eggplant",
+    "origin": "Local"
+  },
+  {
+    "name": "Green Eggplant",
+    "category": "Vegetables",
+    "parentIngredient": "Eggplant",
+    "origin": "Local"
+  },
+  {
+    "name": "White Eggplant",
+    "category": "Vegetables",
+    "parentIngredient": "Eggplant",
+    "origin": "Local"
+  },
+  {
+    "name": "Striped Eggplant",
+    "category": "Vegetables",
+    "parentIngredient": "Eggplant",
+    "origin": "Local"
+  },
+  {
+    "name": "Long Eggplant",
+    "category": "Vegetables",
+    "parentIngredient": "Eggplant",
+    "origin": "Local"
+  },
+  {
+    "name": "Baby Eggplant",
+    "category": "Vegetables",
+    "parentIngredient": "Eggplant",
+    "origin": "Local"
+  },
+  {
+    "name": "Thai Eggplant",
+    "category": "Vegetables",
+    "parentIngredient": "Eggplant",
+    "origin": "Local"
+  },
+  {
+    "name": "Pea Eggplant",
+    "category": "Vegetables",
+    "parentIngredient": "Eggplant",
+    "origin": "Local"
+  },
+  {
+    "name": "Tomato",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Cherry Tomato",
+    "category": "Vegetables",
+    "parentIngredient": "Tomato",
+    "origin": "Local"
+  },
+  {
+    "name": "Plum Tomato",
+    "category": "Vegetables",
+    "parentIngredient": "Tomato",
+    "origin": "Local"
+  },
+  {
+    "name": "Beef Tomato",
+    "category": "Vegetables",
+    "parentIngredient": "Tomato",
+    "origin": "Local"
+  },
+  {
+    "name": "Green Tomato",
+    "category": "Vegetables",
+    "parentIngredient": "Tomato",
+    "origin": "Local"
+  },
+  {
+    "name": "Yellow Tomato",
+    "category": "Vegetables",
+    "parentIngredient": "Tomato",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Tomato",
+    "category": "Vegetables",
+    "parentIngredient": "Tomato",
+    "origin": "Local"
+  },
+  {
+    "name": "Capsicum",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Green Capsicum",
+    "category": "Vegetables",
+    "parentIngredient": "Capsicum",
+    "origin": "Local"
+  },
+  {
+    "name": "Red Capsicum",
+    "category": "Vegetables",
+    "parentIngredient": "Capsicum",
+    "origin": "Local"
+  },
+  {
+    "name": "Yellow Capsicum",
+    "category": "Vegetables",
+    "parentIngredient": "Capsicum",
+    "origin": "Local"
+  },
+  {
+    "name": "Orange Capsicum",
+    "category": "Vegetables",
+    "parentIngredient": "Capsicum",
+    "origin": "Local"
+  },
+  {
+    "name": "Onion",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Red Onion",
+    "category": "Vegetables",
+    "parentIngredient": "Onion",
+    "origin": "Local"
+  },
+  {
+    "name": "White Onion",
+    "category": "Vegetables",
+    "parentIngredient": "Onion",
+    "origin": "Local"
+  },
+  {
+    "name": "Yellow Onion",
+    "category": "Vegetables",
+    "parentIngredient": "Onion",
+    "origin": "Local"
+  },
+  {
+    "name": "Shallot",
+    "category": "Vegetables",
+    "parentIngredient": "Onion",
+    "origin": "Local"
+  },
+  {
+    "name": "Small Red Shallot",
+    "category": "Vegetables",
+    "parentIngredient": "Shallot",
+    "origin": "Local"
+  },
+  {
+    "name": "Spring Onion",
+    "category": "Vegetables",
+    "parentIngredient": "Onion",
+    "origin": "Local"
+  },
+  {
+    "name": "Leek",
+    "category": "Vegetables",
+    "parentIngredient": "Onion",
+    "origin": "Local"
+  },
+  {
+    "name": "Pickled Onion",
+    "category": "Vegetables",
+    "parentIngredient": "Onion",
+    "origin": "Local"
+  },
+  {
+    "name": "Fried Onion",
+    "category": "Vegetables",
+    "parentIngredient": "Onion",
+    "origin": "Local"
+  },
+  {
+    "name": "Caramelised Onion",
+    "category": "Vegetables",
+    "parentIngredient": "Onion",
+    "origin": "Local"
+  },
+  {
+    "name": "Baby Onion",
+    "category": "Vegetables",
+    "parentIngredient": "Onion",
+    "origin": "Local"
+  },
+  {
+    "name": "Garlic",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Local Garlic",
+    "category": "Vegetables",
+    "parentIngredient": "Garlic",
+    "origin": "Local"
+  },
+  {
+    "name": "Imported Garlic",
+    "category": "Vegetables",
+    "parentIngredient": "Garlic",
+    "origin": "Imported"
+  },
+  {
+    "name": "Black Garlic",
+    "category": "Vegetables",
+    "parentIngredient": "Garlic",
+    "origin": "Local"
+  },
+  {
+    "name": "Garlic Paste",
+    "category": "Vegetables",
+    "parentIngredient": "Garlic",
+    "origin": "Local"
+  },
+  {
+    "name": "Roasted Garlic",
+    "category": "Vegetables",
+    "parentIngredient": "Garlic",
+    "origin": "Local"
+  },
+  {
+    "name": "Fried Garlic",
+    "category": "Vegetables",
+    "parentIngredient": "Garlic",
+    "origin": "Local"
+  },
+  {
+    "name": "Garlic Flakes",
+    "category": "Vegetables",
+    "parentIngredient": "Garlic",
+    "origin": "Local"
+  },
+  {
+    "name": "Garlic Powder",
+    "category": "Vegetables",
+    "parentIngredient": "Garlic",
+    "origin": "Local"
+  },
+  {
+    "name": "Garlic Chives",
+    "category": "Vegetables",
+    "parentIngredient": "Garlic",
+    "origin": "Local"
+  },
+  {
+    "name": "Wild Garlic Bulb",
+    "category": "Vegetables",
+    "parentIngredient": "Garlic",
+    "origin": "Local"
+  },
+  {
+    "name": "Ginger",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Fresh Ginger",
+    "category": "Vegetables",
+    "parentIngredient": "Ginger",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Ginger",
+    "category": "Vegetables",
+    "parentIngredient": "Ginger",
+    "origin": "Local"
+  },
+  {
+    "name": "Ginger Powder",
+    "category": "Vegetables",
+    "parentIngredient": "Ginger",
+    "origin": "Local"
+  },
+  {
+    "name": "Ginger Paste",
+    "category": "Vegetables",
+    "parentIngredient": "Ginger",
+    "origin": "Local"
+  },
+  {
+    "name": "Young Ginger",
+    "category": "Vegetables",
+    "parentIngredient": "Ginger",
+    "origin": "Local"
+  },
+  {
+    "name": "Baby Ginger",
+    "category": "Vegetables",
+    "parentIngredient": "Ginger",
+    "origin": "Local"
+  },
+  {
+    "name": "Pickled Ginger",
+    "category": "Vegetables",
+    "parentIngredient": "Ginger",
+    "origin": "Local"
+  },
+  {
+    "name": "Ginger Juice",
+    "category": "Vegetables",
+    "parentIngredient": "Ginger",
+    "origin": "Local"
+  },
+  {
+    "name": "Carrot",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Orange Carrot",
+    "category": "Vegetables",
+    "parentIngredient": "Carrot",
+    "origin": "Local"
+  },
+  {
+    "name": "Purple Carrot",
+    "category": "Vegetables",
+    "parentIngredient": "Carrot",
+    "origin": "Local"
+  },
+  {
+    "name": "Baby Carrot",
+    "category": "Vegetables",
+    "parentIngredient": "Carrot",
+    "origin": "Local"
+  },
+  {
+    "name": "White Carrot",
+    "category": "Vegetables",
+    "parentIngredient": "Carrot",
+    "origin": "Local"
+  },
+  {
+    "name": "Radish",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "White Radish",
+    "category": "Vegetables",
+    "parentIngredient": "Radish",
+    "origin": "Local"
+  },
+  {
+    "name": "Daikon Radish",
+    "category": "Vegetables",
+    "parentIngredient": "Radish",
+    "origin": "Local"
+  },
+  {
+    "name": "Red Radish",
+    "category": "Vegetables",
+    "parentIngredient": "Radish",
+    "origin": "Local"
+  },
+  {
+    "name": "Mooli",
+    "category": "Vegetables",
+    "parentIngredient": "Radish",
+    "origin": "Local"
+  },
+  {
+    "name": "Beetroot",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Red Beetroot",
+    "category": "Vegetables",
+    "parentIngredient": "Beetroot",
+    "origin": "Local"
+  },
+  {
+    "name": "Golden Beetroot",
+    "category": "Vegetables",
+    "parentIngredient": "Beetroot",
+    "origin": "Local"
+  },
+  {
+    "name": "Baby Beetroot",
+    "category": "Vegetables",
+    "parentIngredient": "Beetroot",
+    "origin": "Local"
+  },
+  {
+    "name": "Potato",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "White Potato",
+    "category": "Vegetables",
+    "parentIngredient": "Potato",
+    "origin": "Local"
+  },
+  {
+    "name": "Red Potato",
+    "category": "Vegetables",
+    "parentIngredient": "Potato",
+    "origin": "Imported"
+  },
+  {
+    "name": "Baby Potato",
+    "category": "Vegetables",
+    "parentIngredient": "Potato",
+    "origin": "Local"
+  },
+  {
+    "name": "Mashed Potato",
+    "category": "Vegetables",
+    "parentIngredient": "Potato",
+    "origin": "Local"
+  },
+  {
+    "name": "Roasted Potato",
+    "category": "Vegetables",
+    "parentIngredient": "Potato",
+    "origin": "Local"
+  },
+  {
+    "name": "Cabbage",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Green Cabbage",
+    "category": "Vegetables",
+    "parentIngredient": "Cabbage",
+    "origin": "Local"
+  },
+  {
+    "name": "Red Cabbage",
+    "category": "Vegetables",
+    "parentIngredient": "Cabbage",
+    "origin": "Local"
+  },
+  {
+    "name": "Savoy Cabbage",
+    "category": "Vegetables",
+    "parentIngredient": "Cabbage",
+    "origin": "Local"
+  },
+  {
+    "name": "Chinese Cabbage",
+    "category": "Vegetables",
+    "parentIngredient": "Cabbage",
+    "origin": "Imported"
+  },
+  {
+    "name": "Cauliflower",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "White Cauliflower",
+    "category": "Vegetables",
+    "parentIngredient": "Cauliflower",
+    "origin": "Local"
+  },
+  {
+    "name": "Purple Cauliflower",
+    "category": "Vegetables",
+    "parentIngredient": "Cauliflower",
+    "origin": "Imported"
+  },
+  {
+    "name": "Broccoli",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Broccolini",
+    "category": "Vegetables",
+    "parentIngredient": "Broccoli",
+    "origin": "Imported"
+  },
+  {
+    "name": "Cucumber",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Local Cucumber",
+    "category": "Vegetables",
+    "parentIngredient": "Cucumber",
+    "origin": "Local"
+  },
+  {
+    "name": "English Cucumber",
+    "category": "Vegetables",
+    "parentIngredient": "Cucumber",
+    "origin": "Imported"
+  },
+  {
+    "name": "Pickling Cucumber",
+    "category": "Vegetables",
+    "parentIngredient": "Cucumber",
+    "origin": "Local"
+  },
+  {
+    "name": "Snake Cucumber",
+    "category": "Vegetables",
+    "parentIngredient": "Cucumber",
+    "origin": "Local"
+  },
+  {
+    "name": "Spinach",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Ceylon Spinach",
+    "category": "Vegetables",
+    "parentIngredient": "Spinach",
+    "origin": "Local"
+  },
+  {
+    "name": "Indian Spinach",
+    "category": "Vegetables",
+    "parentIngredient": "Spinach",
+    "origin": "Local"
+  },
+  {
+    "name": "Water Spinach",
+    "category": "Vegetables",
+    "parentIngredient": "Spinach",
+    "origin": "Local"
+  },
+  {
+    "name": "Kangkung",
+    "category": "Vegetables",
+    "parentIngredient": "Spinach",
+    "origin": "Local"
+  },
+  {
+    "name": "Gotukola Plant",
+    "category": "Vegetables",
+    "parentIngredient": "Gotukola",
+    "origin": "Local"
+  },
+  {
+    "name": "Wild Gotukola",
+    "category": "Vegetables",
+    "parentIngredient": "Gotukola",
+    "origin": "Local"
+  },
+  {
+    "name": "Mukunuwenna Plant",
+    "category": "Vegetables",
+    "parentIngredient": "Mukunuwenna",
+    "origin": "Local"
+  },
+  {
+    "name": "Thampala Greens",
+    "category": "Vegetables",
+    "parentIngredient": "Thampala",
+    "origin": "Local"
+  },
+  {
+    "name": "Nivithi Plant",
+    "category": "Vegetables",
+    "parentIngredient": "Nivithi",
+    "origin": "Local"
+  },
+  {
+    "name": "Corn",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Sweet Corn",
+    "category": "Vegetables",
+    "parentIngredient": "Corn",
+    "origin": "Local"
+  },
+  {
+    "name": "Baby Corn",
+    "category": "Vegetables",
+    "parentIngredient": "Corn",
+    "origin": "Local"
+  },
+  {
+    "name": "Purple Corn",
+    "category": "Vegetables",
+    "parentIngredient": "Corn",
+    "origin": "Local"
+  },
+  {
+    "name": "Corn Cob",
+    "category": "Vegetables",
+    "parentIngredient": "Corn",
+    "origin": "Local"
+  },
+  {
+    "name": "Kohlrabi",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Lotus Root",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Lotus Seeds",
+    "category": "Vegetables",
+    "parentIngredient": "Lotus Root",
+    "origin": "Local"
+  },
+  {
+    "name": "Lotus Leaf",
+    "category": "Vegetables",
+    "parentIngredient": "Lotus Root",
+    "origin": "Local"
+  },
+  {
+    "name": "Banana Flower",
+    "category": "Vegetables",
+    "parentIngredient": "Plantain Flower",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Banana Flower",
+    "category": "Vegetables",
+    "parentIngredient": "Plantain Flower",
+    "origin": "Local"
+  },
+  {
+    "name": "Water Lily Root",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Pond Lily Stem",
+    "category": "Vegetables",
+    "parentIngredient": "Water Lily Root",
+    "origin": "Local"
+  },
+  {
+    "name": "Koththamalli (Vegetable)",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Wild Pepper Leaf",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Asparagus",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Green Asparagus",
+    "category": "Vegetables",
+    "parentIngredient": "Asparagus",
+    "origin": "Imported"
+  },
+  {
+    "name": "White Asparagus",
+    "category": "Vegetables",
+    "parentIngredient": "Asparagus",
+    "origin": "Imported"
+  },
+  {
+    "name": "Bamboo Shoots",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Fresh Bamboo Shoots",
+    "category": "Vegetables",
+    "parentIngredient": "Bamboo Shoots",
+    "origin": "Local"
+  },
+  {
+    "name": "Pickled Bamboo Shoots",
+    "category": "Vegetables",
+    "parentIngredient": "Bamboo Shoots",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Bamboo Shoots",
+    "category": "Vegetables",
+    "parentIngredient": "Bamboo Shoots",
+    "origin": "Local"
+  },
+  {
+    "name": "Heart of Palm",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Coconut Shoot",
+    "category": "Vegetables",
+    "parentIngredient": "Heart of Palm",
+    "origin": "Local"
+  },
+  {
+    "name": "Watercress Greens",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Fiddlehead Fern",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Local Fern Shoot",
+    "category": "Vegetables",
+    "parentIngredient": "Fiddlehead Fern",
+    "origin": "Local"
+  },
+  {
+    "name": "Sago Palm Shoot",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Cactus Leaf",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Nopales",
+    "category": "Vegetables",
+    "parentIngredient": "Cactus Leaf",
+    "origin": "Imported"
+  },
+  {
+    "name": "Leek (local)",
+    "category": "Vegetables",
+    "parentIngredient": "Leek",
+    "origin": "Local"
+  },
+  {
+    "name": "Garlic Shoot",
+    "category": "Vegetables",
+    "parentIngredient": "Garlic",
+    "origin": "Local"
+  },
+  {
+    "name": "Gongura",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Roselle",
+    "category": "Vegetables",
+    "parentIngredient": "Gongura",
+    "origin": "Local"
+  },
+  {
+    "name": "Red Sorrel",
+    "category": "Vegetables",
+    "parentIngredient": "Gongura",
+    "origin": "Local"
+  },
+  {
+    "name": "Hibiscus Leaves",
+    "category": "Vegetables",
+    "parentIngredient": "Gongura",
+    "origin": "Local"
+  },
+  {
+    "name": "Bitter Leaf",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Curry Tree Leaf (Vegetable)",
+    "category": "Vegetables",
+    "parentIngredient": "Curry Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Soursop Leaves",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Passion Fruit Leaves",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Papaya Leaf",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Young Papaya",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Unripe Papaya",
+    "category": "Vegetables",
+    "parentIngredient": "Young Papaya",
+    "origin": "Local"
+  },
+  {
+    "name": "Yardlong Pumpkin",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Ribbed Pumpkin",
+    "category": "Vegetables",
+    "parentIngredient": "Pumpkin",
+    "origin": "Local"
+  },
+  {
+    "name": "Kohlrabi Local",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Turnip",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Parsnip",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Celery Root",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Lotus Flower Bud",
+    "category": "Vegetables",
+    "parentIngredient": "Lotus Root",
+    "origin": "Local"
+  },
+  {
+    "name": "Artichoke",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Button Squash",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Zucchini",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Brinjal",
+    "category": "Vegetables",
+    "parentIngredient": "Eggplant",
+    "origin": "Local"
+  },
+  {
+    "name": "Round Brinjal",
+    "category": "Vegetables",
+    "parentIngredient": "Eggplant",
+    "origin": "Local"
+  },
+  {
+    "name": "Long Brinjal",
+    "category": "Vegetables",
+    "parentIngredient": "Eggplant",
+    "origin": "Local"
+  },
+  {
+    "name": "Green Brinjal",
+    "category": "Vegetables",
+    "parentIngredient": "Eggplant",
+    "origin": "Local"
+  },
+  {
+    "name": "Kathurumurunga Pod",
+    "category": "Vegetables",
+    "parentIngredient": "Kathurumurunga",
+    "origin": "Local"
+  },
+  {
+    "name": "Agathi Leaf",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Sword Bean",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Sword Bean Pod",
+    "category": "Vegetables",
+    "parentIngredient": "Sword Bean",
+    "origin": "Local"
+  },
+  {
+    "name": "Sword Bean Seeds",
+    "category": "Vegetables",
+    "parentIngredient": "Sword Bean",
+    "origin": "Local"
+  },
+  {
+    "name": "Lima Bean (Fresh)",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Broad Bean",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Chickpea Shoots",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Dolichos Bean",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Lablab Bean",
+    "category": "Vegetables",
+    "parentIngredient": "Dolichos Bean",
+    "origin": "Local"
+  },
+  {
+    "name": "Hyacinth Bean",
+    "category": "Vegetables",
+    "parentIngredient": "Dolichos Bean",
+    "origin": "Local"
+  },
+  {
+    "name": "Wild Asparagus Bean",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Moth Bean Fresh",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Velvet Bean Leaf",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Mucuna Leaf",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Squash Blossom",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Zucchini Blossom",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Jackfruit Young Seed",
+    "category": "Vegetables",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Breadfruit Seed",
+    "category": "Vegetables",
+    "parentIngredient": "Breadfruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Breadfruit Flower",
+    "category": "Vegetables",
+    "parentIngredient": "Breadfruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Kohila",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Kohila Shoot",
+    "category": "Vegetables",
+    "parentIngredient": "Kohila",
+    "origin": "Local"
+  },
+  {
+    "name": "Kohila Root",
+    "category": "Vegetables",
+    "parentIngredient": "Kohila",
+    "origin": "Local"
+  },
+  {
+    "name": "Welikade Leaf",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Lunu Dehi Leaf",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Sudu Thambili Shoot",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Water Hyacinth Shoot",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Pond Apple",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Galangal",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Greater Galangal",
+    "category": "Vegetables",
+    "parentIngredient": "Galangal",
+    "origin": "Local"
+  },
+  {
+    "name": "Lesser Galangal",
+    "category": "Vegetables",
+    "parentIngredient": "Galangal",
+    "origin": "Local"
+  },
+  {
+    "name": "Galangal Powder",
+    "category": "Spices",
+    "parentIngredient": "Galangal",
+    "origin": "Local"
+  },
+  {
+    "name": "Jerusalem Artichoke",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Sunchoke",
+    "category": "Vegetables",
+    "parentIngredient": "Jerusalem Artichoke",
+    "origin": "Imported"
+  },
+  {
+    "name": "Watercress Root",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Aquatic Mint",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Duckweed",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Water Mimosa",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Rambutan Peel",
+    "category": "Vegetables",
+    "parentIngredient": "Rambutan",
+    "origin": "Local"
+  },
+  {
+    "name": "Mangosteen Peel",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Jackfruit Peel",
+    "category": "Vegetables",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Green Papaya Pickle",
+    "category": "Vegetables",
+    "parentIngredient": "Young Papaya",
+    "origin": "Local"
+  },
+  {
+    "name": "Raw Mango (Vegetable Use)",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Raw Ambarella",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Raw Bilin Hala",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Kos Ata",
+    "category": "Vegetables",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Del (Breadfruit)",
+    "category": "Vegetables",
+    "parentIngredient": "Breadfruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Tibornee",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Wild Tibornee",
+    "category": "Vegetables",
+    "parentIngredient": "Tibornee",
+    "origin": "Local"
+  },
+  {
+    "name": "Coconut Flesh",
+    "category": "Vegetables",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Grated Coconut",
+    "category": "Vegetables",
+    "parentIngredient": "Coconut Flesh",
+    "origin": "Local"
+  },
+  {
+    "name": "Desiccated Coconut",
+    "category": "Vegetables",
+    "parentIngredient": "Coconut Flesh",
+    "origin": "Local"
+  },
+  {
+    "name": "Coconut Pulp",
+    "category": "Vegetables",
+    "parentIngredient": "Coconut Flesh",
+    "origin": "Local"
+  },
+  {
+    "name": "Coconut Milk Residue",
+    "category": "Vegetables",
+    "parentIngredient": "Coconut Flesh",
+    "origin": "Local"
+  },
+  {
+    "name": "Scraped Coconut",
+    "category": "Vegetables",
+    "parentIngredient": "Coconut Flesh",
+    "origin": "Local"
+  },
+  {
+    "name": "Toasted Coconut",
+    "category": "Vegetables",
+    "parentIngredient": "Coconut Flesh",
+    "origin": "Local"
   }
 
 ]
