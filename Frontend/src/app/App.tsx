@@ -5,9 +5,11 @@ import { useFonts } from 'expo-font';
 import SplashScreen from '../screens/auth/SplashScreen';
 import WelcomeScreen from '../screens/auth/WelcomeScreen';
 import CreateAnAccount from '../screens/auth/CreateAnAccount';
-import SignUpScreen from "../screens/auth/SignIn";
-import SignInScreen from "../screens/auth/SignUp";
+import SignUpScreen from "../screens/auth/SignUp";
+import SignInScreen from "../screens/auth/SignIn";
 import AdScreen from "../screens/SensorAD";
+import ForgotPassword1Screen from '../screens/auth/ForgotPassword1';
+import ForgotPassword2Screen from '../screens/auth/ForgotPassword2';
 import HomeScreen from '../screens/HomeScreen';
 import { ProfileScreen } from '../screens/profile';
 import ProfileAllergiesScreen from '../screens/profile/ProfileAllergiesScreen';
@@ -32,6 +34,7 @@ import { voiceService } from '../services/voice';
 import { fetchUserAllergies, updateUserAllergies } from '../services/api';
 import { loadUserAllergies, saveUserAllergies } from '../services/storage';
 
+
 const DEFAULT_USER_ID = 'cookmate-default-user';
 
 
@@ -40,7 +43,7 @@ export default function App() {
     Poppins: require('../assets/fonts/poppins-regular.ttf'),
   });
 
-  const [currentScreen, setCurrentScreen] = useState<string>('Splash');
+  const [currentScreen, setCurrentScreen] = useState<string>('ForgotPassword1');
   const [selectedRecipe, setSelectedRecipe] = useState<any>(null);
   const [personalDetails, setPersonalDetails] = useState({
     name: 'John Doe',
@@ -201,6 +204,10 @@ if (isConnected===false){
         <SignInScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'SensorAD' ? (  
         <AdScreen onNavigate={handleNavigation} />
+      ) : currentScreen === 'ForgotPassword1' ? (  
+        <ForgotPassword1Screen onNavigate={handleNavigation} />
+      ) : currentScreen === 'ForgotPassword2' ? (  
+        <ForgotPassword2Screen onNavigate={handleNavigation} />
       ) : currentScreen === 'Home' ? (
         <HomeScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'Profile' ? (

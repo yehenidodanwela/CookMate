@@ -334,6 +334,7 @@ backArrow: {
 
 headerTitle: {
   textAlign: 'center',
+  fontSize:22
 },
 
   input: {
@@ -415,12 +416,7 @@ headerTitle: {
     marginTop: '20%' ,
   },
 
-  createButtonText: { 
-    color: 'white', 
-    fontSize: 18, 
-    fontWeight: '600' 
-  },
-
+ 
   
 });
 
