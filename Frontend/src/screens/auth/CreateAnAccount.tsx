@@ -42,7 +42,7 @@ const CreateAnAccount: React.FC<LoginProps>=({onNavigate})=>{
 
 
             <Text style={styles.text2}>Already have an account? 
-                <Text style={styles.SignIn} onPress={()=> onNavigate?.('SignIn')}>Sign In</Text>
+                <Text style={styles.SignIn} onPress={()=> onNavigate?.('SignIn')}> Sign In</Text>
                 
             </Text>
 
@@ -57,7 +57,7 @@ const styles=StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         marginTop: -30,
-       
+            backgroundColor: colors.background,
     },
 
     text1: {

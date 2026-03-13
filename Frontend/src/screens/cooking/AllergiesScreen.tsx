@@ -28,6 +28,8 @@ const AllergiesScreen: React.FC<AllergiesScreenProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedAllergies, setSelectedAllergies] = useState<string[]>(initialSelectedAllergies);
   const [allergyList, setAllergyList] = useState<AllergyItem[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const isNoneTag = (name: string) => {
     const normalized = name.trim().toLowerCase();
@@ -36,21 +38,34 @@ const AllergiesScreen: React.FC<AllergiesScreenProps> = ({
 
   // Filter allergies based on search query
   useEffect(() => {
+    // Show screen immediately, load allergies in background
+    let cacheLoaded = false;
+    setLoading(true);
+    setError(null);
     (async () => {
       try {
         const cached = await AsyncStorage.getItem('allergyList');
         if (cached) {
           setAllergyList(JSON.parse(cached));
+          cacheLoaded = true;
         }
       } catch {}
-      fetchAllAllergies()
-        .then((data) => {
-          setAllergyList(Array.isArray(data) ? data.filter((item) => !isNoneTag(item.name)) : []);
-          AsyncStorage.setItem('allergyList', JSON.stringify(data));
-        })
-        .catch(() => {
-          // fallback: keep previous allergyList
-        });
+      // Always fetch in background
+      try {
+        const data = await fetchAllAllergies();
+        setAllergyList(Array.isArray(data) ? data.filter((item) => !isNoneTag(item.name)) : []);
+        AsyncStorage.setItem('allergyList', JSON.stringify(data));
+        setLoading(false);
+      } catch (e) {
+        setError('Failed to load allergies.');
+        setLoading(false);
+      }
+      // If no cache, show loading indicator
+      if (!cacheLoaded) {
+        setLoading(true);
+      } else {
+        setLoading(false);
+      }
     })();
   }, []);
 
@@ -64,6 +79,7 @@ const AllergiesScreen: React.FC<AllergiesScreenProps> = ({
     );
   }, [searchQuery, allergyList]);
 
+  // Optimize allergy selection for instant update
   const handleSelectAllergy = (allergyId: string) => {
     setSelectedAllergies((prev) => {
       if (prev.includes(allergyId)) {
@@ -101,19 +117,50 @@ const AllergiesScreen: React.FC<AllergiesScreenProps> = ({
         />
       </View>
 
-      {/* Selection Card */}
-      <ScrollView
-        style={styles.scrollContainer}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
-      >
-        <SelectionCard
-          title="Food Allergies"
-          items={filteredAllergies}
-          selectedItems={selectedAllergies}
-          onSelectItem={handleSelectAllergy}
-        />
-      </ScrollView>
+      {/* Loading/Error/Selection Card */}
+      {error ? (
+        <View style={[styles.scrollContainer, styles.centerStateContainer, styles.scrollContent]}>
+          <Text style={styles.stateErrorText}>Could not load allergies.</Text>
+          <Text style={styles.stateText}>{error}</Text>
+          <AppButton
+            title="Retry"
+            onPress={() => {
+              setError(null);
+              setLoading(true);
+              // re-run effect
+              (async () => {
+                try {
+                  const data = await fetchAllAllergies();
+                  setAllergyList(Array.isArray(data) ? data.filter((item) => !isNoneTag(item.name)) : []);
+                  AsyncStorage.setItem('allergyList', JSON.stringify(data));
+                  setLoading(false);
+                } catch (e) {
+                  setError('Failed to load allergies.');
+                  setLoading(false);
+                }
+              })();
+            }}
+            style={styles.buttonWidth}
+          />
+        </View>
+      ) : loading && allergyList.length === 0 ? (
+        <View style={[styles.scrollContainer, styles.centerStateContainer, styles.scrollContent]}>
+          <Text style={[styles.stateText, { textAlign: 'center', fontSize: 18 }]}>Loading allergies...</Text>
+        </View>
+      ) : (
+        <ScrollView
+          style={styles.scrollContainer}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.scrollContent}
+        >
+          <SelectionCard
+            title="Food Allergies"
+            items={filteredAllergies}
+            selectedItems={selectedAllergies}
+            onSelectItem={handleSelectAllergy}
+          />
+        </ScrollView>
+      )}
 
       {/* Back and Next Buttons */}
       <View style={styles.buttonContainer}>
@@ -146,6 +193,24 @@ const AllergiesScreen: React.FC<AllergiesScreenProps> = ({
 export default AllergiesScreen;
 
 const styles = StyleSheet.create({
+      stateText: {
+        fontSize: 18,
+        color: colors.bodyText,
+        marginBottom: 8,
+        textAlign: 'center',
+      },
+      stateErrorText: {
+        fontSize: 14,
+        color: colors.warningsAndErrors,
+        marginBottom: 4,
+        textAlign: 'center',
+        fontWeight: '600',
+      },
+    centerStateContainer: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingVertical: 24,
+    },
   container: {
     flex: 1,
     backgroundColor: colors.appBackground,

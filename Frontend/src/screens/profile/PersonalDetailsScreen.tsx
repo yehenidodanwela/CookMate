@@ -89,9 +89,10 @@ const styles = StyleSheet.create({
     left: 18,
     top: 46,
     zIndex: 1,
+    marginTop: 10,
   },
   title: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: '700',
     color: colors.headings,
     textAlign: 'center',

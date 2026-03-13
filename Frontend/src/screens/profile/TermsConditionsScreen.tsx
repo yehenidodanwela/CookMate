@@ -38,7 +38,6 @@ const TermsConditionsScreen: React.FC<TermsConditionsScreenProps> = ({ onNavigat
           contentContainerStyle={styles.cardContent}
           showsVerticalScrollIndicator={false}
         >
-          <Text style={styles.cardTitle}>Terms & Conditions</Text>
           <Text style={styles.updatedText}>Last Updated: [Date]</Text>
 
           <Text style={styles.bodyText}>
@@ -99,9 +98,10 @@ const styles = StyleSheet.create({
     left: 18,
     top: 46,
     zIndex: 1,
+    marginTop: 10,
   },
   title: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: '700',
     color: colors.headings,
     textAlign: 'center',

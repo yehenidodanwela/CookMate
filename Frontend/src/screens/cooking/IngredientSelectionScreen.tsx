@@ -70,22 +70,28 @@ const IngredientSelectionScreen: React.FC<IngredientSelectionScreenProps> = ({
   }, [initialIngredientCategories]);
 
   useEffect(() => {
+    // Show screen immediately, load ingredients in background
     const hydrateAndRefresh = async () => {
+      let cacheLoaded = false;
       try {
         const cached = await AsyncStorage.getItem(INGREDIENT_CACHE_KEY);
         if (cached) {
           const parsed = JSON.parse(cached) as IngredientCategory[];
           if (Array.isArray(parsed)) {
             setIngredientCategories(parsed);
+            cacheLoaded = true;
           }
         }
       } catch {
         // Ignore cache parsing errors and continue with API fetch.
       }
-
-      await loadIngredients();
+      // Always fetch in background
+      loadIngredients();
+      // If no cache, show loading indicator
+      if (!cacheLoaded) {
+        setHasCompletedInitialIngredientLoad(false);
+      }
     };
-
     void hydrateAndRefresh();
   }, []);
 
@@ -192,7 +198,11 @@ const IngredientSelectionScreen: React.FC<IngredientSelectionScreenProps> = ({
             style={styles.retryButton}
           />
         </View>
-      ) : hasCompletedInitialIngredientLoad && filteredCategories.length === 0 ? (
+      ) : !hasCompletedInitialIngredientLoad ? (
+        <View style={[styles.scrollContainer, styles.centerStateContainer, styles.scrollContent]}>
+          <Text style={styles.stateText}>Loading ingredients...</Text>
+        </View>
+      ) : filteredCategories.length === 0 ? (
         <View style={[styles.scrollContainer, styles.centerStateContainer, styles.scrollContent]}>
           <Text style={styles.stateText}>No ingredients found.</Text>
         </View>

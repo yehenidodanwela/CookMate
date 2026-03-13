@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   ScrollView,
 } from 'react-native';
+import { Linking } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import BottomNav from '../../components/common/BottomNav';
 import { colors } from '../../styles/colors';
@@ -112,7 +113,9 @@ const HelpSupportScreen: React.FC<HelpSupportScreenProps> = ({ onNavigate }) => 
           <Text style={styles.contactValue}>cookmate.lk@gmail.com</Text>
 
           <Text style={[styles.contactLabel, styles.contactSpacing]}>Website</Text>
-          <Text style={styles.contactValue}>cookmate.lk</Text>
+          <Text style={styles.linkValue}
+            onPress={() => Linking.openURL('https://cookmate.lk')}>cookmate.lk
+          </Text>
         </View>
       </ScrollView>
 
@@ -128,6 +131,13 @@ const HelpSupportScreen: React.FC<HelpSupportScreenProps> = ({ onNavigate }) => 
 export default HelpSupportScreen;
 
 const styles = StyleSheet.create({
+    linkValue: {
+      textDecorationLine: 'underline',
+      fontWeight: '600',
+      fontSize: 16,
+      marginLeft: 0,
+      textAlign: 'left',
+    },
   container: {
     flex: 1,
     backgroundColor: colors.appBackground,
@@ -143,9 +153,10 @@ const styles = StyleSheet.create({
     left: 18,
     top: 46,
     zIndex: 1,
+    marginTop: 10,
   },
   title: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: '700',
     color: colors.headings,
     textAlign: 'center',

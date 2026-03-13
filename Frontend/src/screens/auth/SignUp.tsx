@@ -1,7 +1,7 @@
 import AppButton from '../../components/common/AppButton';
 import React, { useState } from 'react';
-import {View, Image, Text,TextInput,TouchableOpacity,StyleSheet,Modal,ScrollView,} from 'react-native';
-import {typography} from '../../themes';
+import { View, Image, Text, TextInput, TouchableOpacity, StyleSheet, Modal, ScrollView, } from 'react-native';
+import { typography } from '../../themes';
 import Checkbox from 'expo-checkbox';
 import AlertModal from '../../components/common/AlertModal';
 
@@ -52,12 +52,15 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
 
   //Used to highlight the selected input
   const [focusedField, setFocusedField] = useState<string | null>(null);
-  
+
   //Whether the checkbox is checked
   const [isChecked, setChecked] = useState(false);
 
   //To show the successful account creatin message
   const [showAlert, setShowAlert] = useState(false);
+
+  // Modal for Terms & Conditions
+  const [showTermsModal, setShowTermsModal] = useState(false);
 
 
   //Helper function: returns common props for each text input, avoid repeating code
@@ -71,8 +74,8 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
     placeholder,
     placeholderTextColor: '#A0A0A0',
     onFocus: () => setFocusedField(field), //saves currently selcted field for the moment
-    
-    
+
+
   });
 
   //Runs validation for allfields when create ac button ispressed
@@ -88,14 +91,14 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
 
     // 3. Check everything in one clean line!
     if (
-      firstName && lastName && emailRegex.test(email) && 
+      firstName && lastName && emailRegex.test(email) &&
       password.length >= 6 && password === confirmPswd && isChecked
     ) {
       // If all conditions are met, show the success modal!
       setShowAlert(true);
     }
 
-  };  
+  };
 
   //validating one field at a  time
   const validateField = (field: keyof SignUpData, value: string) => {
@@ -111,27 +114,27 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
       message = 'Required';
     }
 
-      //must match the email pattern
-      if (field === 'email' && !emailRegex.test(value)) {
-        message = 'Valid email required';
-      }
+    //must match the email pattern
+    if (field === 'email' && !emailRegex.test(value)) {
+      message = 'Valid email required';
+    }
 
 
-      // Password must contain at least 6 characters
-      if (field === 'password' && value.length < 6) {
-        message = 'Password must be at least 6 characters';
-      }
+    // Password must contain at least 6 characters
+    if (field === 'password' && value.length < 6) {
+      message = 'Password must be at least 6 characters';
+    }
 
-      if (field === 'confirmPswd' && value !== formData.password ) {
-        message = 'Passwords do not match!';
-      }
+    if (field === 'confirmPswd' && value !== formData.password) {
+      message = 'Passwords do not match!';
+    }
 
-      // Updates the errors object for the current field
-      setErrors(prev => ({
-        ...prev,
-        [field]: message || undefined,
-      }));
-    };
+    // Updates the errors object for the current field
+    setErrors(prev => ({
+      ...prev,
+      [field]: message || undefined,
+    }));
+  };
 
   return (
     <ScrollView style={styles.container}>
@@ -139,20 +142,20 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
 
 
       <View style={styles.headerRow}>
-          <TouchableOpacity
-            style={styles.headerSide}
-            onPress={() => onNavigate('CreateAnAccount')}
-          >
+        <TouchableOpacity
+          style={styles.headerSide}
+          onPress={() => onNavigate('CreateAnAccount')}
+        >
 
-            {/* Back arrow + SignUp */}
-            <Text style={styles.backArrow}>{'‹'}</Text>
-          </TouchableOpacity>
+          {/* Back arrow + SignUp */}
+          <Text style={styles.backArrow}>{'‹'}</Text>
+        </TouchableOpacity>
 
 
 
-          <Text style={[typography.h1, styles.headerTitle]}>Sign Up</Text>
+        <Text style={[typography.h2, styles.headerTitle]}>Sign Up</Text>
 
-          <View style={styles.headerSide} />
+        <View style={styles.headerSide} />
       </View>
 
       <TextInput
@@ -160,9 +163,9 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
         //spreading those properties in getInputProps into the TextInput
         {...getInputProps('firstName', 'First Name')}
         value={formData.firstName}
-        onBlur={() => 
+        onBlur={() =>
           validateField('firstName', formData.firstName)}
-        onChangeText={(v) =>{
+        onChangeText={(v) => {
           //updates first name in Form Data
           setFormData(prev => ({ ...prev, firstName: v }));
 
@@ -180,7 +183,7 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
         {...getInputProps('lastName', 'Last Name')}
         value={formData.lastName}
         onBlur={() => validateField('lastName', formData.lastName)}
-        onChangeText={(v) =>{
+        onChangeText={(v) => {
           setFormData(prev => ({ ...prev, lastName: v }));
           validateField('lastName', v);
         }}
@@ -194,7 +197,7 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
         value={formData.email}
         keyboardType="email-address"
         onBlur={() => validateField('email', formData.email)}
-        onChangeText={(v) =>{
+        onChangeText={(v) => {
           setFormData(prev => ({ ...prev, email: v }));
           validateField('email', v);
         }}
@@ -208,7 +211,7 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
         value={formData.password}
         onBlur={() => validateField('password', formData.password)}
         secureTextEntry
-        onChangeText={(v) =>{
+        onChangeText={(v) => {
           setFormData(prev => ({ ...prev, password: v }));
           validateField('password', v);
         }}
@@ -222,7 +225,7 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
         value={formData.confirmPswd}
         onBlur={() => validateField('confirmPswd', formData.confirmPswd)}
         secureTextEntry
-        onChangeText={(v) =>{
+        onChangeText={(v) => {
           setFormData(prev => ({ ...prev, confirmPswd: v }));
           validateField('confirmPswd', v);
         }}
@@ -232,44 +235,84 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
       )}
 
 
-     <View style={styles.termsRow}>
-      <Checkbox
-        style={styles.checkbox}
-        value={isChecked}
-        onValueChange={setChecked}
-        color={isChecked ? '#FD7E0F' : undefined}
+      <View style={styles.termsRow}>
+        <Checkbox
+          style={styles.checkbox}
+          value={isChecked}
+          onValueChange={setChecked}
+          color={isChecked ? '#FD7E0F' : undefined}
+        />
+
+
+        {/* T&C */}
+        <Text style={styles.baseText}>
+          I agree to the{' '}
+          <Text
+            style={styles.linkText}
+            onPress={() => setShowTermsModal(true)}>
+            Terms & Conditions
+          </Text>
+        </Text>
+      </View>
+
+
+      <AppButton
+        style={styles.button}
+        title="Create Account"
+        onPress={handleSubmit}
       />
 
+      {/* Terms & Conditions Modal */}
+      <Modal
+        visible={showTermsModal}
+        animationType="fade"
+        transparent={true}
+        onRequestClose={() => setShowTermsModal(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContainerLarge}>
+            <ScrollView style={styles.modalScrollMedium} contentContainerStyle={{ padding: 20 }}>
+              <Text style={styles.modalTitle}>Terms & Conditions</Text>
+              <Text style={styles.modalUpdated}>Last Updated: [Date]</Text>
+              <Text style={styles.modalBody}>Welcome to CookMate. By using our mobile application, you agree to the following Terms & Conditions. Please read them carefully.</Text>
+              <Text style={styles.modalSection}>1. Acceptance of Terms</Text>
+              <Text style={styles.modalBody}>By downloading, accessing, or using CookMate, you agree to comply with these Terms & Conditions. If you do not agree, please stop using the app.</Text>
+              <Text style={styles.modalSection}>2. Use of the App</Text>
+              <Text style={styles.modalBullet}>• CookMate provides AI-powered cooking assistance, personalized recipes, and optional IoT integration.</Text>
+              <Text style={styles.modalBullet}>• You agree to use the app only for lawful purposes and in accordance with these terms.</Text>
+              <Text style={styles.modalBullet}>• You must not misuse the app, interfere with its functionality, or attempt unauthorized access.</Text>
+              <Text style={styles.modalSection}>3. Account & Security</Text>
+              <Text style={styles.modalBullet}>• You are responsible for maintaining the confidentiality of your account login details.</Text>
+              <Text style={styles.modalBullet}>• You are responsible for all activities that occur under your account.</Text>
+              <Text style={styles.modalBullet}>• You must notify us immediately if you suspect unauthorized account activity.</Text>
+              <Text style={styles.modalSection}>4. Privacy</Text>
+              <Text style={styles.modalBody}>CookMate may collect and process data such as profile details, saved preferences, and usage data to improve your cooking experience.</Text>
+              <Text style={styles.modalSection}>5. Changes to Terms</Text>
+              <Text style={styles.modalBody}>We may update these Terms & Conditions from time to time. Continued use of the app after updates means you accept the revised terms.</Text>
+              <View style={{ height: 64 }} />
+            </ScrollView>
+            <View style={styles.modalButtonWrapper}>
+              <AppButton
+                style={styles.modalButton}
+                title="Continue"
+                onPress={() => setShowTermsModal(false)}
+              />
+            </View>
+          </View>
+        </View>
+      </Modal>
 
-      {/* T&C */}
-      <Text style={styles.baseText}>
-        I agree to the{' '}
-        <Text 
-          style={styles.linkText} 
-          onPress={() => onNavigate('T&C')}>
-          Terms & Conditions
-        </Text>
-      </Text>
-    </View>
-    
-
-    <AppButton
-      style={styles.button}
-      title="Create Account"
-      onPress={handleSubmit}
-    />
-
-    {/* Alert Modal */}
-    <AlertModal
+      {/* Alert Modal */}
+      <AlertModal
         visible={showAlert}
         title="Congratulations!"
         message="Your account has been successfully created."
         icon={
-        <Image
-          source={require('../../assets/images/icons/success.png')}
-          style={{ width: 80, height: 80 }}
-          resizeMode="contain"
-        />
+          <Image
+            source={require('../../assets/images/icons/success.png')}
+            style={{ width: 80, height: 80 }}
+            resizeMode="contain"
+          />
         }
         onClose={() => setShowAlert(false)}
         onConfirm={() => {
@@ -277,62 +320,122 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
           onNavigate('Home');
         }}
         confirmButtonText="Continue"
-    />
+      />
 
-    <View style={{ alignItems: 'center', marginTop:'10%', }}>
+      <View style={{ alignItems: 'center', marginTop: '10%', }}>
         <Text style={styles.baseText}>
           Already have an account?
-          <Text 
-          style={styles.signIn} 
-          onPress={() => onNavigate('SignIn')}
+          <Text
+            style={styles.signIn}
+            onPress={() => onNavigate('SignIn')}
           >  Sign In </Text>
-      
-    </Text>        
-    </View>
 
-      
+        </Text>
+      </View>
+
+
     </ScrollView>
   );
 };
 
 
 const styles = StyleSheet.create({
-container: {
+  // ...existing styles...
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.4)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalContainerLarge: {
+    width: '90%',
+    maxHeight: '78%',
+    backgroundColor: '#fff',
+    borderRadius: 20,
+    paddingBottom: 0,
+    overflow: 'hidden',
+    elevation: 5,
+  },
+  modalScrollMedium: {
+    maxHeight: '74%',
+  },
+  modalButtonWrapper: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: 'transparent',
+  },
+  modalTitle: {
+    fontSize: 24,
+    fontWeight: '700',
+    color: '#2A2A2A',
+    textAlign: 'center',
+    marginBottom: 8,
+  },
+  modalUpdated: {
+    fontSize: 14,
+    color: '#A0A0A0',
+    textAlign: 'center',
+    marginBottom: 16,
+  },
+  modalBody: {
+    fontSize: 16,
+    color: '#6D6D6D',
+    marginBottom: 12,
+  },
+  modalSection: {
+    fontSize: 18,
+    fontWeight: '600',
+    color: '#2A2A2A',
+    marginTop: 12,
+    marginBottom: 4,
+  },
+  modalBullet: {
+    fontSize: 16,
+    color: '#6D6D6D',
+    marginLeft: 8,
+    marginBottom: 4,
+  },
+  modalButton: {
+    width: '60%',
+    backgroundColor: '#FD7E0F',
+    alignSelf: 'center',
+  },
+  container: {
     flex: 1,
     backgroundColor: '#F9F7F2',
-   
-  },
-  
-  content: { 
-    padding: 24, 
-    justifyContent: 'center', 
-    flexGrow: 1 
   },
 
-headerRow: {
-  flexDirection: 'row',
-  alignItems: 'center',
-  justifyContent: 'space-between',
-  width: '100%',
-  paddingHorizontal: 20,
-  marginTop: '8%',
-  marginBottom: '10%',
-},
+  content: {
+    padding: 24,
+    justifyContent: 'center',
+    flexGrow: 1
+  },
 
-headerSide: {
-  width: 32,
-  alignItems: 'center',
-  justifyContent: 'center',
-},
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: '100%',
+    paddingHorizontal: 20,
+    marginTop: '12%',
+    marginBottom: '10%',
+  },
 
-backArrow: {
-  fontSize: 32,
-  color: '#000',
-},
+  headerSide: {
+    width: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 
-headerTitle: {
-  textAlign: 'center',
-},
+  backArrow: {
+    fontSize: 32,
+    color: '#000',
+  },
+
+  headerTitle: {
+    textAlign: 'center',
+  },
 
   input: {
     backgroundColor: 'white',
@@ -345,14 +448,13 @@ headerTitle: {
     marginBottom: '7%',
     width: '80%',
     alignSelf: 'center',
-    outlineStyle: 'none'
-    
-     
-   },
+    outlineStyle: 'none',
+    height: 50,
+  },
 
   inputFocused: {
-      borderColor: '#FD7E0F',
-      borderWidth: 2,
+    borderColor: '#FD7E0F',
+    borderWidth: 2,
   },
 
   inputError: {
@@ -360,25 +462,25 @@ headerTitle: {
   },
 
 
-  
-  errorText: { 
-    color: '#e74c3c', 
-    fontSize: 14, 
-    marginTop: '-5%', 
+
+  errorText: {
+    color: '#e74c3c',
+    fontSize: 14,
+    marginTop: '-5%',
     marginBottom: '2%',
     marginLeft: '10%'
-  
+
   },
 
   checkbox: {
     marginRight: 8,
-    width: 16,  
+    width: 16,
     height: 16,
     marginLeft: '15%'
   },
   baseText: {
     fontSize: 14,
-    color: '#6D6D6D', 
+    color: '#6D6D6D',
   },
 
   termsRow: {
@@ -387,39 +489,39 @@ headerTitle: {
     width: '80%',
     alignSelf: 'center',
     marginBottom: 16,
-    marginTop:'5%'
+    marginTop: '5%'
   },
 
-  signIn:{
-    color:'#6D6D6D' ,
-    fontWeight:'bold'
-    
+  signIn: {
+    color: '#6D6D6D',
+    fontWeight: 'bold'
+
 
   },
 
-  signUp:{
-    alignSelf:'center',
+  signUp: {
+    alignSelf: 'center',
     position: 'absolute',
   },
 
   linkText: {
     fontWeight: 'bold',
-    textDecorationLine: 'underline', 
+    textDecorationLine: 'underline',
     color: '#6D6D6D',
   },
 
   button: {
     alignSelf: 'center',
-    marginTop: '20%' ,
+    marginTop: '20%',
   },
 
-  createButtonText: { 
-    color: 'white', 
-    fontSize: 18, 
-    fontWeight: '600' 
+  createButtonText: {
+    color: 'white',
+    fontSize: 18,
+    fontWeight: '600'
   },
 
-  
+
 });
 
 export default SignUpScreen;

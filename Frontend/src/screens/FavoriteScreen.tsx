@@ -182,9 +182,10 @@ const styles = StyleSheet.create({
     left: 18,
     top: 46,
     zIndex: 1,
+    marginTop: 10,
   },
   title: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: '700',
     color: colors.headings,
     textAlign: 'center',
@@ -196,8 +197,8 @@ const styles = StyleSheet.create({
     marginTop: -80,
   },
   emptyIconCircle: {
-    width: 110,
-    height: 110,
+    width: 104,
+    height: 104,
     borderRadius: 55,
     backgroundColor: colors.primary,
     justifyContent: 'center',
@@ -205,11 +206,11 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   emptyIconImage: {
-    width: 56,
-    height: 56,
+    width: 70,
+    height: 70,
   },
   emptyText: {
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: '700',
     color: colors.headings,
     textAlign: 'center',
