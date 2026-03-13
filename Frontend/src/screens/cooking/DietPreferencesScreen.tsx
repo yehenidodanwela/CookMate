@@ -9,7 +9,8 @@ import AppButton from '../../components/common/AppButton';
 import BottomNav from '../../components/common/BottomNav';
 import SearchBar from '../../components/cooking/SearchBar';
 import SelectionCard from '../../components/cooking/SelectionCard';
-import selectionsData from '../../data/selectionsData.json';
+import { fetchAllDietPreferences, DietPreferenceItem } from '../../services/api/index';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { colors } from '../../styles/colors';
 
 interface DietPreferencesScreenProps {
@@ -26,6 +27,7 @@ const DietPreferencesScreen: React.FC<DietPreferencesScreenProps> = ({
   const [activeTab, setActiveTab] = useState('Cooking');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDietPreferences, setSelectedDietPreferences] = useState<string[]>(initialSelectedDietPreferences);
+  const [dietPreferenceList, setDietPreferenceList] = useState<DietPreferenceItem[]>([]);
 
   const isNoneTag = (name: string) => {
     const normalized = name.trim().toLowerCase();
@@ -33,18 +35,36 @@ const DietPreferencesScreen: React.FC<DietPreferencesScreenProps> = ({
   };
 
   // Filter diet preferences based on search query
+  useEffect(() => {
+    (async () => {
+      let cachedList: DietPreferenceItem[] = [];
+      try {
+        const cached = await AsyncStorage.getItem('dietPreferenceList');
+        if (cached) {
+          cachedList = JSON.parse(cached);
+        }
+      } catch {}
+      setDietPreferenceList(cachedList);
+      fetchAllDietPreferences()
+        .then((data) => {
+          setDietPreferenceList(Array.isArray(data) ? data.filter((item) => !isNoneTag(item.name)) : []);
+          AsyncStorage.setItem('dietPreferenceList', JSON.stringify(data));
+        })
+        .catch(() => {
+          // fallback: keep previous dietPreferenceList
+        });
+    })();
+  }, []);
+
   const filteredDietPreferences = useMemo(() => {
-    const validDietPreferences = selectionsData.dietPreferences.filter((item) => !isNoneTag(item.name));
-
     if (!searchQuery.trim()) {
-      return validDietPreferences;
+      return dietPreferenceList;
     }
-
     const query = searchQuery.toLowerCase();
-    return validDietPreferences.filter((item) =>
+    return dietPreferenceList.filter((item) =>
       item.name.toLowerCase().includes(query)
     );
-  }, [searchQuery]);
+  }, [searchQuery, dietPreferenceList]);
 
   const handleSelectDietPreference = (dietPreferenceId: string) => {
     setSelectedDietPreferences((prev) => {
