@@ -892,6 +892,488 @@
     "category": "Spices",
     "parentIngredient": "Paprika",
     "origin": "Imported"
+  },
+
+  {
+    "name": "Gotukola",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Gotukola Leaves",
+    "category": "Herbs",
+    "parentIngredient": "Gotukola",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Gotukola",
+    "category": "Herbs",
+    "parentIngredient": "Gotukola",
+    "origin": "Local"
+  },
+  
+  {
+    "name": "Mukunuwenna",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Mukunuwenna Leaves",
+    "category": "Herbs",
+    "parentIngredient": "Mukunuwenna",
+    "origin": "Local"
+  },
+  {
+    "name": "Wild Mukunuwenna",
+    "category": "Herbs",
+    "parentIngredient": "Mukunuwenna",
+    "origin": "Local"
+  },
+  {
+    "name": "Thampala",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Red Thampala",
+    "category": "Herbs",
+    "parentIngredient": "Thampala",
+    "origin": "Local"
+  },
+  {
+    "name": "White Thampala",
+    "category": "Herbs",
+    "parentIngredient": "Thampala",
+    "origin": "Local"
+  },
+  {
+    "name": "Thampala Leaves",
+    "category": "Herbs",
+    "parentIngredient": "Thampala",
+    "origin": "Local"
+  },
+  {
+    "name": "Nivithi",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Nivithi Leaves",
+    "category": "Herbs",
+    "parentIngredient": "Nivithi",
+    "origin": "Local"
+  },
+  {
+    "name": "Kathurumurunga",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Kathurumurunga Leaves",
+    "category": "Herbs",
+    "parentIngredient": "Kathurumurunga",
+    "origin": "Local"
+  },
+  {
+    "name": "Kathurumurunga Flower",
+    "category": "Herbs",
+    "parentIngredient": "Kathurumurunga",
+    "origin": "Local"
+  },
+  {
+    "name": "Lunuwila",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Lunuwila Leaves",
+    "category": "Herbs",
+    "parentIngredient": "Lunuwila",
+    "origin": "Local"
+  },
+  {
+    "name": "Sesbania",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Sesbania Leaves",
+    "category": "Herbs",
+    "parentIngredient": "Sesbania",
+    "origin": "Local"
+  },
+  {
+    "name": "Sesbania Flower",
+    "category": "Herbs",
+    "parentIngredient": "Sesbania",
+    "origin": "Local"
+  },
+  {
+    "name": "Sesbania Seed",
+    "category": "Herbs",
+    "parentIngredient": "Sesbania",
+    "origin": "Local"
+  },
+  {
+    "name": "Basil",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Holy Basil",
+    "category": "Herbs",
+    "parentIngredient": "Basil",
+    "origin": "Local"
+  },
+  {
+    "name": "Sweet Basil",
+    "category": "Herbs",
+    "parentIngredient": "Basil",
+    "origin": "Local"
+  },
+  {
+    "name": "Thai Basil",
+    "category": "Herbs",
+    "parentIngredient": "Basil",
+    "origin": "Imported"
+  },
+  {
+    "name": "Mint",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Spearmint",
+    "category": "Herbs",
+    "parentIngredient": "Mint",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Mint",
+    "category": "Herbs",
+    "parentIngredient": "Mint",
+    "origin": "Local"
+  },
+  {
+    "name": "Mint Leaves",
+    "category": "Herbs",
+    "parentIngredient": "Mint",
+    "origin": "Local"
+  },
+  {
+    "name": "Coriander Leaves",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Coriander Leaves",
+    "category": "Herbs",
+    "parentIngredient": "Coriander Leaves",
+    "origin": "Local"
+  },
+  {
+    "name": "Coriander Root",
+    "category": "Herbs",
+    "parentIngredient": "Coriander Leaves",
+    "origin": "Local"
+  },
+  {
+    "name": "Dill",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Dill Leaves",
+    "category": "Herbs",
+    "parentIngredient": "Dill",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Dill",
+    "category": "Herbs",
+    "parentIngredient": "Dill",
+    "origin": "Local"
+  },
+  {
+    "name": "Moringa Leaves",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Moringa Leaves",
+    "category": "Herbs",
+    "parentIngredient": "Moringa Leaves",
+    "origin": "Local"
+  },
+  {
+    "name": "Moringa Leaf Powder",
+    "category": "Herbs",
+    "parentIngredient": "Moringa Leaves",
+    "origin": "Local"
+  },
+  {
+    "name": "Betel Leaf",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Betel Leaf for Cooking",
+    "category": "Herbs",
+    "parentIngredient": "Betel Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Pennywort",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Indian Pennywort",
+    "category": "Herbs",
+    "parentIngredient": "Pennywort",
+    "origin": "Local"
+  },
+  {
+    "name": "Karapincha Leaf",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Wild Karapincha",
+    "category": "Herbs",
+    "parentIngredient": "Karapincha Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Lemon Grass Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Lemongrass",
+    "origin": "Local"
+  },
+  {
+    "name": "Kaffir Lime Leaf",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Lime Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Kaffir Lime Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Rampe Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Pandan Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Wild Pandan Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Pandan Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Drumstick Leaves",
+    "category": "Herbs",
+    "parentIngredient": "Moringa Leaves",
+    "origin": "Local"
+  },
+  {
+    "name": "Drumstick Leaf Powder",
+    "category": "Herbs",
+    "parentIngredient": "Moringa Leaves",
+    "origin": "Local"
+  },
+  {
+    "name": "Thurunu Leaf",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Weniwel Geta",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Polpala",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Iramusu",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Ranawara",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Bibile Honey Plant Leaf",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Wenivelgeta Leaf",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Sarpagandha Leaf",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Aswagandha",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Valerian Root",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Rosemary",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Thyme",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Oregano",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Sage",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Chives",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Parsley",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Tarragon",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Lemon Balm",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Lemon Verbena",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Wild Garlic",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Watercress",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Sorrel",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Wood Sorrel",
+    "category": "Herbs",
+    "parentIngredient": "Sorrel",
+    "origin": "Local"
+  },
+  {
+    "name": "Katussa Leaf",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Koththamalli Leaf",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Marapana Leaf",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Kohomba Leaf",
+    "category": "Herbs",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Margosa Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Kohomba Leaf",
+    "origin": "Local"
+  },
+  {
+    "name": "Neem Leaf",
+    "category": "Herbs",
+    "parentIngredient": "Kohomba Leaf",
+    "origin": "Local"
   }
 
 ]
