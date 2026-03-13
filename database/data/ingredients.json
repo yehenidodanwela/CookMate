@@ -3175,6 +3175,2403 @@
     "category": "Vegetables",
     "parentIngredient": "Coconut Flesh",
     "origin": "Local"
+  },
+
+  {
+    "name": "Coconut",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "King Coconut",
+    "category": "Fruits",
+    "parentIngredient": "Coconut",
+    "origin": "Local"
+  },
+  {
+    "name": "Thambili",
+    "category": "Fruits",
+    "parentIngredient": "King Coconut",
+    "origin": "Local"
+  },
+  {
+    "name": "Yellow King Coconut",
+    "category": "Fruits",
+    "parentIngredient": "King Coconut",
+    "origin": "Local"
+  },
+  {
+    "name": "Orange King Coconut",
+    "category": "Fruits",
+    "parentIngredient": "King Coconut",
+    "origin": "Local"
+  },
+  {
+    "name": "Green Coconut",
+    "category": "Fruits",
+    "parentIngredient": "Coconut",
+    "origin": "Local"
+  },
+  {
+    "name": "Mature Coconut",
+    "category": "Fruits",
+    "parentIngredient": "Coconut",
+    "origin": "Local"
+  },
+  {
+    "name": "Coconut Water",
+    "category": "Fruits",
+    "parentIngredient": "Coconut",
+    "origin": "Local"
+  },
+  {
+    "name": "Coconut Kernel",
+    "category": "Fruits",
+    "parentIngredient": "Coconut",
+    "origin": "Local"
+  },
+  {
+    "name": "Copra",
+    "category": "Fruits",
+    "parentIngredient": "Coconut",
+    "origin": "Local"
+  },
+  {
+    "name": "Mango",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Karthakolomban Mango",
+    "category": "Fruits",
+    "parentIngredient": "Mango",
+    "origin": "Local"
+  },
+  {
+    "name": "Willard Mango",
+    "category": "Fruits",
+    "parentIngredient": "Mango",
+    "origin": "Local"
+  },
+  {
+    "name": "Malwana Mango",
+    "category": "Fruits",
+    "parentIngredient": "Mango",
+    "origin": "Local"
+  },
+  {
+    "name": "Gira Amba",
+    "category": "Fruits",
+    "parentIngredient": "Mango",
+    "origin": "Local"
+  },
+  {
+    "name": "Rata Amba",
+    "category": "Fruits",
+    "parentIngredient": "Mango",
+    "origin": "Local"
+  },
+  {
+    "name": "TJC Mango",
+    "category": "Fruits",
+    "parentIngredient": "Mango",
+    "origin": "Local"
+  },
+  {
+    "name": "Karutha Kolomban",
+    "category": "Fruits",
+    "parentIngredient": "Mango",
+    "origin": "Local"
+  },
+  {
+    "name": "Ulukki Mango",
+    "category": "Fruits",
+    "parentIngredient": "Mango",
+    "origin": "Local"
+  },
+  {
+    "name": "Pedro Mango",
+    "category": "Fruits",
+    "parentIngredient": "Mango",
+    "origin": "Local"
+  },
+  {
+    "name": "Vellavichi Mango",
+    "category": "Fruits",
+    "parentIngredient": "Mango",
+    "origin": "Local"
+  },
+  {
+    "name": "Jaffna Mango",
+    "category": "Fruits",
+    "parentIngredient": "Mango",
+    "origin": "Local"
+  },
+  {
+    "name": "Alphonso Mango",
+    "category": "Fruits",
+    "parentIngredient": "Mango",
+    "origin": "Local"
+  },
+  {
+    "name": "Green Mango",
+    "category": "Fruits",
+    "parentIngredient": "Mango",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Mango",
+    "category": "Fruits",
+    "parentIngredient": "Mango",
+    "origin": "Local"
+  },
+  {
+    "name": "Mango Pickle",
+    "category": "Fruits",
+    "parentIngredient": "Mango",
+    "origin": "Local"
+  },
+  {
+    "name": "Banana",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Ambul Banana",
+    "category": "Fruits",
+    "parentIngredient": "Banana",
+    "origin": "Local"
+  },
+  {
+    "name": "Kolikuttu Banana",
+    "category": "Fruits",
+    "parentIngredient": "Banana",
+    "origin": "Local"
+  },
+  {
+    "name": "Puwalu Banana",
+    "category": "Fruits",
+    "parentIngredient": "Banana",
+    "origin": "Local"
+  },
+  {
+    "name": "Anamalu Banana",
+    "category": "Fruits",
+    "parentIngredient": "Banana",
+    "origin": "Local"
+  },
+  {
+    "name": "Seeni Kesel",
+    "category": "Fruits",
+    "parentIngredient": "Banana",
+    "origin": "Local"
+  },
+  {
+    "name": "Rathambala",
+    "category": "Fruits",
+    "parentIngredient": "Banana",
+    "origin": "Local"
+  },
+  {
+    "name": "Nethu Banana",
+    "category": "Fruits",
+    "parentIngredient": "Banana",
+    "origin": "Local"
+  },
+  {
+    "name": "Rath Kesel",
+    "category": "Fruits",
+    "parentIngredient": "Banana",
+    "origin": "Local"
+  },
+  {
+    "name": "Embul Kesel",
+    "category": "Fruits",
+    "parentIngredient": "Banana",
+    "origin": "Local"
+  },
+  {
+    "name": "Kiri Kesel",
+    "category": "Fruits",
+    "parentIngredient": "Banana",
+    "origin": "Local"
+  },
+  {
+    "name": "Sini Kesel",
+    "category": "Fruits",
+    "parentIngredient": "Banana",
+    "origin": "Local"
+  },
+  {
+    "name": "Atamba",
+    "category": "Fruits",
+    "parentIngredient": "Banana",
+    "origin": "Local"
+  },
+  {
+    "name": "Jatu Kesel",
+    "category": "Fruits",
+    "parentIngredient": "Banana",
+    "origin": "Local"
+  },
+  {
+    "name": "Pisang Raja",
+    "category": "Fruits",
+    "parentIngredient": "Banana",
+    "origin": "Local"
+  },
+  {
+    "name": "Cavendish Banana",
+    "category": "Fruits",
+    "parentIngredient": "Banana",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Banana",
+    "category": "Fruits",
+    "parentIngredient": "Banana",
+    "origin": "Local"
+  },
+  {
+    "name": "Papaya",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Red Lady Papaya",
+    "category": "Fruits",
+    "parentIngredient": "Papaya",
+    "origin": "Local"
+  },
+  {
+    "name": "Yellow Papaya",
+    "category": "Fruits",
+    "parentIngredient": "Papaya",
+    "origin": "Local"
+  },
+  {
+    "name": "Sri Lankan Local Papaya",
+    "category": "Fruits",
+    "parentIngredient": "Papaya",
+    "origin": "Local"
+  },
+  {
+    "name": "Mini Papaya",
+    "category": "Fruits",
+    "parentIngredient": "Papaya",
+    "origin": "Local"
+  },
+  {
+    "name": "Pineapple",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Local Pineapple",
+    "category": "Fruits",
+    "parentIngredient": "Pineapple",
+    "origin": "Local"
+  },
+  {
+    "name": "Kew Pineapple",
+    "category": "Fruits",
+    "parentIngredient": "Pineapple",
+    "origin": "Local"
+  },
+  {
+    "name": "Queen Pineapple",
+    "category": "Fruits",
+    "parentIngredient": "Pineapple",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Pineapple",
+    "category": "Fruits",
+    "parentIngredient": "Pineapple",
+    "origin": "Local"
+  },
+  {
+    "name": "Rambutan",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Red Rambutan",
+    "category": "Fruits",
+    "parentIngredient": "Rambutan",
+    "origin": "Local"
+  },
+  {
+    "name": "Yellow Rambutan",
+    "category": "Fruits",
+    "parentIngredient": "Rambutan",
+    "origin": "Local"
+  },
+  {
+    "name": "Mangosteen",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Mangosteen",
+    "category": "Fruits",
+    "parentIngredient": "Mangosteen",
+    "origin": "Local"
+  },
+  {
+    "name": "Mangosteen Rind",
+    "category": "Fruits",
+    "parentIngredient": "Mangosteen",
+    "origin": "Local"
+  },
+  {
+    "name": "Durian",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Local Durian",
+    "category": "Fruits",
+    "parentIngredient": "Durian",
+    "origin": "Local"
+  },
+  {
+    "name": "Monthong Durian",
+    "category": "Fruits",
+    "parentIngredient": "Durian",
+    "origin": "Imported"
+  },
+  {
+    "name": "Wood Apple",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Divul",
+    "category": "Fruits",
+    "parentIngredient": "Wood Apple",
+    "origin": "Local"
+  },
+  {
+    "name": "Wood Apple Paste",
+    "category": "Fruits",
+    "parentIngredient": "Wood Apple",
+    "origin": "Local"
+  },
+  {
+    "name": "Wood Apple Nectar",
+    "category": "Fruits",
+    "parentIngredient": "Wood Apple",
+    "origin": "Local"
+  },
+  {
+    "name": "Beli Fruit",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Bael Fruit",
+    "category": "Fruits",
+    "parentIngredient": "Beli Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Beli Juice",
+    "category": "Fruits",
+    "parentIngredient": "Beli Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Beli",
+    "category": "Fruits",
+    "parentIngredient": "Beli Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Jambu",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Water Apple",
+    "category": "Fruits",
+    "parentIngredient": "Jambu",
+    "origin": "Local"
+  },
+  {
+    "name": "Java Apple",
+    "category": "Fruits",
+    "parentIngredient": "Jambu",
+    "origin": "Local"
+  },
+  {
+    "name": "Wax Apple",
+    "category": "Fruits",
+    "parentIngredient": "Jambu",
+    "origin": "Local"
+  },
+  {
+    "name": "Rose Apple",
+    "category": "Fruits",
+    "parentIngredient": "Jambu",
+    "origin": "Local"
+  },
+  {
+    "name": "Red Jambu",
+    "category": "Fruits",
+    "parentIngredient": "Jambu",
+    "origin": "Local"
+  },
+  {
+    "name": "White Jambu",
+    "category": "Fruits",
+    "parentIngredient": "Jambu",
+    "origin": "Local"
+  },
+  {
+    "name": "Pink Jambu",
+    "category": "Fruits",
+    "parentIngredient": "Jambu",
+    "origin": "Local"
+  },
+  {
+    "name": "Malay Apple",
+    "category": "Fruits",
+    "parentIngredient": "Jambu",
+    "origin": "Local"
+  },
+  {
+    "name": "Guava",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "White Guava",
+    "category": "Fruits",
+    "parentIngredient": "Guava",
+    "origin": "Local"
+  },
+  {
+    "name": "Red Guava",
+    "category": "Fruits",
+    "parentIngredient": "Guava",
+    "origin": "Local"
+  },
+  {
+    "name": "Pink Guava",
+    "category": "Fruits",
+    "parentIngredient": "Guava",
+    "origin": "Local"
+  },
+  {
+    "name": "Strawberry Guava",
+    "category": "Fruits",
+    "parentIngredient": "Guava",
+    "origin": "Local"
+  },
+  {
+    "name": "Lime",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Local Lime",
+    "category": "Fruits",
+    "parentIngredient": "Lime",
+    "origin": "Local"
+  },
+  {
+    "name": "Key Lime",
+    "category": "Fruits",
+    "parentIngredient": "Lime",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Lime Peel",
+    "category": "Fruits",
+    "parentIngredient": "Lime",
+    "origin": "Local"
+  },
+  {
+    "name": "Lime Juice",
+    "category": "Fruits",
+    "parentIngredient": "Lime",
+    "origin": "Local"
+  },
+  {
+    "name": "Lime Zest",
+    "category": "Fruits",
+    "parentIngredient": "Lime",
+    "origin": "Local"
+  },
+  {
+    "name": "Lemon",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Lemon Juice",
+    "category": "Fruits",
+    "parentIngredient": "Lemon",
+    "origin": "Imported"
+  },
+  {
+    "name": "Lemon Zest",
+    "category": "Fruits",
+    "parentIngredient": "Lemon",
+    "origin": "Imported"
+  },
+  {
+    "name": "Dried Lemon Peel",
+    "category": "Fruits",
+    "parentIngredient": "Lemon",
+    "origin": "Imported"
+  },
+  {
+    "name": "Orange",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Blood Orange",
+    "category": "Fruits",
+    "parentIngredient": "Orange",
+    "origin": "Imported"
+  },
+  {
+    "name": "Navel Orange",
+    "category": "Fruits",
+    "parentIngredient": "Orange",
+    "origin": "Imported"
+  },
+  {
+    "name": "Mandarin",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Clementine",
+    "category": "Fruits",
+    "parentIngredient": "Mandarin",
+    "origin": "Imported"
+  },
+  {
+    "name": "Passion Fruit",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Purple Passion Fruit",
+    "category": "Fruits",
+    "parentIngredient": "Passion Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Yellow Passion Fruit",
+    "category": "Fruits",
+    "parentIngredient": "Passion Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Giant Passion Fruit",
+    "category": "Fruits",
+    "parentIngredient": "Passion Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Soursop",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Annona",
+    "category": "Fruits",
+    "parentIngredient": "Soursop",
+    "origin": "Local"
+  },
+  {
+    "name": "Custard Apple",
+    "category": "Fruits",
+    "parentIngredient": "Soursop",
+    "origin": "Local"
+  },
+  {
+    "name": "Sugar Apple",
+    "category": "Fruits",
+    "parentIngredient": "Soursop",
+    "origin": "Local"
+  },
+  {
+    "name": "Cherimoya",
+    "category": "Fruits",
+    "parentIngredient": "Soursop",
+    "origin": "Imported"
+  },
+  {
+    "name": "Avocado",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Hass Avocado",
+    "category": "Fruits",
+    "parentIngredient": "Avocado",
+    "origin": "Imported"
+  },
+  {
+    "name": "Sri Lankan Avocado",
+    "category": "Fruits",
+    "parentIngredient": "Avocado",
+    "origin": "Local"
+  },
+  {
+    "name": "Star Fruit",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Carambola",
+    "category": "Fruits",
+    "parentIngredient": "Star Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Green Star Fruit",
+    "category": "Fruits",
+    "parentIngredient": "Star Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Yellow Star Fruit",
+    "category": "Fruits",
+    "parentIngredient": "Star Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Ambarella",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "June Plum",
+    "category": "Fruits",
+    "parentIngredient": "Ambarella",
+    "origin": "Local"
+  },
+  {
+    "name": "Golden Apple",
+    "category": "Fruits",
+    "parentIngredient": "Ambarella",
+    "origin": "Local"
+  },
+  {
+    "name": "Pickled Ambarella",
+    "category": "Fruits",
+    "parentIngredient": "Ambarella",
+    "origin": "Local"
+  },
+  {
+    "name": "Goraka Fruit",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Gamboge",
+    "category": "Fruits",
+    "parentIngredient": "Goraka Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Ceylon Mangosteen",
+    "category": "Fruits",
+    "parentIngredient": "Goraka Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Bilin Hala",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Hog Plum (Local)",
+    "category": "Fruits",
+    "parentIngredient": "Ambarella",
+    "origin": "Local"
+  },
+  {
+    "name": "Ceylon Gooseberry",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Ketembilla",
+    "category": "Fruits",
+    "parentIngredient": "Ceylon Gooseberry",
+    "origin": "Local"
+  },
+  {
+    "name": "Jaboticaba",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Sapodilla",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Sapota",
+    "category": "Fruits",
+    "parentIngredient": "Sapodilla",
+    "origin": "Local"
+  },
+  {
+    "name": "Chiku",
+    "category": "Fruits",
+    "parentIngredient": "Sapodilla",
+    "origin": "Local"
+  },
+  {
+    "name": "Lovi Lovi",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Lobi Lobi",
+    "category": "Fruits",
+    "parentIngredient": "Lovi Lovi",
+    "origin": "Local"
+  },
+  {
+    "name": "Bignay",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Mora",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Indian Mulberry",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Noni",
+    "category": "Fruits",
+    "parentIngredient": "Indian Mulberry",
+    "origin": "Local"
+  },
+  {
+    "name": "Tamarind Fruit",
+    "category": "Fruits",
+    "parentIngredient": "Tamarind",
+    "origin": "Local"
+  },
+  {
+    "name": "Tamarind Pod",
+    "category": "Fruits",
+    "parentIngredient": "Tamarind",
+    "origin": "Local"
+  },
+  {
+    "name": "Sweet Tamarind",
+    "category": "Fruits",
+    "parentIngredient": "Tamarind",
+    "origin": "Local"
+  },
+  {
+    "name": "Date",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Medjool Date",
+    "category": "Fruits",
+    "parentIngredient": "Date",
+    "origin": "Imported"
+  },
+  {
+    "name": "Dried Date",
+    "category": "Fruits",
+    "parentIngredient": "Date",
+    "origin": "Imported"
+  },
+  {
+    "name": "Fig",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Dried Fig",
+    "category": "Fruits",
+    "parentIngredient": "Fig",
+    "origin": "Imported"
+  },
+  {
+    "name": "Fresh Fig",
+    "category": "Fruits",
+    "parentIngredient": "Fig",
+    "origin": "Imported"
+  },
+  {
+    "name": "Grape",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Red Grape",
+    "category": "Fruits",
+    "parentIngredient": "Grape",
+    "origin": "Imported"
+  },
+  {
+    "name": "Green Grape",
+    "category": "Fruits",
+    "parentIngredient": "Grape",
+    "origin": "Imported"
+  },
+  {
+    "name": "Black Grape",
+    "category": "Fruits",
+    "parentIngredient": "Grape",
+    "origin": "Imported"
+  },
+  {
+    "name": "Raisin",
+    "category": "Fruits",
+    "parentIngredient": "Grape",
+    "origin": "Imported"
+  },
+  {
+    "name": "Pomegranate",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Pomegranate Seeds",
+    "category": "Fruits",
+    "parentIngredient": "Pomegranate",
+    "origin": "Imported"
+  },
+  {
+    "name": "Kiwi",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Apple",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Pear",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Plum",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Peach",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Apricot",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Cherry",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Strawberry",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Blueberry",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Raspberry",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Blackberry",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Cranberry",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Watermelon",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Red Watermelon",
+    "category": "Fruits",
+    "parentIngredient": "Watermelon",
+    "origin": "Local"
+  },
+  {
+    "name": "Yellow Watermelon",
+    "category": "Fruits",
+    "parentIngredient": "Watermelon",
+    "origin": "Local"
+  },
+  {
+    "name": "Mini Watermelon",
+    "category": "Fruits",
+    "parentIngredient": "Watermelon",
+    "origin": "Local"
+  },
+  {
+    "name": "Melon",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Honeydew Melon",
+    "category": "Fruits",
+    "parentIngredient": "Melon",
+    "origin": "Imported"
+  },
+  {
+    "name": "Cantaloupe",
+    "category": "Fruits",
+    "parentIngredient": "Melon",
+    "origin": "Imported"
+  },
+  {
+    "name": "Muskmelon",
+    "category": "Fruits",
+    "parentIngredient": "Melon",
+    "origin": "Local"
+  },
+  {
+    "name": "Jackfruit Ripe Sweetened",
+    "category": "Fruits",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Jackfruit Jam",
+    "category": "Fruits",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Jackfruit Dried",
+    "category": "Fruits",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Jackfruit Nectar",
+    "category": "Fruits",
+    "parentIngredient": "Jack Fruit",
+    "origin": "Local"
+  },
+  {
+    "name": "Lychee",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Longan",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Langsat",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Salak",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Dragon Fruit",
+    "category": "Fruits",
+    "parentIngredient": null,
+    "origin": "Imported"
+  },
+  {
+    "name": "Red Dragon Fruit",
+    "category": "Fruits",
+    "parentIngredient": "Dragon Fruit",
+    "origin": "Imported"
+  },
+  {
+    "name": "White Dragon Fruit",
+    "category": "Fruits",
+    "parentIngredient": "Dragon Fruit",
+    "origin": "Imported"
+  },
+  {
+    "name": "Sri Lankan Fish",
+    "category": "Seafood",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Tuna",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Skipjack Tuna",
+    "category": "Seafood",
+    "parentIngredient": "Tuna",
+    "origin": "Local"
+  },
+  {
+    "name": "Yellowfin Tuna",
+    "category": "Seafood",
+    "parentIngredient": "Tuna",
+    "origin": "Local"
+  },
+  {
+    "name": "Bigeye Tuna",
+    "category": "Seafood",
+    "parentIngredient": "Tuna",
+    "origin": "Local"
+  },
+  {
+    "name": "Albacore Tuna",
+    "category": "Seafood",
+    "parentIngredient": "Tuna",
+    "origin": "Local"
+  },
+  {
+    "name": "Frigate Tuna",
+    "category": "Seafood",
+    "parentIngredient": "Tuna",
+    "origin": "Local"
+  },
+  {
+    "name": "Bullet Tuna",
+    "category": "Seafood",
+    "parentIngredient": "Tuna",
+    "origin": "Local"
+  },
+  {
+    "name": "Little Tuna",
+    "category": "Seafood",
+    "parentIngredient": "Tuna",
+    "origin": "Local"
+  },
+  {
+    "name": "Seer Fish",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Spanish Mackerel",
+    "category": "Seafood",
+    "parentIngredient": "Seer Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "King Seer",
+    "category": "Seafood",
+    "parentIngredient": "Seer Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Narrow Barred Seer",
+    "category": "Seafood",
+    "parentIngredient": "Seer Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Indo Pacific King Mackerel",
+    "category": "Seafood",
+    "parentIngredient": "Seer Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Indian Mackerel",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Short Body Mackerel",
+    "category": "Seafood",
+    "parentIngredient": "Indian Mackerel",
+    "origin": "Local"
+  },
+  {
+    "name": "Long Jaw Mackerel",
+    "category": "Seafood",
+    "parentIngredient": "Indian Mackerel",
+    "origin": "Local"
+  },
+  {
+    "name": "Red Snapper",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Crimson Snapper",
+    "category": "Seafood",
+    "parentIngredient": "Red Snapper",
+    "origin": "Local"
+  },
+  {
+    "name": "Mangrove Jack",
+    "category": "Seafood",
+    "parentIngredient": "Red Snapper",
+    "origin": "Local"
+  },
+  {
+    "name": "Lane Snapper",
+    "category": "Seafood",
+    "parentIngredient": "Red Snapper",
+    "origin": "Local"
+  },
+  {
+    "name": "Midnight Snapper",
+    "category": "Seafood",
+    "parentIngredient": "Red Snapper",
+    "origin": "Local"
+  },
+  {
+    "name": "Yellowtail Snapper",
+    "category": "Seafood",
+    "parentIngredient": "Red Snapper",
+    "origin": "Local"
+  },
+  {
+    "name": "Emperor Snapper",
+    "category": "Seafood",
+    "parentIngredient": "Red Snapper",
+    "origin": "Local"
+  },
+  {
+    "name": "Grouper",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Tiger Grouper",
+    "category": "Seafood",
+    "parentIngredient": "Grouper",
+    "origin": "Local"
+  },
+  {
+    "name": "Giant Grouper",
+    "category": "Seafood",
+    "parentIngredient": "Grouper",
+    "origin": "Local"
+  },
+  {
+    "name": "Coral Grouper",
+    "category": "Seafood",
+    "parentIngredient": "Grouper",
+    "origin": "Local"
+  },
+  {
+    "name": "Honeycomb Grouper",
+    "category": "Seafood",
+    "parentIngredient": "Grouper",
+    "origin": "Local"
+  },
+  {
+    "name": "Brown Marbled Grouper",
+    "category": "Seafood",
+    "parentIngredient": "Grouper",
+    "origin": "Local"
+  },
+  {
+    "name": "Sea Bass",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Barramundi",
+    "category": "Seafood",
+    "parentIngredient": "Sea Bass",
+    "origin": "Local"
+  },
+  {
+    "name": "Asian Sea Bass",
+    "category": "Seafood",
+    "parentIngredient": "Sea Bass",
+    "origin": "Local"
+  },
+  {
+    "name": "Giant Sea Bass",
+    "category": "Seafood",
+    "parentIngredient": "Sea Bass",
+    "origin": "Local"
+  },
+  {
+    "name": "Mullet",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Grey Mullet",
+    "category": "Seafood",
+    "parentIngredient": "Mullet",
+    "origin": "Local"
+  },
+  {
+    "name": "Flathead Mullet",
+    "category": "Seafood",
+    "parentIngredient": "Mullet",
+    "origin": "Local"
+  },
+  {
+    "name": "Striped Mullet",
+    "category": "Seafood",
+    "parentIngredient": "Mullet",
+    "origin": "Local"
+  },
+  {
+    "name": "Flying Fish",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Common Flying Fish",
+    "category": "Seafood",
+    "parentIngredient": "Flying Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Tropical Two Wing Flying Fish",
+    "category": "Seafood",
+    "parentIngredient": "Flying Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Swordfish",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Broadbill Swordfish",
+    "category": "Seafood",
+    "parentIngredient": "Swordfish",
+    "origin": "Local"
+  },
+  {
+    "name": "Sailfish",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Indo Pacific Sailfish",
+    "category": "Seafood",
+    "parentIngredient": "Sailfish",
+    "origin": "Local"
+  },
+  {
+    "name": "Marlin",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Blue Marlin",
+    "category": "Seafood",
+    "parentIngredient": "Marlin",
+    "origin": "Local"
+  },
+  {
+    "name": "Black Marlin",
+    "category": "Seafood",
+    "parentIngredient": "Marlin",
+    "origin": "Local"
+  },
+  {
+    "name": "Striped Marlin",
+    "category": "Seafood",
+    "parentIngredient": "Marlin",
+    "origin": "Local"
+  },
+  {
+    "name": "Shark",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Hammerhead Shark",
+    "category": "Seafood",
+    "parentIngredient": "Shark",
+    "origin": "Local"
+  },
+  {
+    "name": "Spinner Shark",
+    "category": "Seafood",
+    "parentIngredient": "Shark",
+    "origin": "Local"
+  },
+  {
+    "name": "Milk Shark",
+    "category": "Seafood",
+    "parentIngredient": "Shark",
+    "origin": "Local"
+  },
+  {
+    "name": "Ray",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Stingray",
+    "category": "Seafood",
+    "parentIngredient": "Ray",
+    "origin": "Local"
+  },
+  {
+    "name": "Spotted Eagle Ray",
+    "category": "Seafood",
+    "parentIngredient": "Ray",
+    "origin": "Local"
+  },
+  {
+    "name": "Manta Ray",
+    "category": "Seafood",
+    "parentIngredient": "Ray",
+    "origin": "Local"
+  },
+  {
+    "name": "Pomfret",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Silver Pomfret",
+    "category": "Seafood",
+    "parentIngredient": "Pomfret",
+    "origin": "Local"
+  },
+  {
+    "name": "Black Pomfret",
+    "category": "Seafood",
+    "parentIngredient": "Pomfret",
+    "origin": "Local"
+  },
+  {
+    "name": "Chinese Pomfret",
+    "category": "Seafood",
+    "parentIngredient": "Pomfret",
+    "origin": "Local"
+  },
+  {
+    "name": "Barracuda",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Giant Barracuda",
+    "category": "Seafood",
+    "parentIngredient": "Barracuda",
+    "origin": "Local"
+  },
+  {
+    "name": "Chevron Barracuda",
+    "category": "Seafood",
+    "parentIngredient": "Barracuda",
+    "origin": "Local"
+  },
+  {
+    "name": "Sprat",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Indian Oil Sardine",
+    "category": "Seafood",
+    "parentIngredient": "Sprat",
+    "origin": "Local"
+  },
+  {
+    "name": "White Bait",
+    "category": "Seafood",
+    "parentIngredient": "Sprat",
+    "origin": "Local"
+  },
+  {
+    "name": "Goldstripe Sardinella",
+    "category": "Seafood",
+    "parentIngredient": "Sprat",
+    "origin": "Local"
+  },
+  {
+    "name": "Indian Sardine",
+    "category": "Seafood",
+    "parentIngredient": "Sprat",
+    "origin": "Local"
+  },
+  {
+    "name": "Herring",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Round Herring",
+    "category": "Seafood",
+    "parentIngredient": "Herring",
+    "origin": "Local"
+  },
+  {
+    "name": "Kelee Shad",
+    "category": "Seafood",
+    "parentIngredient": "Herring",
+    "origin": "Local"
+  },
+  {
+    "name": "Anchovy",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Stolephorus Anchovy",
+    "category": "Seafood",
+    "parentIngredient": "Anchovy",
+    "origin": "Local"
+  },
+  {
+    "name": "Engraulis Anchovy",
+    "category": "Seafood",
+    "parentIngredient": "Anchovy",
+    "origin": "Local"
+  },
+  {
+    "name": "Catfish",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Sea Catfish",
+    "category": "Seafood",
+    "parentIngredient": "Catfish",
+    "origin": "Local"
+  },
+  {
+    "name": "Striped Catfish",
+    "category": "Seafood",
+    "parentIngredient": "Catfish",
+    "origin": "Local"
+  },
+  {
+    "name": "Freshwater Catfish",
+    "category": "Seafood",
+    "parentIngredient": "Catfish",
+    "origin": "Local"
+  },
+  {
+    "name": "Walking Catfish",
+    "category": "Seafood",
+    "parentIngredient": "Catfish",
+    "origin": "Local"
+  },
+  {
+    "name": "Tilapia",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Nile Tilapia",
+    "category": "Seafood",
+    "parentIngredient": "Tilapia",
+    "origin": "Local"
+  },
+  {
+    "name": "Red Tilapia",
+    "category": "Seafood",
+    "parentIngredient": "Tilapia",
+    "origin": "Local"
+  },
+  {
+    "name": "Carp",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Common Carp",
+    "category": "Seafood",
+    "parentIngredient": "Carp",
+    "origin": "Local"
+  },
+  {
+    "name": "Rohu",
+    "category": "Seafood",
+    "parentIngredient": "Carp",
+    "origin": "Local"
+  },
+  {
+    "name": "Catla",
+    "category": "Seafood",
+    "parentIngredient": "Carp",
+    "origin": "Local"
+  },
+  {
+    "name": "Milkfish",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Snakehead Fish",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Giant Snakehead",
+    "category": "Seafood",
+    "parentIngredient": "Snakehead Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Common Snakehead",
+    "category": "Seafood",
+    "parentIngredient": "Snakehead Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Rabbit Fish",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Spotted Rabbit Fish",
+    "category": "Seafood",
+    "parentIngredient": "Rabbit Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Parrot Fish",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Green Humphead Parrot Fish",
+    "category": "Seafood",
+    "parentIngredient": "Parrot Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Surgeon Fish",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Blue Tang",
+    "category": "Seafood",
+    "parentIngredient": "Surgeon Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Trigger Fish",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Titan Triggerfish",
+    "category": "Seafood",
+    "parentIngredient": "Trigger Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Puffer Fish",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Spotted Puffer",
+    "category": "Seafood",
+    "parentIngredient": "Puffer Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Moonfish",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dolphin Fish",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Mahi Mahi",
+    "category": "Seafood",
+    "parentIngredient": "Dolphin Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Emperor Fish",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Spangled Emperor",
+    "category": "Seafood",
+    "parentIngredient": "Emperor Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Longface Emperor",
+    "category": "Seafood",
+    "parentIngredient": "Emperor Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Bigeye Emperor",
+    "category": "Seafood",
+    "parentIngredient": "Emperor Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Rabbitfish",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Goldlined Rabbitfish",
+    "category": "Seafood",
+    "parentIngredient": "Rabbitfish",
+    "origin": "Local"
+  },
+  {
+    "name": "Butterfish",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Hairtail",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Largehead Hairtail",
+    "category": "Seafood",
+    "parentIngredient": "Hairtail",
+    "origin": "Local"
+  },
+  {
+    "name": "Bonefish",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Freshwater Eel",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Moray Eel",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Snake Eel",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Lobster",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Spiny Lobster",
+    "category": "Seafood",
+    "parentIngredient": "Lobster",
+    "origin": "Local"
+  },
+  {
+    "name": "Painted Spiny Lobster",
+    "category": "Seafood",
+    "parentIngredient": "Lobster",
+    "origin": "Local"
+  },
+  {
+    "name": "Ornate Spiny Lobster",
+    "category": "Seafood",
+    "parentIngredient": "Lobster",
+    "origin": "Local"
+  },
+  {
+    "name": "Crab",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Mud Crab",
+    "category": "Seafood",
+    "parentIngredient": "Crab",
+    "origin": "Local"
+  },
+  {
+    "name": "Sri Lanka Mud Crab",
+    "category": "Seafood",
+    "parentIngredient": "Crab",
+    "origin": "Local"
+  },
+  {
+    "name": "Blue Swimmer Crab",
+    "category": "Seafood",
+    "parentIngredient": "Crab",
+    "origin": "Local"
+  },
+  {
+    "name": "Flower Crab",
+    "category": "Seafood",
+    "parentIngredient": "Crab",
+    "origin": "Local"
+  },
+  {
+    "name": "Ghost Crab",
+    "category": "Seafood",
+    "parentIngredient": "Crab",
+    "origin": "Local"
+  },
+  {
+    "name": "Coconut Crab",
+    "category": "Seafood",
+    "parentIngredient": "Crab",
+    "origin": "Local"
+  },
+  {
+    "name": "Freshwater Crab",
+    "category": "Seafood",
+    "parentIngredient": "Crab",
+    "origin": "Local"
+  },
+  {
+    "name": "Prawn",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Tiger Prawn",
+    "category": "Seafood",
+    "parentIngredient": "Prawn",
+    "origin": "Local"
+  },
+  {
+    "name": "Giant Tiger Prawn",
+    "category": "Seafood",
+    "parentIngredient": "Prawn",
+    "origin": "Local"
+  },
+  {
+    "name": "White Shrimp",
+    "category": "Seafood",
+    "parentIngredient": "Prawn",
+    "origin": "Local"
+  },
+  {
+    "name": "Indian White Prawn",
+    "category": "Seafood",
+    "parentIngredient": "Prawn",
+    "origin": "Local"
+  },
+  {
+    "name": "Banana Prawn",
+    "category": "Seafood",
+    "parentIngredient": "Prawn",
+    "origin": "Local"
+  },
+  {
+    "name": "Penaeus Monodon",
+    "category": "Seafood",
+    "parentIngredient": "Prawn",
+    "origin": "Local"
+  },
+  {
+    "name": "Freshwater Prawn",
+    "category": "Seafood",
+    "parentIngredient": "Prawn",
+    "origin": "Local"
+  },
+  {
+    "name": "Giant River Prawn",
+    "category": "Seafood",
+    "parentIngredient": "Prawn",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Prawn",
+    "category": "Seafood",
+    "parentIngredient": "Prawn",
+    "origin": "Local"
+  },
+  {
+    "name": "Squid",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Sri Lankan Squid",
+    "category": "Seafood",
+    "parentIngredient": "Squid",
+    "origin": "Local"
+  },
+  {
+    "name": "Big Fin Reef Squid",
+    "category": "Seafood",
+    "parentIngredient": "Squid",
+    "origin": "Local"
+  },
+  {
+    "name": "Oval Squid",
+    "category": "Seafood",
+    "parentIngredient": "Squid",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Squid",
+    "category": "Seafood",
+    "parentIngredient": "Squid",
+    "origin": "Local"
+  },
+  {
+    "name": "Baby Squid",
+    "category": "Seafood",
+    "parentIngredient": "Squid",
+    "origin": "Local"
+  },
+  {
+    "name": "Cuttlefish",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Pharaoh Cuttlefish",
+    "category": "Seafood",
+    "parentIngredient": "Cuttlefish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Cuttlefish",
+    "category": "Seafood",
+    "parentIngredient": "Cuttlefish",
+    "origin": "Local"
+  },
+  {
+    "name": "Baby Cuttlefish",
+    "category": "Seafood",
+    "parentIngredient": "Cuttlefish",
+    "origin": "Local"
+  },
+  {
+    "name": "Octopus",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Day Octopus",
+    "category": "Seafood",
+    "parentIngredient": "Octopus",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Octopus",
+    "category": "Seafood",
+    "parentIngredient": "Octopus",
+    "origin": "Local"
+  },
+  {
+    "name": "Clam",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Backwater Clam",
+    "category": "Seafood",
+    "parentIngredient": "Clam",
+    "origin": "Local"
+  },
+  {
+    "name": "Blood Clam",
+    "category": "Seafood",
+    "parentIngredient": "Clam",
+    "origin": "Local"
+  },
+  {
+    "name": "Ark Clam",
+    "category": "Seafood",
+    "parentIngredient": "Clam",
+    "origin": "Local"
+  },
+  {
+    "name": "Mussel",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Asian Green Mussel",
+    "category": "Seafood",
+    "parentIngredient": "Mussel",
+    "origin": "Local"
+  },
+  {
+    "name": "Black Mussel",
+    "category": "Seafood",
+    "parentIngredient": "Mussel",
+    "origin": "Local"
+  },
+  {
+    "name": "Oyster",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Rock Oyster",
+    "category": "Seafood",
+    "parentIngredient": "Oyster",
+    "origin": "Local"
+  },
+  {
+    "name": "Mangrove Oyster",
+    "category": "Seafood",
+    "parentIngredient": "Oyster",
+    "origin": "Local"
+  },
+  {
+    "name": "Scallop",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Imported"
+  },
+  {
+    "name": "Sea Urchin",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Sea Cucumber",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Spiny Lobster Tail",
+    "category": "Seafood",
+    "parentIngredient": "Lobster",
+    "origin": "Local"
+  },
+  {
+    "name": "Crab Claw",
+    "category": "Seafood",
+    "parentIngredient": "Crab",
+    "origin": "Local"
+  },
+  {
+    "name": "Crab Meat",
+    "category": "Seafood",
+    "parentIngredient": "Crab",
+    "origin": "Local"
+  },
+  {
+    "name": "Jellyfish",
+    "category": "Seafood",
+    "parentIngredient": "Sri Lankan Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Edible Jellyfish",
+    "category": "Seafood",
+    "parentIngredient": "Jellyfish",
+    "origin": "Local"
+  },
+  {
+    "name": "Freshwater Shrimp",
+    "category": "Seafood",
+    "parentIngredient": "Prawn",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Freshwater Shrimp",
+    "category": "Seafood",
+    "parentIngredient": "Prawn",
+    "origin": "Local"
+  },
+  {
+    "name": "Dry Fish",
+    "category": "Seafood",
+    "parentIngredient": null,
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Skipjack Tuna",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Yellowfin Tuna",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Seer Fish",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Mackerel",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Sprat",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Halmasso",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Indian Sardine",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Anchovy",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Catfish",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Shark",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Ray",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Flying Fish",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Barracuda",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Mullet",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Pomfret",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Snapper",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Cuttlefish Strips",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Salted Dried Fish",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Salt Fish",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Smoked Fish",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Smoked Tuna Flakes",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Smoked Mackerel",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Fish Roe",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Shrimp Paste",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Fermented Fish Paste",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Prawn Powder",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Herring",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Milkfish",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Whitebait",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Tilapia",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Carp",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Snakehead",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Canned Tuna",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Canned Sardine",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Canned Mackerel",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Canned Crab",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Canned Prawn",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Fish Roe (Salted)",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Roe Dried",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Fish Stomach Dried",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Fish Maw",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Sea Cucumber",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
+  },
+  {
+    "name": "Dried Jellyfish",
+    "category": "Seafood",
+    "parentIngredient": "Dry Fish",
+    "origin": "Local"
   }
+
+
 
 ]
