@@ -157,7 +157,40 @@ export const updateProfile = async (
 };
 
 // ─── Forgot Password ──────────────────────────────────────────────────────────
+
 export const forgotPassword = async (
+  req: Request,
+  res: Response<ApiResponse>
+): Promise<void> => {
+  const { email } = req.body as { email: string };
+
+  if (!email) {
+    res.status(400).json({ success: false, message: "Email is required." });
+    return;
+  }
+
+  try {
+    // This generates link AND sends the email automatically
+    const actionCodeSettings = {
+      url: 'https://cookmate-fa37d.firebaseapp.com',
+      handleCodeInApp: false,
+    };
+
+    await auth.generatePasswordResetLink(email, actionCodeSettings);
+
+    res.status(200).json({
+      success: true,
+      message: "If an account exists with this email, a password reset link has been sent.",
+    });
+  } catch (error) {
+    console.error("Forgot password error:", error);
+    res.status(200).json({
+      success: true,
+      message: "If an account exists with this email, a password reset link has been sent.",
+    });
+  }
+};
+/*export const forgotPassword = async (
   req: Request,
   res: Response<ApiResponse>
 ): Promise<void> => {
@@ -181,7 +214,7 @@ export const forgotPassword = async (
       message: "If an account exists with this email, a password reset link has been sent.",
     });
   }
-};
+};*/
 
 // ─── Update Allergies ─────────────────────────────────────────────────────────
 export const updateAllergies = async (
