@@ -1,3 +1,5 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import api from '../services/api';
 import React, { useState, useEffect, useRef } from 'react';
 import { SafeAreaView, ActivityIndicator, View, AppState } from 'react-native';
 import { useFonts } from 'expo-font';
@@ -10,7 +12,6 @@ import SignInScreen from "../screens/auth/SignIn";
 import AdScreen from "../screens/SensorAD";
 import ForgotPassword1Screen from '../screens/auth/ForgotPassword1';
 import ForgotPassword2Screen from '../screens/auth/ForgotPassword2';
-import NewPasswordScreen from '../screens/auth/NewPassword';
 import HomeScreen from '../screens/HomeScreen';
 import { ProfileScreen } from '../screens/profile';
 import ProfileAllergiesScreen from '../screens/profile/ProfileAllergiesScreen';
@@ -47,11 +48,11 @@ export default function App() {
     Poppins: require('../assets/fonts/poppins-regular.ttf'),
   });
 
-  const [currentScreen, setCurrentScreen] = useState<string>('SignUp');
+  const [currentScreen, setCurrentScreen] = useState<string>('Splash');
   const [selectedRecipe, setSelectedRecipe] = useState<any>(null);
   const [personalDetails, setPersonalDetails] = useState({
-    name: 'John Doe',
-    email: 'johndoe123@gmail.com',
+    name: '',
+    email: '',
   });
   const [cookingBackScreen, setCookingBackScreen] = useState<string>('Recipes');
   const [favoriteRecipes, setFavoriteRecipes] = useState<any[]>([]);
@@ -66,12 +67,32 @@ export default function App() {
   const hasSpokenHomeGreetingRef = useRef(false);
   const navigationFlowIdRef = useRef(0);
 
+  const fetchUserProfile = async () => {
+  try {
+    const idToken = await AsyncStorage.getItem('idToken');
+    if (!idToken) return;
+    const response = await api.get('/api/auth/me', {
+      headers: { Authorization: `Bearer ${idToken}` },
+    });
+    const { firstName, lastName, email } = response.data.data;
+    setPersonalDetails({
+      name: `${firstName} ${lastName}`,
+      email: email,
+    });
+  } catch (error) {
+    // Keep empty if fetch fails
+  }
+};
+
   const handleNavigation = (screen: string, data?: any) => {
     navigationFlowIdRef.current += 1;
     const flowId = navigationFlowIdRef.current;
 
     if (currentScreen === 'Home' && screen !== 'Home') {
       void voiceService.stop();
+    }
+    if (screen === 'Home' || screen === 'PersonalDetails') {
+      void fetchUserProfile();
     }
 
     void backgroundMusic.resume();
@@ -95,7 +116,7 @@ export default function App() {
 
         if (!hasSpokenHomeGreetingRef.current) {
           hasSpokenHomeGreetingRef.current = true;
-          await voiceService.speakHomeGreeting('Yeheni');
+          await voiceService.speakHomeGreeting(personalDetails.name.split(' ')[0] || 'there');
         }
       })();
     }
@@ -220,10 +241,11 @@ if (isConnected===false){
         <ForgotPassword1Screen onNavigate={handleNavigation} />
       ) : currentScreen === 'ForgotPassword2' ? (  
         <ForgotPassword2Screen onNavigate={handleNavigation} />
-      ) : currentScreen === 'NewPassword' ? (  
-        <NewPasswordScreen onNavigate={handleNavigation} />
+      
       ) : currentScreen === 'Home' ? (
-        <HomeScreen onNavigate={handleNavigation} />
+        <HomeScreen onNavigate={handleNavigation}
+          username={personalDetails.name.split(' ')[0]}
+        />
       ) : currentScreen === 'Profile' ? (
         <ProfileScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'PersonalDetails' ? (
