@@ -1,6 +1,9 @@
 import sys
 import os
 from flask import Flask, request, jsonify
+from dotenv import load_dotenv
+
+load_dotenv() 
 
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
@@ -8,6 +11,7 @@ from services.recommend_pipeline import recommend_with_filters, vectorize_recipe
 from services.data_loader import load_recipes
 from openai_services.recipe_instructions import get_recipe_instructions
 from openai_services.validate_recipes import validate_recipes
+
 
 app = Flask(__name__)
 
@@ -109,4 +113,4 @@ def generate_recipes():
 
 if __name__ == "__main__":
     print("Starting CookMate Flask API...")
-    app.run(debug=True)
+    app.run(debug=True, port=5002)
