@@ -223,7 +223,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#222',
     marginBottom: 15,
-    outlineStyle: 'none'  //if nott he outline border would be black when focused
+   
   },
 
   inputFocused: {
