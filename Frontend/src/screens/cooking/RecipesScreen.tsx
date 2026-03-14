@@ -3,11 +3,10 @@ import {
   View,
   Text,
   FlatList,
-  TouchableOpacity,
   ScrollView,
   StyleSheet,
+  ActivityIndicator,
 } from 'react-native';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import RecipeCard from '../../components/cooking/RecipeCard';
 import BottomNav from '../../components/common/BottomNav';
 import AppButton from '../../components/common/AppButton';
@@ -16,35 +15,27 @@ import AlertModal from '../../components/common/AlertModal';
 import { colors } from '../../styles/colors';
 import { spacing } from '../../styles/spacing';
 import { buttonStyles } from '../../styles/buttonStyles';
-import recipesData from '../../data/recipesData.json';
 
 type RecipesScreenProps = {
   onNavigate: (screen: string, data?: any) => void;
   favoriteRecipes: any[];
   onToggleFavorite: (recipe: any) => void;
+  recipes?: any[];
+  isLoading?: boolean;
 };
 
 const RecipesScreen: React.FC<RecipesScreenProps> = ({
   onNavigate,
   favoriteRecipes,
   onToggleFavorite,
+  recipes = [],
+  isLoading = false,
 }) => {
-  const [recipes, setRecipes] = useState(recipesData.slice(0, 6));
-  const [activeTab, setActiveTab] = useState('');
+  const [activeTab, setActiveTab] = useState('Home');
   const [selectedRecipe, setSelectedRecipe] = useState<any>(null);
   const [modalVisible, setModalVisible] = useState(false);
   const [removeModalVisible, setRemoveModalVisible] = useState(false);
   const [recipeToRemove, setRecipeToRemove] = useState<any>(null);
-
-  const handleTabPress = (tab: string) => {
-    setActiveTab(tab);
-  };
-
-  const handleGenerateMore = () => {
-    // Add more recipes (duplicate existing ones for now)
-    const newRecipes = [...recipes, ...recipesData];
-    setRecipes(newRecipes);
-  };
 
   const handleBack = () => {
     onNavigate('Servings');
@@ -57,13 +48,11 @@ const RecipesScreen: React.FC<RecipesScreenProps> = ({
   };
 
   const handleRecipeFavoritePress = (recipe: any) => {
-    const isFavorite = favoriteRecipes.some((favorite) => favorite.id === recipe.id);
-
+    const isFavorite = favoriteRecipes.some((favorite) => favorite.id === recipe.title);
     if (!isFavorite) {
       onToggleFavorite(recipe);
       return;
     }
-
     setRecipeToRemove(recipe);
     setRemoveModalVisible(true);
   };
@@ -72,7 +61,6 @@ const RecipesScreen: React.FC<RecipesScreenProps> = ({
     if (recipeToRemove) {
       onToggleFavorite(recipeToRemove);
     }
-
     setRecipeToRemove(null);
     setRemoveModalVisible(false);
   };
@@ -81,6 +69,28 @@ const RecipesScreen: React.FC<RecipesScreenProps> = ({
     setRecipeToRemove(null);
     setRemoveModalVisible(false);
   };
+
+  if (isLoading) {
+    return (
+      <View style={[styles.container, styles.centered]}>
+        <ActivityIndicator size="large" color={colors.primary} />
+        <Text style={styles.loadingText}>Generating recipes for you... 🍳</Text>
+      </View>
+    );
+  }
+
+  if (recipes.length === 0) {
+    return (
+      <View style={[styles.container, styles.centered]}>
+        <Text style={styles.loadingText}>No recipes found. Try different ingredients!</Text>
+        <AppButton
+          title="Back"
+          onPress={handleBack}
+          style={[buttonStyles.button, styles.backButtonStyle]}
+        />
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
@@ -91,18 +101,18 @@ const RecipesScreen: React.FC<RecipesScreenProps> = ({
       >
         <FlatList
           data={recipes}
-          keyExtractor={(item, index) => `${item.id}-${index}`}
+          keyExtractor={(item, index) => `${item.title}-${index}`}
           numColumns={2}
           scrollEnabled={false}
           columnWrapperStyle={styles.columnWrapper}
           renderItem={({ item }) => (
             <View style={styles.cardWrapper}>
               <RecipeCard
-                id={item.id}
-                name={item.name}
-                image={item.image}
-                duration={item.duration}
-                isFavorite={favoriteRecipes.some((recipe) => recipe.id === item.id)}
+                id={item.title}
+                name={item.title}
+                image={item.image ?? null}
+                duration={`${item.cookTimeMinutes} min`}
+                isFavorite={favoriteRecipes.some((recipe) => recipe.title === item.title)}
                 onToggleFavorite={() => handleRecipeFavoritePress(item)}
                 onPress={() => {
                   setSelectedRecipe(item);
@@ -124,7 +134,7 @@ const RecipesScreen: React.FC<RecipesScreenProps> = ({
 
       <BottomNav
         activeTab={activeTab}
-        onTabPress={handleTabPress}
+        onTabPress={setActiveTab}
         onNavigate={onNavigate}
         requireExitConfirmation={true}
         exitConfirmationTitle="Are you sure you want to go?"
@@ -145,7 +155,7 @@ const RecipesScreen: React.FC<RecipesScreenProps> = ({
       <AlertModal
         visible={removeModalVisible}
         title="Are you sure you want to remove this from your favorites?"
-        message="Once you remove this from your favorites you can’t see this recipe in My Favorites page. Don’t worry you can add more recipes again."
+        message="Once you remove this from your favorites you can't see this recipe in My Favorites page."
         onClose={handleCloseRemoveModal}
         onConfirm={handleConfirmRemoveFavorite}
         confirmButtonText="Remove"
@@ -161,6 +171,17 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.appBackground,
     paddingTop: 60,
+  },
+  centered: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  loadingText: {
+    marginTop: 16,
+    color: colors.bodyText,
+    fontSize: 14,
+    textAlign: 'center',
+    paddingHorizontal: 20,
   },
   scrollContainer: {
     flex: 1,
@@ -178,11 +199,6 @@ const styles = StyleSheet.create({
   cardWrapper: {
     width: '48%',
     paddingHorizontal: spacing.xs,
-  },
-  generateButton: {
-    backgroundColor: colors.primary,
-    alignSelf: 'center',
-    width: 257,
   },
   backButtonStyle: {
     backgroundColor: colors.primary,
