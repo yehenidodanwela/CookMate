@@ -26,8 +26,6 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onNavigate }) => {
       />
       
       <Text style={styles.title}>COOKMATE</Text>
-
-      <Text style={styles.loading}>Loading...</Text>
       
     </View>
   );

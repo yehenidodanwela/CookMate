@@ -49,7 +49,7 @@ const ForgotPassword2Screen = ({onNavigate}: ForgotPassword2ScreenProps) => {
     <SafeAreaView style={styles.container}>
       {/* Top bar */}
       <View style={styles.header}>
-        <TouchableOpacity style={styles.backButton} onPress={() => onNavigate?.('SignUp')}>
+        <TouchableOpacity style={styles.backButton} onPress={() => onNavigate?.('ForgotPassword1')}>
           <Text style={styles.backArrow}>‹</Text>
         </TouchableOpacity>
 
@@ -89,7 +89,9 @@ const ForgotPassword2Screen = ({onNavigate}: ForgotPassword2ScreenProps) => {
       <Text style={styles.text1}>
         Didn't receive the mail? 
       </Text>
-      <Text style={styles.text2}>Resend Code</Text>
+      <TouchableOpacity activeOpacity={0.6}>
+        <Text style={styles.text2}>Resend Code</Text>
+      </TouchableOpacity>
     </View>
       
 
@@ -112,13 +114,13 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#F6F3EE',
-    paddingHorizontal: 24,
+    // Removed horizontal padding for full-width layout
   },
 
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: '10%',
+    marginTop: '16%',
     marginBottom: 40,
   },
 
@@ -146,10 +148,10 @@ const styles = StyleSheet.create({
   },
 
   textSection: {
+    alignSelf: 'flex-start',
     marginLeft: '10%',
-    alignSelf: 'center',
-    marginBottom: '10%'
-
+    marginBottom: '10%',
+    width: '80%',
   },
 
   title: {
@@ -157,46 +159,50 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     color: '#222',
     marginBottom: 10,
+    textAlign: 'left',
+    alignSelf: 'flex-start',
+    marginLeft: 0,
   },
 
   subtitle: {
-    fontSize: 15,
+    fontSize: 16,
     color: '#7A7A7A',
     lineHeight: 22,
-    width: '90%',
+    width: '100%',
+    textAlign: 'left',
   },
 
   input: {
-    width: '80%',
-    height: 56,
-    backgroundColor: '#FAFAFA',
+    backgroundColor: 'white',
     borderWidth: 1,
-    borderColor: '#D9D9D9',
-    borderRadius: 16,
-    paddingHorizontal: 18,
-    marginBottom: '2%',
-    fontSize: 15,
-    color: '#222',
-    alignSelf:'center',
-    outlineStyle: 'none'  //if nott he outline border would be black when focused
+    borderColor: '#E4E2DE',
+    borderRadius: 15,
+    paddingHorizontal: 16,
+    paddingVertical: 16,
+    fontSize: 16,
+    marginBottom: '7%',
+    width: '80%',
+    alignSelf: 'center',
+    outlineStyle: 'none',
+    height: 50,
   },
 
   inputFocused: {
-    borderColor: '#FF8A00',
-    borderWidth: 1.5,
+    borderColor: '#FD7E0F',
+    borderWidth: 2,
   },
 
   inputError: {
-  borderColor: 'red',
-},
+    borderColor: '#e74c3c',
+  },
 
-errorText: {
-  color: 'red',
-  fontSize: 15,
-  marginTop: 6,
-  marginLeft: '10%',
-  marginBottom:'8%'
-},
+  errorText: {
+    color: '#e74c3c',
+    fontSize: 14,
+    marginTop: '-5%',
+    marginBottom: '2%',
+    marginLeft: '10%',
+  },
 
 
 text:{
@@ -224,11 +230,10 @@ text2:{
     alignSelf: 'center',
     paddingBottom: 55,
   },
-
   continueButton: {
-    width: '120%',
+    width: '60%',
     alignSelf: 'center',
-    marginBottom: 24
+    marginBottom: 24,
   },
 
   

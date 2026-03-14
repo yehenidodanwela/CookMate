@@ -1,6 +1,9 @@
 import { Audio, AVPlaybackStatus } from 'expo-av';
 
 class UiSoundsService {
+    async playTapClick(): Promise<void> {
+      return this.playInteractionSound('tap');
+    }
   private interactionSounds = new Map<string, Audio.Sound>();
   private preloadPromise: Promise<void> | null = null;
 
@@ -11,14 +14,19 @@ class UiSoundsService {
 
     this.preloadPromise = (async () => {
       await this.loadInteractionSound('button', require('../../assets/audio/button-click.mp3'), 0.6);
+      await this.loadInteractionSound('nav', require('../../assets/audio/nav-buttons.mp3'), 1.0);
       await this.loadInteractionSound('expand', require('../../assets/audio/expand-click.mp3'), 0.65);
       await this.loadInteractionSound('select', require('../../assets/audio/select.mp3'), 0.7);
       await this.loadInteractionSound('deselect', require('../../assets/audio/remove.mp3'), 0.65);
       await this.loadInteractionSound('error', require('../../assets/audio/error.mp3'), 1.0);
       await this.loadInteractionSound('homeSparkle', require('../../assets/audio/glitter-sparkle.mp3'), 0.9);
+      await this.loadInteractionSound('tap', require('../../assets/audio/tap.mp3'), 1.0);
     })();
-
     return this.preloadPromise;
+  }
+
+  async playNavButtonClick(): Promise<void> {
+    return this.playInteractionSound('nav');
   }
 
   async playButtonClick(): Promise<void> {
@@ -97,7 +105,7 @@ class UiSoundsService {
     }
   }
 
-  private async playOneShotSound(source: number, volume: number): Promise<void> {
+  async playOneShotSound(source: number, volume: number, durationMs?: number, cancelRef?: React.MutableRefObject<boolean>): Promise<void> {
     try {
       const { sound } = await Audio.Sound.createAsync(source, {
         shouldPlay: true,
@@ -105,16 +113,42 @@ class UiSoundsService {
         volume,
       });
 
+      let timeout: any;
       await new Promise<void>((resolve) => {
+        let cancelled = false;
+        // Poll for cancellation
+        const poll = setInterval(async () => {
+          if (cancelRef && cancelRef.current && !cancelled) {
+            cancelled = true;
+            clearInterval(poll);
+            sound.setOnPlaybackStatusUpdate(null);
+            if (timeout) clearTimeout(timeout);
+            await sound.stopAsync();
+            await sound.unloadAsync();
+            resolve();
+          }
+        }, 50);
         sound.setOnPlaybackStatusUpdate((status: AVPlaybackStatus) => {
-          if (!status.isLoaded || !status.didJustFinish) {
+          if (!status.isLoaded) {
             return;
           }
-
-          sound.setOnPlaybackStatusUpdate(null);
-          void sound.unloadAsync();
-          resolve();
+          if (status.didJustFinish) {
+            sound.setOnPlaybackStatusUpdate(null);
+            if (timeout) clearTimeout(timeout);
+            clearInterval(poll);
+            void sound.unloadAsync();
+            resolve();
+          }
         });
+        if (durationMs) {
+          timeout = setTimeout(async () => {
+            sound.setOnPlaybackStatusUpdate(null);
+            clearInterval(poll);
+            await sound.stopAsync();
+            await sound.unloadAsync();
+            resolve();
+          }, durationMs);
+        }
       });
     } catch {
       // Ignore transient SFX playback failures to keep navigation smooth.

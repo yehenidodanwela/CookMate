@@ -1,3 +1,14 @@
+import { Audio } from 'expo-av';
+  // Play tap sound
+  const playTapSound = async () => {
+    try {
+      const { sound } = await Audio.Sound.createAsync(
+        require('../assets/audio/tap.mp3')
+      );
+      await sound.playAsync();
+      setTimeout(() => sound.unloadAsync(), 1000);
+    } catch (e) {}
+  };
 import React, { useMemo, useState } from 'react';
 import {
   View,
@@ -97,7 +108,10 @@ const FavoriteScreen: React.FC<FavoriteScreenProps> = ({
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backButton}
-          onPress={() => onNavigate?.('Home')}
+          onPress={() => {
+            playTapSound();
+            setTimeout(() => onNavigate?.('Home'), 120);
+          }}
           accessibilityRole="button"
           accessibilityLabel="Go back to home"
         >
@@ -182,9 +196,10 @@ const styles = StyleSheet.create({
     left: 18,
     top: 46,
     zIndex: 1,
+    marginTop: 10,
   },
   title: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: '700',
     color: colors.headings,
     textAlign: 'center',
@@ -196,8 +211,8 @@ const styles = StyleSheet.create({
     marginTop: -80,
   },
   emptyIconCircle: {
-    width: 110,
-    height: 110,
+    width: 104,
+    height: 104,
     borderRadius: 55,
     backgroundColor: colors.primary,
     justifyContent: 'center',
@@ -205,11 +220,11 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   emptyIconImage: {
-    width: 56,
-    height: 56,
+    width: 70,
+    height: 70,
   },
   emptyText: {
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: '700',
     color: colors.headings,
     textAlign: 'center',
