@@ -11,9 +11,14 @@ import BottomNav from '../../components/common/BottomNav';
 import AlertModal from '../../components/common/AlertModal';
 import SearchBar from '../../components/cooking/SearchBar';
 import SelectionCard from '../../components/cooking/SelectionCard';
-import { fetchAllAllergies, AllergyItem } from '../../services/api/index';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { colors } from '../../styles/colors';
+import api from '../../services/api';
+
+type AllergyItem = {
+  id: string;
+  name: string;
+};
 
 type ProfileAllergiesScreenProps = {
   onNavigate?: (screen: string) => void;
@@ -30,9 +35,10 @@ const ProfileAllergiesScreen: React.FC<ProfileAllergiesScreenProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedAllergies, setSelectedAllergies] = useState<string[]>(initialSelectedAllergies);
   const [allergyList, setAllergyList] = useState<AllergyItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showSuccessAlert, setShowSuccessAlert] = useState(false);
+  const [saveError, setSaveError] = useState('');
 
   const isNoneTag = (name: string) => {
     const normalized = name.trim().toLowerCase();
@@ -41,23 +47,16 @@ const ProfileAllergiesScreen: React.FC<ProfileAllergiesScreenProps> = ({
 
   useEffect(() => {
     (async () => {
-      let cachedList: AllergyItem[] = [];
+      // Load from cache first
       try {
         const cached = await AsyncStorage.getItem('allergyList');
         if (cached) {
-          cachedList = JSON.parse(cached);
+          setAllergyList(JSON.parse(cached));
         }
       } catch {}
-      setAllergyList(cachedList);
-      fetchAllAllergies()
-        .then((data) => {
-          setAllergyList(Array.isArray(data) ? data.filter((item) => !isNoneTag(item.name)) : []);
-          AsyncStorage.setItem('allergyList', JSON.stringify(data));
-          setError(null);
-        })
-        .catch(() => {
-          setError('Failed to load allergies');
-        });
+
+      // TODO: Replace with real API call when teammate adds fetchAllAllergies
+      // fetchAllAllergies().then((data) => { ... })
     })();
   }, []);
 
@@ -84,9 +83,33 @@ const ProfileAllergiesScreen: React.FC<ProfileAllergiesScreenProps> = ({
       if (prev.includes(allergyId)) {
         return prev.filter((id) => id !== allergyId);
       }
-
       return [...prev, allergyId];
     });
+  };
+
+  const handleSave = async () => {
+    setLoading(true);
+    setSaveError('');
+    try {
+      const idToken = await AsyncStorage.getItem('idToken');
+      await api.put(
+        '/api/auth/allergies',
+        { allergies: selectedAllergies },
+        { headers: { Authorization: `Bearer ${idToken}` } }
+      );
+      setShowSuccessAlert(true);
+    } catch (err: any) {
+      const message = err.response?.data?.message;
+      if (message) {
+        setSaveError(message);
+      } else if (!err.response) {
+        setSaveError('No internet connection. Please check your connection.');
+      } else {
+        setSaveError('Something went wrong. Please try again.');
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -119,6 +142,10 @@ const ProfileAllergiesScreen: React.FC<ProfileAllergiesScreenProps> = ({
         />
       </ScrollView>
 
+      {!!saveError && (
+        <Text style={styles.errorText}>{saveError}</Text>
+      )}
+
       <View style={styles.buttonContainer}>
         <AppButton
           title="Back"
@@ -126,16 +153,17 @@ const ProfileAllergiesScreen: React.FC<ProfileAllergiesScreenProps> = ({
           style={styles.buttonWidth}
         />
         <AppButton
-          title="Save"
-          onPress={() => setShowSuccessAlert(true)}
+          title={loading ? 'Saving...' : 'Save'}
+          onPress={handleSave}
           style={styles.buttonWidth}
+          disabled={loading}
         />
       </View>
 
       <AlertModal
         visible={showSuccessAlert}
         title="Allergies updated!"
-        message="Your allergy updates are saved - we’ll keep your recipes safe for you."
+        message="Your allergy updates are saved - we'll keep your recipes safe for you."
         icon={(
           <Image
             source={require('../../assets/images/icons/success.png')}
@@ -196,6 +224,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 8,
     paddingBottom: 20,
+  },
+  errorText: {
+    color: '#E3342F',
+    fontSize: 13,
+    textAlign: 'center',
+    marginBottom: 8,
+    paddingHorizontal: 16,
   },
   buttonContainer: {
     flexDirection: 'row',
