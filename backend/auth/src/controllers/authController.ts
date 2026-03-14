@@ -11,23 +11,12 @@ import {
 const USERS_COLLECTION = "users";
 
 // ─── Sign Up ──────────────────────────────────────────────────────────────────
-
-/**
- * POST /api/auth/signup
- *
- * Creates a Firebase Auth user AND a Firestore user document.
- * The client (React Native) should call Firebase Auth directly to get an ID token
- * after sign-up, but this endpoint handles account provisioning on the backend.
- *
- * Body: { firstName, lastName, email, password }
- */
 export const signUp = async (
   req: Request<object, ApiResponse, SignUpBody>,
   res: Response<ApiResponse>
 ): Promise<void> => {
   const { firstName, lastName, email, password } = req.body;
 
-  // Basic validation
   if (!firstName || !lastName || !email || !password) {
     res.status(400).json({ success: false, message: "All fields are required." });
     return;
@@ -39,14 +28,12 @@ export const signUp = async (
   }
 
   try {
-    // 1. Create user in Firebase Authentication
     const userRecord = await auth.createUser({
       email,
       password,
       displayName: `${firstName} ${lastName}`,
     });
 
-    // 2. Create user document in Firestore
     const now = Date.now();
     const userData: UserDocument = {
       firebase_uid: userRecord.uid,
@@ -71,34 +58,28 @@ export const signUp = async (
       },
     });
   } catch (error: unknown) {
-    console.error("Sign up error:", error);
+    const e = error as { code?: string };
 
-    // Firebase error codes
-    if (isFirebaseError(error)) {
-      if (error.code === "auth/email-already-exists") {
-        res.status(409).json({ success: false, message: "An account with this email already exists." });
-        return;
-      }
-      if (error.code === "auth/invalid-email") {
-        res.status(400).json({ success: false, message: "Invalid email address." });
-        return;
-      }
-      if (error.code === "auth/weak-password") {
-        res.status(400).json({ success: false, message: "Password is too weak." });
-        return;
-      }
+    if (
+      e.code === "auth/email-already-exists" ||
+      e.code === "auth/invalid-email" ||
+      e.code === "auth/weak-password"
+    ) {
+      res.status(400).json({
+        success: false,
+        message: "Unable to create account. Please check your details and try again.",
+      });
+      return;
     }
 
-    res.status(500).json({ success: false, message: "Failed to create account. Please try again." });
+    res.status(500).json({
+      success: false,
+      message: "Something went wrong. Please try again later.",
+    });
   }
 };
 
 // ─── Get Current User Profile ─────────────────────────────────────────────────
-
-/**
- * GET /api/auth/me
- * Protected route — returns the Firestore user document for the logged-in user.
- */
 export const getMe = async (
   req: AuthenticatedRequest,
   res: Response<ApiResponse>
@@ -127,23 +108,11 @@ export const getMe = async (
     });
   } catch (error) {
     console.error("Get profile error:", error);
-    res.status(500).json({ success: false, message: "Failed to retrieve profile." });
+    res.status(500).json({ success: false, message: "Something went wrong. Please try again later." });
   }
 };
 
 // ─── Update Profile ───────────────────────────────────────────────────────────
-
-/**
- * PUT /api/auth/profile
- * Protected route.
- *
- * Allows updating firstName, lastName.
- * Password change requires currentPassword + newPassword fields — note that
- * password verification must happen on the client side with Firebase Auth
- * (reauthenticateWithCredential), then call this endpoint with the new password only.
- *
- * Body: { firstName?, lastName?, newPassword? }
- */
 export const updateProfile = async (
   req: AuthenticatedRequest,
   res: Response<ApiResponse>
@@ -156,11 +125,9 @@ export const updateProfile = async (
   }
 
   try {
-    // Update Firebase Auth display name / password
     const authUpdates: { displayName?: string; password?: string } = {};
 
     if (firstName || lastName) {
-      // Fetch existing to build full name
       const docSnap = await db.collection(USERS_COLLECTION).doc(req.uid!).get();
       const existing = docSnap.data() as UserDocument;
       authUpdates.displayName = `${firstName ?? existing.firstName} ${lastName ?? existing.lastName}`;
@@ -176,7 +143,6 @@ export const updateProfile = async (
 
     await auth.updateUser(req.uid!, authUpdates);
 
-    // Update Firestore document
     const firestoreUpdates: Partial<UserDocument> = { updated_at: Date.now() };
     if (firstName) firestoreUpdates.firstName = firstName;
     if (lastName) firestoreUpdates.lastName = lastName;
@@ -186,19 +152,12 @@ export const updateProfile = async (
     res.status(200).json({ success: true, message: "Profile updated successfully." });
   } catch (error) {
     console.error("Update profile error:", error);
-    res.status(500).json({ success: false, message: "Failed to update profile." });
+    res.status(500).json({ success: false, message: "Something went wrong. Please try again later." });
   }
 };
 
-// ─── Send Password Reset Email ────────────────────────────────────────────────
+// ─── Forgot Password ──────────────────────────────────────────────────────────
 
-/**
- * POST /api/auth/forgot-password
- * Public route.
- *
- * Generates a Firebase password reset link and sends it via Firebase Auth.
- * Body: { email }
- */
 export const forgotPassword = async (
   req: Request,
   res: Response<ApiResponse>
@@ -211,32 +170,53 @@ export const forgotPassword = async (
   }
 
   try {
-    // Generate a password reset link (Firebase sends the email automatically
-    // if you have Email/Password sign-in enabled in the Firebase console)
-    await auth.generatePasswordResetLink(email);
+    // This generates link AND sends the email automatically
+    const actionCodeSettings = {
+      url: 'https://cookmate-fa37d.firebaseapp.com',
+      handleCodeInApp: false,
+    };
 
-    // Always return success to avoid email enumeration
+    await auth.generatePasswordResetLink(email, actionCodeSettings);
+
     res.status(200).json({
       success: true,
       message: "If an account exists with this email, a password reset link has been sent.",
     });
   } catch (error) {
     console.error("Forgot password error:", error);
-    // Still return 200 to avoid leaking which emails exist
     res.status(200).json({
       success: true,
       message: "If an account exists with this email, a password reset link has been sent.",
     });
   }
 };
+/*export const forgotPassword = async (
+  req: Request,
+  res: Response<ApiResponse>
+): Promise<void> => {
+  const { email } = req.body as { email: string };
+
+  if (!email) {
+    res.status(400).json({ success: false, message: "Email is required." });
+    return;
+  }
+
+  try {
+    await auth.generatePasswordResetLink(email);
+    res.status(200).json({
+      success: true,
+      message: "If an account exists with this email, a password reset link has been sent.",
+    });
+  } catch (error) {
+    console.error("Forgot password error:", error);
+    res.status(200).json({
+      success: true,
+      message: "If an account exists with this email, a password reset link has been sent.",
+    });
+  }
+};*/
 
 // ─── Update Allergies ─────────────────────────────────────────────────────────
-
-/**
- * PUT /api/auth/allergies
- * Protected route.
- * Body: { allergies: string[] }
- */
 export const updateAllergies = async (
   req: AuthenticatedRequest,
   res: Response<ApiResponse>
@@ -257,17 +237,11 @@ export const updateAllergies = async (
     res.status(200).json({ success: true, message: "Allergies updated.", data: { allergies } });
   } catch (error) {
     console.error("Update allergies error:", error);
-    res.status(500).json({ success: false, message: "Failed to update allergies." });
+    res.status(500).json({ success: false, message: "Something went wrong. Please try again later." });
   }
 };
 
 // ─── Update FCM Token ─────────────────────────────────────────────────────────
-
-/**
- * PUT /api/auth/fcm-token
- * Protected route. Called by the app whenever the FCM push token refreshes.
- * Body: { fcmToken: string }
- */
 export const updateFcmToken = async (
   req: AuthenticatedRequest,
   res: Response<ApiResponse>
@@ -288,28 +262,17 @@ export const updateFcmToken = async (
     res.status(200).json({ success: true, message: "FCM token updated." });
   } catch (error) {
     console.error("Update FCM token error:", error);
-    res.status(500).json({ success: false, message: "Failed to update FCM token." });
+    res.status(500).json({ success: false, message: "Something went wrong. Please try again later." });
   }
 };
 
 // ─── Delete Account ───────────────────────────────────────────────────────────
-
-/**
- * DELETE /api/auth/account
- * Protected route.
- *
- * Deletes the Firebase Auth user AND their Firestore document.
- * The client must re-authenticate before calling this (reauthenticateWithCredential).
- */
 export const deleteAccount = async (
   req: AuthenticatedRequest,
   res: Response<ApiResponse>
 ): Promise<void> => {
   try {
-    // Delete Firestore document first
     await db.collection(USERS_COLLECTION).doc(req.uid!).delete();
-
-    // Delete Firebase Auth user
     await auth.deleteUser(req.uid!);
 
     res.status(200).json({
@@ -318,17 +281,6 @@ export const deleteAccount = async (
     });
   } catch (error) {
     console.error("Delete account error:", error);
-    res.status(500).json({ success: false, message: "Failed to delete account." });
+    res.status(500).json({ success: false, message: "Something went wrong. Please try again later." });
   }
-};
-
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-
-interface FirebaseError {
-  code: string;
-  message: string;
-}
-
-const isFirebaseError = (error: unknown): error is FirebaseError => {
-  return typeof error === "object" && error !== null && "code" in error;
 };

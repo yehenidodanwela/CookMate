@@ -8,9 +8,12 @@ const { width } = Dimensions.get('window');
 
 interface HomeScreenProps {
   onNavigate?: (screen: string) => void;
+  username?: string;
 }
 
-const HomeScreen: React.FC<HomeScreenProps> = ({ onNavigate }) => {
+const HomeScreen: React.FC<HomeScreenProps> = ({ onNavigate, username }) => {
+
+
   const [activeTab, setActiveTab] = useState('Home');
 
   // Animated values
@@ -37,7 +40,7 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onNavigate }) => {
       {/* Top Texts */}
       <View style={styles.header}>
         <Animated.Text style={[styles.greeting, { opacity: greetingOpacity }]}>
-          Hi, Yeheni!
+           Hi, {username || 'there'}!
         </Animated.Text>
         <Animated.Text style={[styles.subtitle, { opacity: subtitleOpacity }]}>
           What would you like to cook today?

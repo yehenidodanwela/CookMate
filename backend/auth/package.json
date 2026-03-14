@@ -1,5 +1,5 @@
 {
-  "name": "claude-cookmate",
+  "name": "cookmate",
   "version": "1.0.0",
   "description": "CookMate Backend API",
   "main": "dist/index.js",
