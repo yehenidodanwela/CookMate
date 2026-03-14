@@ -1,3 +1,35 @@
+  // Play button click sound
+  const playButtonClickSound = async () => {
+    try {
+      const { sound } = await Audio.Sound.createAsync(
+        require('../../assets/audio/button-click.mp3')
+      );
+      await sound.playAsync();
+      setTimeout(() => sound.unloadAsync(), 1000);
+    } catch (e) {}
+  };
+import { Audio } from 'expo-av';
+  // Play select sound
+  const playSelectSound = async () => {
+    try {
+      const { sound } = await Audio.Sound.createAsync(
+        require('../../assets/audio/select.mp3')
+      );
+      await sound.playAsync();
+      setTimeout(() => sound.unloadAsync(), 1000);
+    } catch (e) {}
+  };
+
+  // Play remove sound
+  const playRemoveSound = async () => {
+    try {
+      const { sound } = await Audio.Sound.createAsync(
+        require('../../assets/audio/remove.mp3')
+      );
+      await sound.playAsync();
+      setTimeout(() => sound.unloadAsync(), 1000);
+    } catch (e) {}
+  };
 import React from 'react';
 import {
   View,
@@ -31,14 +63,31 @@ const RecipeCard: React.FC<RecipeCardProps> = ({
 }) => {
 
   return (
-    <TouchableOpacity style={styles.container} onPress={onPress}>
+    <TouchableOpacity
+      style={styles.container}
+      onPress={async () => {
+        await playButtonClickSound();
+        if (onPress) onPress();
+      }}
+    >
       <Image source={{ uri: image }} style={styles.image} />
       <Text style={styles.name} numberOfLines={2}>
         {name}
       </Text>
       <View style={styles.footer}>
         <Text style={styles.duration}>{duration}</Text>
-        <TouchableOpacity onPress={onToggleFavorite}>
+        <TouchableOpacity
+          onPress={async () => {
+            if (onToggleFavorite) {
+              if (!isFavorite) {
+                await playSelectSound();
+              } else {
+                await playRemoveSound();
+              }
+              onToggleFavorite();
+            }
+          }}
+        >
           <MaterialCommunityIcons
             name={isFavorite ? 'heart' : 'heart-outline'}
             size={24}

@@ -3,7 +3,9 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { bottomNavStyles } from '../../styles/bottomNavStyles';
 import { backgroundMusic } from '../../services/audio/backgroundMusic';
+import { endBackgroundMusic } from '../../services/audio/endBackgroundMusic';
 import { voiceService } from '../../services/voice';
+import { uiSounds } from '../../services/audio/uiSounds';
 import AlertModal from './AlertModal';
 
 type BottomNavProps = {
@@ -14,6 +16,7 @@ type BottomNavProps = {
   exitConfirmationTitle?: string;
   exitConfirmationMessage?: string;
   exitConfirmationButtonText?: string;
+  isCompleted?: boolean;
 };
 
 const tabIcons: Record<string, { active: string; inactive: string }> = {
@@ -30,6 +33,7 @@ const BottomNav: React.FC<BottomNavProps> = ({
   exitConfirmationTitle = 'Are you sure you want to leave this page?',
   exitConfirmationMessage = 'If you go now, your current cooking flow will be interrupted and you may need to start again.',
   exitConfirmationButtonText = 'Continue',
+  isCompleted = false,
 }) => {
   const [isAudioExpanded, setIsAudioExpanded] = React.useState(false);
   const [isMusicMuted, setIsMusicMuted] = React.useState(backgroundMusic.isMuted());
@@ -76,12 +80,31 @@ const BottomNav: React.FC<BottomNavProps> = ({
   };
 
   const handleToggleAudioMenu = () => {
+    void uiSounds.playNavButtonClick();
     setIsAudioExpanded((prev) => !prev);
   };
 
   const handleToggleMusicMuted = async () => {
+    await uiSounds.playNavButtonClick();
     const nextMuted = await backgroundMusic.toggleMuted();
     setIsMusicMuted(nextMuted);
+    // Always set cancellation ref if present
+    if ((globalThis as any).__COOKING_CANCEL_REF) {
+      (globalThis as any).__COOKING_CANCEL_REF.current = true;
+    }
+    if (nextMuted) {
+      // Also stop end background music if muting
+      await endBackgroundMusic.stop();
+    } else {
+      // If unmuting, resume the correct music
+      if (isCompleted) {
+        await endBackgroundMusic.start();
+        await endBackgroundMusic.resume();
+      } else {
+        await backgroundMusic.start();
+        await backgroundMusic.resume();
+      }
+    }
   };
 
   const handleToggleTtsMuted = async () => {
@@ -97,6 +120,7 @@ const BottomNav: React.FC<BottomNavProps> = ({
             style={bottomNavStyles.audioActionButton}
             onPress={() => {
               void handleToggleTtsMuted();
+              void uiSounds.playNavButtonClick();
             }}
             accessibilityRole="button"
             accessibilityLabel={isTtsMuted ? 'Unmute text to speech' : 'Mute text to speech'}
@@ -110,9 +134,7 @@ const BottomNav: React.FC<BottomNavProps> = ({
 
           <TouchableOpacity
             style={bottomNavStyles.audioActionButton}
-            onPress={() => {
-              void handleToggleMusicMuted();
-            }}
+            onPress={() => { void handleToggleMusicMuted(); }}
             accessibilityRole="button"
             accessibilityLabel={isMusicMuted ? 'Unmute music' : 'Mute music'}
           >
@@ -132,7 +154,10 @@ const BottomNav: React.FC<BottomNavProps> = ({
           <TouchableOpacity
             key={tab}
             style={bottomNavStyles.item}
-            onPress={() => handleTabPress(tab)}
+            onPress={() => {
+              void uiSounds.playNavButtonClick();
+              handleTabPress(tab);
+            }}
           >
             <MaterialCommunityIcons
               name={iconName as any} // TypeScript fix

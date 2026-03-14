@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { Audio } from 'expo-av';
 import {
   View,
   Text,
@@ -26,6 +27,16 @@ type ProfileOption = {
 };
 
 const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
+    // Play tap sound
+    const playTapSound = async () => {
+      try {
+        const { sound } = await Audio.Sound.createAsync(
+          require('../../assets/audio/tap.mp3')
+        );
+        await sound.playAsync();
+        setTimeout(() => sound.unloadAsync(), 1000);
+      } catch (e) {}
+    };
   const [activeTab, setActiveTab] = useState('Profile');
   const [showSignOutModal, setShowSignOutModal] = useState(false);
   const [showDeleteWarningModal, setShowDeleteWarningModal] = useState(false);
@@ -85,7 +96,10 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backButton}
-          onPress={() => onNavigate?.('Home')}
+          onPress={() => {
+            playTapSound();
+            setTimeout(() => onNavigate?.('Home'), 120);
+          }}
           accessibilityRole="button"
           accessibilityLabel="Go back to home"
         >
@@ -96,16 +110,29 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
 
       <ScrollView style={styles.optionsContainer} showsVerticalScrollIndicator={false}>
         {options.map((option) => (
-          <TouchableOpacity
-            key={option.label}
-            style={styles.optionRow}
-            onPress={option.action}
-            accessibilityRole="button"
-            accessibilityLabel={option.label}
-          >
-            <Text style={styles.optionText}>{option.label}</Text>
-            <MaterialCommunityIcons name="chevron-right" size={28} color={colors.headings} />
-          </TouchableOpacity>
+          <View key={option.label} style={styles.optionRow}>
+            <TouchableOpacity
+              style={{ flex: 1 }}
+              onPress={() => {
+                playTapSound();
+                setTimeout(option.action, 120);
+              }}
+              accessibilityRole="button"
+              accessibilityLabel={option.label + ' text'}
+            >
+              <Text style={styles.optionText}>{option.label}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => {
+                playTapSound();
+                setTimeout(option.action, 120);
+              }}
+              accessibilityRole="button"
+              accessibilityLabel={option.label + ' arrow'}
+            >
+              <MaterialCommunityIcons name="chevron-right" size={28} color={colors.headings} />
+            </TouchableOpacity>
+          </View>
         ))}
       </ScrollView>
 
@@ -170,9 +197,10 @@ const styles = StyleSheet.create({
     left: 18,
     top: 46,
     zIndex: 1,
+    marginTop: 10,
   },
   title: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: '700',
     color: colors.headings,
     textAlign: 'center',
@@ -194,7 +222,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   optionText: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: '500',
     color: colors.bodyText,
     maxWidth: '86%',

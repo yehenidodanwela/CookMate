@@ -1,3 +1,24 @@
+  // Play success sound
+  const playSuccessSound = async () => {
+    try {
+      const { sound } = await Audio.Sound.createAsync(
+        require('../../assets/audio/success.mp3')
+      );
+      await sound.playAsync();
+      setTimeout(() => sound.unloadAsync(), 1000);
+    } catch (e) {}
+  };
+import { Audio } from 'expo-av';
+  // Play tap sound
+  const playTapSound = async () => {
+    try {
+      const { sound } = await Audio.Sound.createAsync(
+        require('../../assets/audio/tap.mp3')
+      );
+      await sound.playAsync();
+      setTimeout(() => sound.unloadAsync(), 1000);
+    } catch (e) {}
+  };
 import React from 'react';
 import {
   View,
@@ -36,6 +57,19 @@ const AlertModal: React.FC<AlertModalProps> = ({
   cardStyle,
   buttonContainerStyle,
 }) => {
+  React.useEffect(() => {
+    if (visible && (
+      title === 'Congratulations!' ||
+      message.includes('successfully created') ||
+      message.includes('password has been reset successfully') ||
+      message.includes('allergy updates are saved') ||
+      message.includes('changes have been saved successfully') ||
+      message.includes('account and all associated data have been permanently deleted')
+    )) {
+      playSuccessSound();
+    }
+  }, [visible, title, message]);
+
   return (
     <Modal
       visible={visible}
@@ -50,7 +84,10 @@ const AlertModal: React.FC<AlertModalProps> = ({
           {/* Close Button */}
           <TouchableOpacity
             style={styles.closeButton}
-            onPress={onClose}
+            onPress={() => {
+              playTapSound();
+              setTimeout(onClose, 120);
+            }}
           >
             <MaterialIcon
               name="close"
@@ -100,11 +137,12 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.appBackground,
     borderRadius: 16,
-    padding: 24,
+    padding: 32,
     paddingBottom: 50,
     alignItems: 'center',
     width: '100%',
-    maxWidth: 320,
+    maxWidth: 320, // make modal longer and wider
+    minHeight: 320, // ensure more vertical space
   },
   closeButton: {
     position: 'absolute',
@@ -119,26 +157,27 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 20,
-    marginBottom: 16,
+    marginBottom: -16,
   },
   title: {
     fontSize: 18,
     fontWeight: '700',
     color: colors.headings,
+    textAlign: 'center',
     marginBottom: 12,
-    textAlign: 'center',
+    marginTop: 32, // add more space below close button
   },
-  message: {
-    fontSize: 14,
-    fontWeight: '400',
-    color: colors.bodyText,
-    textAlign: 'center',
-    marginBottom: 24,
-    lineHeight: 20,
-  },
+  // Removed duplicate message style
   buttonContainer: {
     width: '100%',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  message: {
+    fontSize: 16,
+    color: colors.bodyText,
+    textAlign: 'center',
+    marginBottom: 32,
+    marginTop: 12,
   },
 });

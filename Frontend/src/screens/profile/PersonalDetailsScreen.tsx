@@ -1,3 +1,14 @@
+import { Audio } from 'expo-av';
+  // Play tap sound
+  const playTapSound = async () => {
+    try {
+      const { sound } = await Audio.Sound.createAsync(
+        require('../../assets/audio/tap.mp3')
+      );
+      await sound.playAsync();
+      setTimeout(() => sound.unloadAsync(), 1000);
+    } catch (e) {}
+  };
 import React, { useState } from 'react';
 import {
   View,
@@ -31,7 +42,10 @@ const PersonalDetailsScreen: React.FC<PersonalDetailsScreenProps> = ({
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backButton}
-          onPress={() => onNavigate?.('Profile')}
+          onPress={() => {
+            playTapSound();
+            setTimeout(() => onNavigate?.('Profile'), 120);
+          }}
           accessibilityRole="button"
           accessibilityLabel="Go back to profile"
         >
@@ -49,7 +63,10 @@ const PersonalDetailsScreen: React.FC<PersonalDetailsScreenProps> = ({
           </View>
 
           <TouchableOpacity
-            onPress={() => onNavigate?.('EditPersonalDetails')}
+            onPress={() => {
+              playTapSound();
+              setTimeout(() => onNavigate?.('EditPersonalDetails'), 120);
+            }}
             accessibilityRole="button"
             accessibilityLabel="Edit personal details"
           >
@@ -89,9 +106,10 @@ const styles = StyleSheet.create({
     left: 18,
     top: 46,
     zIndex: 1,
+    marginTop: 10,
   },
   title: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: '700',
     color: colors.headings,
     textAlign: 'center',
