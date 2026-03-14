@@ -12,3 +12,6 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
+export default app;
+export const GOOGLE_WEB_CLIENT_ID = '794484469305-fb41ku799c598u3gr2ofod6pgd8r2mgf.apps.googleusercontent.com';
+export const GOOGLE_ANDROID_CLIENT_ID = '794484469305-j8211ru22t7hlui6cubf8ln356nfbesi.apps.googleusercontent.com';
