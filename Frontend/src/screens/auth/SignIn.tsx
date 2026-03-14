@@ -34,33 +34,29 @@ const SignInScreen = ({ onNavigate }: SignInScreenProps) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      {/* Top section */}
-      <View style={styles.header}>
-        <TouchableOpacity style={styles.backButton} onPress={() => onNavigate?.('SignUp')}>
-          <Text style={styles.backArrow}>‹</Text>
+      <View style={styles.headerRow}>
+        <TouchableOpacity style={styles.headerSide} onPress={() => onNavigate('SignUp')}>
+          <Text style={styles.backArrow}>{'‹'}</Text>
         </TouchableOpacity>
-
-        <Text style={[styles.headerTitle,typography.h2]}>Sign In</Text>
+        <Text style={[typography.h2, styles.headerTitle]}>Sign In</Text>
+        <View style={styles.headerSide} />
       </View>
 
-      {/* Welcome text */}
       <View style={styles.textContainer}>
-        <Text style={[styles.welcomeTitle]}>Welcome Back!</Text>
+        <Text style={styles.welcomeTitle}>Welcome Back!</Text>
         <Text style={styles.subtitle}>
           Enter your details below — let’s create something tasty today.
         </Text>
       </View>
 
-      {/* Form */}
       <View style={styles.formContainer}>
         <TextInput
           style={[
             styles.input,
             focusedField === 'email' && styles.inputFocused
           ]}
-      
           placeholder="Email"
-          placeholderTextColor="#9A9A9A"
+          placeholderTextColor="#A0A0A0"
           value={email}
           onChangeText={setEmail}
           keyboardType="email-address"
@@ -68,17 +64,14 @@ const SignInScreen = ({ onNavigate }: SignInScreenProps) => {
           onFocus={() => setFocusedField('email')}
           onBlur={() => setFocusedField(null)}
           underlineColorAndroid="transparent"
-          
-
         />
-
         <TextInput
           style={[
             styles.input,
             focusedField === 'password' && styles.inputFocused
           ]}
           placeholder="Password"
-          placeholderTextColor="#9A9A9A"
+          placeholderTextColor="#A0A0A0"
           value={password}
           onChangeText={setPassword}
           secureTextEntry
@@ -86,32 +79,29 @@ const SignInScreen = ({ onNavigate }: SignInScreenProps) => {
           onBlur={() => setFocusedField(null)}
           underlineColorAndroid="transparent"
         />
-
         {errorMessage ? (
           <Text style={styles.errorText}>{errorMessage}</Text>
         ) : null}
-
-       
-        <Text 
-            style={styles.forgotContainer} 
-            onPress={() => onNavigate('ForgotPassword1')}
-        >  Forgot password?</Text>
+        <TouchableOpacity activeOpacity={0.6} onPress={() => onNavigate('ForgotPassword1')}>
+          <Text style={styles.forgotContainer}>Forgot password?</Text>
+        </TouchableOpacity>
       </View>
 
-      {/* Bottom section */}
-      <View style={styles.bottomContainer}>
-        <AppButton 
-          style={styles.signInButton} 
-          title="Sign In"
-          onPress={handleSignIn}
-        />
+      {/* Spacer to push the sign in button and sign up text to the bottom */}
+      <View style={{ flex: 1 }} />
 
-        <View style={styles.signupRow}>
-          <Text style={styles.signupText}>Don’t have an account? </Text>
-          <TouchableOpacity onPress={() => onNavigate?.('SignUp')}>
-            <Text style={styles.signupLink}>Sign Up</Text>
-          </TouchableOpacity>
-        </View>
+      <AppButton
+        style={styles.button}
+        title="Sign In"
+        textStyle={styles.createButtonText}
+        onPress={handleSignIn}
+      />
+
+      <View style={{ alignItems: 'center', marginTop: '10%', marginBottom: 30, flexDirection: 'row', justifyContent: 'center' }}>
+        <Text style={styles.baseText}>Don’t have an account?</Text>
+        <TouchableOpacity activeOpacity={0.6} onPress={() => onNavigate('SignUp')}>
+          <Text style={[styles.signIn, styles.linkAlign]}> Sign Up</Text>
+        </TouchableOpacity>
       </View>
     </SafeAreaView>
   );
@@ -122,130 +112,111 @@ export default SignInScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F6F3EE',
-    paddingHorizontal: 24,
+    backgroundColor: '#F9F7F2',
   },
-
-  header: {
+  headerRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: '10%',
-    marginBottom: 40,
+    justifyContent: 'space-between',
+    width: '100%',
+    paddingHorizontal: 20,
+    marginTop: '12%',
+    marginBottom: '10%',
   },
-
-  backButton: {
-    position: 'absolute',
-    left: 0,
-    zIndex: 1,
-    padding: 4,
-    marginLeft: '8%',
+  headerSide: {
+    width: 32,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-
   backArrow: {
-    fontSize: 28,
-    color: '#222',
-    
+    fontSize: 32,
+    color: '#000',
   },
-
   headerTitle: {
-    flex: 1,
     textAlign: 'center',
-    fontSize: 22,
-    fontWeight: 'bold',
-    color: '#222',
-    
   },
-
   textContainer: {
+    alignSelf: 'flex-start',
     marginLeft: '10%',
-    alignSelf: 'center',
-    marginBottom: '10%'
+    marginBottom: '10%',
+    width: '80%',
   },
-
   welcomeTitle: {
     fontSize: 20,
     fontWeight: '500',
     color: '#222',
     marginBottom: 10,
+    textAlign: 'left',
   },
-
   subtitle: {
     fontSize: 16,
     color: '#7A7A7A',
     lineHeight: 22,
-    width: '90%',
+    width: '100%',
+    textAlign: 'left',
   },
-
   formContainer: {
     marginTop: 10,
     width: '80%',
-    alignSelf: 'center'
-    
+    alignSelf: 'center',
   },
-
   input: {
-    width: '100%',
-    height: 56,
-    borderWidth: 1,
-    borderColor: '#D9D9D9',
-    borderRadius: 16,
     backgroundColor: 'white',
-    paddingHorizontal: 18,
+    borderWidth: 1,
+    borderColor: '#E4E2DE',
+    borderRadius: 15,
+    paddingHorizontal: 16,
+    paddingVertical: 16,
     fontSize: 16,
-    color: '#222',
-    marginBottom: 15,
-    outlineStyle: 'none'  //if nott he outline border would be black when focused
+    marginBottom: '7%',
+    width: '100%',
+    alignSelf: 'center',
+    outlineStyle: 'none',
+    height: 50,
   },
-
   inputFocused: {
-      borderColor: '#FD7E0F',
-      borderWidth: 1.5,
+    borderColor: '#FD7E0F',
+    borderWidth: 2,
   },
-
   errorText: {
-    color: '#F04A4A',
-    fontSize: 16,
-    marginLeft: 6,
-    marginBottom: 12,
+    color: '#e74c3c',
+    fontSize: 14,
+    marginTop: '-5%',
+    marginBottom: '2%',
+    marginLeft: '10%',
   },
-
   forgotContainer: {
     alignSelf: 'flex-end',
-    marginTop: '5%',
+    marginTop: '2%',
     color: colors.bodyText,
-    fontSize: 15
+    fontSize: 15,
+    marginBottom: 10,
   },
-
-
-  bottomContainer: {
-    flex: 1,
-    alignSelf: 'center',
-    paddingBottom: '20%',
-    justifyContent: 'flex-end'
-  },
-
   signInButton: {
     width: '80%',
     alignSelf: 'center',
-    marginBottom: 16,
+    marginTop: 10,
   },
-
-  signupRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    fontSize:16,
-    
+  button: {
+    alignSelf: 'center',
+    marginTop: '20%',
+    width: '60%',
   },
-
-  signupText: {
-    
-    color: colors.bodyText,
+  createButtonText: {
+    color: 'white',
+    fontSize: 18,
+    fontWeight: '600',
   },
-
-  signupLink: {
-    fontWeight: '700',
-    color: colors.bodyText,
+  baseText: {
+    fontSize: 14,
+    color: '#6D6D6D',
   },
-
- 
+  signIn: {
+    color: '#6D6D6D',
+    fontWeight: 'bold',
+    // Removed underline for Sign Up link
+  },
+  linkAlign: {
+    marginTop: 2,
+  },
 });

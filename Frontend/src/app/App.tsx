@@ -47,7 +47,8 @@ export default function App() {
     Poppins: require('../assets/fonts/poppins-regular.ttf'),
   });
 
-  const [currentScreen, setCurrentScreen] = useState<string>('SignUp');
+  // Start app with Splash screen
+  const [currentScreen, setCurrentScreen] = useState<string>('Splash');
   const [selectedRecipe, setSelectedRecipe] = useState<any>(null);
   const [personalDetails, setPersonalDetails] = useState({
     name: 'John Doe',
@@ -69,6 +70,8 @@ export default function App() {
   const handleNavigation = (screen: string, data?: any) => {
     navigationFlowIdRef.current += 1;
     const flowId = navigationFlowIdRef.current;
+
+    // ...existing code...
 
     if (currentScreen === 'Home' && screen !== 'Home') {
       void voiceService.stop();
@@ -306,7 +309,9 @@ if (isConnected===false){
       ) : currentScreen === 'CookingSteps' && selectedRecipe ? (
         <CookingStepsScreen 
           route={{ params: { recipe: selectedRecipe, backScreen: cookingBackScreen } }} 
-          onNavigate={handleNavigation} 
+          onNavigate={handleNavigation}
+          onAddFavorite={handleToggleFavoriteRecipe}
+          favoriteRecipes={favoriteRecipes}
         />
       ) : null}
 

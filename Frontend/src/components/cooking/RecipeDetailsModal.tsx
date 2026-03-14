@@ -1,3 +1,14 @@
+import { Audio } from 'expo-av';
+  // Play tap sound
+  const playTapSound = async () => {
+    try {
+      const { sound } = await Audio.Sound.createAsync(
+        require('../../assets/audio/tap.mp3')
+      );
+      await sound.playAsync();
+      setTimeout(() => sound.unloadAsync(), 1000);
+    } catch (e) {}
+  };
 import React from 'react';
 import {
   View,
@@ -54,7 +65,13 @@ const RecipeDetailsModal: React.FC<RecipeDetailsModalProps> = ({
         <View style={styles.modalContent}>
           <View style={styles.header}>
             <Text style={styles.recipeName} numberOfLines={1}>{recipe.name}</Text>
-            <TouchableOpacity onPress={onClose} style={styles.closeButton}>
+            <TouchableOpacity
+              onPress={() => {
+                playTapSound();
+                setTimeout(onClose, 120);
+              }}
+              style={styles.closeButton}
+            >
               <MaterialCommunityIcons
                 name="close"
                 size={28}

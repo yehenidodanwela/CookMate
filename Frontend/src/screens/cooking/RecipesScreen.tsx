@@ -30,7 +30,7 @@ const RecipesScreen: React.FC<RecipesScreenProps> = ({
   onToggleFavorite,
 }) => {
   const [recipes, setRecipes] = useState(recipesData.slice(0, 6));
-  const [activeTab, setActiveTab] = useState('Home');
+  const [activeTab, setActiveTab] = useState('');
   const [selectedRecipe, setSelectedRecipe] = useState<any>(null);
   const [modalVisible, setModalVisible] = useState(false);
   const [removeModalVisible, setRemoveModalVisible] = useState(false);
@@ -116,12 +116,6 @@ const RecipesScreen: React.FC<RecipesScreenProps> = ({
 
       <View style={styles.buttonsContainer}>
         <AppButton
-          title="Generate More"
-          onPress={() => {}}
-          style={[buttonStyles.button, styles.generateButton]}
-        />
-
-        <AppButton
           title="Back"
           onPress={handleBack}
           style={[buttonStyles.button, styles.backButtonStyle]}
@@ -132,6 +126,10 @@ const RecipesScreen: React.FC<RecipesScreenProps> = ({
         activeTab={activeTab}
         onTabPress={handleTabPress}
         onNavigate={onNavigate}
+        requireExitConfirmation={true}
+        exitConfirmationTitle="Are you sure you want to go?"
+        exitConfirmationMessage="Once you leave this flow, your current cooking session will end and you may need to start again."
+        exitConfirmationButtonText="Continue"
       />
 
       <RecipeDetailsModal
