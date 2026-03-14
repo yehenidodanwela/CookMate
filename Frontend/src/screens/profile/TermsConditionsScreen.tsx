@@ -1,3 +1,14 @@
+import { Audio } from 'expo-av';
+  // Play tap sound
+  const playTapSound = async () => {
+    try {
+      const { sound } = await Audio.Sound.createAsync(
+        require('../../assets/audio/tap.mp3')
+      );
+      await sound.playAsync();
+      setTimeout(() => sound.unloadAsync(), 1000);
+    } catch (e) {}
+  };
 import React, { useState } from 'react';
 import {
   View,
@@ -22,7 +33,10 @@ const TermsConditionsScreen: React.FC<TermsConditionsScreenProps> = ({ onNavigat
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backButton}
-          onPress={() => onNavigate?.('Profile')}
+          onPress={() => {
+            playTapSound();
+            setTimeout(() => onNavigate?.('Profile'), 120);
+          }}
           accessibilityRole="button"
           accessibilityLabel="Go back to profile"
         >

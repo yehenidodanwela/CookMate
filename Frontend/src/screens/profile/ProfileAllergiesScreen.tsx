@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   View,
-  ScrollView,
+  FlatList,
   StyleSheet,
   Text,
   Image,
@@ -10,10 +10,12 @@ import AppButton from '../../components/common/AppButton';
 import BottomNav from '../../components/common/BottomNav';
 import AlertModal from '../../components/common/AlertModal';
 import SearchBar from '../../components/cooking/SearchBar';
-import SelectionCard from '../../components/cooking/SelectionCard';
+import AllergyGroupCard from '../../components/cooking/AllergyGroupCard';
 import { fetchAllAllergies, AllergyItem } from '../../services/api/index';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { colors } from '../../styles/colors';
+import { uiSounds } from '../../services/audio/uiSounds';
+import { Linking } from 'react-native';
 
 type ProfileAllergiesScreenProps = {
   onNavigate?: (screen: string) => void;
@@ -54,21 +56,35 @@ const ProfileAllergiesScreen: React.FC<ProfileAllergiesScreenProps> = ({
           setAllergyList(Array.isArray(data) ? data.filter((item) => !isNoneTag(item.name)) : []);
           AsyncStorage.setItem('allergyList', JSON.stringify(data));
           setError(null);
+          setLoading(false);
         })
         .catch(() => {
           setError('Failed to load allergies');
+          setLoading(false);
         });
+      // If fetchAllAllergies never resolves, ensure loading is false after cache
+      if (!cachedList.length) setLoading(false);
     })();
   }, []);
 
+  // Group allergies alphabetically for user-friendly display
   const filteredAllergies = useMemo(() => {
-    if (!searchQuery.trim()) {
-      return allergyList;
-    }
-    const query = searchQuery.toLowerCase();
-    return allergyList.filter((item) =>
-      item.name.toLowerCase().includes(query)
-    );
+    const filter = (list: AllergyItem[]) => {
+      if (!searchQuery.trim()) return list;
+      const query = searchQuery.toLowerCase();
+      return list.filter((item) => item.name.toLowerCase().includes(query));
+    };
+    // Group by first letter
+    const grouped: { [letter: string]: AllergyItem[] } = {};
+    filter(allergyList).forEach((item) => {
+      const letter = item.name.charAt(0).toUpperCase();
+      if (!grouped[letter]) grouped[letter] = [];
+      grouped[letter].push(item);
+    });
+    // Sort groups alphabetically
+    return Object.entries(grouped)
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([letter, items]) => ({ group: letter, items }));
   }, [searchQuery, allergyList]);
 
   useEffect(() => {
@@ -82,12 +98,16 @@ const ProfileAllergiesScreen: React.FC<ProfileAllergiesScreenProps> = ({
   const handleSelectAllergy = (allergyId: string) => {
     setSelectedAllergies((prev) => {
       if (prev.includes(allergyId)) {
+        uiSounds.playDeselectClick();
         return prev.filter((id) => id !== allergyId);
       }
 
+      uiSounds.playSelectClick();
       return [...prev, allergyId];
     });
   };
+
+  const selectedAllergyIds = useMemo(() => new Set(selectedAllergies), [selectedAllergies]);
 
   return (
     <View style={styles.container}>
@@ -106,18 +126,33 @@ const ProfileAllergiesScreen: React.FC<ProfileAllergiesScreenProps> = ({
         />
       </View>
 
-      <ScrollView
-        style={styles.scrollContainer}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
-      >
-        <SelectionCard
-          title="Food Allergies"
-          items={filteredAllergies}
-          selectedItems={selectedAllergies}
-          onSelectItem={handleSelectAllergy}
+      {loading ? (
+        <View style={[styles.scrollContainer, styles.centerStateContainer, styles.scrollContent]}>
+          <Text style={[styles.stateText, { textAlign: 'center', fontSize: 14 }]}>Loading allergies...</Text>
+        </View>
+      ) : filteredAllergies.length === 0 && searchQuery.trim() ? (
+        <View style={[styles.scrollContainer, styles.centerStateContainer, styles.scrollContent]}>
+          <Text style={[styles.stateText, {fontWeight: 'bold', fontSize: 18}]}>No results found</Text>
+          <Text style={[styles.stateText, {marginTop: 8}]}>We couldn’t find any items matching your search. Please try different keywords.</Text>
+          <Text style={[styles.stateText, {marginTop: 12}]}>Want to see this item in the future? Contact us through our <Text style={{fontWeight: 'bold'}} onPress={() => Linking.openURL('https://cookmate.lk')}>website</Text>, or simply send feedback at the end of your cooking experience — we’ll do our best to add it and improve the app for you!</Text>
+        </View>
+      ) : (
+        <FlatList
+          data={filteredAllergies}
+          keyExtractor={(item) => item.group}
+          renderItem={({ item }) => (
+            <AllergyGroupCard
+              group={item.group}
+              items={item.items}
+              selectedAllergyIds={selectedAllergyIds}
+              onSelectAllergy={handleSelectAllergy}
+            />
+          )}
+          style={styles.scrollContainer}
+          contentContainerStyle={styles.scrollContent}
+          showsVerticalScrollIndicator={false}
         />
-      </ScrollView>
+      )}
 
       <View style={styles.buttonContainer}>
         <AppButton
@@ -211,5 +246,23 @@ const styles = StyleSheet.create({
   successIcon: {
     width: 68,
     height: 68,
+  },
+  stateText: {
+    fontSize: 14,
+    color: colors.bodyText,
+    marginBottom: 8,
+    textAlign: 'center',
+  },
+  stateErrorText: {
+    fontSize: 14,
+    color: colors.warningsAndErrors,
+    marginBottom: 4,
+    textAlign: 'center',
+    fontWeight: '600',
+  },
+  centerStateContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 24,
   },
 });

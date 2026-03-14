@@ -1,3 +1,24 @@
+  // Play expand sound
+  const playExpandSound = async () => {
+    try {
+      const { sound } = await Audio.Sound.createAsync(
+        require('../../assets/audio/expand-click.mp3')
+      );
+      await sound.playAsync();
+      setTimeout(() => sound.unloadAsync(), 1000);
+    } catch (e) {}
+  };
+import { Audio } from 'expo-av';
+  // Play tap sound
+  const playTapSound = async () => {
+    try {
+      const { sound } = await Audio.Sound.createAsync(
+        require('../../assets/audio/tap.mp3')
+      );
+      await sound.playAsync();
+      setTimeout(() => sound.unloadAsync(), 1000);
+    } catch (e) {}
+  };
 import React, { useState } from 'react';
 import {
   View,
@@ -61,7 +82,10 @@ const HelpSupportScreen: React.FC<HelpSupportScreenProps> = ({ onNavigate }) => 
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backButton}
-          onPress={() => onNavigate?.('Profile')}
+          onPress={() => {
+            playTapSound();
+            setTimeout(() => onNavigate?.('Profile'), 120);
+          }}
           accessibilityRole="button"
           accessibilityLabel="Go back to profile"
         >
@@ -86,7 +110,10 @@ const HelpSupportScreen: React.FC<HelpSupportScreenProps> = ({ onNavigate }) => 
               <View key={item.id}>
                 <TouchableOpacity
                   style={styles.faqRow}
-                  onPress={() => handleToggleFaq(item.id)}
+                  onPress={() => {
+                    playExpandSound();
+                    setTimeout(() => handleToggleFaq(item.id), 120);
+                  }}
                   accessibilityRole="button"
                   accessibilityLabel={item.question}
                 >

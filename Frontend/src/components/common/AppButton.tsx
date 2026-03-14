@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, TouchableOpacity, StyleProp, ViewStyle, Image, TextStyle, ImageSourcePropType } from 'react-native';
 import { buttonStyles } from '../../styles/buttonStyles';
-import { uiSounds } from '../../services/audio/uiSounds';
+import { Audio } from 'expo-av';
 
 type AppButtonProps = {
   title: string;
@@ -20,9 +20,19 @@ const AppButton: React.FC<AppButtonProps> = ({
   image,
   playClickSound = true,
 }) => {
-  const handlePress = () => {
+  const handlePress = async () => {
     if (playClickSound) {
-      void uiSounds.playButtonClick();
+      try {
+        const { sound } = await Audio.Sound.createAsync(
+          require('../../assets/audio/button-click.mp3'),
+          { shouldPlay: true, isLooping: false, volume: 1.0 }
+        );
+        sound.setOnPlaybackStatusUpdate((status) => {
+          if (status.isLoaded && status.didJustFinish) {
+            sound.unloadAsync();
+          }
+        });
+      } catch {}
     }
     onPress();
   };

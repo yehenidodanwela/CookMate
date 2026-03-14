@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useMemo } from 'react';
+import { Linking } from 'react-native';
 import {
   View,
   ScrollView,
@@ -37,14 +38,7 @@ const DietPreferencesScreen: React.FC<DietPreferencesScreenProps> = ({
   // Filter diet preferences based on search query
   useEffect(() => {
     (async () => {
-      let cachedList: DietPreferenceItem[] = [];
-      try {
-        const cached = await AsyncStorage.getItem('dietPreferenceList');
-        if (cached) {
-          cachedList = JSON.parse(cached);
-        }
-      } catch {}
-      setDietPreferenceList(cachedList);
+      await AsyncStorage.removeItem('dietPreferenceList');
       fetchAllDietPreferences()
         .then((data) => {
           setDietPreferenceList(Array.isArray(data) ? data.filter((item) => !isNoneTag(item.name)) : []);
@@ -100,18 +94,26 @@ const DietPreferencesScreen: React.FC<DietPreferencesScreenProps> = ({
       </View>
 
       {/* Selection Card */}
-      <ScrollView
-        style={styles.scrollContainer}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.scrollContent}
-      >
-        <SelectionCard
-          title="Diet Preferences"
-          items={filteredDietPreferences}
-          selectedItems={selectedDietPreferences}
-          onSelectItem={handleSelectDietPreference}
-        />
-      </ScrollView>
+      {filteredDietPreferences.length === 0 && searchQuery.trim() ? (
+        <View style={[styles.scrollContainer, styles.centerStateContainer, styles.scrollContent]}>
+          <Text style={[styles.stateText, {fontWeight: 'bold', fontSize: 18}]}>No results found</Text>
+          <Text style={[styles.stateText, {marginTop: 8}]}>We couldn’t find any items matching your search. Please try different keywords.</Text>
+          <Text style={[styles.stateText, {marginTop: 12}]}>Want to see this item in the future? Contact us through our <Text style={{fontWeight: 'bold'}} onPress={() => Linking.openURL('https://cookmate.lk')}>website</Text>, or simply send feedback at the end of your cooking experience — we’ll do our best to add it and improve the app for you!</Text>
+        </View>
+      ) : (
+        <ScrollView
+          style={styles.scrollContainer}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.scrollContent}
+        >
+          <SelectionCard
+            title="Diet Preferences"
+            items={filteredDietPreferences}
+            selectedItems={selectedDietPreferences}
+            onSelectItem={handleSelectDietPreference}
+          />
+        </ScrollView>
+      )}
 
       {/* Back and Next Buttons */}
       <View style={styles.buttonContainer}>
@@ -188,5 +190,22 @@ const styles = StyleSheet.create({
   },
   buttonWidth: {
     width: 150,
+  },
+  centerStateContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 24,
+    gap: 10,
+  },
+  stateText: {
+    color: colors.bodyText,
+    textAlign: 'center',
+    fontSize: 14,
+  },
+  stateErrorText: {
+    color: colors.warningsAndErrors,
+    textAlign: 'center',
+    fontSize: 15,
+    fontWeight: '600',
   },
 });

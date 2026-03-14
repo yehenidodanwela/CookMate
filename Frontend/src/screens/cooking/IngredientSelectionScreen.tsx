@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useMemo, useCallback } from 'react';
+import { Linking } from 'react-native';
 import {
   View,
   StyleSheet,
@@ -70,29 +71,9 @@ const IngredientSelectionScreen: React.FC<IngredientSelectionScreenProps> = ({
   }, [initialIngredientCategories]);
 
   useEffect(() => {
-    // Show screen immediately, load ingredients in background
-    const hydrateAndRefresh = async () => {
-      let cacheLoaded = false;
-      try {
-        const cached = await AsyncStorage.getItem(INGREDIENT_CACHE_KEY);
-        if (cached) {
-          const parsed = JSON.parse(cached) as IngredientCategory[];
-          if (Array.isArray(parsed)) {
-            setIngredientCategories(parsed);
-            cacheLoaded = true;
-          }
-        }
-      } catch {
-        // Ignore cache parsing errors and continue with API fetch.
-      }
-      // Always fetch in background
-      loadIngredients();
-      // If no cache, show loading indicator
-      if (!cacheLoaded) {
-        setHasCompletedInitialIngredientLoad(false);
-      }
-    };
-    void hydrateAndRefresh();
+    // Only load ingredients, don't clear cache every mount
+    setHasCompletedInitialIngredientLoad(false);
+    void loadIngredients();
   }, []);
 
   useEffect(() => {
@@ -202,9 +183,11 @@ const IngredientSelectionScreen: React.FC<IngredientSelectionScreenProps> = ({
         <View style={[styles.scrollContainer, styles.centerStateContainer, styles.scrollContent]}>
           <Text style={styles.stateText}>Loading ingredients...</Text>
         </View>
-      ) : filteredCategories.length === 0 ? (
+      ) : filteredCategories.length === 0 && searchQuery.trim() ? (
         <View style={[styles.scrollContainer, styles.centerStateContainer, styles.scrollContent]}>
-          <Text style={styles.stateText}>No ingredients found.</Text>
+          <Text style={[styles.stateText, {fontWeight: 'bold', fontSize: 18}]}>No results found</Text>
+          <Text style={[styles.stateText, {marginTop: 8}]}>We couldn’t find any items matching your search. Please try different keywords.</Text>
+          <Text style={[styles.stateText, {marginTop: 12}]}>Want to see this item in the future? Contact us through our <Text style={{fontWeight: 'bold'}} onPress={() => Linking.openURL('https://cookmate.lk')}>website</Text>, or simply send feedback at the end of your cooking experience — we’ll do our best to add it and improve the app for you!</Text>
         </View>
       ) : (
         <FlatList
@@ -239,12 +222,11 @@ const IngredientSelectionScreen: React.FC<IngredientSelectionScreenProps> = ({
         <AppButton
           title="Next"
           playClickSound={false}
-          onPress={() => {
+          onPress={async () => {
+            await uiSounds.playButtonClick();
             if (selectedIngredients.length === 0) {
-              void uiSounds.playErrorClick();
               setShowAlert(true);
             } else {
-              void uiSounds.playButtonClick();
               console.log('Selected ingredients:', selectedIngredients);
               onNavigate?.('Allergies');
             }

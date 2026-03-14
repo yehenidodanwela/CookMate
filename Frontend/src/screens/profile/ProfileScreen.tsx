@@ -23,14 +23,13 @@ type ProfileOption = {
 };
 
 const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
-    // Play expand sound
-    const playExpandSound = async () => {
+    // Play tap sound
+    const playTapSound = async () => {
       try {
         const { sound } = await Audio.Sound.createAsync(
-          require('../../assets/audio/expand-click.mp3')
+          require('../../assets/audio/tap.mp3')
         );
         await sound.playAsync();
-        // Optionally unload after playing
         setTimeout(() => sound.unloadAsync(), 1000);
       } catch (e) {}
     };
@@ -57,7 +56,10 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backButton}
-          onPress={() => onNavigate?.('Home')}
+          onPress={() => {
+            playTapSound();
+            setTimeout(() => onNavigate?.('Home'), 120);
+          }}
           accessibilityRole="button"
           accessibilityLabel="Go back to home"
         >
@@ -70,11 +72,21 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
       <ScrollView style={styles.optionsContainer} showsVerticalScrollIndicator={false}>
         {options.map((option) => (
           <View key={option.label} style={styles.optionRow}>
-            <Text style={styles.optionText}>{option.label}</Text>
+            <TouchableOpacity
+              style={{ flex: 1 }}
+              onPress={() => {
+                playTapSound();
+                setTimeout(option.action, 120);
+              }}
+              accessibilityRole="button"
+              accessibilityLabel={option.label + ' text'}
+            >
+              <Text style={styles.optionText}>{option.label}</Text>
+            </TouchableOpacity>
             <TouchableOpacity
               onPress={() => {
-                playExpandSound();
-                setTimeout(option.action, 120); // slight delay for sound
+                playTapSound();
+                setTimeout(option.action, 120);
               }}
               accessibilityRole="button"
               accessibilityLabel={option.label + ' arrow'}

@@ -63,7 +63,7 @@ const styles=StyleSheet.create({
     text1: {
         fontSize: 20,
         fontWeight: '700',
-        marginTop: 450,
+        marginTop: 460,
         alignSelf:'center',
         alignItems: 'center',
         marginRight:50,
@@ -71,9 +71,9 @@ const styles=StyleSheet.create({
     },
 
     text2: {
-        fontSize: 18,
+        fontSize: 14,
         fontWeight: '500',
-        marginTop: 100,
+        marginTop:50,
         color: colors.bodyText,
 
     },
@@ -110,10 +110,11 @@ const styles=StyleSheet.create({
     img:{
         width: '90%',
         height: 550,
-        justifyContent: 'center',
+        justifyContent: 'flex-start',
         alignItems: 'center',
         alignSelf: 'center',  
-        marginLeft: 40,
+        marginLeft: 60,
+        marginTop:'10%'
     
       
     },

@@ -4,7 +4,7 @@ class BackgroundMusicService {
   private sound: Audio.Sound | null = null;
   private started = false;
   private muted = false;
-  private readonly defaultVolume = 0.24;
+  private readonly defaultVolume = 0.23;
   private startPromise: Promise<void> | null = null;
 
   async start(): Promise<void> {

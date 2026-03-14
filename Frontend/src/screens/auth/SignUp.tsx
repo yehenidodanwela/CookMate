@@ -86,6 +86,11 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
     validateField('password', formData.password);
     validateField('confirmPswd', formData.confirmPswd);
 
+    setErrors(prev => ({
+    ...prev,
+    agreeTerms: !isChecked ? '*Please agree to the Terms & Conditions' : undefined,
+  }))
+
     // 2. The Easy Way: Extract your data so it's easy to read
     const { firstName, lastName, email, password, confirmPswd } = formData;
 
@@ -135,6 +140,8 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
       [field]: message || undefined,
     }));
   };
+
+    
 
   return (
     <ScrollView style={styles.container}>
@@ -235,25 +242,23 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
       )}
 
 
-      <View style={styles.termsRow}>
+
+      <View style={[styles.termsRow, { flexDirection: 'row', alignItems: 'center' }]}> 
         <Checkbox
           style={styles.checkbox}
           value={isChecked}
           onValueChange={setChecked}
           color={isChecked ? '#FD7E0F' : undefined}
         />
-
-
-        {/* T&C */}
-        <Text style={styles.baseText}>
-          I agree to the{' '}
-          <Text
-            style={styles.linkText}
-            onPress={() => setShowTermsModal(true)}>
-            Terms & Conditions
-          </Text>
-        </Text>
+        <Text style={styles.baseText}> I agree to the </Text>
+        <TouchableOpacity activeOpacity={0.6} onPress={() => setShowTermsModal(true)}>
+          <Text style={[styles.linkText, styles.linkAlign]}>Terms & Conditions</Text>
+        </TouchableOpacity>
       </View>
+      {/* Show error below checkbox if not agreed */}
+      {!!errors.agreeTerms && (
+        <Text style={[styles.errorText, { marginTop: -6 }]}>{errors.agreeTerms || 'Please agree to the Terms & Conditions to continue.'}</Text>
+      )}
 
 
       <AppButton
@@ -317,20 +322,16 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
         onClose={() => setShowAlert(false)}
         onConfirm={() => {
           setShowAlert(false);
-          onNavigate('Home');
+          onNavigate ('SensorAD');
         }}
         confirmButtonText="Continue"
       />
 
-      <View style={{ alignItems: 'center', marginTop: '10%', }}>
-        <Text style={styles.baseText}>
-          Already have an account?
-          <Text
-            style={styles.signIn}
-            onPress={() => onNavigate('SignIn')}
-          >  Sign In </Text>
-
-        </Text>
+      <View style={{ alignItems: 'center', marginTop: '10%', flexDirection: 'row', justifyContent: 'center' }}>
+        <Text style={styles.baseText}>Already have an account?</Text>
+        <TouchableOpacity activeOpacity={0.6} onPress={() => onNavigate('SignIn')}>
+          <Text style={[styles.signIn, styles.linkAlign]}> Sign In</Text>
+        </TouchableOpacity>
       </View>
 
 
@@ -513,12 +514,17 @@ const styles = StyleSheet.create({
   button: {
     alignSelf: 'center',
     marginTop: '20%',
+    width: '60%',
   },
 
   createButtonText: {
     color: 'white',
     fontSize: 18,
     fontWeight: '600'
+  },
+
+  linkAlign: {
+    marginTop: 1,
   },
 
 

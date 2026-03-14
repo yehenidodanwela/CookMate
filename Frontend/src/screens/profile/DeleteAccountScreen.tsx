@@ -1,3 +1,14 @@
+import { Audio } from 'expo-av';
+  // Play tap sound
+  const playTapSound = async () => {
+    try {
+      const { sound } = await Audio.Sound.createAsync(
+        require('../../assets/audio/tap.mp3')
+      );
+      await sound.playAsync();
+      setTimeout(() => sound.unloadAsync(), 1000);
+    } catch (e) {}
+  };
 import React, { useEffect, useState } from 'react';
 import {
   View,
@@ -64,7 +75,10 @@ const DeleteAccountScreen: React.FC<DeleteAccountScreenProps> = ({ onNavigate })
           <View style={styles.header}>
             <TouchableOpacity
               style={styles.backButton}
-              onPress={() => onNavigate?.('Profile')}
+              onPress={() => {
+                playTapSound();
+                setTimeout(() => onNavigate?.('Profile'), 120);
+              }}
               accessibilityRole="button"
               accessibilityLabel="Go back to profile"
             >
@@ -221,7 +235,7 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     paddingHorizontal: 16,
     paddingVertical: 16,
-    height: 58,
+    height: 50,
     fontSize: 16,
     color: colors.headings,
     marginBottom: '7%',
@@ -245,7 +259,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   deleteButton: {
-    width: '88%',
+    width: '60%',
     alignSelf: 'center',
   },
   successIcon: {
