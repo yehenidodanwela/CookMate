@@ -136,6 +136,10 @@ const RecipesScreen: React.FC<RecipesScreenProps> = ({
         activeTab={activeTab}
         onTabPress={setActiveTab}
         onNavigate={onNavigate}
+        requireExitConfirmation={true}
+        exitConfirmationTitle="Are you sure you want to go?"
+        exitConfirmationMessage="Once you leave this flow, your current cooking session will end and you may need to start again."
+        exitConfirmationButtonText="Continue"
       />
 
       <RecipeDetailsModal

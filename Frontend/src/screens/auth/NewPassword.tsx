@@ -140,13 +140,13 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#F6F3EE',
-    paddingHorizontal: 24,
+    // Removed horizontal padding for full-width layout
   },
 
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: '10%',
+    marginTop: '16%',
     marginBottom: '10%',
   },
 
@@ -171,56 +171,60 @@ const styles = StyleSheet.create({
   },
 
   textSection: {
-    width: '80%',
-    alignSelf: 'center',
+    alignSelf: 'flex-start',
+    marginLeft: '10%',
     marginBottom: '10%',
+    width: '80%',
   },
 
   title: {
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: '500',
     color: '#222',
     marginBottom: 10,
+    textAlign: 'left',
+    alignSelf: 'flex-start',
+    marginLeft: 0,
   },
 
   subtitle: {
-    fontSize: 15,
+    fontSize: 16,
     color: '#7A7A7A',
-    lineHeight: 20,
+    lineHeight: 22,
+    width: '100%',
+    textAlign: 'left',
   },
 
   input: {
-    width: '80%',
-    height: 56,
-    backgroundColor: '#FAFAFA',
+    backgroundColor: 'white',
     borderWidth: 1,
-    borderColor: '#D9D9D9',
-    borderRadius: 16,
-    paddingHorizontal: 18,
-    fontSize: 15,
-    color: '#222',
+    borderColor: '#E4E2DE',
+    borderRadius: 15,
+    paddingHorizontal: 16,
+    paddingVertical: 16,
+    fontSize: 16,
+    marginBottom: '7%',
+    width: '80%',
     alignSelf: 'center',
     outlineStyle: 'none',
-    marginBottom: 14,
+    height: 50,
   },
 
   inputFocused: {
-    borderColor: '#FF8A00',
-    borderWidth: 1.5,
+    borderColor: '#FD7E0F',
+    borderWidth: 2,
   },
 
   inputError: {
-    borderColor: 'red',
+    borderColor: '#e74c3c',
   },
 
   errorText: {
-    color: 'red',
-    fontSize: 15,
-    width: '80%',
-    alignSelf: 'center',
-    marginTop: -5,
-    marginBottom: 8,
-    marginLeft: '2%'
+    color: '#e74c3c',
+    fontSize: 14,
+    marginTop: '-5%',
+    marginBottom: '2%',
+    marginLeft: '10%',
   },
 
   bottomSection: {
@@ -229,9 +233,8 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     paddingBottom: 55,
   },
-
   continueButton: {
-    width: '100%',
+    width: '60%',
     alignSelf: 'center',
     marginBottom: 24,
   },
