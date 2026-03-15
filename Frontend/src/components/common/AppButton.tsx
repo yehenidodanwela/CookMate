@@ -1,7 +1,7 @@
 import React from 'react';
 import { Text, TouchableOpacity, StyleProp, ViewStyle, Image, TextStyle, ImageSourcePropType } from 'react-native';
 import { buttonStyles } from '../../styles/buttonStyles';
-import { uiSounds } from '../../services/audio/uiSounds';
+import { Audio } from 'expo-av';
 
 type AppButtonProps = {
   title: string;
@@ -10,7 +10,6 @@ type AppButtonProps = {
   textStyle?: StyleProp<TextStyle>;
   image?: ImageSourcePropType;
   playClickSound?: boolean;
-  disabled?: boolean;
 };
 
 const AppButton: React.FC<AppButtonProps> = ({
@@ -20,22 +19,26 @@ const AppButton: React.FC<AppButtonProps> = ({
   textStyle,
   image,
   playClickSound = true,
-  disabled = false,
 }) => {
-  const handlePress = () => {
-    if (disabled) return;
+  const handlePress = async () => {
     if (playClickSound) {
-      void uiSounds.playButtonClick();
+      try {
+        const { sound } = await Audio.Sound.createAsync(
+          require('../../assets/audio/button-click.mp3'),
+          { shouldPlay: true, isLooping: false, volume: 1.0 }
+        );
+        sound.setOnPlaybackStatusUpdate((status) => {
+          if (status.isLoaded && status.didJustFinish) {
+            sound.unloadAsync();
+          }
+        });
+      } catch {}
     }
     onPress();
   };
 
   return (
-    <TouchableOpacity
-      style={[buttonStyles.button, style, disabled && { opacity: 0.6 }]}
-      onPress={handlePress}
-      disabled={disabled}
-    >
+    <TouchableOpacity style={[buttonStyles.button, style]} onPress={handlePress}>
       {image ? <Image source={image} style={buttonStyles.icon} /> : null}
       <Text style={[buttonStyles.text, textStyle]}>{title}</Text>
     </TouchableOpacity>

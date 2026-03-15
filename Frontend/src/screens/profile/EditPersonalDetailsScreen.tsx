@@ -1,4 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import { Audio } from 'expo-av';
+  // Play tap sound
+  const playTapSound = async () => {
+    try {
+      const { sound } = await Audio.Sound.createAsync(
+        require('../../assets/audio/tap.mp3')
+      );
+      await sound.playAsync();
+      setTimeout(() => sound.unloadAsync(), 1000);
+    } catch (e) {}
+  };
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -13,10 +24,6 @@ import AppButton from '../../components/common/AppButton';
 import BottomNav from '../../components/common/BottomNav';
 import AlertModal from '../../components/common/AlertModal';
 import { colors } from '../../styles/colors';
-import api from '../../services/api';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { EmailAuthProvider, reauthenticateWithCredential, updatePassword } from 'firebase/auth';
-import { auth } from '../../services/firebase';
 
 type PersonalDetails = {
   name: string;
@@ -45,99 +52,47 @@ const EditPersonalDetailsScreen: React.FC<EditPersonalDetailsScreenProps> = ({
   const [focusedField, setFocusedField] = useState<string | null>(null);
   const [currentPasswordError, setCurrentPasswordError] = useState('');
   const [confirmPasswordError, setConfirmPasswordError] = useState('');
-  const [generalError, setGeneralError] = useState('');
   const [showSuccessModal, setShowSuccessModal] = useState(false);
-  const [loading, setLoading] = useState(false);
 
   const validatePasswordFields = (): boolean => {
     let hasError = false;
     setCurrentPasswordError('');
     setConfirmPasswordError('');
-    setGeneralError('');
 
     const changingPassword =
       currentPassword.trim().length > 0 ||
       newPassword.trim().length > 0 ||
       confirmPassword.trim().length > 0;
 
-    if (!changingPassword) return true;
+    if (!changingPassword) {
+      return true;
+    }
 
-    if (!currentPassword.trim()) {
-      setCurrentPasswordError('Current password is required.');
+    // Mock current password check for UI flow.
+    if (currentPassword.trim() !== 'password123') {
+      setCurrentPasswordError('Password do not match!');
       hasError = true;
     }
 
-    if (newPassword.trim().length < 6) {
-      setConfirmPasswordError('New password must be at least 6 characters.');
-      hasError = true;
-    } else if (newPassword !== confirmPassword) {
-      setConfirmPasswordError('Passwords do not match.');
+    if (newPassword.trim().length < 6 || newPassword !== confirmPassword) {
+      setConfirmPasswordError('Password do not match!');
       hasError = true;
     }
 
     return !hasError;
   };
 
-  const handleSaveChanges = async () => {
-    if (!validatePasswordFields()) return;
-
-    setLoading(true);
-    setGeneralError('');
-
-    try {
-      const idToken = await AsyncStorage.getItem('idToken');
-      const changingPassword = currentPassword.trim().length > 0 && newPassword.trim().length > 0;
-
-      // Step 1 — If changing password, reauthenticate with Firebase first
-      if (changingPassword) {
-        const user = auth.currentUser;
-        if (!user || !user.email) {
-          setGeneralError('Session expired. Please sign in again.');
-          setLoading(false);
-          return;
-        }
-
-        try {
-          const credential = EmailAuthProvider.credential(user.email, currentPassword);
-          await reauthenticateWithCredential(user, credential);
-        } catch (error: any) {
-          setCurrentPasswordError('Current password is incorrect.');
-          setLoading(false);
-          return;
-        }
-      }
-
-      // Step 2 — Update name via backend
-      const updateData: any = {};
-      if (firstName.trim()) updateData.firstName = firstName.trim();
-      if (lastName.trim()) updateData.lastName = lastName.trim();
-      if (changingPassword) updateData.newPassword = newPassword;
-
-      await api.put('/api/auth/profile', updateData, {
-        headers: { Authorization: `Bearer ${idToken}` },
-      });
-
-      // Step 3 — Update local state
-      const fullName = `${firstName.trim()} ${lastName.trim()}`.trim();
-      onSaveDetails({
-        name: fullName || personalDetails.name,
-        email: email.trim() || personalDetails.email,
-      });
-
-      setShowSuccessModal(true);
-
-    } catch (error: any) {
-      const message = error.response?.data?.message;
-      if (message) {
-        setGeneralError(message);
-      } else if (!error.response) {
-        setGeneralError('No internet connection. Please check your connection.');
-      } else {
-        setGeneralError('Something went wrong. Please try again.');
-      }
-    } finally {
-      setLoading(false);
+  const handleSaveChanges = () => {
+    if (!validatePasswordFields()) {
+      return;
     }
+
+    const fullName = `${firstName.trim()} ${lastName.trim()}`.trim();
+    onSaveDetails({
+      name: fullName || personalDetails.name,
+      email: email.trim() || personalDetails.email,
+    });
+    setShowSuccessModal(true);
   };
 
   return (
@@ -145,12 +100,16 @@ const EditPersonalDetailsScreen: React.FC<EditPersonalDetailsScreenProps> = ({
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backButton}
-          onPress={() => onNavigate?.('PersonalDetails')}
+          onPress={() => {
+            playTapSound();
+            setTimeout(() => onNavigate?.('PersonalDetails'), 120);
+          }}
           accessibilityRole="button"
           accessibilityLabel="Go back to personal details"
         >
           <MaterialCommunityIcons name="chevron-left" size={30} color={colors.headings} />
         </TouchableOpacity>
+
         <Text style={styles.title}>Edit Profile</Text>
       </View>
 
@@ -189,7 +148,6 @@ const EditPersonalDetailsScreen: React.FC<EditPersonalDetailsScreenProps> = ({
           placeholderTextColor={colors.placeholdersAndMutedText}
           keyboardType="email-address"
           autoCapitalize="none"
-          editable={false} // email change not supported — use Firebase directly
         />
 
         <TextInput
@@ -206,9 +164,7 @@ const EditPersonalDetailsScreen: React.FC<EditPersonalDetailsScreenProps> = ({
           placeholderTextColor={colors.placeholdersAndMutedText}
           secureTextEntry
         />
-        {!!currentPasswordError && (
-          <Text style={styles.errorText}>{currentPasswordError}</Text>
-        )}
+        {!!currentPasswordError && <Text style={styles.errorText}>{currentPasswordError}</Text>}
 
         <TextInput
           style={[styles.input, focusedField === 'newPassword' && styles.inputFocused]}
@@ -235,19 +191,12 @@ const EditPersonalDetailsScreen: React.FC<EditPersonalDetailsScreenProps> = ({
           placeholderTextColor={colors.placeholdersAndMutedText}
           secureTextEntry
         />
-        {!!confirmPasswordError && (
-          <Text style={styles.errorText}>{confirmPasswordError}</Text>
-        )}
-
-        {!!generalError && (
-          <Text style={styles.errorText}>{generalError}</Text>
-        )}
+        {!!confirmPasswordError && <Text style={styles.errorText}>{confirmPasswordError}</Text>}
 
         <AppButton
-          title={loading ? 'Saving...' : 'Save Changes'}
+          title="Save Changes"
           onPress={handleSaveChanges}
           style={styles.saveButton}
-          disabled={loading}
         />
       </ScrollView>
 
@@ -297,9 +246,10 @@ const styles = StyleSheet.create({
     left: 18,
     top: 46,
     zIndex: 1,
+    marginTop: 10,
   },
   title: {
-    fontSize: 28,
+    fontSize: 24,
     fontWeight: '700',
     color: colors.headings,
     textAlign: 'center',
