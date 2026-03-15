@@ -42,23 +42,29 @@ String telemetryTopic() {
 void connectWiFi() {
   Serial.print("Connecting WiFi");
   WiFi.begin(WIFI_SSID, WIFI_PASS);
+
   while (WiFi.status() != WL_CONNECTED) {
     delay(500);
     Serial.print(".");
   }
-  Serial.println("\n WiFi connected");
+
+  Serial.println("\nWiFi connected");
 }
 
 void connectMQTT() {
+
   mqtt.setServer(MQTT_HOST, MQTT_PORT);
 
   Serial.print("Connecting MQTT");
+
   while (!mqtt.connected()) {
+
     String clientId = String("esp32-") + DEVICE_ID;
 
     bool ok = mqtt.connect(clientId.c_str(), MQTT_USER, MQTT_PASS);
+
     if (ok) {
-      Serial.println("\n MQTT connected");
+      Serial.println("\nMQTT connected");
     } else {
       Serial.print(".");
       delay(1200);
@@ -67,8 +73,10 @@ void connectMQTT() {
 }
 
 void setup() {
+
   Serial.begin(115200);
   delay(300);
+
   connectWiFi();
 
   secureClient.setInsecure(); // TLS
@@ -76,23 +84,40 @@ void setup() {
 }
 
 void loop() {
+
   if (WiFi.status() != WL_CONNECTED) connectWiFi();
   if (!mqtt.connected()) connectMQTT();
+
   mqtt.loop();
 
-  double tempC = thermocouple.readCelsius();
+  // ===== Read all 3 sensors =====
+  float bottomTemp = thermocouple1.readCelsius();
+  float middleTemp = thermocouple2.readCelsius();
+  float topTemp    = thermocouple3.readCelsius();
 
-  if (isnan(tempC)) {
-    Serial.println("Thermocouple not connected!");
-  } else {
-    String payload = String("{\"deviceId\":\"") + DEVICE_ID +
-                     String("\",\"tempC\":") + String(tempC, 2) +
-                     String(",\"ts\":") + String(millis()) + String("}");
+  // ===== Calculate average =====
+  float avgTemp = (bottomTemp + middleTemp + topTemp) / 3.0;
 
-    mqtt.publish(telemetryTopic().c_str(), payload.c_str());
-    Serial.println("Published → " + telemetryTopic());
-    Serial.println(payload);
-  }
+  Serial.println("----- Temperature Readings -----");
 
-  delay(2000); // live every 2 seconds
+  Serial.print("Bottom: ");
+  Serial.println(bottomTemp);
+
+  Serial.print("Middle: ");
+  Serial.println(middleTemp);
+
+  Serial.print("Top: ");
+  Serial.println(topTemp);
+
+  Serial.print("Average: ");
+  Serial.println(avgTemp);
+
+  // temporary payload (still simple for this commit)
+  String payload = String("{\"deviceId\":\"") + DEVICE_ID +
+                   String("\",\"average\":") + String(avgTemp, 2) +
+                   String(",\"ts\":") + String(millis()) + String("}");
+
+  mqtt.publish(telemetryTopic().c_str(), payload.c_str());
+
+  delay(2000);
 }
