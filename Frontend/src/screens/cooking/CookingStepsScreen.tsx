@@ -18,21 +18,50 @@ import { spacing } from '../../styles/spacing';
 import { buttonStyles } from '../../styles/buttonStyles';
 import { uiSounds } from '../../services/audio/uiSounds';
 import { voiceService } from '../../services/voice';
+import { backgroundMusic } from '../../services/audio/backgroundMusic';
+import { endBackgroundMusic } from '../../services/audio/endBackgroundMusic';
 import { submitRecipeFeedback } from '../../services/api';
 
 interface CookingStepsScreenProps {
     route: any;
     onNavigate: (screen: string) => void;
+    onAddFavorite?: (recipe: any) => void;
+    favoriteRecipes?: any[];
 }
 
 const { width } = Dimensions.get('window');
 
-const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNavigate }) => {
+const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNavigate, onAddFavorite, favoriteRecipes }) => {
     const { recipe } = route.params;
-    const backScreen = route.params?.backScreen ?? 'Recipes';
+    const [isCompleted, setIsCompleted] = useState(false);
+    const [isFavorite, setIsFavorite] = useState(() => !!favoriteRecipes?.some((fav) => fav.id === recipe.id));
+    // Ref to track if user navigated back before end background music starts (global for this screen)
+    const cancelledRef = useRef(false);
+
+    // Track if recipe was favorite at the moment cooking completed
+    const favoriteAtCompletion = useRef(false);
+
+    // Only sync isFavorite with global favorites while cooking, not after completion
+    useEffect(() => {
+        if (!isCompleted) {
+            setIsFavorite(!!favoriteRecipes?.some((fav) => fav.id === recipe.id));
+        }
+    }, [favoriteRecipes, recipe, isCompleted]);
+
+    // When session completes, lock favorite state at that moment
+    useEffect(() => {
+        if (isCompleted) {
+            favoriteAtCompletion.current = !!favoriteRecipes?.some((fav) => fav.id === recipe.id);
+            setIsFavorite(favoriteAtCompletion.current);
+        }
+    }, [isCompleted]);
 
     const [currentStep, setCurrentStep] = useState(0);
-    const [isCompleted, setIsCompleted] = useState(false);
+    // No auto-add to favorites at session end. User must click heart to add.
+    // Expose for global access (e.g., BottomNav)
+    (globalThis as any).__COOKING_CANCEL_REF = cancelledRef;
+    const backScreen = route.params?.backScreen ?? 'Recipes';
+
     const [activeTab, setActiveTab] = useState('Cooking');
     const [showFeedbackModal, setShowFeedbackModal] = useState(false);
     const [rating, setRating] = useState(0);
@@ -99,15 +128,54 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
 
     useEffect(() => {
         let cancelled = false;
+        cancelledRef.current = false;
+
 
         void (async () => {
             await voiceService.stop();
-            if (cancelled) {
+            if (cancelled || cancelledRef.current) {
                 return;
             }
 
             if (isCompleted) {
-                await voiceService.speakCookingCompletion();
+                // Stop both background musics to ensure only one plays
+                await backgroundMusic.stop();
+                await endBackgroundMusic.stop();
+                // Play only first 2 seconds of end.mp3 (one-shot) if not cancelled
+                if (!cancelledRef.current) {
+                    await uiSounds.playOneShotSound(
+                        require('../../assets/audio/end.mp3'),
+                        1.0, // max volume
+                        2000, // 2 seconds
+                        cancelledRef
+                    );
+                }
+
+                // EXTRA CANCELLATION CHECK after end.mp3
+                if (cancelledRef.current || (globalThis as any).__COOKING_CANCEL_REF?.current) {
+                    await endBackgroundMusic.stop();
+                    await backgroundMusic.start();
+                    await backgroundMusic.resume();
+                    return;
+                }
+
+                // Only play end background music if not muted and not cancelled
+                const bgMusicPromise = (async () => {
+                    if (!backgroundMusic.isMuted() && !cancelledRef.current && !(globalThis as any).__COOKING_CANCEL_REF?.current) {
+                        await endBackgroundMusic.start();
+                        // Check again before resuming
+                        if (!cancelledRef.current && !(globalThis as any).__COOKING_CANCEL_REF?.current) {
+                            await endBackgroundMusic.resume();
+                        } else {
+                            await endBackgroundMusic.stop();
+                        }
+                    }
+                })();
+                // Only play TTS if not muted
+                const ttsPromise = voiceService.isMuted()
+                    ? Promise.resolve()
+                    : voiceService.speakCookingCompletion();
+                await Promise.all([bgMusicPromise, ttsPromise]);
                 return;
             }
 
@@ -121,6 +189,9 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
 
         return () => {
             cancelled = true;
+            cancelledRef.current = true;
+            (globalThis as any).__COOKING_CANCEL_REF = cancelledRef;
+            void endBackgroundMusic.stop();
             void voiceService.stop();
         };
     }, [currentStep, isCompleted, steps, totalSteps]);
@@ -134,19 +205,35 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
         }
     };
 
-    const handlePreviousStep = () => {
+    const handlePreviousStep = async () => {
+        // Mark cancellation so useEffect music logic will not play end-bg-music
+        cancelledRef.current = true;
+        (globalThis as any).__COOKING_CANCEL_REF = cancelledRef;
+        // Always stop both musics before resuming
+        await endBackgroundMusic.stop();
+        await backgroundMusic.stop();
         if (isCompleted) {
+            // Resume main background music
+            await backgroundMusic.start();
+            await backgroundMusic.resume();
             setIsCompleted(false);
         } else if (currentStep > 0) {
             setCurrentStep(prev => prev - 1);
+            await backgroundMusic.start();
+            await backgroundMusic.resume();
         } else {
             onNavigate(backScreen);
+            await backgroundMusic.start();
+            await backgroundMusic.resume();
         }
     };
 
     const handleBackPress = async () => {
         await uiSounds.playButtonClick();
-        handlePreviousStep();
+        cancelledRef.current = true;
+        (globalThis as any).__COOKING_CANCEL_REF = cancelledRef;
+        await endBackgroundMusic.stop();
+        await handlePreviousStep();
     };
 
     const handleNextPress = async () => {
@@ -156,6 +243,7 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
 
     const handleDonePress = async () => {
         await uiSounds.playButtonClick();
+        await voiceService.stop();
         setShowFeedbackModal(true);
     };
 
@@ -186,16 +274,42 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                 nestedScrollEnabled
             >
                 {isCompleted ? (
-                    // Final Completion Screen
                     <>
-                        <Text style={styles.stepNumber}>Your Dish Is Ready!</Text>
-
+                        <View style={{ marginBottom: 8 }}>
+                            <Text style={[styles.stepNumber, { textAlign: 'center' }]}>Your Dish Is Ready!</Text>
+                            <View style={{ flexDirection: 'row', justifyContent: 'flex-end', marginTop: 24 }}>
+                                <TouchableOpacity
+                                    style={{ flexDirection: 'row', alignItems: 'center' }}
+                                    onPress={async () => {
+                                        if (!isFavorite) {
+                                            await uiSounds.playSelectClick();
+                                            setIsFavorite(true);
+                                            if (onAddFavorite) onAddFavorite(recipe);
+                                        } else {
+                                            await uiSounds.playDeselectClick();
+                                            setIsFavorite(false);
+                                            if (onAddFavorite) onAddFavorite(recipe);
+                                        }
+                                    }}
+                                    accessibilityLabel={isFavorite ? 'Remove from favourites' : 'Add to favourites'}
+                                    disabled={!isCompleted}
+                                >
+                                    <MaterialIcon
+                                        name={isFavorite ? 'heart' : 'heart-outline'}
+                                        size={24}
+                                        color={isFavorite ? '#000' : '#000'}
+                                    />
+                                    <Text style={{ marginLeft: 6, color: colors.bodyText, fontWeight: '600', fontSize: 15 }}>
+                                        {isFavorite ? 'Added to Favourites' : 'Add to Favourites'}
+                                    </Text>
+                                </TouchableOpacity>
+                            </View>
+                        </View>
                         <View style={styles.contentWrapper}>
                             <Image
                                 source={require('../../assets/images/illustrations/backgrounds/Final_cooking_step_background.png')}
                                 style={styles.backgroundImage}
                             />
-
                             {/* Character */}
                             <Animated.Image
                                 source={finalCharacterImage}
@@ -207,7 +321,6 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                                     },
                                 ]}
                             />
-
                             {/* Speech Bubble - Completion Message */}
                             <Animated.View
                                 style={[
@@ -228,7 +341,6 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                                 </View>
                             </Animated.View>
                         </View>
-
                         {/* Final Buttons */}
                         <View style={styles.buttonsContainer}>
                             <TouchableOpacity
@@ -237,7 +349,6 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                             >
                                 <Text style={buttonStyles.text}>Back</Text>
                             </TouchableOpacity>
-
                             <TouchableOpacity
                                 style={[buttonStyles.button, styles.buttonStyle]}
                                 onPress={handleDonePress}
@@ -247,18 +358,15 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                         </View>
                     </>
                 ) : (
-                    // Regular Step Screen
                     <>
-                        <Text style={styles.stepNumber}>
+                        <Text style={[styles.stepNumber, { marginTop: 32 }]}>
                             Step {currentStep + 1} of {totalSteps}
                         </Text>
-
-                        <View style={styles.contentWrapper}>
+                        <View style={[styles.contentWrapper, styles.contentWrapperLarge, { marginTop: 16 }]}> 
                             <Image
                                 source={require('../../assets/images/illustrations/backgrounds/Background.jpg')}
                                 style={styles.backgroundImage}
                             />
-
                             {/* Character */}
                             <Animated.Image
                                 source={characterImage}
@@ -267,7 +375,6 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                                     { transform: [{ translateX: characterPosition }] },
                                 ]}
                             />
-
                             {/* Speech Bubble */}
                             <Animated.View
                                 style={[
@@ -297,7 +404,6 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                                 </View>
                             </Animated.View>
                         </View>
-
                         {/* Navigation Buttons */}
                         <View style={styles.buttonsContainer}>
                             <TouchableOpacity
@@ -306,7 +412,6 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                             >
                                 <Text style={buttonStyles.text}>Back</Text>
                             </TouchableOpacity>
-
                             <TouchableOpacity
                                 style={[
                                     buttonStyles.button,
@@ -331,18 +436,27 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                 exitConfirmationTitle="Are you sure you want to go?"
                 exitConfirmationMessage="Once you leave this flow, you may need to start your cooking session again."
                 exitConfirmationButtonText="Continue"
+                isCompleted={isCompleted}
             />
 
             <Modal
                 visible={showFeedbackModal}
                 transparent
                 animationType="fade"
-                onRequestClose={() => {
-                    // Keep modal open until feedback is submitted.
-                }}
+                onRequestClose={() => setShowFeedbackModal(false)}
             >
                 <View style={styles.feedbackOverlay}>
                     <View style={styles.feedbackCard}>
+                        <TouchableOpacity
+                            style={{ position: 'absolute', top: 16, right: 16, zIndex: 10 }}
+                            onPress={async () => {
+                                await uiSounds.playTapClick();
+                                setShowFeedbackModal(false);
+                            }}
+                            accessibilityLabel="Close feedback modal"
+                        >
+                            <MaterialIcon name="close" size={28} color={colors.bodyText} />
+                        </TouchableOpacity>
                         <Text style={styles.feedbackTitle}>How was your cooking experience today?</Text>
                         <Text style={styles.feedbackSubtitle}>
                             Your feedback helps us improve future recipes and features.
@@ -373,6 +487,7 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                             multiline
                             style={styles.feedbackInput}
                         />
+
 
                         <TouchableOpacity
                             style={[
@@ -414,12 +529,16 @@ const styles = StyleSheet.create({
     },
     contentWrapper: {
         position: 'relative',
-        width: 350,
-        height: 575,
+        width: 325, // reduced by 25px
+        height: 525, // reduced by 50px for better fit
         alignSelf: 'center',
-        top: 16,
+        top: 8,
         backgroundColor: colors.cardBackground,
         elevation: 4,
+    },
+    contentWrapperLarge: {
+        width: 340, // 15px larger
+        height: 540, // 15px larger
     },
     backgroundImage: {
         width: '100%',
@@ -428,8 +547,8 @@ const styles = StyleSheet.create({
     character: {
         position: 'absolute',
         top: 170,
-        width: 330,
-        height: 460,
+        width: 305, // reduced by 25px
+        height: 435, // reduced by 25px
         resizeMode: 'contain',
     },
     stepTextContainer: {
