@@ -1,3 +1,5 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import api from '../services/api';
 import React, { useState, useEffect, useRef } from 'react';
 import { SafeAreaView, ActivityIndicator, View, AppState } from 'react-native';
 import { useFonts } from 'expo-font';
@@ -10,7 +12,6 @@ import SignInScreen from "../screens/auth/SignIn";
 import AdScreen from "../screens/SensorAD";
 import ForgotPassword1Screen from '../screens/auth/ForgotPassword1';
 import ForgotPassword2Screen from '../screens/auth/ForgotPassword2';
-import NewPasswordScreen from '../screens/auth/NewPassword';
 import HomeScreen from '../screens/HomeScreen';
 import { ProfileScreen } from '../screens/profile';
 import ProfileAllergiesScreen from '../screens/profile/ProfileAllergiesScreen';
@@ -37,21 +38,21 @@ import { uiSounds } from '../services/audio/uiSounds';
 import { voiceService } from '../services/voice';
 import { fetchIngredientCategories, fetchUserAllergies, IngredientCategory, updateUserAllergies } from '../services/api';
 import { loadUserAllergies, saveUserAllergies } from '../services/storage';
-import { generateRecipes } from '../services/api/aiService';
+
 
 const DEFAULT_USER_ID = 'cookmate-default-user';
+
 
 export default function App() {
   const [fontsLoaded, fontError] = useFonts({
     Poppins: require('../assets/fonts/poppins-regular.ttf'),
   });
 
-  // Start app with Splash screen
   const [currentScreen, setCurrentScreen] = useState<string>('Splash');
   const [selectedRecipe, setSelectedRecipe] = useState<any>(null);
   const [personalDetails, setPersonalDetails] = useState({
-    name: 'John Doe',
-    email: 'johndoe123@gmail.com',
+    name: '',
+    email: '',
   });
   const [cookingBackScreen, setCookingBackScreen] = useState<string>('Recipes');
   const [favoriteRecipes, setFavoriteRecipes] = useState<any[]>([]);
@@ -63,19 +64,35 @@ export default function App() {
   const [selectedCuisineTypes, setSelectedCuisineTypes] = useState<string[]>([]);
   const [servings, setServings] = useState<string>('1');
   const [isConnected, setIsConnected] = useState<boolean | null>(null);
-  const [aiRecipes, setAiRecipes] = useState<any[]>([]);
-  const [isLoadingRecipes, setIsLoadingRecipes] = useState(false);
   const hasSpokenHomeGreetingRef = useRef(false);
   const navigationFlowIdRef = useRef(0);
+
+  const fetchUserProfile = async () => {
+  try {
+    const idToken = await AsyncStorage.getItem('idToken');
+    if (!idToken) return;
+    const response = await api.get('/api/auth/me', {
+      headers: { Authorization: `Bearer ${idToken}` },
+    });
+    const { firstName, lastName, email } = response.data.data;
+    setPersonalDetails({
+      name: `${firstName} ${lastName}`,
+      email: email,
+    });
+  } catch (error) {
+    // Keep empty if fetch fails
+  }
+};
 
   const handleNavigation = (screen: string, data?: any) => {
     navigationFlowIdRef.current += 1;
     const flowId = navigationFlowIdRef.current;
 
-    // ...existing code...
-
     if (currentScreen === 'Home' && screen !== 'Home') {
       void voiceService.stop();
+    }
+    if (screen === 'Home' || screen === 'PersonalDetails') {
+      void fetchUserProfile();
     }
 
     void backgroundMusic.resume();
@@ -88,38 +105,18 @@ export default function App() {
       setServings('1');
 
       void (async () => {
+        // Start sparkle immediately, then begin TTS shortly after it starts.
         void uiSounds.playHomeSparkle();
         await new Promise<void>((resolve) => setTimeout(resolve, 120));
 
+        // If user navigated away while sparkle started, skip TTS entirely.
         if (navigationFlowIdRef.current !== flowId) {
           return;
         }
 
         if (!hasSpokenHomeGreetingRef.current) {
           hasSpokenHomeGreetingRef.current = true;
-          await voiceService.speakHomeGreeting('Yeheni');
-        }
-      })();
-    }
-
-    if (screen === 'Recipes') {
-      setIsLoadingRecipes(true);
-      setAiRecipes([]);
-      void (async () => {
-        try {
-          const result = await generateRecipes({
-            selectedIngredients,
-            allergies: userAllergies,
-            servings: parseInt(servings),
-            meal_type: selectedMealTypes[0] ?? "",
-            cuisine: selectedCuisineTypes[0] ?? "",
-            diet_tag: selectedDietPreferences[0] ?? "",
-          });
-          setAiRecipes(result.recipes);
-        } catch (error) {
-          console.error("Failed to generate recipes:", error);
-        } finally {
-          setIsLoadingRecipes(false);
+          await voiceService.speakHomeGreeting(personalDetails.name.split(' ')[0] || 'there');
         }
       })();
     }
@@ -137,6 +134,7 @@ export default function App() {
       if (exists) {
         return prev.filter((favorite) => favorite.id !== recipe.id);
       }
+
       return [...prev, recipe];
     });
   };
@@ -145,75 +143,84 @@ export default function App() {
     if (JSON.stringify(allergies) === JSON.stringify(userAllergies)) {
       return;
     }
+
     setUserAllergies(allergies);
     void saveUserAllergies(allergies);
     void updateUserAllergies(DEFAULT_USER_ID, allergies);
   };
 
-  useEffect(() => {
-    const unsubscribe = NetInfo.addEventListener(state => {
-      setIsConnected(state.isConnected && state.isInternetReachable !== false);
-    });
-    return () => unsubscribe();
-  }, []);
+  
 
-  useEffect(() => {
-    void (async () => {
-      try {
-        const categories = await fetchIngredientCategories();
-        setPrefetchedIngredientCategories(categories);
-      } catch {
-        // Ingredient screen has its own retry/error handling.
-      }
+  //If NO Internet ---> block app and show NoInternet
 
-      const apiAllergies = await fetchUserAllergies(DEFAULT_USER_ID);
-      if (apiAllergies) {
-        setUserAllergies(apiAllergies);
-        await saveUserAllergies(apiAllergies);
-        return;
-      }
+useEffect(() => {
+  const unsubscribe = NetInfo.addEventListener(state => {
+    setIsConnected(state.isConnected && state.isInternetReachable !== false);
 
-      const storedAllergies = await loadUserAllergies();
-      setUserAllergies(storedAllergies);
-    })();
-  }, []);
+  });
 
-  useEffect(() => {
-    void (async () => {
-      await backgroundMusic.start();
-      await backgroundMusic.resume();
-      await uiSounds.preloadInteractionSounds();
-    })();
+  return () => unsubscribe();
+}, []);
 
-    void voiceService.warmUp();
-    void voiceService.primeEngine();
+useEffect(() => {
+  void (async () => {
+    try {
+      const categories = await fetchIngredientCategories();
+      setPrefetchedIngredientCategories(categories);
+    } catch {
+      // Ingredient screen has its own retry/error handling.
+    }
 
-    const subscription = AppState.addEventListener('change', (nextState) => {
-      if (nextState === 'active') {
-        void backgroundMusic.resume();
-      } else {
-        void backgroundMusic.pause();
-      }
-    });
+    const apiAllergies = await fetchUserAllergies(DEFAULT_USER_ID);
+    if (apiAllergies) {
+      setUserAllergies(apiAllergies);
+      await saveUserAllergies(apiAllergies);
+      return;
+    }
 
-    return () => {
-      subscription.remove();
-      void backgroundMusic.stop();
-    };
-  }, []);
+    const storedAllergies = await loadUserAllergies();
+    setUserAllergies(storedAllergies);
+  })();
+}, []);
 
-  if (!fontsLoaded && !fontError) {
-    return (
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-        <ActivityIndicator size="large" color="#FD7E0F" />
-      </View>
-    );
-  }
+useEffect(() => {
+  void (async () => {
+    await backgroundMusic.start();
+    await backgroundMusic.resume();
+    await uiSounds.preloadInteractionSounds();
+  })();
 
-  if (isConnected === false) {
-    return (
-      <SafeAreaView style={{ flex: 1 }}>
+  void voiceService.warmUp();
+  void voiceService.primeEngine();
+
+  const subscription = AppState.addEventListener('change', (nextState) => {
+    if (nextState === 'active') {
+      void backgroundMusic.resume();
+    } else {
+      void backgroundMusic.pause();
+    }
+  });
+
+  return () => {
+    subscription.remove();
+    void backgroundMusic.stop();
+  };
+}, []);
+
+if (!fontsLoaded && !fontError) {
+  return (
+    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+      <ActivityIndicator size="large" color="#FD7E0F" />
+    </View>
+  );
+}
+
+if (isConnected===false){
+    return(
+      <SafeAreaView style={{flex:1}}>
         <NoInternetScreen onConnectionSuccess={() => setIsConnected(true)} />
+
+
       </SafeAreaView>
     );
   }
@@ -224,20 +231,21 @@ export default function App() {
         <SplashScreen onNavigate={() => handleNavigation('Welcome')} />
       ) : currentScreen === 'Welcome' ? (
         <WelcomeScreen onNavigate={handleNavigation} />
-      ) : currentScreen === 'CreateAnAccount' ? (
+      ) : currentScreen === 'CreateAnAccount' ? (  
         <CreateAnAccount onNavigate={handleNavigation} />
-      ) : currentScreen === 'SignIn' ? (
+      ) : currentScreen === 'SignIn' ? (  
         <SignInScreen onNavigate={handleNavigation} />
-      ) : currentScreen === 'SensorAD' ? (
+      ) : currentScreen === 'SensorAD' ? (  
         <AdScreen onNavigate={handleNavigation} />
-      ) : currentScreen === 'ForgotPassword1' ? (
+      ) : currentScreen === 'ForgotPassword1' ? (  
         <ForgotPassword1Screen onNavigate={handleNavigation} />
-      ) : currentScreen === 'ForgotPassword2' ? (
+      ) : currentScreen === 'ForgotPassword2' ? (  
         <ForgotPassword2Screen onNavigate={handleNavigation} />
-      ) : currentScreen === 'NewPassword' ? (
-        <NewPasswordScreen onNavigate={handleNavigation} />
+      
       ) : currentScreen === 'Home' ? (
-        <HomeScreen onNavigate={handleNavigation} />
+        <HomeScreen onNavigate={handleNavigation}
+          username={personalDetails.name.split(' ')[0]}
+        />
       ) : currentScreen === 'Profile' ? (
         <ProfileScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'PersonalDetails' ? (
@@ -271,7 +279,7 @@ export default function App() {
           favoriteRecipes={favoriteRecipes}
           onToggleFavorite={handleToggleFavoriteRecipe}
         />
-      ) : currentScreen === 'SignUp' ? (
+      )  :currentScreen==='SignUp'?(
         <SignUpScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'IngredientSelection' ? (
         <IngredientSelectionScreen
@@ -316,15 +324,14 @@ export default function App() {
           onNavigate={handleNavigation}
           favoriteRecipes={favoriteRecipes}
           onToggleFavorite={handleToggleFavoriteRecipe}
-          recipes={aiRecipes}
-          isLoading={isLoadingRecipes}
         />
       ) : currentScreen === 'CookingSteps' && selectedRecipe ? (
-        <CookingStepsScreen
-          route={{ params: { recipe: selectedRecipe, backScreen: cookingBackScreen } }}
-          onNavigate={handleNavigation}
+        <CookingStepsScreen 
+          route={{ params: { recipe: selectedRecipe, backScreen: cookingBackScreen } }} 
+          onNavigate={handleNavigation} 
         />
       ) : null}
+
     </SafeAreaView>
   );
 }

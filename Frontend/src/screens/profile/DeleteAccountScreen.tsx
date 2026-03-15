@@ -26,6 +26,10 @@ import AppButton from '../../components/common/AppButton';
 import AlertModal from '../../components/common/AlertModal';
 import BottomNav from '../../components/common/BottomNav';
 import { colors } from '../../styles/colors';
+import { EmailAuthProvider, reauthenticateWithCredential, signOut } from 'firebase/auth';
+import { auth } from '../../services/firebase';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import api from '../../services/api';
 
 interface DeleteAccountScreenProps {
   onNavigate?: (screen: string) => void;
@@ -37,31 +41,80 @@ const DeleteAccountScreen: React.FC<DeleteAccountScreenProps> = ({ onNavigate })
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showCredentialError, setShowCredentialError] = useState(false);
+  const [credentialErrorMessage, setCredentialErrorMessage] = useState('Incorrect email or password.');
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [focusedField, setFocusedField] = useState<'email' | 'password' | null>(null);
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
   const [activeTab, setActiveTab] = useState('Profile');
+  const [loading, setLoading] = useState(false);
 
   const isValidCredentialShape = emailRegex.test(email.trim()) && password.trim().length >= 6;
 
   useEffect(() => {
     const showSubscription = Keyboard.addListener('keyboardDidShow', () => setIsKeyboardVisible(true));
     const hideSubscription = Keyboard.addListener('keyboardDidHide', () => setIsKeyboardVisible(false));
-
     return () => {
       showSubscription.remove();
       hideSubscription.remove();
     };
   }, []);
 
-  const handleDeleteAccount = () => {
+  const handleDeleteAccount = async () => {
     if (!isValidCredentialShape) {
+      setCredentialErrorMessage('Please enter a valid email and password.');
       setShowCredentialError(true);
       return;
     }
 
+    setLoading(true);
     setShowCredentialError(false);
-    setShowSuccessModal(true);
+
+    try {
+      // Step 1 — Reauthenticate with Firebase
+      const user = auth.currentUser;
+      if (!user) {
+        setCredentialErrorMessage('Session expired. Please sign in again.');
+        setShowCredentialError(true);
+        setLoading(false);
+        return;
+      }
+
+      try {
+        const credential = EmailAuthProvider.credential(email.trim(), password);
+        await reauthenticateWithCredential(user, credential);
+      } catch (error: any) {
+        setCredentialErrorMessage('Incorrect email or password. Please try again.');
+        setShowCredentialError(true);
+        setLoading(false);
+        return;
+      }
+
+      // Step 2 — Delete account via backend
+      const idToken = await AsyncStorage.getItem('idToken');
+      await api.delete('/api/auth/account', {
+        headers: { Authorization: `Bearer ${idToken}` },
+      });
+
+      // Step 3 — Sign out and clear storage
+      await signOut(auth);
+      await AsyncStorage.removeItem('idToken');
+      await AsyncStorage.removeItem('uid');
+
+      setShowSuccessModal(true);
+
+    } catch (error: any) {
+      const message = error.response?.data?.message;
+      if (message) {
+        setCredentialErrorMessage(message);
+      } else if (!error.response) {
+        setCredentialErrorMessage('No internet connection. Please check your connection.');
+      } else {
+        setCredentialErrorMessage('Something went wrong. Please try again.');
+      }
+      setShowCredentialError(true);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -84,7 +137,6 @@ const DeleteAccountScreen: React.FC<DeleteAccountScreenProps> = ({ onNavigate })
             >
               <MaterialCommunityIcons name="chevron-left" size={30} color={colors.headings} />
             </TouchableOpacity>
-
             <Text style={styles.title}>Delete Account</Text>
             <View style={styles.headerSpacer} />
           </View>
@@ -92,7 +144,7 @@ const DeleteAccountScreen: React.FC<DeleteAccountScreenProps> = ({ onNavigate })
           <View style={styles.content}>
             <Text style={styles.heading}>Confirm Your Identity</Text>
             <Text style={styles.subheading}>
-              Please enter your email and password to permanently delete your account. This helps us ensure it&apos;s really you.
+              Please enter your email and password to permanently delete your account. This helps us ensure it's really you.
             </Text>
 
             <TextInput
@@ -100,9 +152,7 @@ const DeleteAccountScreen: React.FC<DeleteAccountScreenProps> = ({ onNavigate })
               value={email}
               onChangeText={(text) => {
                 setEmail(text);
-                if (showCredentialError) {
-                  setShowCredentialError(false);
-                }
+                if (showCredentialError) setShowCredentialError(false);
               }}
               onFocus={() => setFocusedField('email')}
               onBlur={() => setFocusedField(null)}
@@ -117,9 +167,7 @@ const DeleteAccountScreen: React.FC<DeleteAccountScreenProps> = ({ onNavigate })
               value={password}
               onChangeText={(text) => {
                 setPassword(text);
-                if (showCredentialError) {
-                  setShowCredentialError(false);
-                }
+                if (showCredentialError) setShowCredentialError(false);
               }}
               onFocus={() => setFocusedField('password')}
               onBlur={() => setFocusedField(null)}
@@ -129,16 +177,17 @@ const DeleteAccountScreen: React.FC<DeleteAccountScreenProps> = ({ onNavigate })
             />
 
             {showCredentialError && (
-              <Text style={styles.errorText}>Incorrect username or password.</Text>
+              <Text style={styles.errorText}>{credentialErrorMessage}</Text>
             )}
           </View>
 
           {!isKeyboardVisible && (
             <View style={styles.deleteButtonContainer}>
               <AppButton
-                title="Delete Account"
+                title={loading ? 'Deleting...' : 'Delete Account'}
                 onPress={handleDeleteAccount}
                 style={styles.deleteButton}
+                disabled={loading}
               />
             </View>
           )}
@@ -147,7 +196,7 @@ const DeleteAccountScreen: React.FC<DeleteAccountScreenProps> = ({ onNavigate })
         <AlertModal
           visible={showSuccessModal}
           title="Account Deleted!"
-          message="Your account and all associated data have been permanently deleted. We&apos;re sorry to see you go!"
+          message="Your account and all associated data have been permanently deleted."
           icon={(
             <Image
               source={require('../../assets/images/icons/success.png')}
@@ -158,7 +207,7 @@ const DeleteAccountScreen: React.FC<DeleteAccountScreenProps> = ({ onNavigate })
           onClose={() => setShowSuccessModal(false)}
           onConfirm={() => {
             setShowSuccessModal(false);
-            onNavigate?.('Welcome');
+            onNavigate?.('CreateAnAccount');
           }}
           confirmButtonText="Continue"
         />

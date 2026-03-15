@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   View,
-  FlatList,
+  ScrollView,
   StyleSheet,
   Text,
   Image,
@@ -10,12 +10,15 @@ import AppButton from '../../components/common/AppButton';
 import BottomNav from '../../components/common/BottomNav';
 import AlertModal from '../../components/common/AlertModal';
 import SearchBar from '../../components/cooking/SearchBar';
-import AllergyGroupCard from '../../components/cooking/AllergyGroupCard';
-import { fetchAllAllergies, AllergyItem } from '../../services/api/index';
+import SelectionCard from '../../components/cooking/SelectionCard';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { colors } from '../../styles/colors';
-import { uiSounds } from '../../services/audio/uiSounds';
-import { Linking } from 'react-native';
+import api from '../../services/api';
+
+type AllergyItem = {
+  id: string;
+  name: string;
+};
 
 type ProfileAllergiesScreenProps = {
   onNavigate?: (screen: string) => void;
@@ -32,9 +35,10 @@ const ProfileAllergiesScreen: React.FC<ProfileAllergiesScreenProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedAllergies, setSelectedAllergies] = useState<string[]>(initialSelectedAllergies);
   const [allergyList, setAllergyList] = useState<AllergyItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showSuccessAlert, setShowSuccessAlert] = useState(false);
+  const [saveError, setSaveError] = useState('');
 
   const isNoneTag = (name: string) => {
     const normalized = name.trim().toLowerCase();
@@ -43,48 +47,27 @@ const ProfileAllergiesScreen: React.FC<ProfileAllergiesScreenProps> = ({
 
   useEffect(() => {
     (async () => {
-      let cachedList: AllergyItem[] = [];
+      // Load from cache first
       try {
         const cached = await AsyncStorage.getItem('allergyList');
         if (cached) {
-          cachedList = JSON.parse(cached);
+          setAllergyList(JSON.parse(cached));
         }
       } catch {}
-      setAllergyList(cachedList);
-      fetchAllAllergies()
-        .then((data) => {
-          setAllergyList(Array.isArray(data) ? data.filter((item) => !isNoneTag(item.name)) : []);
-          AsyncStorage.setItem('allergyList', JSON.stringify(data));
-          setError(null);
-          setLoading(false);
-        })
-        .catch(() => {
-          setError('Failed to load allergies');
-          setLoading(false);
-        });
-      // If fetchAllAllergies never resolves, ensure loading is false after cache
-      if (!cachedList.length) setLoading(false);
+
+      // TODO: Replace with real API call when teammate adds fetchAllAllergies
+      // fetchAllAllergies().then((data) => { ... })
     })();
   }, []);
 
-  // Group allergies alphabetically for user-friendly display
   const filteredAllergies = useMemo(() => {
-    const filter = (list: AllergyItem[]) => {
-      if (!searchQuery.trim()) return list;
-      const query = searchQuery.toLowerCase();
-      return list.filter((item) => item.name.toLowerCase().includes(query));
-    };
-    // Group by first letter
-    const grouped: { [letter: string]: AllergyItem[] } = {};
-    filter(allergyList).forEach((item) => {
-      const letter = item.name.charAt(0).toUpperCase();
-      if (!grouped[letter]) grouped[letter] = [];
-      grouped[letter].push(item);
-    });
-    // Sort groups alphabetically
-    return Object.entries(grouped)
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(([letter, items]) => ({ group: letter, items }));
+    if (!searchQuery.trim()) {
+      return allergyList;
+    }
+    const query = searchQuery.toLowerCase();
+    return allergyList.filter((item) =>
+      item.name.toLowerCase().includes(query)
+    );
   }, [searchQuery, allergyList]);
 
   useEffect(() => {
@@ -98,16 +81,36 @@ const ProfileAllergiesScreen: React.FC<ProfileAllergiesScreenProps> = ({
   const handleSelectAllergy = (allergyId: string) => {
     setSelectedAllergies((prev) => {
       if (prev.includes(allergyId)) {
-        uiSounds.playDeselectClick();
         return prev.filter((id) => id !== allergyId);
       }
-
-      uiSounds.playSelectClick();
       return [...prev, allergyId];
     });
   };
 
-  const selectedAllergyIds = useMemo(() => new Set(selectedAllergies), [selectedAllergies]);
+  const handleSave = async () => {
+    setLoading(true);
+    setSaveError('');
+    try {
+      const idToken = await AsyncStorage.getItem('idToken');
+      await api.put(
+        '/api/auth/allergies',
+        { allergies: selectedAllergies },
+        { headers: { Authorization: `Bearer ${idToken}` } }
+      );
+      setShowSuccessAlert(true);
+    } catch (err: any) {
+      const message = err.response?.data?.message;
+      if (message) {
+        setSaveError(message);
+      } else if (!err.response) {
+        setSaveError('No internet connection. Please check your connection.');
+      } else {
+        setSaveError('Something went wrong. Please try again.');
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <View style={styles.container}>
@@ -126,32 +129,21 @@ const ProfileAllergiesScreen: React.FC<ProfileAllergiesScreenProps> = ({
         />
       </View>
 
-      {loading ? (
-        <View style={[styles.scrollContainer, styles.centerStateContainer, styles.scrollContent]}>
-          <Text style={[styles.stateText, { textAlign: 'center', fontSize: 14 }]}>Loading allergies...</Text>
-        </View>
-      ) : filteredAllergies.length === 0 && searchQuery.trim() ? (
-        <View style={[styles.scrollContainer, styles.centerStateContainer, styles.scrollContent]}>
-          <Text style={[styles.stateText, {fontWeight: 'bold', fontSize: 18}]}>No results found</Text>
-          <Text style={[styles.stateText, {marginTop: 8}]}>We couldn’t find any items matching your search. Please try different keywords.</Text>
-          <Text style={[styles.stateText, {marginTop: 12}]}>Want to see this item in the future? Contact us through our <Text style={{fontWeight: 'bold'}} onPress={() => Linking.openURL('https://cookmate.lk')}>website</Text>, or simply send feedback at the end of your cooking experience — we’ll do our best to add it and improve the app for you!</Text>
-        </View>
-      ) : (
-        <FlatList
-          data={filteredAllergies}
-          keyExtractor={(item) => item.group}
-          renderItem={({ item }) => (
-            <AllergyGroupCard
-              group={item.group}
-              items={item.items}
-              selectedAllergyIds={selectedAllergyIds}
-              onSelectAllergy={handleSelectAllergy}
-            />
-          )}
-          style={styles.scrollContainer}
-          contentContainerStyle={styles.scrollContent}
-          showsVerticalScrollIndicator={false}
+      <ScrollView
+        style={styles.scrollContainer}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}
+      >
+        <SelectionCard
+          title="Food Allergies"
+          items={filteredAllergies}
+          selectedItems={selectedAllergies}
+          onSelectItem={handleSelectAllergy}
         />
+      </ScrollView>
+
+      {!!saveError && (
+        <Text style={styles.errorText}>{saveError}</Text>
       )}
 
       <View style={styles.buttonContainer}>
@@ -161,16 +153,17 @@ const ProfileAllergiesScreen: React.FC<ProfileAllergiesScreenProps> = ({
           style={styles.buttonWidth}
         />
         <AppButton
-          title="Save"
-          onPress={() => setShowSuccessAlert(true)}
+          title={loading ? 'Saving...' : 'Save'}
+          onPress={handleSave}
           style={styles.buttonWidth}
+          disabled={loading}
         />
       </View>
 
       <AlertModal
         visible={showSuccessAlert}
         title="Allergies updated!"
-        message="Your allergy updates are saved - we’ll keep your recipes safe for you."
+        message="Your allergy updates are saved - we'll keep your recipes safe for you."
         icon={(
           <Image
             source={require('../../assets/images/icons/success.png')}
@@ -232,6 +225,13 @@ const styles = StyleSheet.create({
     paddingTop: 8,
     paddingBottom: 20,
   },
+  errorText: {
+    color: '#E3342F',
+    fontSize: 13,
+    textAlign: 'center',
+    marginBottom: 8,
+    paddingHorizontal: 16,
+  },
   buttonContainer: {
     flexDirection: 'row',
     gap: 12,
@@ -246,23 +246,5 @@ const styles = StyleSheet.create({
   successIcon: {
     width: 68,
     height: 68,
-  },
-  stateText: {
-    fontSize: 14,
-    color: colors.bodyText,
-    marginBottom: 8,
-    textAlign: 'center',
-  },
-  stateErrorText: {
-    fontSize: 14,
-    color: colors.warningsAndErrors,
-    marginBottom: 4,
-    textAlign: 'center',
-    fontWeight: '600',
-  },
-  centerStateContainer: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 24,
   },
 });
