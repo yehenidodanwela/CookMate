@@ -84,6 +84,21 @@ export default function App() {
   }
 };
 
+const fetchFavorites = async () => {
+  try {
+    const idToken = await AsyncStorage.getItem('idToken');
+    if (!idToken) return;
+    const response = await api.get('/api/recipes/favorites', {
+      headers: { Authorization: `Bearer ${idToken}` },
+    });
+    if (response.data?.data) {
+      setFavoriteRecipes(response.data.data);
+    }
+  } catch (error) {
+    // Keep local state if fetch fails
+  }
+};
+
   const handleNavigation = (screen: string, data?: any) => {
     navigationFlowIdRef.current += 1;
     const flowId = navigationFlowIdRef.current;
@@ -94,6 +109,9 @@ export default function App() {
     if (screen === 'Home' || screen === 'PersonalDetails') {
       void fetchUserProfile();
     }
+    if (screen === 'Home' || screen === 'Favorite') {
+      void fetchFavorites();
+   }
 
     void backgroundMusic.resume();
 
@@ -128,16 +146,35 @@ export default function App() {
     setCurrentScreen(screen);
   };
 
-  const handleToggleFavoriteRecipe = (recipe: any) => {
+  const handleToggleFavoriteRecipe = async (recipe: any) => {
+    try {
+      const idToken = await AsyncStorage.getItem('idToken');
+      const exists = favoriteRecipes.some(
+        (fav) => fav.id === recipe.id || fav.title === recipe.title
+      );
+    if (exists) {
+      // Remove from backend
+      await api.delete(`/api/recipes/favorites/${recipe.id}`, {
+        headers: { Authorization: `Bearer ${idToken}` },
+      });
+      setFavoriteRecipes((prev) => prev.filter((fav) => fav.id !== recipe.id));
+    } else {
+      // Add to backend
+      await api.post('/api/recipes/favorites', 
+        { recipe },
+        { headers: { Authorization: `Bearer ${idToken}` } }
+      );
+      setFavoriteRecipes((prev) => [...prev, recipe]);
+    }
+  } catch (error) {
+    // Fall back to local state update if backend fails
     setFavoriteRecipes((prev) => {
-      const exists = prev.some((favorite) => favorite.id === recipe.id);
-      if (exists) {
-        return prev.filter((favorite) => favorite.id !== recipe.id);
-      }
-
+      const exists = prev.some((fav) => fav.id === recipe.id);
+      if (exists) return prev.filter((fav) => fav.id !== recipe.id);
       return [...prev, recipe];
     });
-  };
+  }
+};
 
   const handleUserAllergiesChange = (allergies: string[]) => {
     if (JSON.stringify(allergies) === JSON.stringify(userAllergies)) {
