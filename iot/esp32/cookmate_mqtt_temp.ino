@@ -17,12 +17,19 @@ const char* MQTT_PASS = "YOUR_HIVEMQ_CLOUD_PASSWORD";
 // Device
 const char* DEVICE_ID = "cookmate-001";
 
-// MAX6675 pins
-int thermoSO = 19;
-int thermoCS = 5;
+// ===== MAX6675 SPI pins =====
+int thermoSO  = 19;
 int thermoSCK = 18;
 
-MAX6675 thermocouple(thermoSCK, thermoCS, thermoSO);
+// each sensor has its own CS pin
+int thermoCS1 = 5;   // bottom
+int thermoCS2 = 17;  // middle
+int thermoCS3 = 16;  // top
+
+// ===== Create thermocouple objects =====
+MAX6675 thermocouple1(thermoSCK, thermoCS1, thermoSO);
+MAX6675 thermocouple2(thermoSCK, thermoCS2, thermoSO);
+MAX6675 thermocouple3(thermoSCK, thermoCS3, thermoSO);
 
 // TLS client + MQTT
 WiFiClientSecure secureClient;
