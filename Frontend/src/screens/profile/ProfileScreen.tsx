@@ -12,10 +12,6 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import BottomNav from '../../components/common/BottomNav';
 import AlertModal from '../../components/common/AlertModal';
 import { colors } from '../../styles/colors';
-import { signOut } from 'firebase/auth';
-import { auth } from '../../services/firebase';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import api from '../../services/api';
 
 interface ProfileScreenProps {
   onNavigate?: (screen: string) => void;
@@ -40,56 +36,20 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
   const [activeTab, setActiveTab] = useState('Profile');
   const [showSignOutModal, setShowSignOutModal] = useState(false);
   const [showDeleteWarningModal, setShowDeleteWarningModal] = useState(false);
-  const [loading, setLoading] = useState(false);
-
-  // ─── Sign Out ───────────────────────────────────────────────────────────────
-  const handleSignOut = async () => {
-    try {
-      await signOut(auth);
-      await AsyncStorage.removeItem('idToken');
-      await AsyncStorage.removeItem('uid');
-      setShowSignOutModal(false);
-      onNavigate?.('CreateAnAccount');
-    } catch (error) {
-      setShowSignOutModal(false);
-      onNavigate?.('CreateAnAccount');
-    }
-  };
-
-  // ─── Delete Account ─────────────────────────────────────────────────────────
-  const handleDeleteAccount = async () => {
-    setLoading(true);
-    try {
-      const idToken = await AsyncStorage.getItem('idToken');
-      await api.delete('/api/auth/account', {
-        headers: { Authorization: `Bearer ${idToken}` },
-      });
-      await signOut(auth);
-      await AsyncStorage.removeItem('idToken');
-      await AsyncStorage.removeItem('uid');
-      setShowDeleteWarningModal(false);
-      onNavigate?.('CreateAnAccount');
-    } catch (error) {
-      setShowDeleteWarningModal(false);
-      onNavigate?.('DeleteAccount');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const options: ProfileOption[] = useMemo(
-    () => [
-      { label: 'Personal Details', action: () => onNavigate?.('PersonalDetails') },
-      { label: 'Allergies', action: () => onNavigate?.('ProfileAllergies') },
-      { label: 'Connect CookMate Smart Sensor', action: () => {} },
-      { label: 'Help & Support', action: () => onNavigate?.('HelpSupport') },
-      { label: 'About', action: () => onNavigate?.('About') },
-      { label: 'Terms & Conditions', action: () => onNavigate?.('TermsConditions') },
-      { label: 'Sign Out', action: () => setShowSignOutModal(true) },
-      { label: 'Delete My Account', action: () => setShowDeleteWarningModal(true) },
-    ],
-    [onNavigate]
-  );
+  () => [
+    { label: 'Personal Details', action: () => onNavigate?.('PersonalDetails') },
+    { label: 'Allergies', action: () => onNavigate?.('ProfileAllergies') },
+    { label: 'Connect CookMate Smart Sensor', action: () => {} },
+    { label: 'Help & Support', action: () => onNavigate?.('HelpSupport') },
+    { label: 'About', action: () => onNavigate?.('About') },
+    { label: 'Terms & Conditions', action: () => onNavigate?.('TermsConditions') },
+    { label: 'Sign Out', action: () => setShowSignOutModal(true) },
+    { label: 'Delete My Account', action: () => setShowDeleteWarningModal(true) },
+  ],
+  [onNavigate]
+);
 
   return (
     <View style={styles.container}>
@@ -105,6 +65,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
         >
           <MaterialCommunityIcons name="chevron-left" size={30} color={colors.headings} />
         </TouchableOpacity>
+
         <Text style={styles.title}>My Profile</Text>
       </View>
 
@@ -142,7 +103,6 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
         onNavigate={onNavigate}
       />
 
-      {/* Sign Out Modal */}
       <AlertModal
         visible={showSignOutModal}
         title="Are you sure you want to sign out?"
@@ -155,11 +115,13 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
           />
         )}
         onClose={() => setShowSignOutModal(false)}
-        onConfirm={handleSignOut}
-        confirmButtonText="Sign Out"
+        onConfirm={() => {
+          setShowSignOutModal(false);
+          onNavigate?.('CreateAnAccount');
+        }}
+        confirmButtonText="Continue"
       />
 
-      {/* Delete Account Modal */}
       <AlertModal
         visible={showDeleteWarningModal}
         title="Are you sure you want to Delete your account?"
@@ -172,8 +134,11 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
           />
         )}
         onClose={() => setShowDeleteWarningModal(false)}
-        onConfirm={handleDeleteAccount}
-        confirmButtonText={loading ? 'Deleting...' : 'Delete'}
+        onConfirm={() => {
+          setShowDeleteWarningModal(false);
+          onNavigate?.('DeleteAccount');
+        }}
+        confirmButtonText="Continue"
       />
     </View>
   );

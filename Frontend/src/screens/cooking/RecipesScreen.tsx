@@ -48,14 +48,11 @@ const RecipesScreen: React.FC<RecipesScreenProps> = ({
   };
 
   const handleRecipeFavoritePress = (recipe: any) => {
-  const isFavorite = favoriteRecipes.some(
-    (favorite) => favorite.id === recipe.title || favorite.title === recipe.title
-  );
-  if (!isFavorite) {
-    // Add to favorites — pass full recipe with id set to title
-    onToggleFavorite({ ...recipe, id: recipe.title });
-    return;
-  }
+    const isFavorite = favoriteRecipes.some((favorite) => favorite.id === recipe.title);
+    if (!isFavorite) {
+      onToggleFavorite(recipe);
+      return;
+    }
     setRecipeToRemove(recipe);
     setRemoveModalVisible(true);
   };
@@ -115,8 +112,7 @@ const RecipesScreen: React.FC<RecipesScreenProps> = ({
                 name={item.title}
                 image={item.image ?? null}
                 duration={`${item.cookTimeMinutes} min`}
-                isFavorite={favoriteRecipes.some((recipe) => recipe.title === item.title || recipe.id === item.title
-          )}
+                isFavorite={favoriteRecipes.some((recipe) => recipe.title === item.title)}
                 onToggleFavorite={() => handleRecipeFavoritePress(item)}
                 onPress={() => {
                   setSelectedRecipe(item);
