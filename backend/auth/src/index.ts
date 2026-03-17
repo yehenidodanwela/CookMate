@@ -1,6 +1,7 @@
+import dotenv from "dotenv";
+dotenv.config();
 import express, { Request, Response } from "express";
 import cors from "cors";
-import dotenv from "dotenv";
 
 // Initialize Firebase before importing routes
 import "./config/firebase";
@@ -8,7 +9,7 @@ import "./config/firebase";
 import authRoutes from "./routes/authRoutes";
 import recipeRoutes from "./routes/recipeRoutes";
 
-dotenv.config();
+
 
 const app = express();
 const PORT = process.env.PORT ?? 5000;
@@ -21,7 +22,6 @@ const allowedOrigins = (process.env.ALLOWED_ORIGINS ?? "http://localhost:8081")
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (e.g. React Native / Postman)
       if (!origin || allowedOrigins.includes(origin)) {
         callback(null, true);
       } else {
@@ -38,7 +38,10 @@ app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
 
 // ─── Routes ────────────────────────────────────────────────────────────────────
+console.log("authRoutes value:", authRoutes);
 app.use("/api/auth", authRoutes);
+console.log("Auth routes mounted at /api/auth");
+
 app.use("/api/recipes", recipeRoutes);
 
 // ─── Health Check ──────────────────────────────────────────────────────────────
@@ -57,7 +60,7 @@ app.use((_req: Request, res: Response) => {
 
 // ─── Start Server ─────────────────────────────────────────────────────────────
 app.listen(PORT, () => {
-  console.log(`\n🚀 CookMate API running on http://localhost:${PORT}`);
+  console.log(`\n CookMate API running on http://localhost:${PORT}`);
   console.log(`   Environment: ${process.env.NODE_ENV ?? "development"}`);
   console.log(`   Health check: http://localhost:${PORT}/health\n`);
 });

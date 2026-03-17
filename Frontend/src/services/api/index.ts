@@ -1,16 +1,95 @@
+import { Platform } from 'react-native';
+import Constants from 'expo-constants';
+
 export type CuisineTypeItem = {
 	id: string;
 	name: string;
 };
 
-export const fetchAllCuisineTypes = async (): Promise<CuisineTypeItem[]> => {
-	const baseUrl = (process.env.EXPO_PUBLIC_API_BASE_URL ?? '').trim();
-	if (!baseUrl) {
-		throw new Error('API base URL is not configured. Set EXPO_PUBLIC_API_BASE_URL.');
+const DEFAULT_WEB_API_BASE_URL = 'http://localhost:5000';
+const DEFAULT_ANDROID_EMULATOR_API_BASE_URL = 'http://10.0.2.2:5000';
+
+const getApiBaseUrl = (): string => {
+	const env = (process.env.EXPO_PUBLIC_API_BASE_URL ?? '').trim();
+	let url = env;
+
+	if (!url) {
+		if (Platform.OS === 'web') {
+			url = DEFAULT_WEB_API_BASE_URL;
+		} else {
+			// Try to infer the host from Expo's debugger host (works for physical devices and emulators).
+			// Depending on the Expo SDK / runtime, the debugger host can appear in different fields.
+			const hostFromExpo =
+				(Constants.manifest as any)?.debuggerHost?.split(':')[0] ??
+				(Constants.manifest as any)?.packagerOpts?.hostUri?.split(':')[0] ??
+				(Constants as any).debuggerHost?.split(':')[0] ??
+				(Constants as any).manifest2?.debuggerHost?.split(':')[0] ??
+				(Constants.expoConfig as any)?.hostUri?.split(':')[0];
+
+			if (hostFromExpo) {
+				url = `http://${hostFromExpo}:5000`;
+				console.warn(
+					`EXPO_PUBLIC_API_BASE_URL not set; derived from Expo host: ${url}`
+				);
+			} else {
+				// If the app is running on a physical device, the emulator host shortcut (10.0.2.2)
+				// will not work. Set EXPO_PUBLIC_API_BASE_URL to your machine IP (e.g. http://10.0.0.123:5000).
+				url = DEFAULT_ANDROID_EMULATOR_API_BASE_URL;
+				console.warn(
+					'EXPO_PUBLIC_API_BASE_URL is not set. Defaulting to emulator URL (10.0.2.2). ' +
+					'If you are running on a physical device, set EXPO_PUBLIC_API_BASE_URL to http://<your-machine-ip>:5000'
+				);
+			}
+		}
 	}
 
+	// Ensure base URL is a valid URL; this helps catch typos like 10.2.2.:5000
+	try {
+		new URL(url);
+	} catch (err) {
+		throw new Error(
+			`Invalid API base URL: "${url}". Please set EXPO_PUBLIC_API_BASE_URL to a valid URL (example: http://10.0.2.2:5000).`
+		);
+	}
+
+	console.log(`Using API base URL: ${url}`);
+	return url;
+};
+
+const fetchWithTimeout = async (
+	input: RequestInfo,
+	init: RequestInit = {},
+	timeoutMs = 10000
+): Promise<Response> => {
+	const controller = new AbortController();
+	const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+
+	try {
+		return await fetch(input, { ...init, signal: controller.signal });
+	} catch (error: unknown) {
+		const message =
+			error instanceof Error
+				? error.message
+				: String(error);
+
+		const isTimeout = message === 'The operation was aborted.' || message === 'Aborted';
+		const extra = isTimeout
+			? ' (request timed out; is the backend server running and reachable?)'
+			: '';
+
+		const fullMessage = `API fetch failed (${input}): ${message}${extra}`;
+		console.error(fullMessage, error);
+		throw new Error(fullMessage);
+	} finally {
+		clearTimeout(timeoutId);
+	}
+};
+
+export const fetchAllCuisineTypes = async (): Promise<CuisineTypeItem[]> => {
+	const baseUrl = getApiBaseUrl();
+
 	const endpoint = `${baseUrl}/api/cuisines`;
-	const response = await fetch(endpoint, {
+	const response = await fetchWithTimeout(endpoint, {
 		method: 'GET',
 		headers: {
 			'Content-Type': 'application/json',
@@ -37,13 +116,10 @@ export type DietPreferenceItem = {
 };
 
 export const fetchAllDietPreferences = async (): Promise<DietPreferenceItem[]> => {
-	const baseUrl = (process.env.EXPO_PUBLIC_API_BASE_URL ?? '').trim();
-	if (!baseUrl) {
-		throw new Error('API base URL is not configured. Set EXPO_PUBLIC_API_BASE_URL.');
-	}
+	const baseUrl = getApiBaseUrl();
 
 	const endpoint = `${baseUrl}/api/preferences`;
-	const response = await fetch(endpoint, {
+	const response = await fetchWithTimeout(endpoint, {
 		method: 'GET',
 		headers: {
 			'Content-Type': 'application/json',
@@ -70,13 +146,10 @@ export type MealTypeItem = {
 };
 
 export const fetchAllMealTypes = async (): Promise<MealTypeItem[]> => {
-	const baseUrl = (process.env.EXPO_PUBLIC_API_BASE_URL ?? '').trim();
-	if (!baseUrl) {
-		throw new Error('API base URL is not configured. Set EXPO_PUBLIC_API_BASE_URL.');
-	}
+	const baseUrl = getApiBaseUrl();
 
 	const endpoint = `${baseUrl}/api/mealtypes`;
-	const response = await fetch(endpoint, {
+	const response = await fetchWithTimeout(endpoint, {
 		method: 'GET',
 		headers: {
 			'Content-Type': 'application/json',
@@ -103,13 +176,10 @@ export type AllergyItem = {
 };
 
 export const fetchAllAllergies = async (): Promise<AllergyItem[]> => {
-	const baseUrl = (process.env.EXPO_PUBLIC_API_BASE_URL ?? '').trim();
-	if (!baseUrl) {
-		throw new Error('API base URL is not configured. Set EXPO_PUBLIC_API_BASE_URL.');
-	}
+	const baseUrl = getApiBaseUrl();
 
 	const endpoint = `${baseUrl}/api/allergies`;
-	const response = await fetch(endpoint, {
+	const response = await fetchWithTimeout(endpoint, {
 		method: 'GET',
 		headers: {
 			'Content-Type': 'application/json',
@@ -180,15 +250,12 @@ export const submitRecipeFeedback = async (
 };
 
 export const fetchUserAllergies = async (userId: string): Promise<string[] | null> => {
-	const baseUrl = (process.env.EXPO_PUBLIC_API_BASE_URL ?? '').trim();
-	if (!baseUrl) {
-		return null;
-	}
+	const baseUrl = getApiBaseUrl();
 
 	const endpoint = `${baseUrl}/api/users/${encodeURIComponent(userId)}/allergies`;
 
 	try {
-		const response = await fetch(endpoint, {
+const response = await fetchWithTimeout(endpoint, {
 			method: 'GET',
 			headers: {
 				'Content-Type': 'application/json',
@@ -211,13 +278,10 @@ export const fetchUserAllergies = async (userId: string): Promise<string[] | nul
 };
 
 export const fetchIngredientCategories = async (): Promise<IngredientCategory[]> => {
-	const baseUrl = (process.env.EXPO_PUBLIC_API_BASE_URL ?? '').trim();
-	if (!baseUrl) {
-		throw new Error('API base URL is not configured. Set EXPO_PUBLIC_API_BASE_URL.');
-	}
+	const baseUrl = getApiBaseUrl();
 
 	const endpoint = `${baseUrl}/api/ingredients`;
-	const response = await fetch(endpoint, {
+	const response = await fetchWithTimeout(endpoint, {
 		method: 'GET',
 		headers: {
 			'Content-Type': 'application/json',
@@ -314,10 +378,7 @@ export const updateUserAllergies = async (
 	userId: string,
 	allergies: string[]
 ): Promise<void> => {
-	const baseUrl = (process.env.EXPO_PUBLIC_API_BASE_URL ?? '').trim();
-	if (!baseUrl) {
-		return;
-	}
+	const baseUrl = getApiBaseUrl();
 
 	const endpoint = `${baseUrl}/api/users/${encodeURIComponent(userId)}/allergies`;
 
@@ -356,8 +417,7 @@ export type AIRecipe = {
 };
 
 export const generateRecipesAI = async (params: GenerateRecipesAIParams): Promise<AIRecipe[]> => {
-	const baseUrl = (process.env.EXPO_PUBLIC_API_BASE_URL ?? '').trim();
-	if (!baseUrl) throw new Error('API base URL is not configured.');
+	const baseUrl = getApiBaseUrl();
 	const endpoint = `${baseUrl}/ai/generate-recipes`;
 	const response = await fetch(endpoint, {
 		method: 'POST',
@@ -370,8 +430,7 @@ export const generateRecipesAI = async (params: GenerateRecipesAIParams): Promis
 };
 
 export const fetchAIRecipeById = async (recipeId: string): Promise<AIRecipe> => {
-	const baseUrl = (process.env.EXPO_PUBLIC_API_BASE_URL ?? '').trim();
-	if (!baseUrl) throw new Error('API base URL is not configured.');
+	const baseUrl = getApiBaseUrl();
 	const endpoint = `${baseUrl}/ai/recipe/${encodeURIComponent(recipeId)}`;
 	const response = await fetch(endpoint, {
 		method: 'GET',

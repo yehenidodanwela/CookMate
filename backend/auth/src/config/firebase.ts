@@ -3,7 +3,6 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-
 const initializeFirebase = (): void => {
   if (admin.apps.length > 0) return; // already initialized
 
@@ -27,7 +26,7 @@ const initializeFirebase = (): void => {
     } as any),
   });
 
-  console.log("✅ Firebase Admin SDK initialized");
+  console.log(" Firebase Admin SDK initialized");
 };
 
 initializeFirebase();

@@ -4,6 +4,7 @@ import {
   getMe,
   updateProfile,
   forgotPassword,
+  resetPassword,
   updateAllergies,
   updateFcmToken,
   deleteAccount,
@@ -11,6 +12,12 @@ import {
 import { verifyToken } from "../middleware/verifyToken";
 
 const router = Router();
+
+console.log("Auth routes mounted");
+
+router.get("/test", (_req, res) => {
+  res.json({ success: true, message: "Auth router is working" });
+});
 
 // ─── Public Routes ────────────────────────────────────────────────────────────
 
@@ -21,7 +28,24 @@ const router = Router();
  */
 router.post("/signup", signUp);
 
+/**
+ * POST /api/auth/forgot-password
+ * Sends a 6-digit password reset code via email.
+ * Body: { email }
+ *
+ * NOTE: This endpoint intentionally returns 200 for all requests to avoid
+ * leaking whether an email exists.
+ */
+router.post("/forgot-password", forgotPassword);
 
+/**
+ * POST /api/auth/reset-password
+ * Resets the user's password using a 6-digit code previously emailed.
+ * Body: { email, code, newPassword }
+ */
+router.post("/reset-password", resetPassword);
+
+// ─── Protected Routes (require valid Firebase ID token) ───────────────────────
 
 /**
  * GET /api/auth/me
@@ -35,14 +59,6 @@ router.get("/me", verifyToken, getMe);
  * Body: { firstName?, lastName?, newPassword? }
  */
 router.put("/profile", verifyToken, updateProfile);
-
-/**
- * POST /api/auth/forgot-password
- * Sends a password-reset email via Firebase Auth.
- * Body: { email }
- */
-router.post("/forgot-password", forgotPassword);
-
 
 /**
  * PUT /api/auth/allergies

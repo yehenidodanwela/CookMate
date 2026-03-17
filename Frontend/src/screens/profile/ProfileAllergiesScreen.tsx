@@ -53,17 +53,22 @@ const ProfileAllergiesScreen: React.FC<ProfileAllergiesScreenProps> = ({
       setAllergyList(cachedList);
       fetchAllAllergies()
         .then((data) => {
-          setAllergyList(Array.isArray(data) ? data.filter((item) => !isNoneTag(item.name)) : []);
-          AsyncStorage.setItem('allergyList', JSON.stringify(data));
+          const filtered = Array.isArray(data) ? data.filter((item) => !isNoneTag(item.name)) : [];
+          setAllergyList(filtered);
+          AsyncStorage.setItem('allergyList', JSON.stringify(filtered));
           setError(null);
-          setLoading(false);
         })
-        .catch(() => {
-          setError('Failed to load allergies');
+        .catch((fetchError: unknown) => {
+          console.error('fetchAllAllergies error:', fetchError);
+          const message =
+            fetchError instanceof Error
+              ? fetchError.message
+              : 'Failed to load allergies';
+          setError(message);
+        })
+        .finally(() => {
           setLoading(false);
         });
-      // If fetchAllAllergies never resolves, ensure loading is false after cache
-      if (!cachedList.length) setLoading(false);
     })();
   }, []);
 
@@ -129,6 +134,34 @@ const ProfileAllergiesScreen: React.FC<ProfileAllergiesScreenProps> = ({
       {loading ? (
         <View style={[styles.scrollContainer, styles.centerStateContainer, styles.scrollContent]}>
           <Text style={[styles.stateText, { textAlign: 'center', fontSize: 14 }]}>Loading allergies...</Text>
+        </View>
+      ) : error ? (
+        <View style={[styles.scrollContainer, styles.centerStateContainer, styles.scrollContent]}>
+          <Text style={[styles.stateText, { fontWeight: 'bold', fontSize: 18 }]}>Unable to load allergies</Text>
+          <Text style={[styles.stateText, { marginTop: 8 }]}>{error}</Text>
+          <AppButton
+            title="Retry"
+            onPress={() => {
+              setLoading(true);
+              setError(null);
+              setAllergyList([]);
+              void (async () => {
+                try {
+                  const data = await fetchAllAllergies();
+                  const filtered = Array.isArray(data) ? data.filter((item) => !isNoneTag(item.name)) : [];
+                  setAllergyList(filtered);
+                  await AsyncStorage.setItem('allergyList', JSON.stringify(filtered));
+                  setError(null);
+                } catch (fetchError: any) {
+                  console.error('Retry fetchAllAllergies error:', fetchError);
+                  setError(fetchError?.message ?? 'Failed to load allergies');
+                } finally {
+                  setLoading(false);
+                }
+              })();
+            }}
+            style={styles.retryButton}
+          />
         </View>
       ) : filteredAllergies.length === 0 && searchQuery.trim() ? (
         <View style={[styles.scrollContainer, styles.centerStateContainer, styles.scrollContent]}>
@@ -264,5 +297,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 24,
+  },
+  retryButton: {
+    marginTop: 16,
+    width: 160,
+    alignSelf: 'center',
   },
 });

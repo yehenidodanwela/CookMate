@@ -12,6 +12,7 @@ import { uiSounds } from '../../services/audio/uiSounds';
 interface Ingredient {
   id: string;
   name: string;
+  children?: Ingredient[];
 }
 
 interface Category {

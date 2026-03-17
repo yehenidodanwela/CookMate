@@ -5,7 +5,6 @@ import {
   removeFavorite,
   checkFavorite,
   clearFavorites,
-  
 } from "../controllers/favoritesController";
 import { verifyToken } from "../middleware/verifyToken";
 
@@ -17,6 +16,12 @@ router.use(verifyToken);
 /**
  * GET /api/recipes/favorites
  * Returns all favourite recipes (full objects) for the current user.
+ *
+ * Response:
+ * {
+ *   success: true,
+ *   data: { favorites: RecipeDocument[] }
+ * }
  */
 router.get("/favorites", getFavorites);
 
@@ -30,7 +35,8 @@ router.post("/favorites", addFavorite);
 /**
  * GET /api/recipes/favorites/check/:recipeId
  * Returns whether a specific recipe is in the user's favourites.
- 
+ *
+ * Response: { success: true, data: { isFavorite: boolean } }
  */
 router.get("/favorites/check/:recipeId", checkFavorite);
 

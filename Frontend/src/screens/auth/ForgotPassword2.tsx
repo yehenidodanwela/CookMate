@@ -1,5 +1,5 @@
 import AppButton from '../../components/common/AppButton';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -7,43 +7,59 @@ import {
   TouchableOpacity,
   StyleSheet,
   SafeAreaView,
+  ActivityIndicator,
 } from 'react-native';
 import {typography} from '../../themes';
 import {colors} from '../../styles/colors';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import api from '../../services/api';
 
 type ForgotPassword2ScreenProps = {
-  onNavigate?: (screen: string) => void;
+  onNavigate?: (screen: string, data?: any) => void;
 };
 
-
-
-
 const ForgotPassword2Screen = ({onNavigate}: ForgotPassword2ScreenProps) => {
-  const [code, setCode] = useState('');
-  const [focusedField, setFocusedField] = useState<string | null>(null);
-  const [error, setError] = useState('');
+  const [email, setEmail] = useState('');
+  const [resetCode, setResetCode] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState('');
 
+  useEffect(() => {
+    // Load last entered email (if any) so we can resend
+    void (async () => {
+      const stored = await AsyncStorage.getItem('forgotPasswordEmail');
+      if (stored) {
+        setEmail(stored);
+      }
+    })();
+  }, []);
 
-  const validate = () => {
-  let message = '';
+  const handleResend = async () => {
+    if (!email) {
+      setMessage('No email saved. Please go back and enter your email.');
+      return;
+    }
 
-  if (!code.trim()) {
-    message = 'Code is required!';
-  } else if (code !== '123456') {
-    message = 'Incorrect code!';
-  }
-
-    setError(message);
-    return message === '';
+    setLoading(true);
+    try {
+      await api.post('/api/auth/forgot-password', { email });
+      setMessage('Verification email resent. Please check your inbox.');
+    } catch (error: any) {
+      setMessage('Failed to resend email. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleContinue = () => {
-  const isValid = validate();
+    const code = resetCode.trim();
+    if (!/^[0-9]{6}$/.test(code)) {
+      setMessage('Please enter the 6-digit code from the email.');
+      return;
+    }
 
-  if (isValid) {
-    onNavigate?.('NewPassword');
-  }
-};
+    onNavigate?.('NewPassword', { resetCode: code });
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -56,47 +72,42 @@ const ForgotPassword2Screen = ({onNavigate}: ForgotPassword2ScreenProps) => {
         <Text style={[styles.headerTitle,typography.h3]}>Forgot Your Password?</Text>
       </View>
 
-      {/* Text section */}
       <View style={styles.textSection}>
-        <Text style={styles.title}>Enter verification code</Text>
+        <Text style={styles.title}>Check your email</Text>
         <Text style={styles.subtitle}>
-            A verification code has been sent to your email. Please enter it below.         
+          A 6-digit reset code has been sent to your email address.
         </Text>
+        {email ? <Text style={styles.emailText}>{email}</Text> : null}
+        {message ? <Text style={styles.messageText}>{message}</Text> : null}
       </View>
 
-      {/*Code*/}
-      <TextInput
-        style={[
-          styles.input,
-          focusedField === 'code' && styles.inputFocused,
-          !!error && styles.inputError,
-        ]}
-        placeholder="Verification Code"
-        placeholderTextColor="#A0A0A0"
-        value={code}
-        onChangeText={(value) => {
-            setCode(value);
-        }}
-        autoCapitalize="none"
-        underlineColorAndroid="transparent"
-        onFocus={() => setFocusedField('code')}
-        onBlur={() => setFocusedField(null)}
-      />
+      <View style={styles.resetCodeSection}>
+        <Text style={styles.subtitle}>Enter the 6-digit code from the email:</Text>
+        <TextInput
+          style={[
+            styles.input,
+            resetCode ? styles.inputFocused : undefined,
+            message ? styles.inputError : undefined,
+          ]}
+          placeholder="Reset code"
+          placeholderTextColor="#A0A0A0"
+          value={resetCode}
+          onChangeText={(value) => setResetCode(value)}
+          autoCapitalize="none"
+          underlineColorAndroid="transparent"
+        />
+      </View>
 
-      {error ? <Text style={styles.errorText}>{error}</Text> : null}
-
-    <View style={styles.text}>
-      <Text style={styles.text1}>
-        Didn't receive the mail? 
-      </Text>
-      <TouchableOpacity activeOpacity={0.6}>
-        <Text style={styles.text2}>Resend Code</Text>
-      </TouchableOpacity>
-    </View>
-      
-
-
-
+      <View style={styles.text}>
+        <Text style={styles.text1}>Didn't receive the email?</Text>
+        <TouchableOpacity activeOpacity={0.6} onPress={handleResend}>
+          {loading ? (
+            <ActivityIndicator size="small" color="#FD7E0F" />
+          ) : (
+            <Text style={styles.text2}>Resend</Text>
+          )}
+        </TouchableOpacity>
+      </View>
 
       {/* Button */}
       <View style={styles.bottomSection}>
@@ -171,6 +182,17 @@ const styles = StyleSheet.create({
     width: '100%',
     textAlign: 'left',
   },
+  emailText: {
+    fontSize: 14,
+    color: '#222',
+    marginTop: 10,
+    fontWeight: '600',
+  },
+  messageText: {
+    fontSize: 14,
+    color: colors.bodyText,
+    marginTop: 8,
+  },
 
   input: {
     backgroundColor: 'white',
@@ -190,6 +212,13 @@ const styles = StyleSheet.create({
   inputFocused: {
     borderColor: '#FD7E0F',
     borderWidth: 2,
+  },
+
+  resetCodeSection: {
+    width: '80%',
+    alignSelf: 'center',
+    marginTop: 16,
+    marginBottom: 16,
   },
 
   inputError: {
@@ -214,14 +243,14 @@ text:{
 text1:{
     fontSize:15,
     color:colors.bodyText,
-    alignSlef:'center',
+    alignSelf:'center',
 },
 
 text2:{
     fontWeight:'bold',
     color:colors.bodyText,
     fontSize:15,
-    alignSlef:'center',
+    alignSelf:'center',
 
 },
   bottomSection: {

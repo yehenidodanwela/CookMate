@@ -1,8 +1,12 @@
 import React, { useState } from 'react';
-import {View,Text,TextInput,TouchableOpacity,StyleSheet,SafeAreaView,} from 'react-native';
-import {typography} from '../../themes';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, SafeAreaView, Alert } from 'react-native';
+import { typography } from '../../themes';
 import AppButton from '../../components/common/AppButton';
-import {colors} from '../../styles/colors';
+import { colors } from '../../styles/colors';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '../../services/firebase';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { saveToken } from '../../services/tokenStorage';
 
 type SignInScreenProps = {
   onNavigate: (screen: string, data?: any) => void;
@@ -16,21 +20,43 @@ const SignInScreen = ({ onNavigate }: SignInScreenProps) => {
   const [focusedField, setFocusedField] = useState<string | null>(null);
 
   const [errorMessage, setErrorMessage] = useState('');
-    
 
-  const handleSignIn = () => {
-  if (!email.trim() || !password.trim()) {
-    setErrorMessage('Please fill all fields');
-    return;
-  }
+  const handleSignIn = async () => {
+    if (!email.trim() || !password.trim()) {
+      setErrorMessage('Please fill in all fields.');
+      return;
+    }
 
-  if (email === 'test@gmail.com' && password === '123456') {
-    setErrorMessage('');
-    onNavigate('SensorAD');
-  } else {
-    setErrorMessage('Incorrect username or password');
-  }
-};
+    try {
+      // Sign in with Firebase directly to get ID token
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const idToken = await userCredential.user.getIdToken();
+
+      // Save token for future API calls
+      await saveToken(idToken);
+      await AsyncStorage.setItem('uid', userCredential.user.uid);
+
+      setErrorMessage('');
+      onNavigate('SensorAD');
+
+    } catch (error: any) {
+      const code = error?.code;
+
+      if (
+        code === 'auth/user-not-found' ||
+        code === 'auth/wrong-password' ||
+        code === 'auth/invalid-credential'
+      ) {
+        setErrorMessage('Incorrect email or password. Please try again.');
+      } else if (code === 'auth/too-many-requests') {
+        setErrorMessage('Too many attempts. Please try again later.');
+      } else if (code === 'auth/network-request-failed') {
+        setErrorMessage('No internet connection. Please check your connection.');
+      } else {
+        setErrorMessage('Something went wrong. Please try again.');
+      }
+    }
+  };
 
   return (
     <SafeAreaView style={styles.container}>

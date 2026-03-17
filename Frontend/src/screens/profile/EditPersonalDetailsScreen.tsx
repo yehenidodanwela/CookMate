@@ -24,6 +24,10 @@ import AppButton from '../../components/common/AppButton';
 import BottomNav from '../../components/common/BottomNav';
 import AlertModal from '../../components/common/AlertModal';
 import { colors } from '../../styles/colors';
+import { auth } from '../../services/firebase';
+import { EmailAuthProvider, reauthenticateWithCredential } from 'firebase/auth';
+import { getStoredToken } from '../../services/tokenStorage';
+import { updateProfile } from '../../services/authService';
 
 type PersonalDetails = {
   name: string;
@@ -82,17 +86,74 @@ const EditPersonalDetailsScreen: React.FC<EditPersonalDetailsScreenProps> = ({
     return !hasError;
   };
 
-  const handleSaveChanges = () => {
+  const handleSaveChanges = async () => {
     if (!validatePasswordFields()) {
       return;
     }
 
-    const fullName = `${firstName.trim()} ${lastName.trim()}`.trim();
-    onSaveDetails({
-      name: fullName || personalDetails.name,
-      email: email.trim() || personalDetails.email,
-    });
-    setShowSuccessModal(true);
+    // Require current password to confirm identity before updating.
+    const currentUser = auth.currentUser;
+    if (!currentUser) {
+      setCurrentPasswordError('Unable to verify identity. Please sign in again.');
+      return;
+    }
+
+    try {
+      const credential = EmailAuthProvider.credential(email.trim(), currentPassword);
+      await reauthenticateWithCredential(currentUser, credential);
+    } catch (error) {
+      setCurrentPasswordError('Incorrect email or password.');
+      return;
+    }
+
+    const updates: {
+      firstName?: string;
+      lastName?: string;
+      newPassword?: string;
+    } = {};
+
+    const newFirstName = firstName.trim();
+    const newLastName = lastName.trim();
+    const newEmail = email.trim();
+
+    if (newFirstName && newFirstName !== (personalDetails.name.split(' ')[0] ?? '')) {
+      updates.firstName = newFirstName;
+    }
+    if (newLastName && newLastName !== personalDetails.name.split(' ').slice(1).join(' ')) {
+      updates.lastName = newLastName;
+    }
+
+    if (newPassword.trim()) {
+      updates.newPassword = newPassword.trim();
+    }
+
+    // If user didn't make changes, just close.
+    if (!updates.firstName && !updates.lastName && !updates.newPassword) {
+      setShowSuccessModal(true);
+      return;
+    }
+
+    try {
+      // Ensure token is fresh after reauthentication
+      const token = await currentUser.getIdToken(true);
+      if (!token) {
+        setCurrentPasswordError('Please sign in again to update details.');
+        return;
+      }
+
+      await updateProfile(token, updates);
+
+      const fullName = `${newFirstName} ${newLastName}`.trim();
+      onSaveDetails({
+        name: fullName || personalDetails.name,
+        email: newEmail || personalDetails.email,
+      });
+
+      setShowSuccessModal(true);
+    } catch (error) {
+      setCurrentPasswordError('Failed to update profile. Please try again.');
+      console.error('Profile update error:', error);
+    }
   };
 
   return (
