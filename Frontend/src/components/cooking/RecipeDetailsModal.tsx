@@ -51,7 +51,7 @@ interface RecipeDetailsModalProps {
   onStartCooking?: (recipe: Recipe) => void;
 }
 
-const RecipeDetailsModal: React.FC<RecipeDetailsModalProps> = ({
+const RecipeDetailsModal: React.FC<RecipeDetailsModalProps | { visible: boolean; recipe: any; onClose: () => void; onStartCooking?: (recipe: any) => void; }> = ({
   visible,
   recipe,
   onClose,
@@ -59,12 +59,33 @@ const RecipeDetailsModal: React.FC<RecipeDetailsModalProps> = ({
 }) => {
   if (!recipe) return null;
 
+  const title = recipe.name || recipe.title || '';
+  const duration = recipe.duration || `${recipe.cookTimeMinutes || 0} min`;
+  const servings = String(recipe.servings || '1');
+  const description = recipe.description || recipe.shortDescription || '';
+  const image = recipe.image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400';
+
+  const formatIngredients = (list: any[]) => list ? list.map((i: any) => typeof i === 'string' ? i : `${i.quantity || ''} ${i.name || ''}`.trim()) : [];
+
+  const haveIngredients = formatIngredients(recipe.haveIngredients || recipe.userIngredients);
+  // Place AI's additional (missing) into the "need" section visually
+  const needIngredients = formatIngredients(recipe.needIngredients || recipe.additionalIngredients);
+  // In AI format we map additional to need, so additional is empty. Otherwise legacy.
+  const additionalIngredients = recipe.title ? [] : formatIngredients(recipe.additionalIngredients);
+
+  const nutrition = {
+    calories: recipe.nutrition?.calories !== undefined ? String(recipe.nutrition.calories) : '0',
+    protein: recipe.nutrition?.protein || '0g',
+    carbs: recipe.nutrition?.carbs || '0g',
+    fat: recipe.nutrition?.fat || '0g',
+  };
+
   return (
     <Modal visible={visible} animationType="fade" transparent={true}>
       <View style={styles.overlay}>
         <View style={styles.modalContent}>
           <View style={styles.header}>
-            <Text style={styles.recipeName} numberOfLines={1}>{recipe.name}</Text>
+            <Text style={styles.recipeName} numberOfLines={1}>{title}</Text>
             <TouchableOpacity
               onPress={() => {
                 playTapSound();
@@ -87,25 +108,25 @@ const RecipeDetailsModal: React.FC<RecipeDetailsModalProps> = ({
           >
             <View style={styles.scrollContent}>
               <View style={styles.imageContainer}>
-                <Image source={{ uri: recipe.image }} style={styles.image} />
+                <Image source={{ uri: image }} style={styles.image} />
                 <View style={styles.imageBadge}>
-                  <Text style={styles.badgeText}>{recipe.duration}</Text>
+                  <Text style={styles.badgeText}>{duration}</Text>
                 </View>
                 <View style={styles.servingsBadge}>
-                  <Text style={styles.badgeText}>{recipe.servings} Servings</Text>
+                  <Text style={styles.badgeText}>{servings} Servings</Text>
                 </View>
               </View>
 
               <Text style={styles.sectionTitle}>Description</Text>
-              <Text style={styles.descriptionText}>{recipe.description}</Text>
+              <Text style={styles.descriptionText}>{description}</Text>
 
               <Text style={styles.sectionTitle}>Ingredients</Text>
-              {recipe.haveIngredients.length > 0 && (
+              {haveIngredients.length > 0 && (
                 <View style={styles.ingredientSection}>
                   <Text style={styles.ingredientSubtitle}>
                     You have these:
                   </Text>
-                  {recipe.haveIngredients.map((ingredient, index) => (
+                  {haveIngredients.map((ingredient: string, index: number) => (
                     <Text key={index} style={styles.ingredientItem}>
                       • {ingredient}
                     </Text>
@@ -113,12 +134,12 @@ const RecipeDetailsModal: React.FC<RecipeDetailsModalProps> = ({
                 </View>
               )}
 
-              {recipe.needIngredients.length > 0 && (
+              {needIngredients.length > 0 && (
                 <View style={styles.ingredientSection}>
                   <Text style={styles.ingredientSubtitle}>
                     You need to get:
                   </Text>
-                  {recipe.needIngredients.map((ingredient, index) => (
+                  {needIngredients.map((ingredient: string, index: number) => (
                     <Text key={index} style={styles.ingredientItem}>
                       • {ingredient}
                     </Text>
@@ -126,12 +147,12 @@ const RecipeDetailsModal: React.FC<RecipeDetailsModalProps> = ({
                 </View>
               )}
 
-              {recipe.additionalIngredients.length > 0 && (
+              {additionalIngredients.length > 0 && (
                 <View style={styles.ingredientSection}>
                   <Text style={styles.ingredientSubtitle}>
                     Additional options:
                   </Text>
-                  {recipe.additionalIngredients.map((ingredient, index) => (
+                  {additionalIngredients.map((ingredient: string, index: number) => (
                     <Text key={index} style={styles.ingredientItem}>
                       • {ingredient}
                     </Text>
@@ -143,19 +164,19 @@ const RecipeDetailsModal: React.FC<RecipeDetailsModalProps> = ({
               <View style={styles.nutritionGrid}>
                 <View style={styles.nutritionItem}>
                   <Text style={styles.nutritionLabel}>Calories</Text>
-                  <Text style={styles.nutritionValue}>{recipe.nutrition.calories}</Text>
+                  <Text style={styles.nutritionValue}>{nutrition.calories}</Text>
                 </View>
                 <View style={styles.nutritionItem}>
                   <Text style={styles.nutritionLabel}>Protein</Text>
-                  <Text style={styles.nutritionValue}>{recipe.nutrition.protein}</Text>
+                  <Text style={styles.nutritionValue}>{nutrition.protein}</Text>
                 </View>
                 <View style={styles.nutritionItem}>
                   <Text style={styles.nutritionLabel}>Carbs</Text>
-                  <Text style={styles.nutritionValue}>{recipe.nutrition.carbs}</Text>
+                  <Text style={styles.nutritionValue}>{nutrition.carbs}</Text>
                 </View>
                 <View style={styles.nutritionItem}>
                   <Text style={styles.nutritionLabel}>Fat</Text>
-                  <Text style={styles.nutritionValue}>{recipe.nutrition.fat}</Text>
+                  <Text style={styles.nutritionValue}>{nutrition.fat}</Text>
                 </View>
               </View>
 

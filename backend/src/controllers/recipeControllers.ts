@@ -2,7 +2,7 @@ import { Response } from "express";
 import { AuthenticatedRequest, ApiResponse } from "../types";
 import { db } from "../config/firebase";  // Ensure Firestore is configured
 
-const FLASK_AI_URL = process.env.FLASK_AI_URL ?? "http://localhost:5002";
+const FLASK_AI_URL = process.env.FLASK_AI_URL ?? "http://127.0.0.1:5002";
 
 const PLAN_LIMITS = {
   free: 10,

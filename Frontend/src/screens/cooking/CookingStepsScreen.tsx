@@ -73,7 +73,7 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
     const stepTextOpacity = useRef(new Animated.Value(0)).current;
     const finalCharacterOpacity = useRef(new Animated.Value(0)).current;
 
-    const steps = recipe.steps || [];
+    const steps = (recipe.steps || []).map((s: any) => typeof s === 'string' ? s : (s.instruction || ''));
     const totalSteps = steps.length;
 
     const isOddStep = (currentStep + 1) % 2 === 1;

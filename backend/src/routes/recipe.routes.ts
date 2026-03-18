@@ -12,6 +12,7 @@ import {
   getReviews,
   getAverageRating,
 } from "../controllers/review.controller";
+import { generateRecipes } from "../controllers/recipeControllers";
 
 const router = Router();
 
@@ -26,5 +27,7 @@ router.delete("/favorites", clearFavorites);
 router.post("/:recipeId/reviews", verifyToken, addReview);
 router.get("/:recipeId/reviews", getReviews);
 router.get("/:recipeId/reviews/average", getAverageRating);
+
+router.post("/generate", verifyToken, generateRecipes);
 
 export default router;
