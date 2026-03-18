@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { SafeAreaView, ActivityIndicator, View, AppState } from 'react-native';
+import { SafeAreaView, ActivityIndicator, View, AppState, Alert } from 'react-native';
 import { useFonts } from 'expo-font';
 
 import SplashScreen from '../screens/auth/SplashScreen';
@@ -117,8 +117,22 @@ export default function App() {
       setAiRecipes([]);
       void (async () => {
         try {
+          // Map selected ingredient IDs to their string names for the AI backend
+          const selectedIngredientNames: string[] = [];
+          const findNames = (items: any[]) => {
+            for (const item of items) {
+              if (selectedIngredients.includes(item.id)) {
+                selectedIngredientNames.push(item.name);
+              }
+              if (item.children) {
+                findNames(item.children);
+              }
+            }
+          };
+          findNames(prefetchedIngredientCategories.flatMap(c => c.ingredients));
+
           const result = await generateRecipes({
-            selectedIngredients,
+            selectedIngredients: selectedIngredientNames,
             allergies: userAllergies,
             servings: parseInt(servings),
             meal_type: selectedMealTypes[0] ?? "",
@@ -126,8 +140,9 @@ export default function App() {
             diet_tag: selectedDietPreferences[0] ?? "",
           });
           setAiRecipes(result.recipes);
-        } catch (error) {
+        } catch (error: any) {
           console.error("Failed to generate recipes:", error);
+          Alert.alert("Recipe Generation Error", error?.message || String(error));
         } finally {
           setIsLoadingRecipes(false);
         }
