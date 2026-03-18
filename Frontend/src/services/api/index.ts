@@ -9,13 +9,17 @@ export type CuisineTypeItem = {
 const DEFAULT_WEB_API_BASE_URL = 'http://localhost:5000';
 const DEFAULT_ANDROID_EMULATOR_API_BASE_URL = 'http://10.0.2.2:5000';
 
-const getApiBaseUrl = (): string => {
-	const env = (process.env.EXPO_PUBLIC_API_BASE_URL ?? '').trim();
+export const getApiBaseUrl = (
+	defaultPort = 5000,
+	envVar: string = 'EXPO_PUBLIC_API_BASE_URL'
+): string => {
+	const env = (process.env[envVar as keyof typeof process.env] ?? '').trim();
 	let url = env;
 
+	// If the env var is not set, build the URL off the current Expo host + default port.
 	if (!url) {
 		if (Platform.OS === 'web') {
-			url = DEFAULT_WEB_API_BASE_URL;
+			url = `http://localhost:${defaultPort}`;
 		} else {
 			// Try to infer the host from Expo's debugger host (works for physical devices and emulators).
 			// Depending on the Expo SDK / runtime, the debugger host can appear in different fields.
@@ -27,28 +31,28 @@ const getApiBaseUrl = (): string => {
 				(Constants.expoConfig as any)?.hostUri?.split(':')[0];
 
 			if (hostFromExpo) {
-				url = `http://${hostFromExpo}:5000`;
+				url = `http://${hostFromExpo}:${defaultPort}`;
 				console.warn(
-					`EXPO_PUBLIC_API_BASE_URL not set; derived from Expo host: ${url}`
+					`${envVar} not set; derived from Expo host: ${url}`
 				);
 			} else {
 				// If the app is running on a physical device, the emulator host shortcut (10.0.2.2)
-				// will not work. Set EXPO_PUBLIC_API_BASE_URL to your machine IP (e.g. http://10.0.0.123:5000).
-				url = DEFAULT_ANDROID_EMULATOR_API_BASE_URL;
+				// will not work. Set the env var to your machine IP (e.g. http://10.0.0.123:5000).
+				url = defaultPort === 5000 ? DEFAULT_ANDROID_EMULATOR_API_BASE_URL : `http://10.0.2.2:${defaultPort}`;
 				console.warn(
-					'EXPO_PUBLIC_API_BASE_URL is not set. Defaulting to emulator URL (10.0.2.2). ' +
-					'If you are running on a physical device, set EXPO_PUBLIC_API_BASE_URL to http://<your-machine-ip>:5000'
+					`${envVar} is not set. Defaulting to emulator URL (${url}). ` +
+					`If you are running on a physical device, set ${envVar} to http://<your-machine-ip>:${defaultPort}`
 				);
 			}
 		}
 	}
 
-	// Ensure base URL is a valid URL; this helps catch typos like 10.2.2.:5000
+	// Ensure base URL is well-formed.
 	try {
 		new URL(url);
 	} catch (err) {
 		throw new Error(
-			`Invalid API base URL: "${url}". Please set EXPO_PUBLIC_API_BASE_URL to a valid URL (example: http://10.0.2.2:5000).`
+			`Invalid API base URL: "${url}". Please set ${envVar} to a valid URL (example: http://10.0.2.2:${defaultPort}).`
 		);
 	}
 

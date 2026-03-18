@@ -184,9 +184,9 @@ export default function App() {
       const fullName = `${firstName} ${lastName}`.trim() || personalDetails.name || 'Chef';
 
       setPersonalDetails({ name: fullName, email });
-      return fullName;
+      return firstName || personalDetails.name.split(' ')[0] || 'Chef';
     } catch {
-      return personalDetails.name.trim() || 'Chef';
+      return personalDetails.name.split(' ')[0] || 'Chef';
     }
   };
 

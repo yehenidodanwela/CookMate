@@ -12,6 +12,10 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import BottomNav from '../../components/common/BottomNav';
 import AlertModal from '../../components/common/AlertModal';
 import { colors } from '../../styles/colors';
+import { signOut } from 'firebase/auth';
+import { auth } from '../../services/firebase';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import api from '../../services/api';
 
 interface ProfileScreenProps {
   onNavigate?: (screen: string) => void;
