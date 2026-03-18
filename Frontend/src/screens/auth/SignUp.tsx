@@ -1,10 +1,13 @@
+
 import AppButton from '../../components/common/AppButton';
 import React, { useState } from 'react';
 import { View, Image, Text, TextInput, TouchableOpacity, StyleSheet, Modal, ScrollView, } from 'react-native';
 import { typography } from '../../themes';
 import Checkbox from 'expo-checkbox';
 import AlertModal from '../../components/common/AlertModal';
-
+import api from '../../services/api';
+import { signUpUser, getToken } from '../../services/authService';
+import { saveToken } from '../../services/tokenStorage';
 
 //Defines tsx, what fields sign up form should have
 interface SignUpData {
@@ -79,7 +82,7 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
   });
 
   //Runs validation for allfields when create ac button ispressed
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     validateField('firstName', formData.firstName);
     validateField('lastName', formData.lastName);
     validateField('email', formData.email);
@@ -91,18 +94,31 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
     agreeTerms: !isChecked ? '*Please agree to the Terms & Conditions' : undefined,
   }))
 
-    // 2. The Easy Way: Extract your data so it's easy to read
-    const { firstName, lastName, email, password, confirmPswd } = formData;
+   const { firstName, lastName, email, password, confirmPswd } = formData;
 
-    // 3. Check everything in one clean line!
     if (
-      firstName && lastName && emailRegex.test(email) &&
+      firstName && lastName && emailRegex.test(email) && 
       password.length >= 6 && password === confirmPswd && isChecked
     ) {
-      // If all conditions are met, show the success modal!
-      setShowAlert(true);
-    }
+      try {
+        // Send to your backend
+        await api.post('/api/auth/signup', {
+          firstName,
+          lastName,
+          email,
+          password,
+        });
 
+        // Show success modal (same as before)
+        setShowAlert(true);
+
+      } catch (error: any) {
+        const message = error.response?.data?.message || 'Sign up failed';
+        
+        // Show error in alert
+        alert(message);
+      }
+    }
   };
 
   //validating one field at a  time

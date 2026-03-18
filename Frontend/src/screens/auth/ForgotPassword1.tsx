@@ -9,10 +9,13 @@ import {
   SafeAreaView,
 } from 'react-native';
 import {typography} from '../../themes';
-import ForgotPassword2Screen from './ForgotPassword2';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import api from '../../services/api';
+
 type ForgotPassword1ScreenProps = {
   onNavigate?: (screen: string) => void;
 };
+
 const emailRegex = /\S+@\S+\.\S+/;
 
 
@@ -21,6 +24,7 @@ const ForgotPassword1Screen = ({onNavigate}: ForgotPassword1ScreenProps) => {
   const [email, setEmail] = useState('');
   const [focusedField, setFocusedField] = useState<string | null>(null);
   const [emailError, setEmailError] = useState('');
+  const [loading, setLoading] = useState(false);
 
 
   const validateEmail = (value: string) => {
@@ -36,15 +40,29 @@ const ForgotPassword1Screen = ({onNavigate}: ForgotPassword1ScreenProps) => {
     return message === '';
   };
 
-  const handleContinue=() => {
+  const handleContinue = async () => {
     const isValid = validateEmail(email);
+    if (!isValid) return;
 
-    if (isValid) {
+    setLoading(true);
+    try {
+      await api.post('/api/auth/forgot-password', { email });
+
+      // Store email for the next step (resend / reset password)
+      await AsyncStorage.setItem('forgotPasswordEmail', email);
       onNavigate?.('ForgotPassword2');
+    } catch (error: any) {
+      console.error("ForgotPassword1 error:", error);
+      const serverMessage = error?.response?.data?.message;
+      const displayMessage =
+        serverMessage ||
+        error?.message ||
+        'Unable to request reset code. Please check your connection and try again.';
+      setEmailError(displayMessage);
+    } finally {
+      setLoading(false);
     }
   };
-  
-
   return (
     <SafeAreaView style={styles.container}>
       {/* Top bar */}
@@ -60,7 +78,7 @@ const ForgotPassword1Screen = ({onNavigate}: ForgotPassword1ScreenProps) => {
       <View style={styles.textSection}>
         <Text style={styles.title}>Hello There!</Text>
         <Text style={styles.subtitle}>
-          Enter your email address. We will send you a verification code
+          Enter your email address. We will send you a six-digit code via email.
         </Text>
       </View>
 
@@ -92,7 +110,8 @@ const ForgotPassword1Screen = ({onNavigate}: ForgotPassword1ScreenProps) => {
         <AppButton
           style={styles.continueButton}
           onPress={handleContinue}
-          title="Continue"
+          title={loading ? 'Sending...' : 'Continue'}
+          playClickSound={!loading}
         />
       </View>
     </SafeAreaView>

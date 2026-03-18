@@ -26,6 +26,10 @@ import AppButton from '../../components/common/AppButton';
 import AlertModal from '../../components/common/AlertModal';
 import BottomNav from '../../components/common/BottomNav';
 import { colors } from '../../styles/colors';
+import { auth } from '../../services/firebase';
+import { EmailAuthProvider, reauthenticateWithCredential, signOut } from 'firebase/auth';
+import { removeToken } from '../../services/tokenStorage';
+import { deleteAccount } from '../../services/authService';
 
 interface DeleteAccountScreenProps {
   onNavigate?: (screen: string) => void;
@@ -54,14 +58,43 @@ const DeleteAccountScreen: React.FC<DeleteAccountScreenProps> = ({ onNavigate })
     };
   }, []);
 
-  const handleDeleteAccount = () => {
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const handleDeleteAccount = async () => {
     if (!isValidCredentialShape) {
       setShowCredentialError(true);
       return;
     }
 
     setShowCredentialError(false);
-    setShowSuccessModal(true);
+    setDeleteError(null);
+    setIsDeleting(true);
+
+    const currentUser = auth.currentUser;
+    if (!currentUser) {
+      setDeleteError('Unable to authenticate. Please sign in again.');
+      setIsDeleting(false);
+      return;
+    }
+
+    try {
+      const credential = EmailAuthProvider.credential(email.trim(), password);
+      await reauthenticateWithCredential(currentUser, credential);
+
+      const token = await currentUser.getIdToken(true);
+      await deleteAccount(token);
+
+      await signOut(auth);
+      await removeToken();
+
+      setShowSuccessModal(true);
+    } catch (error) {
+      console.error('Delete account error:', error);
+      setDeleteError('Failed to delete account. Please check your credentials and try again.');
+    } finally {
+      setIsDeleting(false);
+    }
   };
 
   return (
@@ -131,14 +164,18 @@ const DeleteAccountScreen: React.FC<DeleteAccountScreenProps> = ({ onNavigate })
             {showCredentialError && (
               <Text style={styles.errorText}>Incorrect username or password.</Text>
             )}
+            {deleteError ? (
+              <Text style={styles.errorText}>{deleteError}</Text>
+            ) : null}
           </View>
 
           {!isKeyboardVisible && (
             <View style={styles.deleteButtonContainer}>
               <AppButton
-                title="Delete Account"
+                title={isDeleting ? 'Deleting...' : 'Delete Account'}
                 onPress={handleDeleteAccount}
                 style={styles.deleteButton}
+                disabled={isDeleting}
               />
             </View>
           )}

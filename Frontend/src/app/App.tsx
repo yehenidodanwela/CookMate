@@ -35,11 +35,11 @@ import NoInternetScreen from '../screens/auth/NoInternetScreen';
 import { backgroundMusic } from '../services/audio/backgroundMusic';
 import { uiSounds } from '../services/audio/uiSounds';
 import { voiceService } from '../services/voice';
-import { fetchIngredientCategories, fetchUserAllergies, IngredientCategory, updateUserAllergies } from '../services/api';
+import { fetchIngredientCategories, IngredientCategory } from '../services/api';
+import { getProfile, updateAllergies } from '../services/authService';
 import { loadUserAllergies, saveUserAllergies } from '../services/storage';
+import { getStoredToken } from '../services/tokenStorage';
 import { generateRecipes } from '../services/api/aiService';
-
-const DEFAULT_USER_ID = 'cookmate-default-user';
 
 export default function App() {
   const [fontsLoaded, fontError] = useFonts({
@@ -50,8 +50,8 @@ export default function App() {
   const [currentScreen, setCurrentScreen] = useState<string>('Splash');
   const [selectedRecipe, setSelectedRecipe] = useState<any>(null);
   const [personalDetails, setPersonalDetails] = useState({
-    name: 'John Doe',
-    email: 'johndoe123@gmail.com',
+    name: '',
+    email: '',
   });
   const [cookingBackScreen, setCookingBackScreen] = useState<string>('Recipes');
   const [favoriteRecipes, setFavoriteRecipes] = useState<any[]>([]);
@@ -63,6 +63,7 @@ export default function App() {
   const [selectedCuisineTypes, setSelectedCuisineTypes] = useState<string[]>([]);
   const [servings, setServings] = useState<string>('1');
   const [isConnected, setIsConnected] = useState<boolean | null>(null);
+  const [resetCode, setResetCode] = useState<string | null>(null);
   const [aiRecipes, setAiRecipes] = useState<any[]>([]);
   const [isLoadingRecipes, setIsLoadingRecipes] = useState(false);
   const hasSpokenHomeGreetingRef = useRef(false);
@@ -72,10 +73,18 @@ export default function App() {
     navigationFlowIdRef.current += 1;
     const flowId = navigationFlowIdRef.current;
 
+
     // ...existing code...
 
     if (currentScreen === 'Home' && screen !== 'Home') {
       void voiceService.stop();
+    }
+
+    // Manage reset code storage for the password-reset flow.
+    if (screen === 'NewPassword') {
+      setResetCode(data?.resetCode ?? null);
+    } else {
+      setResetCode(null);
     }
 
     void backgroundMusic.resume();
@@ -97,7 +106,8 @@ export default function App() {
 
         if (!hasSpokenHomeGreetingRef.current) {
           hasSpokenHomeGreetingRef.current = true;
-          await voiceService.speakHomeGreeting('Yeheni');
+          const name = await loadUserProfile();
+          await voiceService.speakHomeGreeting(name);
         }
       })();
     }
@@ -145,10 +155,41 @@ export default function App() {
     if (JSON.stringify(allergies) === JSON.stringify(userAllergies)) {
       return;
     }
+
     setUserAllergies(allergies);
     void saveUserAllergies(allergies);
-    void updateUserAllergies(DEFAULT_USER_ID, allergies);
+
+    void (async () => {
+      try {
+        const token = await getStoredToken();
+        if (!token) return;
+        await updateAllergies(token, allergies);
+      } catch (error) {
+        console.warn('Failed to update allergies in Firebase:', error);
+      }
+    })();
   };
+
+  const loadUserProfile = async (): Promise<string> => {
+    const token = await getStoredToken();
+    if (!token) {
+      return personalDetails.name.trim() || 'Chef';
+    }
+
+    try {
+      const profile = await getProfile(token);
+      const firstName = profile?.data?.firstName ?? '';
+      const lastName = profile?.data?.lastName ?? '';
+      const email = profile?.data?.email ?? personalDetails.email;
+      const fullName = `${firstName} ${lastName}`.trim() || personalDetails.name || 'Chef';
+
+      setPersonalDetails({ name: fullName, email });
+      return firstName || personalDetails.name.split(' ')[0] || 'Chef';
+    } catch {
+      return personalDetails.name.split(' ')[0] || 'Chef';
+    }
+  };
+
 
   useEffect(() => {
     const unsubscribe = NetInfo.addEventListener(state => {
@@ -166,15 +207,26 @@ export default function App() {
         // Ingredient screen has its own retry/error handling.
       }
 
-      const apiAllergies = await fetchUserAllergies(DEFAULT_USER_ID);
-      if (apiAllergies) {
-        setUserAllergies(apiAllergies);
-        await saveUserAllergies(apiAllergies);
-        return;
+      const name = await loadUserProfile();
+
+      let allergies: string[] = [];
+      const token = await getStoredToken();
+      if (token) {
+        try {
+          const profile = await getProfile(token);
+          allergies = Array.isArray(profile?.data?.allergies) ? profile.data.allergies : [];
+        } catch {
+          allergies = await loadUserAllergies();
+        }
+      } else {
+        allergies = await loadUserAllergies();
       }
 
-      const storedAllergies = await loadUserAllergies();
-      setUserAllergies(storedAllergies);
+      setUserAllergies(allergies);
+      await saveUserAllergies(allergies);
+
+      // Ensure the home greeting uses loaded name if available.
+      void voiceService.speakHomeGreeting(name);
     })();
   }, []);
 
@@ -235,9 +287,9 @@ export default function App() {
       ) : currentScreen === 'ForgotPassword2' ? (
         <ForgotPassword2Screen onNavigate={handleNavigation} />
       ) : currentScreen === 'NewPassword' ? (
-        <NewPasswordScreen onNavigate={handleNavigation} />
+        <NewPasswordScreen onNavigate={handleNavigation} resetCode={resetCode ?? undefined} />
       ) : currentScreen === 'Home' ? (
-        <HomeScreen onNavigate={handleNavigation} />
+        <HomeScreen onNavigate={handleNavigation} userName={personalDetails.name} />
       ) : currentScreen === 'Profile' ? (
         <ProfileScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'PersonalDetails' ? (

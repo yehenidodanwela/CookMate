@@ -25,6 +25,9 @@ export const buttonStyles = StyleSheet.create({
     left: 20,
     width: 25,
     height: 25,
-    marginRight:20,
+    marginRight: 20,
+  },
+  disabled: {
+    opacity: 0.5,
   },
 });
