@@ -25,7 +25,7 @@ export const forgotPassword = async (email: string) => {
 
 // ─── GET TOKEN (needed for protected routes) ──────────────────────────────────
 export const getToken = async (email: string, password: string) => {
-  const WEB_API_KEY = "YOUR_FIREBASE_WEB_API_KEY"; // from Firebase Console → Project Settings → General
+  const WEB_API_KEY = "AIzaSyBC_6R32DpKT9gWgGMUx7ZiRGNyBBaviK4"; // from Firebase Console → Project Settings → General
   const response = await axios.post(
     `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${WEB_API_KEY}`,
     { email, password, returnSecureToken: true }

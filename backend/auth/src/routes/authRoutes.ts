@@ -8,7 +8,10 @@ import {
   updateAllergies,
   updateFcmToken,
   deleteAccount,
+  googleSignIn,
 } from "../controllers/authController";
+// Google Sign-In
+
 import { verifyToken } from "../middleware/verifyToken";
 
 const router = Router();
@@ -27,6 +30,8 @@ router.get("/test", (_req, res) => {
  * Body: { firstName, lastName, email, password }
  */
 router.post("/signup", signUp);
+// Google Sign-In
+router.post("/google-signin", googleSignIn);
 
 /**
  * POST /api/auth/forgot-password

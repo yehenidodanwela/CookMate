@@ -1,3 +1,4 @@
+
 import { Request, Response } from "express";
 import { auth, db } from "../config/firebase";
 import {
@@ -101,6 +102,37 @@ export const signUp = async (
   }
 };
 
+// Google Sign-In
+export const googleSignIn = async (req: Request, res: Response) => {
+  const { idToken } = req.body;
+  if (!idToken) {
+    return res.status(400).json({ success: false, message: "Missing Google ID token." });
+  }
+  try {
+    // Verify Google ID token with Firebase
+    const decoded = await auth.verifyIdToken(idToken);
+    const { uid, email, name } = decoded;
+
+    // Check if user exists in Firestore, if not, create
+    const userDoc = db.collection("users").doc(uid);
+    const doc = await userDoc.get();
+    if (!doc.exists) {
+      await userDoc.set({
+        firebase_uid: uid,
+        email,
+        firstName: name?.split(' ')[0] || '',
+        lastName: name?.split(' ').slice(1).join(' ') || '',
+        allergies: [],
+        favorites: [],
+        created_at: Date.now(),
+        updated_at: Date.now(),
+      });
+    }
+    res.status(200).json({ success: true, message: "Google sign-in successful.", uid, email });
+  } catch (error) {
+    res.status(401).json({ success: false, message: "Invalid Google ID token." });
+  }
+};
 // ─── Get Current User Profile ─────────────────────────────────────────────────
 
 /**

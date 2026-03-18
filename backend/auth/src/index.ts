@@ -8,6 +8,7 @@ import "./config/firebase";
 
 import authRoutes from "./routes/authRoutes";
 import recipeRoutes from "./routes/recipeRoutes";
+import reviewRoutes from "./routes/reviewRoutes";
 
 
 
@@ -42,7 +43,7 @@ console.log("authRoutes value:", authRoutes);
 app.use("/api/auth", authRoutes);
 console.log("Auth routes mounted at /api/auth");
 
-app.use("/api/recipes", recipeRoutes);
+app.use("/api/recipes", reviewRoutes);
 
 // ─── Health Check ──────────────────────────────────────────────────────────────
 app.get("/health", (_req: Request, res: Response) => {

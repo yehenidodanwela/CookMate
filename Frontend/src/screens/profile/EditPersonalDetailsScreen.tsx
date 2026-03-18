@@ -59,45 +59,59 @@ const EditPersonalDetailsScreen: React.FC<EditPersonalDetailsScreenProps> = ({
   const [showSuccessModal, setShowSuccessModal] = useState(false);
 
   const validatePasswordFields = (): boolean => {
-    let hasError = false;
     setCurrentPasswordError('');
     setConfirmPasswordError('');
+    let hasError = false;
 
-    const changingPassword =
-      currentPassword.trim().length > 0 ||
-      newPassword.trim().length > 0 ||
-      confirmPassword.trim().length > 0;
-
-    if (!changingPassword) {
-      return true;
+    // Only validate if user is changing password
+    if (newPassword.trim() || confirmPassword.trim()) {
+      if (newPassword.trim().length < 6) {
+        setConfirmPasswordError('New password must be at least 6 characters.');
+        hasError = true;
+      }
+      if (newPassword !== confirmPassword) {
+        setConfirmPasswordError('Passwords do not match.');
+        hasError = true;
+      }
     }
-
-    // Mock current password check for UI flow.
-    if (currentPassword.trim() !== 'password123') {
-      setCurrentPasswordError('Password do not match!');
-      hasError = true;
-    }
-
-    if (newPassword.trim().length < 6 || newPassword !== confirmPassword) {
-      setConfirmPasswordError('Password do not match!');
-      hasError = true;
-    }
-
     return !hasError;
   };
 
   const handleSaveChanges = async () => {
+    setCurrentPasswordError('');
+    setConfirmPasswordError('');
+
+    // Require email and current password for any update
+    if (!email.trim()) {
+      setCurrentPasswordError('Email is required to save changes.');
+      return;
+    }
+    if (!currentPassword.trim()) {
+      setCurrentPasswordError('Current password is required to save changes.');
+      return;
+    }
+
     if (!validatePasswordFields()) {
       return;
     }
 
-    // Require current password to confirm identity before updating.
+    // Only allow update if at least one field is changed
+    const newFirstName = firstName.trim();
+    const newLastName = lastName.trim();
+    const newEmail = email.trim();
+    const isNameChanged = newFirstName !== (personalDetails.name.split(' ')[0] ?? '') || newLastName !== personalDetails.name.split(' ').slice(1).join(' ');
+    const isPasswordChanged = newPassword.trim().length > 0;
+    if (!isNameChanged && !isPasswordChanged) {
+      setCurrentPasswordError('No changes to save.');
+      return;
+    }
+
+    // Require re-authentication
     const currentUser = auth.currentUser;
     if (!currentUser) {
       setCurrentPasswordError('Unable to verify identity. Please sign in again.');
       return;
     }
-
     try {
       const credential = EmailAuthProvider.credential(email.trim(), currentPassword);
       await reauthenticateWithCredential(currentUser, credential);
@@ -111,44 +125,30 @@ const EditPersonalDetailsScreen: React.FC<EditPersonalDetailsScreenProps> = ({
       lastName?: string;
       newPassword?: string;
     } = {};
-
-    const newFirstName = firstName.trim();
-    const newLastName = lastName.trim();
-    const newEmail = email.trim();
-
-    if (newFirstName && newFirstName !== (personalDetails.name.split(' ')[0] ?? '')) {
-      updates.firstName = newFirstName;
+    if (isNameChanged) {
+      if (newFirstName && newFirstName !== (personalDetails.name.split(' ')[0] ?? '')) {
+        updates.firstName = newFirstName;
+      }
+      if (newLastName && newLastName !== personalDetails.name.split(' ').slice(1).join(' ')) {
+        updates.lastName = newLastName;
+      }
     }
-    if (newLastName && newLastName !== personalDetails.name.split(' ').slice(1).join(' ')) {
-      updates.lastName = newLastName;
-    }
-
-    if (newPassword.trim()) {
+    if (isPasswordChanged) {
       updates.newPassword = newPassword.trim();
     }
 
-    // If user didn't make changes, just close.
-    if (!updates.firstName && !updates.lastName && !updates.newPassword) {
-      setShowSuccessModal(true);
-      return;
-    }
-
     try {
-      // Ensure token is fresh after reauthentication
       const token = await currentUser.getIdToken(true);
       if (!token) {
         setCurrentPasswordError('Please sign in again to update details.');
         return;
       }
-
       await updateProfile(token, updates);
-
       const fullName = `${newFirstName} ${newLastName}`.trim();
       onSaveDetails({
         name: fullName || personalDetails.name,
         email: newEmail || personalDetails.email,
       });
-
       setShowSuccessModal(true);
     } catch (error) {
       setCurrentPasswordError('Failed to update profile. Please try again.');
@@ -258,6 +258,15 @@ const EditPersonalDetailsScreen: React.FC<EditPersonalDetailsScreenProps> = ({
           title="Save Changes"
           onPress={handleSaveChanges}
           style={styles.saveButton}
+          disabled={
+            !email.trim() ||
+            !currentPassword.trim() ||
+            (
+              firstName.trim() === (personalDetails.name.split(' ')[0] ?? '') &&
+              lastName.trim() === personalDetails.name.split(' ').slice(1).join(' ') &&
+              !newPassword.trim()
+            )
+          }
         />
       </ScrollView>
 

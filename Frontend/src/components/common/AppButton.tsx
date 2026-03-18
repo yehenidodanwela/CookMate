@@ -10,6 +10,7 @@ type AppButtonProps = {
   textStyle?: StyleProp<TextStyle>;
   image?: ImageSourcePropType;
   playClickSound?: boolean;
+  disabled?: boolean;
 };
 
 const AppButton: React.FC<AppButtonProps> = ({
@@ -19,6 +20,7 @@ const AppButton: React.FC<AppButtonProps> = ({
   textStyle,
   image,
   playClickSound = true,
+  disabled = false,
 }) => {
   const handlePress = async () => {
     if (playClickSound) {
@@ -38,7 +40,11 @@ const AppButton: React.FC<AppButtonProps> = ({
   };
 
   return (
-    <TouchableOpacity style={[buttonStyles.button, style]} onPress={handlePress}>
+    <TouchableOpacity
+      style={[buttonStyles.button, style, disabled ? buttonStyles.disabled : null]}
+      onPress={handlePress}
+      disabled={disabled}
+    >
       {image ? <Image source={image} style={buttonStyles.icon} /> : null}
       <Text style={[buttonStyles.text, textStyle]}>{title}</Text>
     </TouchableOpacity>
