@@ -1,19 +1,18 @@
-const Allergy = require("../models/Allergy");
+import { type Request, type Response } from "express";
+import { Allergy } from "../models/allergy.model";
 
-// GET all allergies
-exports.getAllAllergies = async (req, res) => {
+export const getAllAllergies = async (_req: Request, res: Response) => {
   try {
     const allergies = await Allergy.find().sort({ allergy_name: 1 });
     return res.status(200).json(allergies);
   } catch (error) {
-    return res.status(500).json({ message: error.message });
+    return res.status(500).json({ message: (error as Error).message });
   }
 };
 
-// CREATE allergy
-exports.createAllergy = async (req, res) => {
+export const createAllergy = async (req: Request, res: Response) => {
   try {
-    const { allergy_name } = req.body;
+    const { allergy_name } = req.body as { allergy_name?: string };
 
     if (!allergy_name) {
       return res.status(400).json({ message: "allergy_name is required" });
@@ -22,12 +21,11 @@ exports.createAllergy = async (req, res) => {
     const created = await Allergy.create({ allergy_name });
     return res.status(201).json(created);
   } catch (error) {
-    return res.status(400).json({ message: error.message });
+    return res.status(400).json({ message: (error as Error).message });
   }
 };
 
-// DELETE allergy
-exports.deleteAllergy = async (req, res) => {
+export const deleteAllergy = async (req: Request, res: Response) => {
   try {
     const deleted = await Allergy.findByIdAndDelete(req.params.id);
 
@@ -37,6 +35,7 @@ exports.deleteAllergy = async (req, res) => {
 
     return res.status(200).json({ message: "Allergy deleted" });
   } catch (error) {
-    return res.status(500).json({ message: error.message });
+    return res.status(500).json({ message: (error as Error).message });
   }
 };
+

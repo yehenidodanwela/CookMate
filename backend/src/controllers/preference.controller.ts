@@ -1,19 +1,18 @@
-const Preference = require("../models/Preference");
+import { type Request, type Response } from "express";
+import { Preference } from "../models/preference.model";
 
-// GET all preferences
-exports.getAllPreferences = async (req, res) => {
+export const getAllPreferences = async (_req: Request, res: Response) => {
   try {
     const preferences = await Preference.find().sort({ name: 1 });
     return res.status(200).json(preferences);
   } catch (error) {
-    return res.status(500).json({ message: error.message });
+    return res.status(500).json({ message: (error as Error).message });
   }
 };
 
-// CREATE preference
-exports.createPreference = async (req, res) => {
+export const createPreference = async (req: Request, res: Response) => {
   try {
-    const { name } = req.body;
+    const { name } = req.body as { name?: string };
 
     if (!name) {
       return res.status(400).json({ message: "name is required" });
@@ -22,12 +21,11 @@ exports.createPreference = async (req, res) => {
     const created = await Preference.create({ name });
     return res.status(201).json(created);
   } catch (error) {
-    return res.status(400).json({ message: error.message });
+    return res.status(400).json({ message: (error as Error).message });
   }
 };
 
-// DELETE preference
-exports.deletePreference = async (req, res) => {
+export const deletePreference = async (req: Request, res: Response) => {
   try {
     const deleted = await Preference.findByIdAndDelete(req.params.id);
 
@@ -37,6 +35,7 @@ exports.deletePreference = async (req, res) => {
 
     return res.status(200).json({ message: "Preference deleted" });
   } catch (error) {
-    return res.status(500).json({ message: error.message });
+    return res.status(500).json({ message: (error as Error).message });
   }
 };
+
