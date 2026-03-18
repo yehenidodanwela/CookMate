@@ -2,6 +2,8 @@ import express, { Request, Response } from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 
+import "../../src/services/iot/mqttListener";
+
 // Initialize Firebase before importing routes
 import "./config/firebase";
 
