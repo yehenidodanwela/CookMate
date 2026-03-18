@@ -32,25 +32,45 @@ export const generateRecipes = async (
       return;
     }
 
-    // Check user plan and usage limits
     const uid = req.uid!;
     const userUsageRef = db.collection("user_usage").doc(uid);
     const userUsageDoc = await userUsageRef.get();
 
+    let userData: any;
+
     if (!userUsageDoc.exists) {
       // Initialize new user with default free plan
-      await userUsageRef.set({
+      userData = {
         plan: "free",
         recipe_generations_used: 0,
         last_reset: Date.now(),
+      };
+      await userUsageRef.set(userData);
+    } else {
+      userData = userUsageDoc.data();
+    }
+
+    const { plan, recipe_generations_used, last_reset } = userData;
+    const limit = PLAN_LIMITS[plan as keyof typeof PLAN_LIMITS] || 10;
+
+    // --- Monthly reset logic ---
+    const now = Date.now();
+    const oneMonth = 30 * 24 * 60 * 60 * 1000; // 30 days in ms
+
+    let updatedUsage = recipe_generations_used;
+    let updatedLastReset = last_reset;
+
+    if (now - last_reset >= oneMonth) {
+      // Reset count every 30 days
+      updatedUsage = 0;
+      updatedLastReset = now;
+      await userUsageRef.update({
+        recipe_generations_used: 0,
+        last_reset: now,
       });
     }
 
-    const userData = userUsageDoc.data() || { plan: "free", recipe_generations_used: 0 };
-    const { plan, recipe_generations_used } = userData;
-    const limit = PLAN_LIMITS[plan as keyof typeof PLAN_LIMITS] || 10;
-
-    if (recipe_generations_used >= limit) {
+    if (updatedUsage >= limit) {
       res.status(429).json({
         success: false,
         message: `You've reached your ${plan} plan limit (${limit} generations). Upgrade to unlock more.`,
@@ -58,7 +78,7 @@ export const generateRecipes = async (
       return;
     }
 
-    // Proceed with Flask AI call
+    // Call Flask AI server
     const flaskResponse = await fetch(`${FLASK_AI_URL}/recipes`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -85,7 +105,8 @@ export const generateRecipes = async (
 
     // Increment usage count after successful generation
     await userUsageRef.update({
-      recipe_generations_used: recipe_generations_used + 1,
+      recipe_generations_used: updatedUsage + 1,
+      last_reset: updatedLastReset,
     });
 
     res.status(200).json({
