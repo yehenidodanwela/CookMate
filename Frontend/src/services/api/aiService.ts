@@ -1,5 +1,8 @@
-declare const process: { env: { EXPO_PUBLIC_AI_BASE_URL?: string } };
-const AI_BASE_URL = (process.env.EXPO_PUBLIC_AI_BASE_URL ?? "http://localhost:5002").trim();
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
+const NODE_API_URL = (
+  process.env.EXPO_PUBLIC_SESSION_BASE_URL ?? "http://192.168.8.136:5003"
+).trim();
 
 export interface RecipeRequest {
   selectedIngredients: string[];
@@ -48,15 +51,27 @@ export interface RecipeResponse {
   recipes: Recipe[];
 }
 
-export const generateRecipes = async (input: RecipeRequest): Promise<RecipeResponse> => {
-  const res = await fetch(`${AI_BASE_URL}/recipes`, {
+export const generateRecipes = async (
+  input: RecipeRequest
+): Promise<RecipeResponse> => {
+  // Get Firebase token stored by SignInScreen
+  const token = await AsyncStorage.getItem("idToken");
+
+  const res = await fetch(`${NODE_API_URL}/api/recipes/generate`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
     body: JSON.stringify(input),
   });
+
   const data = await res.json();
-  if (!res.ok) throw new Error(data.message || "Failed to generate recipes");
-  return data;
+
+  if (!res.ok) {
+    throw new Error(data.message ?? "Failed to generate recipes from backend.");
+  }
+
+  // Node wraps response in { success, message, data: { exactMatch, recipes } }
+  return data.data as RecipeResponse;
 };
