@@ -1,7 +1,9 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import { getStoredToken } from "../tokenStorage";
+
+declare const process: { env: { EXPO_PUBLIC_SESSION_BASE_URL?: string } };
 
 const NODE_API_URL = (
-  process.env.EXPO_PUBLIC_SESSION_BASE_URL ?? "http://192.168.8.136:5003"
+  process.env.EXPO_PUBLIC_SESSION_BASE_URL ?? "http://localhost:5000"
 ).trim();
 
 export interface RecipeRequest {
@@ -54,8 +56,8 @@ export interface RecipeResponse {
 export const generateRecipes = async (
   input: RecipeRequest
 ): Promise<RecipeResponse> => {
-  // Get Firebase token stored by SignInScreen
-  const token = await AsyncStorage.getItem("idToken");
+  // Get Firebase token stored by SignInScreen (saved as "userToken")
+  const token = await getStoredToken();
 
   const res = await fetch(`${NODE_API_URL}/api/recipes/generate`, {
     method: "POST",

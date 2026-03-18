@@ -1,9 +1,9 @@
 // This module is for auth-related endpoints (Firebase token + auth routes).
-// By default it points at the auth backend port (5001).
+// By default it points at the backend port (5000).
 import axios from "axios";
 import { getApiBaseUrl } from "./api/index";
 
-const BASE_URL = getApiBaseUrl(5001, "EXPO_PUBLIC_AUTH_BASE_URL");
+const BASE_URL = getApiBaseUrl(5000, "EXPO_PUBLIC_AUTH_BASE_URL");
 
 const api = axios.create({
   baseURL: BASE_URL,
