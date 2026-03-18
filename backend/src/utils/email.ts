@@ -20,7 +20,7 @@ export const sendResetCodeEmail = async (to: string, code: string) => {
   const transporter = nodemailer.createTransport({
     host: smtpHost,
     port: smtpPort,
-    secure: smtpPort === 465, // true for 465, false for other ports
+    secure: smtpPort === 465,
     auth: {
       user: smtpUser,
       pass: smtpPass,
@@ -37,3 +37,4 @@ export const sendResetCodeEmail = async (to: string, code: string) => {
 
   await transporter.sendMail(mailOptions);
 };
+

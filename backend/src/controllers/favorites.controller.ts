@@ -1,20 +1,11 @@
 import { Response } from "express";
+import * as admin from "firebase-admin";
 import { db } from "../config/firebase";
 import { AuthenticatedRequest, ApiResponse, UserDocument } from "../types";
-import * as admin from "firebase-admin";
 
 const USERS_COLLECTION = "users";
 const RECIPES_COLLECTION = "recipes";
 
-// ─── Get All Favourites ───────────────────────────────────────────────────────
-
-/**
- * GET /api/recipes/favorites
- * Protected route.
- *
- * Returns the full recipe objects for all of the user's saved favourites.
- * If a recipe no longer exists in Firestore it is silently skipped.
- */
 export const getFavorites = async (
   req: AuthenticatedRequest,
   res: Response<ApiResponse>
@@ -39,7 +30,6 @@ export const getFavorites = async (
       return;
     }
 
-    // Firestore `in` query supports up to 30 items; chunk if needed
     const chunks = chunkArray(favoriteIds, 30);
     const recipes: admin.firestore.DocumentData[] = [];
 
@@ -63,15 +53,6 @@ export const getFavorites = async (
   }
 };
 
-// ─── Add Favourite ────────────────────────────────────────────────────────────
-
-/**
- * POST /api/recipes/favorites
- * Protected route.
- *
- * Adds a recipe to the user's favourites list (idempotent — no duplicates).
- * Body: { recipeId: string }
- */
 export const addFavorite = async (
   req: AuthenticatedRequest,
   res: Response<ApiResponse>
@@ -84,14 +65,12 @@ export const addFavorite = async (
   }
 
   try {
-    // Verify the recipe exists
     const recipeSnap = await db.collection(RECIPES_COLLECTION).doc(recipeId).get();
     if (!recipeSnap.exists) {
       res.status(404).json({ success: false, message: "Recipe not found." });
       return;
     }
 
-    // arrayUnion safely prevents duplicate entries
     await db.collection(USERS_COLLECTION).doc(req.uid!).update({
       favorites: admin.firestore.FieldValue.arrayUnion(recipeId),
       updated_at: Date.now(),
@@ -108,14 +87,6 @@ export const addFavorite = async (
   }
 };
 
-// ─── Remove Favourite ─────────────────────────────────────────────────────────
-
-/**
- * DELETE /api/recipes/favorites/:recipeId
- * Protected route.
- *
- * Removes a recipe from the user's favourites list.
- */
 export const removeFavorite = async (
   req: AuthenticatedRequest,
   res: Response<ApiResponse>
@@ -144,15 +115,6 @@ export const removeFavorite = async (
   }
 };
 
-// ─── Check if Recipe is Favourited ───────────────────────────────────────────
-
-/**
- * GET /api/recipes/favorites/check/:recipeId
- * Protected route.
- *
- * Quickly checks whether a specific recipe is in the user's favourites.
- * Returns: { isFavorite: boolean }
- */
 export const checkFavorite = async (
   req: AuthenticatedRequest,
   res: Response<ApiResponse>
@@ -180,14 +142,6 @@ export const checkFavorite = async (
   }
 };
 
-// ─── Clear All Favourites ─────────────────────────────────────────────────────
-
-/**
- * DELETE /api/recipes/favorites
- * Protected route.
- *
- * Clears all favourites for the user (useful for testing / account cleanup).
- */
 export const clearFavorites = async (
   req: AuthenticatedRequest,
   res: Response<ApiResponse>
@@ -205,9 +159,8 @@ export const clearFavorites = async (
   }
 };
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-
 const chunkArray = <T>(arr: T[], size: number): T[][] =>
   Array.from({ length: Math.ceil(arr.length / size) }, (_, i) =>
     arr.slice(i * size, i * size + size)
   );
+
