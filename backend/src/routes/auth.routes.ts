@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { Router, Request, Response } from "express";
 import {
   signUp,
   getMe,
@@ -14,7 +14,7 @@ import { verifyToken } from "../middleware/auth.middleware";
 
 const router = Router();
 
-router.get("/test", (_req, res) => {
+router.get("/test", (_req: Request, res: Response) => {
   res.json({ success: true, message: "Auth router is working" });
 });
 
