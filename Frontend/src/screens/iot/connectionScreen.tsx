@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, SafeAreaView, Alert } from 'react-native';
 import { typography } from '../../themes';
 import { colors } from '../../styles/colors';
+import BottomNav from '../../components/common/BottomNav';
 
 
 type IoTConnectionScreenProps = {
@@ -30,13 +31,18 @@ const IoTConnectionScreen: React.FC<IoTConnectionScreenProps> = ({
 
       {/* Device card */}
       <TouchableOpacity style={styles.deviceCard}>
-        <Text style={styles.deviceText}>CookMate Smart Sensor 1045</Text>
+        <Text style={styles.deviceText}>CookMate Smart Sensor 1045{" "}</Text>
         <Text style={styles.arrow}>{'›'}</Text>
       </TouchableOpacity>
       
 
-
+        <BottomNav
+            activeTab={activeTab}
+            onTabPress={setActiveTab}
+            onNavigate={onNavigate}
+        />
     </SafeAreaView>
+    
 
 );
 };
@@ -50,11 +56,6 @@ const styles=StyleSheet.create({
     justifyContent: 'space-between',
   },
 
-
-  arrow: {
-    fontSize: 20,
-    color: '#7A7A7A',
-  }, 
 
    headerRow: {
     flexDirection: 'row',
