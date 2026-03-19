@@ -1,0 +1,35 @@
+FAIL src/services/api/__tests__/index.test.ts
+  ΓùÅ Test suite failed to run
+
+    Cannot find module 'debug'
+    Require stack:
+    - D:\Uni\2nd year\SDGP\CookMate\CookMate\node_modules\babel-preset-expo\build\expo-inline-manifest-plugin.js
+    - D:\Uni\2nd year\SDGP\CookMate\CookMate\node_modules\babel-preset-expo\build\index.js
+    - D:\Uni\2nd year\SDGP\CookMate\CookMate\node_modules\expo\internal\babel-preset.js
+    - D:\Uni\2nd year\SDGP\CookMate\CookMate\Frontend\node_modules\@babel\core\lib\config\files\module-types.js
+    - D:\Uni\2nd year\SDGP\CookMate\CookMate\Frontend\node_modules\@babel\core\lib\config\files\configuration.js
+    - D:\Uni\2nd year\SDGP\CookMate\CookMate\Frontend\node_modules\@babel\core\lib\config\files\index.js
+    - D:\Uni\2nd year\SDGP\CookMate\CookMate\Frontend\node_modules\@babel\core\lib\index.js
+    - D:\Uni\2nd year\SDGP\CookMate\CookMate\Frontend\node_modules\jest-snapshot\build\InlineSnapshots.js
+    - D:\Uni\2nd year\SDGP\CookMate\CookMate\Frontend\node_modules\jest-snapshot\build\State.js
+    - D:\Uni\2nd year\SDGP\CookMate\CookMate\Frontend\node_modules\jest-snapshot\build\index.js
+    - D:\Uni\2nd year\SDGP\CookMate\CookMate\Frontend\node_modules\jest-runtime\build\index.js
+    - D:\Uni\2nd year\SDGP\CookMate\CookMate\Frontend\node_modules\@jest\core\build\cli\index.js
+    - D:\Uni\2nd year\SDGP\CookMate\CookMate\Frontend\node_modules\@jest\core\build\index.js
+    - D:\Uni\2nd year\SDGP\CookMate\CookMate\Frontend\node_modules\jest-cli\build\run.js
+    - D:\Uni\2nd year\SDGP\CookMate\CookMate\Frontend\node_modules\jest-cli\build\index.js
+    - D:\Uni\2nd year\SDGP\CookMate\CookMate\Frontend\node_modules\jest-cli\bin\jest.js
+    - D:\Uni\2nd year\SDGP\CookMate\CookMate\Frontend\node_modules\jest\bin\jest.js
+
+      at Object.<anonymous> (../node_modules/babel-preset-expo/build/expo-inline-manifest-plugin.js:5:15)
+      at Object.newLoader (node_modules/pirates/lib/index.js:134:7)
+      at Object.<anonymous> (../node_modules/babel-preset-expo/build/index.js:6:39)
+      at Object.newLoader (node_modules/pirates/lib/index.js:134:7)
+      at Object.<anonymous> (../node_modules/expo/internal/babel-preset.js:2:18)
+      at Object.newLoader (node_modules/pirates/lib/index.js:134:7)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        0.114 s
+Ran all test suites matching /src\\services\\api\\__tests__\\index.test.ts/i.
