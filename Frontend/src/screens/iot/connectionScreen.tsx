@@ -21,6 +21,11 @@ const IoTConnectionScreen: React.FC<IoTConnectionScreenProps> = ({
         >
             <Text style={styles.backArrow}>{'‹'}</Text>
         </TouchableOpacity>
+
+        <Text style={styles.headerTitle}>Connect Device</Text>
+
+        <View style={styles.headerSide} />
+
       </View>
 
     </SafeAreaView>
