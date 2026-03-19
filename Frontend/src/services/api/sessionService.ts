@@ -1,5 +1,5 @@
 declare const process: { env: { EXPO_PUBLIC_SESSION_BASE_URL?: string } };
-const SESSION_BASE_URL = (process.env.EXPO_PUBLIC_SESSION_BASE_URL ?? "http://localhost:5001").trim();
+const SESSION_BASE_URL = (process.env.EXPO_PUBLIC_SESSION_BASE_URL ?? "http://localhost:5000").trim();
 
 const apiFetch = async (path: string, options: RequestInit = {}, token?: string) => {
   const res = await fetch(`${SESSION_BASE_URL}${path}`, {

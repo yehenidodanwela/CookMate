@@ -89,7 +89,7 @@ export const signUp = async (
 export const googleSignIn = async (req: Request, res: Response) => {
   const { idToken } = req.body;
   if (!idToken) {
-    return res.status(400).json({ success: false, message: "Missing Google ID token." });
+    return res.status(400).json({ success: false, message: "Missing Firebase ID token." });
   }
   try {
     const decoded = await auth.verifyIdToken(idToken);
@@ -110,8 +110,9 @@ export const googleSignIn = async (req: Request, res: Response) => {
       });
     }
     res.status(200).json({ success: true, message: "Google sign-in successful.", uid, email });
-  } catch {
-    res.status(401).json({ success: false, message: "Invalid Google ID token." });
+  } catch (error) {
+    console.error("Google sign-in error:", error);
+    res.status(401).json({ success: false, message: "Invalid Firebase ID token." });
   }
 };
 
