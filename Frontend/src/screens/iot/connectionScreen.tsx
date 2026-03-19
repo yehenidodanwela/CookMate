@@ -5,20 +5,21 @@ import { colors } from '../../styles/colors';
 import BottomNav from '../../components/common/BottomNav';
 
 
-type IoTConnectionScreenProps = {
+interface IoTConnectionScreenProps {
   onNavigate?: (screen: string) => void;
-};
+}
 
-const IoTConnectionScreen: React.FC<IoTConnectionScreenProps> = ({
-  onNavigate,
-}) => {
+const IoTConnectionScreen: React.FC<IoTConnectionScreenProps> = ({ onNavigate })=>{
+  const [activeTab, setActiveTab] = useState('Profile');
+
+
   return (
     <SafeAreaView style={styles.container}>
         {/* Header */}
       <View style={styles.headerRow}>
         <TouchableOpacity
           style={styles.headerSide}
-          onPress={() => onNavigate?.('HelpSupport')}
+          onPress={() => onNavigate?.('SensorAD')}
         >
             <Text style={styles.backArrow}>{'‹'}</Text>
         </TouchableOpacity>
