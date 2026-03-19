@@ -239,6 +239,43 @@ export const forgotPassword = async (
   }
 };
 
+export const verifyResetCode = async (
+  req: Request,
+  res: Response<ApiResponse>
+): Promise<void> => {
+  const { email, code } = req.body as { email: string; code: string };
+
+  if (!email || !code) {
+    res.status(400).json({ success: false, message: "Email and code are required." });
+    return;
+  }
+
+  try {
+    const docSnap = await getPasswordResetDocRef(code).get();
+    if (!docSnap.exists) {
+      res.status(400).json({ success: false, message: "Invalid or expired reset code." });
+      return;
+    }
+
+    const data = docSnap.data() as { email: string; expiresAt: number };
+    if (data.email !== email) {
+      res.status(400).json({ success: false, message: "Invalid reset code." });
+      return;
+    }
+
+    if (Date.now() > data.expiresAt) {
+      await getPasswordResetDocRef(code).delete();
+      res.status(400).json({ success: false, message: "Reset code has expired." });
+      return;
+    }
+
+    res.status(200).json({ success: true, message: "Code is valid." });
+  } catch (error) {
+    console.error("Verify reset code error:", error);
+    res.status(500).json({ success: false, message: "Failed to verify code." });
+  }
+};
+
 export const resetPassword = async (
   req: Request,
   res: Response<ApiResponse>

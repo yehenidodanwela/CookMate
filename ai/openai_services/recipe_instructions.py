@@ -24,7 +24,7 @@ def get_recipe_instructions(recipes: list, servings: int = 1, allergies: list = 
 
     try:
         response = client.chat.completions.create(
-            model="gpt-4.1-mini",
+            model="gpt-4o-mini",
             messages=[
                 {"role": "system", "content": "You are a professional Sri Lankan chef AI."},
                 {"role": "user", "content": prompt}

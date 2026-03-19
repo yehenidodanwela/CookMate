@@ -40,6 +40,7 @@ import { getProfile, updateAllergies } from '../services/authService';
 import { loadUserAllergies, saveUserAllergies } from '../services/storage';
 import { getStoredToken } from '../services/tokenStorage';
 import { generateRecipes } from '../services/api/aiService';
+import { addFavorite, removeFavorite, getFavorites } from '../services/favoritesService';
 
 export default function App() {
   const [fontsLoaded, fontError] = useFonts({
@@ -157,13 +158,29 @@ export default function App() {
   };
 
   const handleToggleFavoriteRecipe = (recipe: any) => {
+    const id = recipe.id || recipe.title;
+    const exists = favoriteRecipes.some((favorite) => (favorite.id || favorite.title) === id);
+
     setFavoriteRecipes((prev) => {
-      const exists = prev.some((favorite) => favorite.id === recipe.id);
       if (exists) {
-        return prev.filter((favorite) => favorite.id !== recipe.id);
+        return prev.filter((favorite) => (favorite.id || favorite.title) !== id);
       }
-      return [...prev, recipe];
+      return [...prev, { ...recipe, id }];
     });
+
+    void (async () => {
+      try {
+        const token = await getStoredToken();
+        if (!token) return;
+        if (exists) {
+          await removeFavorite(token, id);
+        } else {
+          await addFavorite(token, id, { ...recipe, id });
+        }
+      } catch (error) {
+        console.warn('Failed to sync favorite with backend:', error);
+      }
+    })();
   };
 
   const handleUserAllergiesChange = (allergies: string[]) => {
@@ -232,6 +249,14 @@ export default function App() {
           allergies = Array.isArray(profile?.data?.allergies) ? profile.data.allergies : [];
         } catch {
           allergies = await loadUserAllergies();
+        }
+        try {
+          const favorites = await getFavorites(token);
+          if (Array.isArray(favorites)) {
+            setFavoriteRecipes(favorites);
+          }
+        } catch (error) {
+          console.warn('Failed to fetch favorite recipes:', error);
         }
       } else {
         allergies = await loadUserAllergies();

@@ -210,6 +210,7 @@ const EditPersonalDetailsScreen: React.FC<EditPersonalDetailsScreenProps> = ({
           keyboardType="email-address"
           autoCapitalize="none"
         />
+        <Text style={styles.requiredText}>*required</Text>
 
         <TextInput
           style={[
@@ -225,6 +226,7 @@ const EditPersonalDetailsScreen: React.FC<EditPersonalDetailsScreenProps> = ({
           placeholderTextColor={colors.placeholdersAndMutedText}
           secureTextEntry
         />
+        <Text style={styles.requiredText}>*required</Text>
         {!!currentPasswordError && <Text style={styles.errorText}>{currentPasswordError}</Text>}
 
         <TextInput
@@ -357,6 +359,13 @@ const styles = StyleSheet.create({
     marginTop: -4,
     marginBottom: 12,
     marginLeft: 8,
+  },
+  requiredText: {
+    color: colors.placeholdersAndMutedText,
+    fontSize: 12,
+    marginTop: -8,
+    marginBottom: 12,
+    marginLeft: 18,
   },
   saveButton: {
     width: 230,
