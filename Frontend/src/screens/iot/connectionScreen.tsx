@@ -75,4 +75,34 @@ const styles=StyleSheet.create({
     fontSize: 28,
     color: '#000',
   },
+
+  headerTitle: {
+    fontSize: 20,
+    fontWeight: '700',
+    color: '#1F1F1F',
+  },
+
+  deviceCard: {
+    width: '82%',
+    alignSelf: 'center',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 12,
+    paddingVertical: 18,
+    paddingHorizontal: 16,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOpacity: 0.05,
+    shadowRadius: 8,
+    shadowOffset: {width: 0, height: 2},
+    elevation: 2,
+    marginTop: 10,
+  },
+
+  deviceText: {
+    fontSize: 14,
+    color: '#5C5C5C',
+    fontWeight: '600',
+  },
 })
