@@ -92,14 +92,14 @@ const styles=StyleSheet.create({
     paddingVertical: 18,
     paddingHorizontal: 16,
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'space-around',
     alignItems: 'center',
     shadowColor: '#000',
     shadowOpacity: 0.05,
     shadowRadius: 8,
     shadowOffset: {width: 0, height: 2},
     elevation: 2,
-    marginTop: 10,
+    marginTop: '-150%',
   },
 
   deviceText: {
@@ -107,4 +107,9 @@ const styles=StyleSheet.create({
     color: '#5C5C5C',
     fontWeight: '600',
   },
+
+  arrow: {
+    fontSize: 20,
+    color: '#7A7A7A',
+  }, 
 })
