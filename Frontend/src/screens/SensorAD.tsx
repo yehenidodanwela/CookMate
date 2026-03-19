@@ -254,6 +254,21 @@ const styles=StyleSheet.create({
        
     },
 
+    helperText: {
+    textAlign: 'center',
+    color: '#444',
+    marginTop: 12,
+    fontSize: 15,
+    fontWeight: '500',
+    },
+    
+    link: {
+    color: '#FF7A00',
+    textDecorationLine: 'underline',
+    fontSize: 16,
+    fontWeight: '400',
+    },
+
     //Buy IOT styling
 
 //dark faded layer over the page. 
