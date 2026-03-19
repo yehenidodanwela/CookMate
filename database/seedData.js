@@ -22,7 +22,7 @@ const seedDB = async () => {
 
     // Connect to MongoDB Atlas
     await mongoose.connect(process.env.MONGO_URI);
-    console.log("Connected to MongoDB Atlas... 🚀");
+    console.log("Connected to MongoDB Atlas... ");
 
     // Define the files and their corresponding models
     const fileList = [
@@ -43,7 +43,7 @@ const seedDB = async () => {
         
         // Check if file exists before reading
         if (!fs.existsSync(filePath)) {
-          console.warn(`⚠️ Warning: ${fileObj.name} not found in /data folder. Skipping...`);
+          console.warn(` Warning: ${fileObj.name} not found in /data folder. Skipping...`);
           continue;
         }
 
@@ -55,23 +55,23 @@ const seedDB = async () => {
         // Wipe the collection before inserting fresh data
         await fileObj.model.deleteMany({});
         
-        // Insert the JSON array into MongoDB
+        // Insert the JSON array into MongoDBw
         await fileObj.model.insertMany(parsedData);
         
-        console.log(`✅ ${fileObj.name} Seeded Successfully`);
+        console.log(` ${fileObj.name} Seeded Successfully`);
       } catch (jsonErr) {
         // If one file fails, this tells you exactly which one
-        console.error(`\n❌ ERROR in file: ${fileObj.name}`);
+        console.error(`\n ERROR in file: ${fileObj.name}`);
         console.error(`Details: ${jsonErr.message}`);
         console.error(`Action: Check if ${fileObj.name} is empty or has a missing bracket/comma.\n`);
         throw jsonErr; 
       }
     }
 
-    console.log("\n✨ All data imported successfully. Database is ready!");
+    console.log("\n All data imported successfully. Database is ready!");
     process.exit(0);
   } catch (err) {
-    console.error("\n❌ Fatal Error during seeding:", err.message);
+    console.error("\n Fatal Error during seeding:", err.message);
     process.exit(1);
   }
 };
