@@ -31,7 +31,10 @@ const IoTConnectionScreen: React.FC<IoTConnectionScreenProps> = ({ onNavigate })
       </View>
 
       {/* Device card */}
-      <TouchableOpacity style={styles.deviceCard}>
+      <TouchableOpacity 
+      style={styles.deviceCard}
+      onPress={() => onNavigate?.('PairDevice')}
+      >
         <Text style={styles.deviceText}>CookMate Smart Sensor 1045{" "}</Text>
         <Text style={styles.arrow}>{'›'}</Text>
       </TouchableOpacity>
