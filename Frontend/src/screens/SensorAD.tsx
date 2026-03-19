@@ -74,6 +74,16 @@ const SensorAD: React.FC<AdProps>=({onNavigate})=>{
                 onPress={() => setShowBuyDetails(true)}
             />
 
+            {/*Connect device */}
+            <Text style={styles.helperText}>
+            Already have a device? {""} 
+                <TouchableOpacity
+                    onPress={() => onNavigate?.('connectionScreen')}
+                >
+                <Text style={styles.link}>Connect it</Text>
+                </TouchableOpacity>
+            </Text>
+
         
         {/* Buy IOT Layer*/}
 
