@@ -2,6 +2,8 @@ import app from "./app";
 import dotenv from "dotenv";
 import { connectMongo } from "./config/mongo";
 
+import "./services/iot/mqttListener";
+
 dotenv.config();
 
 const PORT = process.env.PORT ?? 5001;
