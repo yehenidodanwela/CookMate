@@ -212,6 +212,7 @@ export const forgotPassword = async (
       return;
     }
 
+    console.log(`[auth.controller] Generating reset code for user: ${email} (UID: ${user.uid})`);
     const code = generateSixDigitCode();
     const expiresAt = Date.now() + 15 * 60 * 1000;
 
@@ -221,7 +222,11 @@ export const forgotPassword = async (
       expiresAt,
     });
 
-    await sendResetCodeEmail(email, code);
+    const emailSent = await sendResetCodeEmail(email, code);
+    
+    if (!emailSent) {
+      console.error(`[auth.controller] Failed to send reset email to ${email}, but proceeding with success response for security.`);
+    }
 
     res.status(200).json({
       success: true,
@@ -229,7 +234,7 @@ export const forgotPassword = async (
         "If an account exists with this email, a password reset code has been sent.",
     });
   } catch (error) {
-    console.error("Forgot password error:", error);
+    console.error(`[auth.controller] Forgot password error for ${email}:`, error);
     res.status(200).json({
       success: true,
       message:
