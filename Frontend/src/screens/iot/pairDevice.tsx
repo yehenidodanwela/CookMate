@@ -28,6 +28,10 @@ return (
 
       </View>
 
+      <View>
+        
+      </View>
+
       {/* Button */}
       <AppButton style={styles.button}
                 title=" Connect Device"
