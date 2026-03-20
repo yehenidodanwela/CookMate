@@ -51,14 +51,30 @@ const ForgotPassword2Screen = ({onNavigate}: ForgotPassword2ScreenProps) => {
     }
   };
 
-  const handleContinue = () => {
+  const handleContinue = async () => {
     const code = resetCode.trim();
     if (!/^[0-9]{6}$/.test(code)) {
       setMessage('Please enter the 6-digit code from the email.');
       return;
     }
 
-    onNavigate?.('NewPassword', { resetCode: code });
+    if (!email) {
+      setMessage('No email saved. Please go back and enter your email.');
+      return;
+    }
+
+    setLoading(true);
+    setMessage('');
+    
+    try {
+      await api.post('/api/auth/verify-reset-code', { email, code });
+      onNavigate?.('NewPassword', { resetCode: code });
+    } catch (error: any) {
+      const serverMessage = error?.response?.data?.message;
+      setMessage(serverMessage || 'Invalid or expired code. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -109,12 +125,11 @@ const ForgotPassword2Screen = ({onNavigate}: ForgotPassword2ScreenProps) => {
         </TouchableOpacity>
       </View>
 
-      {/* Button */}
       <View style={styles.bottomSection}>
         <AppButton
           style={styles.continueButton}
           onPress={handleContinue}
-          title="Continue"
+          title={loading ? "Verifying..." : "Continue"}
         />
       </View>
     </SafeAreaView>

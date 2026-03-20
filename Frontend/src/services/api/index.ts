@@ -13,13 +13,13 @@ export const getApiBaseUrl = (
 	defaultPort = 5000,
 	envVar: string = 'EXPO_PUBLIC_API_BASE_URL'
 ): string => {
-	const env = (process.env[envVar as keyof typeof process.env] ?? '').trim();
+	const env = (process.env.EXPO_PUBLIC_API_BASE_URL ?? '').trim();
 	let url = env;
 
 	// If the env var is not set, build the URL off the current Expo host + default port.
 	if (!url) {
 		if (Platform.OS === 'web') {
-			url = `http://localhost:${defaultPort}`;
+			url = `https://cookmate-backend-dev.onrender.com`;
 		} else {
 			// Try to infer the host from Expo's debugger host (works for physical devices and emulators).
 			// Depending on the Expo SDK / runtime, the debugger host can appear in different fields.
@@ -63,7 +63,7 @@ export const getApiBaseUrl = (
 const fetchWithTimeout = async (
 	input: RequestInfo,
 	init: RequestInit = {},
-	timeoutMs = 10000
+	timeoutMs = 60000
 ): Promise<Response> => {
 	const controller = new AbortController();
 	const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
@@ -233,7 +233,7 @@ type IngredientApiResponse = {
 export const submitRecipeFeedback = async (
 	payload: RecipeFeedbackPayload
 ): Promise<void> => {
-	const baseUrl = (process.env.EXPO_PUBLIC_API_BASE_URL ?? '').trim();
+	const baseUrl = getApiBaseUrl();
 	const endpoint = `${baseUrl}/api/recipe-feedback`;
 
 	try {

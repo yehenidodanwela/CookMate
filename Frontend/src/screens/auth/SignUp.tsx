@@ -8,6 +8,9 @@ import AlertModal from '../../components/common/AlertModal';
 import api from '../../services/api';
 import { signUpUser, getToken } from '../../services/authService';
 import { saveToken } from '../../services/tokenStorage';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '../../services/firebase';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 //Defines tsx, what fields sign up form should have
 interface SignUpData {
@@ -108,6 +111,14 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
           email,
           password,
         });
+
+        // Sign in immediately using Firebase Auth to establish the session
+        const userCredential = await signInWithEmailAndPassword(auth, email, password);
+        const idToken = await userCredential.user.getIdToken();
+
+        // Save token for future API calls
+        await saveToken(idToken);
+        await AsyncStorage.setItem('uid', userCredential.user.uid);
 
         // Show success modal (same as before)
         setShowAlert(true);

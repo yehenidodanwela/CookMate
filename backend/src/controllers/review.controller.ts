@@ -6,7 +6,7 @@ const REVIEWS_COLLECTION = "reviews";
 
 export const addReview = async (req: AuthenticatedRequest, res: Response) => {
   const { recipeId } = req.params;
-  const { rating, comment } = req.body;
+  const { rating, comment, recipeData } = req.body;
   const uid = req.uid || req.body.uid;
 
   if (!rating || rating < 1 || rating > 5) {
@@ -14,6 +14,11 @@ export const addReview = async (req: AuthenticatedRequest, res: Response) => {
   }
 
   try {
+    const recipeSnap = await db.collection("recipes").doc(recipeId).get();
+    if (!recipeSnap.exists && recipeData) {
+      await db.collection("recipes").doc(recipeId).set(recipeData);
+    }
+
     await db.collection(REVIEWS_COLLECTION).add({
       recipeId,
       uid,

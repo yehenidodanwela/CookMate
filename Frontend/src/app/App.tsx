@@ -38,10 +38,11 @@ import { backgroundMusic } from '../services/audio/backgroundMusic';
 import { uiSounds } from '../services/audio/uiSounds';
 import { voiceService } from '../services/voice';
 import { fetchIngredientCategories, IngredientCategory } from '../services/api';
-import { getProfile, updateAllergies } from '../services/authService';
+import { getProfile, updateAllergies, updateFavorites } from '../services/authService';
 import { loadUserAllergies, saveUserAllergies } from '../services/storage';
 import { getStoredToken } from '../services/tokenStorage';
 import { generateRecipes } from '../services/api/aiService';
+import { addFavorite, removeFavorite, getFavorites } from '../services/favoritesService';
 
 export default function App() {
   const [fontsLoaded, fontError] = useFonts({
@@ -78,6 +79,19 @@ export default function App() {
 
     // ...existing code...
 
+    const loggedOutScreens = ['Splash', 'Welcome', 'CreateAnAccount', 'SignIn', 'SignUp'];
+    if (loggedOutScreens.includes(screen)) {
+      setPersonalDetails({ name: '', email: '' });
+      setFavoriteRecipes([]);
+      setUserAllergies([]);
+      setSelectedIngredients([]);
+      setSelectedMealTypes([]);
+      setSelectedDietPreferences([]);
+      setSelectedCuisineTypes([]);
+      setServings('1');
+      hasSpokenHomeGreetingRef.current = false;
+    }
+
     if (currentScreen === 'Home' && screen !== 'Home') {
       void voiceService.stop();
     }
@@ -106,9 +120,9 @@ export default function App() {
           return;
         }
 
+        const name = await loadUserSessionData();
         if (!hasSpokenHomeGreetingRef.current) {
           hasSpokenHomeGreetingRef.current = true;
-          const name = await loadUserProfile();
           await voiceService.speakHomeGreeting(name);
         }
       })();
@@ -159,12 +173,29 @@ export default function App() {
   };
 
   const handleToggleFavoriteRecipe = (recipe: any) => {
+    const id = recipe.id || recipe.title;
+    const exists = favoriteRecipes.some((favorite) => (favorite.id || favorite.title) === id);
+
     setFavoriteRecipes((prev) => {
-      const exists = prev.some((favorite) => favorite.id === recipe.id);
+      let newFavorites: any[];
       if (exists) {
-        return prev.filter((favorite) => favorite.id !== recipe.id);
+        newFavorites = prev.filter((favorite) => (favorite.id || favorite.title) !== id);
+      } else {
+        newFavorites = [...prev, { ...recipe, id }];
       }
-      return [...prev, recipe];
+
+      void (async () => {
+        try {
+          const token = await getStoredToken();
+          if (token) {
+            await updateFavorites(token, newFavorites);
+          }
+        } catch (error) {
+          console.warn('Failed to update favorites in Firebase:', error);
+        }
+      })();
+
+      return newFavorites;
     });
   };
 
@@ -208,12 +239,43 @@ export default function App() {
   };
 
 
+
   useEffect(() => {
     const unsubscribe = NetInfo.addEventListener(state => {
       setIsConnected(state.isConnected && state.isInternetReachable !== false);
     });
     return () => unsubscribe();
   }, []);
+
+  const loadUserSessionData = async () => {
+    const name = await loadUserProfile();
+
+    let allergies: string[] = [];
+    const token = await getStoredToken();
+    if (token) {
+      try {
+        const profile = await getProfile(token);
+        allergies = Array.isArray(profile?.data?.allergies) ? profile.data.allergies : [];
+      } catch {
+        allergies = await loadUserAllergies();
+      }
+      try {
+        const favorites = await getFavorites(token);
+        if (Array.isArray(favorites)) {
+          setFavoriteRecipes(favorites);
+        }
+      } catch (error) {
+        console.warn('Failed to fetch favorite recipes:', error);
+      }
+    } else {
+      allergies = await loadUserAllergies();
+      setFavoriteRecipes([]); // Clear favorites if no user is signed in
+    }
+
+    setUserAllergies(allergies);
+    await saveUserAllergies(allergies);
+    return name;
+  };
 
   useEffect(() => {
     void (async () => {
@@ -224,26 +286,7 @@ export default function App() {
         // Ingredient screen has its own retry/error handling.
       }
 
-      const name = await loadUserProfile();
-
-      let allergies: string[] = [];
-      const token = await getStoredToken();
-      if (token) {
-        try {
-          const profile = await getProfile(token);
-          allergies = Array.isArray(profile?.data?.allergies) ? profile.data.allergies : [];
-        } catch {
-          allergies = await loadUserAllergies();
-        }
-      } else {
-        allergies = await loadUserAllergies();
-      }
-
-      setUserAllergies(allergies);
-      await saveUserAllergies(allergies);
-
-      // Ensure the home greeting uses loaded name if available.
-      void voiceService.speakHomeGreeting(name);
+      await loadUserSessionData();
     })();
   }, []);
 
@@ -290,7 +333,7 @@ export default function App() {
   return (
     <SafeAreaView style={{ flex: 1 }}>
       {currentScreen === 'Splash' ? (
-        <SplashScreen onNavigate={() => handleNavigation('Welcome')} />
+        <SplashScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'Welcome' ? (
         <WelcomeScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'CreateAnAccount' ? (

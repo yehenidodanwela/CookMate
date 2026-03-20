@@ -1,9 +1,10 @@
-// This module is for auth-related endpoints (Firebase token + auth routes).
-// By default it points at the auth backend port (5001).
+// Axios client used by screens/services for backend requests.
+// Keep this pointing at the same backend that serves /api/auth, /api/session, etc.
 import axios from "axios";
 import { getApiBaseUrl } from "./api/index";
 
-const BASE_URL = getApiBaseUrl(5001, "EXPO_PUBLIC_AUTH_BASE_URL");
+// Use the main API base URL; auth routes live under /api/auth on the same server.
+const BASE_URL = getApiBaseUrl(5000, "EXPO_PUBLIC_API_BASE_URL");
 
 const api = axios.create({
   baseURL: BASE_URL,

@@ -9,10 +9,10 @@ export const getFavorites = async (token: string) => {
 };
 
 // ─── ADD FAVOURITE ────────────────────────────────────────────────────────────
-export const addFavorite = async (token: string, recipeId: string) => {
+export const addFavorite = async (token: string, recipeId: string, recipeData?: any) => {
   const response = await api.post(
     "/api/recipes/favorites",
-    { recipeId },
+    { recipeId, recipeData },
     { headers: { Authorization: `Bearer ${token}` } }
   );
   return response.data;

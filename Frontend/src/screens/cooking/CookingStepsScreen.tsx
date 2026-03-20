@@ -20,7 +20,8 @@ import { uiSounds } from '../../services/audio/uiSounds';
 import { voiceService } from '../../services/voice';
 import { backgroundMusic } from '../../services/audio/backgroundMusic';
 import { endBackgroundMusic } from '../../services/audio/endBackgroundMusic';
-import { submitRecipeFeedback } from '../../services/api';
+import { addReview } from '../../services/reviewService';
+import { getStoredToken } from '../../services/tokenStorage';
 
 interface CookingStepsScreenProps {
     route: any;
@@ -255,11 +256,15 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
         setIsSubmittingFeedback(true);
         await uiSounds.playButtonClick();
 
-        await submitRecipeFeedback({
-            recipeId: recipe.id,
-            rating,
-            comment: feedbackComment.trim(),
-        });
+        try {
+            const token = await getStoredToken();
+            if (token) {
+                const recipeId = recipe.id || recipe.title;
+                await addReview(token, recipeId, rating, feedbackComment.trim(), { ...recipe, id: recipeId });
+            }
+        } catch (error) {
+            console.warn('Failed to submit review:', error);
+        }
 
         setIsSubmittingFeedback(false);
         setShowFeedbackModal(false);

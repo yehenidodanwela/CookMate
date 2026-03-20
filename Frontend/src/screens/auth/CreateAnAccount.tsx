@@ -1,8 +1,16 @@
-import React from 'react';
-import {View, StyleSheet, ImageBackground} from 'react-native';
+import React, { useEffect, useMemo, useState } from "react";
+import { Alert, ImageBackground, StyleSheet, View } from "react-native";
 import {Text} from 'react-native-paper';
 import {colors} from '../../styles/colors';
 import AppButton from '../../components/common/AppButton';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import {
+  getGoogleIdTokenFromAuthResponse,
+  googleSignInBackend,
+  signInToFirebaseWithGoogleIdToken,
+  useGoogleAuth,
+} from "../../services/googleAuthService";
+import { saveToken } from "../../services/tokenStorage";
 
 
 
@@ -11,6 +19,51 @@ interface LoginProps{
 }
 
 const CreateAnAccount: React.FC<LoginProps>=({onNavigate})=>{
+    const { request, response, promptAsync } = useGoogleAuth();
+    const [isSigningIn, setIsSigningIn] = useState(false);
+
+    const googleButtonDisabled = useMemo(() => {
+      // request can be null while auth session initializes
+      return !request || isSigningIn;
+    }, [request, isSigningIn]);
+
+    useEffect(() => {
+      const run = async () => {
+        if (!response) return;
+        if (response.type !== "success") return;
+
+        const googleIdToken = getGoogleIdTokenFromAuthResponse(response);
+        if (!googleIdToken) {
+          Alert.alert("Google Sign-In failed", "No Google ID token was returned.");
+          return;
+        }
+
+        try {
+          setIsSigningIn(true);
+          const { userCredential, firebaseIdToken } = await signInToFirebaseWithGoogleIdToken(googleIdToken);
+
+          // Create user profile on backend if missing
+          await googleSignInBackend(firebaseIdToken);
+
+          // Save token for protected routes
+          await saveToken(firebaseIdToken);
+          await AsyncStorage.setItem("uid", userCredential.user.uid);
+
+          onNavigate?.("Home");
+        } catch (e: any) {
+          const msg =
+            e?.response?.data?.message ||
+            e?.message ||
+            "Google sign-in failed. Please try again.";
+          Alert.alert("Google Sign-In failed", msg);
+        } finally {
+          setIsSigningIn(false);
+        }
+      };
+
+      run();
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [response]);
 
     return(
 
@@ -31,7 +84,8 @@ const CreateAnAccount: React.FC<LoginProps>=({onNavigate})=>{
                 textStyle={{ color: 'black' }}  //Styles the Text Inside the Button
                 image={require("../../assets/images/icons/Google.png")}
                 title="Continue with Google"
-                onPress={() => onNavigate?.('Home')}
+                disabled={googleButtonDisabled}
+                onPress={() => promptAsync()}
             />
 
             <AppButton style={styles.button}
