@@ -2,10 +2,11 @@ import AppButton from '../../components/common/AppButton';
 import BottomNav from '../../components/common/BottomNav';
 import React, { useState } from 'react';
 import { View,Image, Text, TextInput, TouchableOpacity, StyleSheet, SafeAreaView, Alert } from 'react-native';
+import AlertModal from '../../components/common/AlertModal';
 
 
 interface pairDeviceProps {
-  onNavigate?: (screen: string) => void;
+  onNavigate: (screen: string) => void;
 }
 
 
@@ -54,6 +55,27 @@ return (
             onTabPress={setActiveTab}
             onNavigate={onNavigate}
         />
+
+        {/* Alert Modal */}
+      <AlertModal
+        visible={showAlert}
+        title="Device connected successfully"
+        message="Your CookMate  Smart Sensor is now connected!"
+        icon={
+          <Image
+            source={require('../../assets/images/icons/success.png')}
+            style={{ width: 80, height: 80 }}
+            resizeMode="contain"
+          />
+        }
+        onClose={() => setShowAlert(false)}
+        onConfirm={() => {
+          setShowAlert(false);
+          onNavigate ('Home');
+        }}
+        confirmButtonText="Continue"
+      />
+
     </SafeAreaView>
     
 
@@ -108,7 +130,7 @@ const styles=StyleSheet.create({
     textAlign: 'center',
     color: '#6D6D6D',
     fontSize: 15,
-    fontWeight: 500,
+    fontWeight: '500',
     marginTop: '5%',
     lineHeight: 22,
     marginBottom: 350
