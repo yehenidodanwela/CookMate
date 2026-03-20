@@ -229,7 +229,7 @@ export const forgotPassword = async (
       expiresAt,
     });
 
-    await sendResetCodeEmail(email, code);
+    sendResetCodeEmail(email, code).catch(console.error);
 
     res.status(200).json({
       success: true,
