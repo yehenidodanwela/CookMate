@@ -6,6 +6,7 @@ import {
   forgotPassword,
   resetPassword,
   updateAllergies,
+  updateFavorites,
   updateFcmToken,
   deleteAccount,
   googleSignIn,
@@ -26,6 +27,7 @@ router.post("/reset-password", resetPassword);
 router.get("/me", verifyToken, getMe);
 router.put("/profile", verifyToken, updateProfile);
 router.put("/allergies", verifyToken, updateAllergies);
+router.put("/favorites", verifyToken, updateFavorites);
 router.put("/fcm-token", verifyToken, updateFcmToken);
 router.delete("/account", verifyToken, deleteAccount);
 

@@ -2,19 +2,28 @@ import React, { useEffect } from 'react';
 import { View, StyleSheet, Image } from 'react-native';
 import { Text } from 'react-native-paper';
 import { colors, spacing, typography, theme } from '../../themes';
+import { auth } from '../../services/firebase';
+import { onAuthStateChanged } from 'firebase/auth';
 
 interface SplashScreenProps {
-  onNavigate: () => void;
+  onNavigate: (screen: string) => void;
 }
 
 const SplashScreen: React.FC<SplashScreenProps> = ({ onNavigate }) => {
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      onNavigate();
-    }, 2000); // 3 seconds
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      // Allow the splash screen to show for a short duration
+      setTimeout(() => {
+        if (user) {
+          onNavigate('Home');
+        } else {
+          onNavigate('Welcome');
+        }
+      }, 1500);
+    });
 
-    return () => clearTimeout(timer);
+    return () => unsubscribe();
   }, [onNavigate]);
 
   return (

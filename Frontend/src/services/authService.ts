@@ -61,6 +61,18 @@ export const updateAllergies = async (token: string, allergies: string[]) => {
   return response.data;
 };
 
+// ─── UPDATE FAVORITES ─────────────────────────────────────────────────────────
+export const updateFavorites = async (token: string, favorites: any[]) => {
+  console.log("[authService] updateFavorites called with:", favorites);
+  const response = await api.put(
+    "/api/auth/favorites",
+    { favorites },
+    { headers: { Authorization: `Bearer ${token}` } }
+  );
+  console.log("[authService] updateFavorites response:", response.data);
+  return response.data;
+};
+
 // ─── UPDATE PROFILE ───────────────────────────────────────────────────────────
 export const updateProfile = async (
   token: string,
