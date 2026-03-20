@@ -10,7 +10,7 @@ interface IoTConnectionScreenProps {
 }
 
 const IoTConnectionScreen: React.FC<IoTConnectionScreenProps> = ({ onNavigate })=>{
-  const [activeTab, setActiveTab] = useState('Profile');
+  const [activeTab, setActiveTab] = useState<string>('');
 
 
   return (
@@ -33,7 +33,7 @@ const IoTConnectionScreen: React.FC<IoTConnectionScreenProps> = ({ onNavigate })
       {/* Device card */}
       <TouchableOpacity 
       style={styles.deviceCard}
-      onPress={() => onNavigate?.('PairDevice')}
+      onPress={() => onNavigate?.('pairDevice')}
       >
         <Text style={styles.deviceText}>CookMate Smart Sensor 1045{" "}</Text>
         <Text style={styles.arrow}>{'›'}</Text>
