@@ -112,5 +112,6 @@ def generate_recipes():
 
 
 if __name__ == "__main__":
-    print("Starting CookMate Flask API...")
-    app.run(debug=True, port=5002,host="0.0.0.0")
+    port = int(os.environ.get("PORT", 5002))
+    print(f"Starting CookMate Flask API on port {port}...")
+    app.run(debug=False, port=port, host="0.0.0.0")

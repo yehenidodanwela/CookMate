@@ -129,7 +129,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
           } catch (e) {
             console.warn('Error during sign out:', e);
           }
-          onNavigate?.('CreateAnAccount');
+          onNavigate?.('Welcome');
         }}
         confirmButtonText="Continue"
       />

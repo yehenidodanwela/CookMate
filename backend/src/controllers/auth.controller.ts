@@ -146,7 +146,7 @@ export const getMe = async (
         lastName: userData.lastName,
         email: userData.email,
         allergies: userData.allergies,
-        favoritesCount: userData.favorites.length,
+        favorites: userData.favorites,
       },
     });
   } catch (error) {
@@ -355,6 +355,30 @@ export const updateAllergies = async (
   } catch (error) {
     console.error("Update allergies error:", error);
     res.status(500).json({ success: false, message: "Failed to update allergies." });
+  }
+};
+
+export const updateFavorites = async (
+  req: AuthenticatedRequest,
+  res: Response<ApiResponse>
+): Promise<void> => {
+  const { favorites } = req.body as { favorites: any[] };
+
+  if (!Array.isArray(favorites)) {
+    res.status(400).json({ success: false, message: "favorites must be an array." });
+    return;
+  }
+
+  try {
+    await db.collection(USERS_COLLECTION).doc(req.uid!).update({
+      favorites,
+      updated_at: Date.now(),
+    });
+
+    res.status(200).json({ success: true, message: "Favorites updated.", data: { favorites } });
+  } catch (error) {
+    console.error("Update favorites error:", error);
+    res.status(500).json({ success: false, message: "Failed to update favorites." });
   }
 };
 

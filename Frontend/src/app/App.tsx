@@ -36,7 +36,7 @@ import { backgroundMusic } from '../services/audio/backgroundMusic';
 import { uiSounds } from '../services/audio/uiSounds';
 import { voiceService } from '../services/voice';
 import { fetchIngredientCategories, IngredientCategory } from '../services/api';
-import { getProfile, updateAllergies } from '../services/authService';
+import { getProfile, updateAllergies, updateFavorites } from '../services/authService';
 import { loadUserAllergies, saveUserAllergies } from '../services/storage';
 import { getStoredToken } from '../services/tokenStorage';
 import { generateRecipes } from '../services/api/aiService';
@@ -175,25 +175,25 @@ export default function App() {
     const exists = favoriteRecipes.some((favorite) => (favorite.id || favorite.title) === id);
 
     setFavoriteRecipes((prev) => {
+      let newFavorites: any[];
       if (exists) {
-        return prev.filter((favorite) => (favorite.id || favorite.title) !== id);
+        newFavorites = prev.filter((favorite) => (favorite.id || favorite.title) !== id);
+      } else {
+        newFavorites = [...prev, { ...recipe, id }];
       }
-      return [...prev, { ...recipe, id }];
-    });
 
-    void (async () => {
-      try {
-        const token = await getStoredToken();
-        if (!token) return;
-        if (exists) {
-          await removeFavorite(token, id);
-        } else {
-          await addFavorite(token, id, { ...recipe, id });
+      void (async () => {
+        try {
+          const token = await getStoredToken();
+          if (token) {
+            await updateFavorites(token, newFavorites);
+          }
+        } catch (error) {
+          console.warn('Failed to update favorites in Firebase:', error);
         }
-      } catch (error) {
-        console.warn('Failed to sync favorite with backend:', error);
-      }
-    })();
+      })();
+
+      return newFavorites;
   };
 
   const handleUserAllergiesChange = (allergies: string[]) => {
@@ -234,6 +234,7 @@ export default function App() {
       return personalDetails.name.split(' ')[0] || 'Chef';
     }
   };
+
 
 
   useEffect(() => {
@@ -329,7 +330,7 @@ export default function App() {
   return (
     <SafeAreaView style={{ flex: 1 }}>
       {currentScreen === 'Splash' ? (
-        <SplashScreen onNavigate={() => handleNavigation('Welcome')} />
+        <SplashScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'Welcome' ? (
         <WelcomeScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'CreateAnAccount' ? (
