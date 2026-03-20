@@ -95,22 +95,23 @@ const styles=StyleSheet.create({
     color: '#1F1F1F',
   },
 
-  deviceCard: {
-    width: '82%',
-    alignSelf: 'center',
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
-    paddingVertical: 18,
-    paddingHorizontal: 16,
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    alignItems: 'center',
-    shadowColor: '#000',
-    shadowOpacity: 0.05,
-    shadowRadius: 8,
-    shadowOffset: {width: 0, height: 2},
-    elevation: 2,
-    marginTop: '-150%',
+
+  img:{
+    width: 120,
+    height: 120,
+    marginTop: '2%',  
+    alignSelf: 'center'
+
+  },
+
+  text:{
+    textAlign: 'center',
+    color: '#6D6D6D',
+    fontSize: 15,
+    fontWeight: 500,
+    marginTop: '5%',
+    lineHeight: 22,
+    marginBottom: 350
   },
 
   button: {
