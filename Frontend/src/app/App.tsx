@@ -194,6 +194,7 @@ export default function App() {
       })();
 
       return newFavorites;
+    });
   };
 
   const handleUserAllergiesChange = (allergies: string[]) => {
