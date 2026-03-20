@@ -31,7 +31,7 @@ import { CookingStepsScreen } from '../screens/cooking';
 import FavoriteScreen from '../screens/FavoriteScreen';
 
 import IoTConnectionScreen from '../screens/iot/connectionScreen';
-
+import PairDeviceScreen from '../screens/iot/pairDevice';
 import NetInfo from '@react-native-community/netinfo';
 import NoInternetScreen from '../screens/auth/NoInternetScreen';
 import { backgroundMusic } from '../services/audio/backgroundMusic';
@@ -336,6 +336,8 @@ export default function App() {
         <HelpSupportScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'connectionScreen' ? (
         <IoTConnectionScreen onNavigate={handleNavigation} />
+      ) : currentScreen === 'pairDevice' ? (
+        <PairDeviceScreen onNavigate={handleNavigation} />  
       ) : currentScreen === 'Favorite' ? (
         <FavoriteScreen
           onNavigate={handleNavigation}
