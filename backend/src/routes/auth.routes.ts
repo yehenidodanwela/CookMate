@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { Router, Request, Response } from "express";
 import {
   signUp,
   getMe,
@@ -6,6 +6,7 @@ import {
   forgotPassword,
   resetPassword,
   updateAllergies,
+  updateFavorites,
   updateFcmToken,
   deleteAccount,
   googleSignIn,
@@ -14,7 +15,7 @@ import { verifyToken } from "../middleware/auth.middleware";
 
 const router = Router();
 
-router.get("/test", (_req, res) => {
+router.get("/test", (_req: Request, res: Response) => {
   res.json({ success: true, message: "Auth router is working" });
 });
 
@@ -26,6 +27,7 @@ router.post("/reset-password", resetPassword);
 router.get("/me", verifyToken, getMe);
 router.put("/profile", verifyToken, updateProfile);
 router.put("/allergies", verifyToken, updateAllergies);
+router.put("/favorites", verifyToken, updateFavorites);
 router.put("/fcm-token", verifyToken, updateFcmToken);
 router.delete("/account", verifyToken, deleteAccount);
 

@@ -3,6 +3,9 @@ import { Request } from "express";
 export interface AuthenticatedRequest extends Request {
   uid?: string;
   userEmail?: string;
+  body: any;
+  params: any;
+  headers: any;
 }
 
 export interface ApiResponse {

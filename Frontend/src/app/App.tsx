@@ -36,7 +36,7 @@ import { backgroundMusic } from '../services/audio/backgroundMusic';
 import { uiSounds } from '../services/audio/uiSounds';
 import { voiceService } from '../services/voice';
 import { fetchIngredientCategories, IngredientCategory } from '../services/api';
-import { getProfile, updateAllergies } from '../services/authService';
+import { getProfile, updateAllergies, updateFavorites } from '../services/authService';
 import { loadUserAllergies, saveUserAllergies } from '../services/storage';
 import { getStoredToken } from '../services/tokenStorage';
 import { generateRecipes } from '../services/api/aiService';
@@ -104,9 +104,10 @@ export default function App() {
           return;
         }
 
+        const name = await fetchAndSyncProfileData();
+
         if (!hasSpokenHomeGreetingRef.current) {
           hasSpokenHomeGreetingRef.current = true;
-          const name = await loadUserProfile();
           await voiceService.speakHomeGreeting(name);
         }
       })();
@@ -159,10 +160,25 @@ export default function App() {
   const handleToggleFavoriteRecipe = (recipe: any) => {
     setFavoriteRecipes((prev) => {
       const exists = prev.some((favorite) => favorite.id === recipe.id);
+      let newFavorites;
       if (exists) {
-        return prev.filter((favorite) => favorite.id !== recipe.id);
+        newFavorites = prev.filter((favorite) => favorite.id !== recipe.id);
+      } else {
+        newFavorites = [...prev, recipe];
       }
-      return [...prev, recipe];
+
+      void (async () => {
+        try {
+          const token = await getStoredToken();
+          if (token) {
+            await updateFavorites(token, newFavorites);
+          }
+        } catch (error) {
+          console.warn('Failed to update favorites in Firebase:', error);
+        }
+      })();
+
+      return newFavorites;
     });
   };
 
@@ -205,6 +221,28 @@ export default function App() {
     }
   };
 
+  const fetchAndSyncProfileData = async () => {
+    const name = await loadUserProfile();
+    let allergies: string[] = [];
+    const token = await getStoredToken();
+    if (token) {
+      try {
+        const profile = await getProfile(token);
+        allergies = Array.isArray(profile?.data?.allergies) ? profile.data.allergies : [];
+        if (Array.isArray(profile?.data?.favorites)) {
+          setFavoriteRecipes(profile.data.favorites);
+        }
+      } catch {
+        allergies = await loadUserAllergies();
+      }
+    } else {
+      allergies = await loadUserAllergies();
+    }
+    setUserAllergies(allergies);
+    await saveUserAllergies(allergies);
+    return name;
+  };
+
 
   useEffect(() => {
     const unsubscribe = NetInfo.addEventListener(state => {
@@ -222,23 +260,7 @@ export default function App() {
         // Ingredient screen has its own retry/error handling.
       }
 
-      const name = await loadUserProfile();
-
-      let allergies: string[] = [];
-      const token = await getStoredToken();
-      if (token) {
-        try {
-          const profile = await getProfile(token);
-          allergies = Array.isArray(profile?.data?.allergies) ? profile.data.allergies : [];
-        } catch {
-          allergies = await loadUserAllergies();
-        }
-      } else {
-        allergies = await loadUserAllergies();
-      }
-
-      setUserAllergies(allergies);
-      await saveUserAllergies(allergies);
+      const name = await fetchAndSyncProfileData();
 
       // Ensure the home greeting uses loaded name if available.
       void voiceService.speakHomeGreeting(name);
@@ -288,7 +310,7 @@ export default function App() {
   return (
     <SafeAreaView style={{ flex: 1 }}>
       {currentScreen === 'Splash' ? (
-        <SplashScreen onNavigate={() => handleNavigation('Welcome')} />
+        <SplashScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'Welcome' ? (
         <WelcomeScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'CreateAnAccount' ? (
