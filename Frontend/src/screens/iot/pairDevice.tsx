@@ -1,7 +1,7 @@
 import AppButton from '../../components/common/AppButton';
 import BottomNav from '../../components/common/BottomNav';
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, SafeAreaView, Alert } from 'react-native';
+import { View,Image, Text, TextInput, TouchableOpacity, StyleSheet, SafeAreaView, Alert } from 'react-native';
 
 
 interface pairDeviceProps {
@@ -29,15 +29,25 @@ return (
       </View>
 
       <View>
-        
-      </View>
 
-      {/* Button */}
-      <AppButton style={styles.button}
-                title=" Connect Device"
-                onPress={() => onNavigate?.('')}
+        {/*Fire icon*/}
+        <Image
+          source={require('../../assets/images/icons/iot.png')}
+          style={styles.img}
+          
         />
-      
+
+        <Text style={styles.text}>
+          CookMate Smart Sensor {'\n'}version: 1.0.0
+        </Text>
+
+
+        {/* Button */}
+        <AppButton style={styles.button}
+                  title=" Connect Device"
+                  onPress={() => onNavigate?.('')}
+          />
+      </View>
 
         <BottomNav
             activeTab={activeTab}
@@ -65,7 +75,7 @@ const styles=StyleSheet.create({
     justifyContent: 'space-between',
     marginTop: '12%',
     paddingHorizontal: 20,
-    marginBottom: 20,
+    marginBottom: 5,
   },
 
   headerSide: {
@@ -110,6 +120,8 @@ const styles=StyleSheet.create({
         justifyContent: 'center',
         alignSelf: 'center',
         marginBottom: 15, 
+        marginTop: -50
+        
   },
 
   arrow: {
