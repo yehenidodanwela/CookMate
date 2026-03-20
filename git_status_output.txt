@@ -1,0 +1,23 @@
+On branch feature/frontend-testing
+Your branch is up to date with 'origin/feature/frontend-testing'.
+
+All conflicts fixed but you are still merging.
+  (use "git commit" to conclude merge)
+
+Changes to be committed:
+	deleted:    .expo/README.md
+	deleted:    .expo/settings.json
+	new file:   .github/workflows/ci.yml
+	modified:   .gitignore
+	new file:   ai/Procfile
+	modified:   ai/app.py
+	modified:   backend/package-lock.json
+	modified:   backend/package.json
+	modified:   backend/src/routes/auth.routes.ts
+	modified:   backend/src/types/index.ts
+	modified:   package-lock.json
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	git_status_output.txt
+
