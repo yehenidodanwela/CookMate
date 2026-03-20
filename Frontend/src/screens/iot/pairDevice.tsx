@@ -63,7 +63,7 @@ return (
         {/* Alert Modal */}
       <AlertModal
         visible={showAlert}
-        title="Device connected successfully"
+        title="Device connected successfully!"
         message="Your CookMate  Smart Sensor is now connected!"
         icon={
           <Image
