@@ -57,7 +57,7 @@ export const addFavorite = async (
   req: AuthenticatedRequest,
   res: Response<ApiResponse>
 ): Promise<void> => {
-  const { recipeId } = req.body as { recipeId: string };
+  const { recipeId, recipeData } = req.body as { recipeId: string; recipeData?: any };
 
   if (!recipeId) {
     res.status(400).json({ success: false, message: "recipeId is required." });
@@ -67,8 +67,12 @@ export const addFavorite = async (
   try {
     const recipeSnap = await db.collection(RECIPES_COLLECTION).doc(recipeId).get();
     if (!recipeSnap.exists) {
-      res.status(404).json({ success: false, message: "Recipe not found." });
-      return;
+      if (recipeData) {
+        await db.collection(RECIPES_COLLECTION).doc(recipeId).set(recipeData);
+      } else {
+        res.status(404).json({ success: false, message: "Recipe not found." });
+        return;
+      }
     }
 
     await db.collection(USERS_COLLECTION).doc(req.uid!).update({

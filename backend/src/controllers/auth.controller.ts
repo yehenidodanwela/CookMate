@@ -8,6 +8,7 @@ import {
   UserDocument,
 } from "../types";
 import { sendResetCodeEmail } from "../utils/email";
+import { isDomainValid } from "../utils/emailValidator";
 
 const USERS_COLLECTION = "users";
 const PASSWORD_RESET_COLLECTION = "password_reset_codes";
@@ -31,6 +32,12 @@ export const signUp = async (
 
   if (password.length < 6) {
     res.status(400).json({ success: false, message: "Password must be at least 6 characters." });
+    return;
+  }
+
+  const validDomain = await isDomainValid(email);
+  if (!validDomain) {
+    res.status(400).json({ success: false, message: "This email address doesn't exist. Please enter a real email." });
     return;
   }
 
@@ -89,7 +96,7 @@ export const signUp = async (
 export const googleSignIn = async (req: Request, res: Response) => {
   const { idToken } = req.body;
   if (!idToken) {
-    return res.status(400).json({ success: false, message: "Missing Google ID token." });
+    return res.status(400).json({ success: false, message: "Missing Firebase ID token." });
   }
   try {
     const decoded = await auth.verifyIdToken(idToken);
@@ -110,8 +117,9 @@ export const googleSignIn = async (req: Request, res: Response) => {
       });
     }
     res.status(200).json({ success: true, message: "Google sign-in successful.", uid, email });
-  } catch {
-    res.status(401).json({ success: false, message: "Invalid Google ID token." });
+  } catch (error) {
+    console.error("Google sign-in error:", error);
+    res.status(401).json({ success: false, message: "Invalid Firebase ID token." });
   }
 };
 
@@ -235,6 +243,43 @@ export const forgotPassword = async (
       message:
         "If an account exists with this email, a password reset code has been sent.",
     });
+  }
+};
+
+export const verifyResetCode = async (
+  req: Request,
+  res: Response<ApiResponse>
+): Promise<void> => {
+  const { email, code } = req.body as { email: string; code: string };
+
+  if (!email || !code) {
+    res.status(400).json({ success: false, message: "Email and code are required." });
+    return;
+  }
+
+  try {
+    const docSnap = await getPasswordResetDocRef(code).get();
+    if (!docSnap.exists) {
+      res.status(400).json({ success: false, message: "Invalid or expired reset code." });
+      return;
+    }
+
+    const data = docSnap.data() as { email: string; expiresAt: number };
+    if (data.email !== email) {
+      res.status(400).json({ success: false, message: "Invalid reset code." });
+      return;
+    }
+
+    if (Date.now() > data.expiresAt) {
+      await getPasswordResetDocRef(code).delete();
+      res.status(400).json({ success: false, message: "Reset code has expired." });
+      return;
+    }
+
+    res.status(200).json({ success: true, message: "Code is valid." });
+  } catch (error) {
+    console.error("Verify reset code error:", error);
+    res.status(500).json({ success: false, message: "Failed to verify code." });
   }
 };
 

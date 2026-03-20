@@ -1,10 +1,10 @@
 import api from "./api";
 
 // Add a review (requires auth token)
-export const addReview = async (token: string, recipeId: string, rating: number, comment: string) => {
+export const addReview = async (token: string, recipeId: string, rating: number, comment: string, recipeData?: any) => {
   const response = await api.post(
     `/api/recipes/${recipeId}/reviews`,
-    { rating, comment },
+    { rating, comment, recipeData },
     { headers: { Authorization: `Bearer ${token}` } }
   );
   return response.data;

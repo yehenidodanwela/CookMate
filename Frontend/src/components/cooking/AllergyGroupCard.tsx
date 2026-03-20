@@ -17,16 +17,16 @@ const AllergyGroupCard: React.FC<AllergyGroupCardProps> = ({ group, items, selec
       {items.map((item) => (
         <TouchableOpacity
           key={item.id}
-          onPress={() => onSelectAllergy(item.id)}
+          onPress={() => onSelectAllergy(item.name)}
           style={[
             styles.itemButton,
-            selectedAllergyIds.has(item.id) && styles.itemButtonSelected,
+            selectedAllergyIds.has(item.name) && styles.itemButtonSelected,
           ]}
         >
           <Text
             style={[
               styles.itemText,
-              selectedAllergyIds.has(item.id) && styles.itemTextSelected,
+              selectedAllergyIds.has(item.name) && styles.itemTextSelected,
             ]}
           >
             {item.name}

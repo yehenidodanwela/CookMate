@@ -122,9 +122,13 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
         onClose={() => setShowSignOutModal(false)}
         onConfirm={async () => {
           setShowSignOutModal(false);
-          await signOut(auth);
-          await removeToken();
-          await AsyncStorage.removeItem('uid');
+          try {
+            await signOut(auth);
+            await removeToken();
+            await AsyncStorage.removeItem('uid');
+          } catch (e) {
+            console.warn('Error during sign out:', e);
+          }
           onNavigate?.('Welcome');
         }}
         confirmButtonText="Continue"

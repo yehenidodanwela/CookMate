@@ -4,6 +4,7 @@ import {
   getMe,
   updateProfile,
   forgotPassword,
+  verifyResetCode,
   resetPassword,
   updateAllergies,
   updateFavorites,
@@ -22,6 +23,7 @@ router.get("/test", (_req: Request, res: Response) => {
 router.post("/signup", signUp);
 router.post("/google-signin", googleSignIn);
 router.post("/forgot-password", forgotPassword);
+router.post("/verify-reset-code", verifyResetCode);
 router.post("/reset-password", resetPassword);
 
 router.get("/me", verifyToken, getMe);
