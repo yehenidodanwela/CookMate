@@ -1,8 +1,11 @@
 import * as Google from "expo-auth-session/providers/google";
+import * as WebBrowser from "expo-web-browser";
 import api from "./api";
 import { GoogleAuthProvider, signInWithCredential } from "firebase/auth";
 import { auth, GOOGLE_ANDROID_CLIENT_ID, GOOGLE_WEB_CLIENT_ID } from "./firebase";
 import { ANDROID_CLIENT_ID, EXPO_CLIENT_ID, IOS_CLIENT_ID } from "../config/googleConfig";
+
+WebBrowser.maybeCompleteAuthSession();
 
 // You must set these in your config/googleConfig.ts or .env
 const ANDROID_ID = ANDROID_CLIENT_ID || GOOGLE_ANDROID_CLIENT_ID;
@@ -11,6 +14,8 @@ export const useGoogleAuth = () => {
   const [request, response, promptAsync] = Google.useIdTokenAuthRequest({
     androidClientId: ANDROID_ID,
     webClientId: GOOGLE_WEB_CLIENT_ID,
+    expoClientId: EXPO_CLIENT_ID,
+    iosClientId: IOS_CLIENT_ID,
   });
   return { request, response, promptAsync };
 };

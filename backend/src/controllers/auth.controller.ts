@@ -8,6 +8,7 @@ import {
   UserDocument,
 } from "../types";
 import { sendResetCodeEmail } from "../utils/email";
+import { isDomainValid } from "../utils/emailValidator";
 
 const USERS_COLLECTION = "users";
 const PASSWORD_RESET_COLLECTION = "password_reset_codes";
@@ -31,6 +32,12 @@ export const signUp = async (
 
   if (password.length < 6) {
     res.status(400).json({ success: false, message: "Password must be at least 6 characters." });
+    return;
+  }
+
+  const validDomain = await isDomainValid(email);
+  if (!validDomain) {
+    res.status(400).json({ success: false, message: "This email address doesn't exist. Please enter a real email." });
     return;
   }
 

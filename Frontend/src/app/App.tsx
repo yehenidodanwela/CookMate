@@ -77,6 +77,19 @@ export default function App() {
 
     // ...existing code...
 
+    const loggedOutScreens = ['Splash', 'Welcome', 'CreateAnAccount', 'SignIn', 'SignUp'];
+    if (loggedOutScreens.includes(screen)) {
+      setPersonalDetails({ name: '', email: '' });
+      setFavoriteRecipes([]);
+      setUserAllergies([]);
+      setSelectedIngredients([]);
+      setSelectedMealTypes([]);
+      setSelectedDietPreferences([]);
+      setSelectedCuisineTypes([]);
+      setServings('1');
+      hasSpokenHomeGreetingRef.current = false;
+    }
+
     if (currentScreen === 'Home' && screen !== 'Home') {
       void voiceService.stop();
     }
@@ -105,9 +118,9 @@ export default function App() {
           return;
         }
 
+        const name = await loadUserSessionData();
         if (!hasSpokenHomeGreetingRef.current) {
           hasSpokenHomeGreetingRef.current = true;
-          const name = await loadUserProfile();
           await voiceService.speakHomeGreeting(name);
         }
       })();
@@ -230,6 +243,36 @@ export default function App() {
     return () => unsubscribe();
   }, []);
 
+  const loadUserSessionData = async () => {
+    const name = await loadUserProfile();
+
+    let allergies: string[] = [];
+    const token = await getStoredToken();
+    if (token) {
+      try {
+        const profile = await getProfile(token);
+        allergies = Array.isArray(profile?.data?.allergies) ? profile.data.allergies : [];
+      } catch {
+        allergies = await loadUserAllergies();
+      }
+      try {
+        const favorites = await getFavorites(token);
+        if (Array.isArray(favorites)) {
+          setFavoriteRecipes(favorites);
+        }
+      } catch (error) {
+        console.warn('Failed to fetch favorite recipes:', error);
+      }
+    } else {
+      allergies = await loadUserAllergies();
+      setFavoriteRecipes([]); // Clear favorites if no user is signed in
+    }
+
+    setUserAllergies(allergies);
+    await saveUserAllergies(allergies);
+    return name;
+  };
+
   useEffect(() => {
     void (async () => {
       try {
@@ -239,34 +282,7 @@ export default function App() {
         // Ingredient screen has its own retry/error handling.
       }
 
-      const name = await loadUserProfile();
-
-      let allergies: string[] = [];
-      const token = await getStoredToken();
-      if (token) {
-        try {
-          const profile = await getProfile(token);
-          allergies = Array.isArray(profile?.data?.allergies) ? profile.data.allergies : [];
-        } catch {
-          allergies = await loadUserAllergies();
-        }
-        try {
-          const favorites = await getFavorites(token);
-          if (Array.isArray(favorites)) {
-            setFavoriteRecipes(favorites);
-          }
-        } catch (error) {
-          console.warn('Failed to fetch favorite recipes:', error);
-        }
-      } else {
-        allergies = await loadUserAllergies();
-      }
-
-      setUserAllergies(allergies);
-      await saveUserAllergies(allergies);
-
-      // Ensure the home greeting uses loaded name if available.
-      void voiceService.speakHomeGreeting(name);
+      await loadUserSessionData();
     })();
   }, []);
 

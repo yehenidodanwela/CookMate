@@ -15,6 +15,7 @@ import { colors } from '../../styles/colors';
 import { signOut } from 'firebase/auth';
 import { auth } from '../../services/firebase';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { removeToken } from '../../services/tokenStorage';
 import api from '../../services/api';
 
 interface ProfileScreenProps {
@@ -119,8 +120,15 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
           />
         )}
         onClose={() => setShowSignOutModal(false)}
-        onConfirm={() => {
+        onConfirm={async () => {
           setShowSignOutModal(false);
+          try {
+            await signOut(auth);
+            await removeToken();
+            await AsyncStorage.removeItem('uid');
+          } catch (e) {
+            console.warn('Error during sign out:', e);
+          }
           onNavigate?.('CreateAnAccount');
         }}
         confirmButtonText="Continue"
