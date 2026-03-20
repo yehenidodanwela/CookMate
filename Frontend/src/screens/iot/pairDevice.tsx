@@ -11,7 +11,11 @@ interface pairDeviceProps {
 
 
 const PairDeviceScreen: React.FC<pairDeviceProps> = ({ onNavigate })=>{
-  const [activeTab, setActiveTab] = useState('Profile');
+  const [activeTab, setActiveTab] = useState<string>('');
+
+  //To show the success message
+    const [showAlert, setShowAlert] = useState(false);
+
 return (
     <SafeAreaView style={styles.container}>
         {/* Header */}
@@ -46,7 +50,7 @@ return (
         {/* Button */}
         <AppButton style={styles.button}
                   title=" Connect Device"
-                  onPress={() => onNavigate?.('')}
+                  onPress={() => setShowAlert(true)}
           />
       </View>
 
