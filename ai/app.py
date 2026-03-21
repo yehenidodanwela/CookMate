@@ -142,6 +142,11 @@ def generate_recipes():
         for r in recommended_recipes
     }
 
+    recipe_images = {
+        r.get("name", "").lower(): r.get("image", "")
+        for r in recommended_recipes
+    }
+
     for recipe in recipes_with_steps:
         recipe_ings = [ing["name"].lower() for ing in recipe.get("ingredients", [])]
 
@@ -151,6 +156,10 @@ def generate_recipes():
         recipe["matchScore"] = matched_scores.get(
             recipe.get("title", "").lower(),
             matched_scores.get(recipe.get("name", "").lower(), 0),
+        )
+        recipe["image"] = recipe_images.get(
+            recipe.get("title", "").lower(),
+            recipe_images.get(recipe.get("name", "").lower(), ""),
         )
 
         user_has = []
