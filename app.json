@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "343b84c7-a787-40c2-befb-af386dc09579"
+      }
+    },
+    "android": {
+      "package": "com.cookmate.app"
+    }
+  }
+}
