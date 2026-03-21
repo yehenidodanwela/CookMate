@@ -239,7 +239,7 @@ export default function App() {
   };
 
 
-
+ //continuously reading current ninternet cnenction status
   useEffect(() => {
     const unsubscribe = NetInfo.addEventListener(state => {
       setIsConnected(state.isConnected && state.isInternetReachable !== false);
