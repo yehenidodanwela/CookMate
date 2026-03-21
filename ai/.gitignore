@@ -12,3 +12,7 @@ __pycache__/
 
 # Optional logs
 *.log
+
+.pytest_cache/
+.venv/
+__pycache__/
