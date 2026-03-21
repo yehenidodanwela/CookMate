@@ -1,4 +1,3 @@
-import { Platform } from 'react-native';
 import Constants from 'expo-constants';
 
 export type CuisineTypeItem = {
@@ -6,65 +5,76 @@ export type CuisineTypeItem = {
 	name: string;
 };
 
-const DEFAULT_WEB_API_BASE_URL = 'http://localhost:5000';
-const DEFAULT_ANDROID_EMULATOR_API_BASE_URL = 'http://10.0.2.2:5000';
+const readExpoExtraEnv = (key: string): string => {
+	const raw = (Constants.expoConfig?.extra as Record<string, unknown> | undefined)?.[key];
+	return typeof raw === 'string' ? raw.trim() : '';
+};
+
+export const normalizeBaseUrl = (baseUrl: string): string =>
+	baseUrl.trim().replace(/\/+$/, '');
+
+export const joinUrl = (base: string, path: string): string => {
+	const normalizedBase = normalizeBaseUrl(base);
+	const trimmedPath = path.trim();
+
+	if (!trimmedPath) {
+		return normalizedBase;
+	}
+
+	if (/^https?:\/\//i.test(trimmedPath)) {
+		return trimmedPath;
+	}
+
+	const normalizedPath = trimmedPath.startsWith('/') ? trimmedPath : `/${trimmedPath}`;
+	return `${normalizedBase}${normalizedPath}`;
+};
 
 export const getApiBaseUrl = (
 	defaultPort = 5000,
 	envVar: string = 'EXPO_PUBLIC_API_BASE_URL'
 ): string => {
-	const env = (process.env.EXPO_PUBLIC_API_BASE_URL ?? '').trim();
-	let url = env;
+	const defaultApiUrl = (process.env.EXPO_PUBLIC_API_BASE_URL ?? '').trim();
+	const fallbackFromExpoExtra = readExpoExtraEnv(envVar);
+	const requestedApiUrl =
+		envVar === 'EXPO_PUBLIC_API_BASE_URL'
+			? defaultApiUrl
+			: (((process.env as Record<string, string | undefined>)[envVar] ?? '').trim());
+	const resolvedApiUrl = requestedApiUrl || fallbackFromExpoExtra;
 
-	// If the env var is not set, build the URL off the current Expo host + default port.
-	if (!url) {
-		if (Platform.OS === 'web') {
-			url = `https://cookmate-backend-dev.onrender.com`;
-		} else {
-			// Try to infer the host from Expo's debugger host (works for physical devices and emulators).
-			// Depending on the Expo SDK / runtime, the debugger host can appear in different fields.
-			const hostFromExpo =
-				(Constants.manifest as any)?.debuggerHost?.split(':')[0] ??
-				(Constants.manifest as any)?.packagerOpts?.hostUri?.split(':')[0] ??
-				(Constants as any).debuggerHost?.split(':')[0] ??
-				(Constants as any).manifest2?.debuggerHost?.split(':')[0] ??
-				(Constants.expoConfig as any)?.hostUri?.split(':')[0];
-
-			if (hostFromExpo) {
-				url = `http://${hostFromExpo}:${defaultPort}`;
-				console.warn(
-					`${envVar} not set; derived from Expo host: ${url}`
-				);
-			} else {
-				// If the app is running on a physical device, the emulator host shortcut (10.0.2.2)
-				// will not work. Set the env var to your machine IP (e.g. http://10.0.0.123:5000).
-				url = defaultPort === 5000 ? DEFAULT_ANDROID_EMULATOR_API_BASE_URL : `http://10.0.2.2:${defaultPort}`;
-				console.warn(
-					`${envVar} is not set. Defaulting to emulator URL (${url}). ` +
-					`If you are running on a physical device, set ${envVar} to http://<your-machine-ip>:${defaultPort}`
-				);
-			}
-		}
+	if (!resolvedApiUrl) {
+		throw new Error(
+			`${envVar} is not set. Add it to Frontend/.env and restart Expo. Example: http://<your-machine-ip>:${defaultPort}`
+		);
 	}
 
 	// Ensure base URL is well-formed.
 	try {
-		new URL(url);
+		new URL(resolvedApiUrl);
 	} catch (err) {
 		throw new Error(
-			`Invalid API base URL: "${url}". Please set ${envVar} to a valid URL (example: http://10.0.2.2:${defaultPort}).`
+			`Invalid API base URL: "${resolvedApiUrl}". Please set ${envVar} to a valid URL (example: http://<your-machine-ip>:${defaultPort}).`
 		);
 	}
 
-	console.log(`Using API base URL: ${url}`);
-	return url;
+	const normalizedUrl = normalizeBaseUrl(resolvedApiUrl);
+	console.log('[API] Base URL:', normalizedUrl);
+	return normalizedUrl;
 };
 
-const fetchWithTimeout = async (
+export const fetchWithTimeout = async (
 	input: RequestInfo,
 	init: RequestInit = {},
 	timeoutMs = 60000
 ): Promise<Response> => {
+	const requestUrl =
+		typeof input === 'string'
+			? input
+			: input instanceof Request
+				? input.url
+				: String(input);
+
+	console.log('[API] Request:', requestUrl);
+
 	const controller = new AbortController();
 	const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
 
