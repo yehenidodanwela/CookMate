@@ -1,8 +1,9 @@
-declare const process: { env: { EXPO_PUBLIC_SESSION_BASE_URL?: string } };
-const SESSION_BASE_URL = (process.env.EXPO_PUBLIC_SESSION_BASE_URL ?? "http://localhost:5000").trim();
+import { fetchWithTimeout, getApiBaseUrl, joinUrl } from "./index";
 
 const apiFetch = async (path: string, options: RequestInit = {}, token?: string) => {
-  const res = await fetch(`${SESSION_BASE_URL}${path}`, {
+  const baseUrl = getApiBaseUrl(5000);
+  const requestUrl = joinUrl(baseUrl, path);
+  const res = await fetchWithTimeout(requestUrl, {
     ...options,
     headers: {
       "Content-Type": "application/json",
