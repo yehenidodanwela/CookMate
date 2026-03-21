@@ -1,1174 +1,2639 @@
 [
-  {
-    "name": "Tuscan Sun Tomato Bruschetta",
-    "ingredients": ["tomatoes", "basil", "olive oil", "garlic", "ciabatta"],
-    "cuisine": "Italian",
-    "meal_type": "Appetizer",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Sichuan Pepper Tofu Stir",
-    "ingredients": ["tofu", "Sichuan peppercorns", "garlic", "bok choy", "soy sauce", "chili paste"],
-    "cuisine": "Chinese",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegan"]
-  },
-  {
-    "name": "Aztec Black Bean Tortilla Bowl",
-    "ingredients": ["black beans", "corn", "rice", "avocado", "cilantro", "lime"],
-    "cuisine": "Mexican",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegetarian", "gluten-free"]
-  },
-  {
-    "name": "Masala Chickpea Wrap",
-    "ingredients": ["chickpeas", "cumin", "coriander", "spinach", "flatbread"],
-    "cuisine": "Indian",
-    "meal_type": "Brunch",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Tokyo Tamago Onigiri",
-    "ingredients": ["rice", "egg", "nori", "soy sauce"],
-    "cuisine": "Japanese",
-    "meal_type": "Breakfast",
-    "diet_tags": []
-  },
-  {
-    "name": "Bangkok Basil Chicken",
-    "ingredients": ["chicken", "Thai basil", "garlic", "chilies", "soy sauce"],
-    "cuisine": "Thai",
-    "meal_type": "Dinner",
-    "diet_tags": []
-  },
-  {
-    "name": "Niçoise Olive Tapenade",
-    "ingredients": ["olives", "capers", "garlic", "lemon", "herbes de Provence"],
-    "cuisine": "French",
-    "meal_type": "Appetizer",
-    "diet_tags": ["vegan"]
-  },
-  {
-    "name": "Mediterranean Quinoa Salad",
-    "ingredients": ["quinoa", "cucumber", "tomatoes", "olive oil", "feta", "oregano"],
-    "cuisine": "Mediterranean",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegetarian", "gluten-free"]
-  },
-  {
-    "name": "Bibimbap Beef Bowl",
-    "ingredients": ["rice", "beef", "spinach", "carrot", "gochujang"],
-    "cuisine": "Korean",
-    "meal_type": "Dinner",
-    "diet_tags": []
-  },
-  {
-    "name": "Kottu Roti Veg Mix",
-    "ingredients": ["roti", "cabbage", "carrot", "egg", "soy sauce"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Lunch",
-    "diet_tags": []
-  },
-
-  {
-    "name": "Caprese Basil Skewers",
-    "ingredients": ["cherry tomatoes", "mozzarella", "basil", "olive oil"],
-    "cuisine": "Italian",
-    "meal_type": "Appetizer",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Cantonese Ginger Beef",
-    "ingredients": ["beef", "ginger", "scallions", "soy sauce", "rice"],
-    "cuisine": "Chinese",
-    "meal_type": "Dinner",
-    "diet_tags": []
-  },
-  {
-    "name": "Chipotle Lime Grilled Corn",
-    "ingredients": ["corn", "chipotle", "lime", "cilantro", "butter"],
-    "cuisine": "Mexican",
-    "meal_type": "Afternoon Snack",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Tandoori Spiced Cauliflower",
-    "ingredients": ["cauliflower", "tandoori spice", "yogurt", "cumin"],
-    "cuisine": "Indian",
-    "meal_type": "Appetizer",
-    "diet_tags": ["vegetarian", "gluten-free"]
-  },
-  {
-    "name": "Udon Noodle Veg Toss",
-    "ingredients": ["udon noodles", "bok choy", "carrot", "soy sauce", "sesame seeds"],
-    "cuisine": "Japanese",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Thai Coconut Pumpkin Soup",
-    "ingredients": ["pumpkin", "coconut milk", "lemongrass", "lime", "cilantro"],
-    "cuisine": "Thai",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Ratatouille Provencal",
-    "ingredients": ["eggplant", "zucchini", "tomato", "bell pepper", "thyme"],
-    "cuisine": "French",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegan"]
-  },
-  {
-    "name": "Greek Lemon Chickpea Soup",
-    "ingredients": ["chickpeas", "lemon", "garlic", "oregano", "olive oil"],
-    "cuisine": "Mediterranean",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Spicy Kimchi Pancake",
-    "ingredients": ["kimchi", "flour", "green onion", "egg"],
-    "cuisine": "Korean",
-    "meal_type": "Appetizer",
-    "diet_tags": []
-  },
-  {
-    "name": "Coconut Sambal with Rice",
-    "ingredients": ["coconut", "chilies", "onion", "lime", "rice"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Breakfast",
-    "diet_tags": ["vegan"]
-  },
-
-  {
-    "name": "Pesto Zucchini Boats",
-    "ingredients": ["zucchini", "pesto", "olive oil", "parmesan"],
-    "cuisine": "Italian",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegetarian", "gluten-free"]
-  },
-  {
-    "name": "Honey Soy Glazed Aubergine",
-    "ingredients": ["aubergine", "soy sauce", "honey", "garlic", "sesame seeds"],
-    "cuisine": "Chinese",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Carnitas Taco Feast",
-    "ingredients": ["pork", "tortillas", "cilantro", "onion", "lime"],
-    "cuisine": "Mexican",
-    "meal_type": "Dinner",
-    "diet_tags": []
-  },
-  {
-    "name": "Coconut Chutney Dosa",
-    "ingredients": ["rice batter", "coconut", "green chilies", "mustard seeds"],
-    "cuisine": "Indian",
-    "meal_type": "Breakfast",
-    "diet_tags": ["vegetarian", "gluten-free"]
-  },
-  {
-    "name": "Sake Poached Salmon Sashimi",
-    "ingredients": ["salmon", "sake", "soy sauce", "wasabi"],
-    "cuisine": "Japanese",
-    "meal_type": "Dinner",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Thai Green Papaya Salad",
-    "ingredients": ["green papaya", "lime", "chilies", "peanuts", "fish sauce"],
-    "cuisine": "Thai",
-    "meal_type": "Lunch",
-    "diet_tags": ["gluten-free", "vegan"]
-  },
-  {
-    "name": "Herbes de Provence Fries",
-    "ingredients": ["potatoes", "olive oil", "herbes de Provence", "salt"],
-    "cuisine": "French",
-    "meal_type": "Afternoon Snack",
-    "diet_tags": ["vegan"]
-  },
-  {
-    "name": "Mediterranean Lentil Stew",
-    "ingredients": ["lentils", "tomatoes", "spinach", "garlic", "olive oil"],
-    "cuisine": "Mediterranean",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Spicy Pork Bulgogi",
-    "ingredients": ["pork", "gochujang", "garlic", "sesame oil"],
-    "cuisine": "Korean",
-    "meal_type": "Dinner",
-    "diet_tags": []
-  },
-  {
-    "name": "Pol Sambol Wrap",
-    "ingredients": ["pol sambol", "roti", "onion", "lime"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegetarian"]
-  },
-
-  {
-    "name": "Focaccia Rosemary Crisps",
-    "ingredients": ["focaccia dough", "rosemary", "olive oil", "sea salt"],
-    "cuisine": "Italian",
-    "meal_type": "Appetizer",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Lemongrass Tofu Skewers",
-    "ingredients": ["tofu", "lemongrass", "soy sauce", "garlic", "chili flakes"],
-    "cuisine": "Thai",
-    "meal_type": "Appetizer",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Provençal Ratatouille Tart",
-    "ingredients": ["eggplant", "zucchini", "tomatoes", "olive oil", "puff pastry"],
-    "cuisine": "French",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Mediterranean Stuffed Peppers",
-    "ingredients": ["bell peppers", "quinoa", "tomatoes", "feta", "oregano"],
-    "cuisine": "Mediterranean",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegetarian", "gluten-free"]
-  },
-  {
-    "name": "Kimchi Fried Rice Bowl",
-    "ingredients": ["rice", "kimchi", "egg", "green onion", "sesame oil"],
-    "cuisine": "Korean",
-    "meal_type": "Lunch",
-    "diet_tags": []
-  },
-  {
-    "name": "Sri Lankan Crab Curry",
-    "ingredients": ["crab", "coconut milk", "curry leaves", "chili powder", "garlic"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Dinner",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Pasta Primavera Delight",
-    "ingredients": ["penne", "zucchini", "bell peppers", "olive oil", "parmesan"],
-    "cuisine": "Italian",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Szechuan Eggplant Stir-Fry",
-    "ingredients": ["eggplant", "garlic", "Sichuan peppercorns", "soy sauce", "scallions"],
-    "cuisine": "Chinese",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegan"]
-  },
-  {
-    "name": "Enchilada Verde Casserole",
-    "ingredients": ["tortillas", "chicken", "tomatillo sauce", "cheddar", "cilantro"],
-    "cuisine": "Mexican",
-    "meal_type": "Dinner",
-    "diet_tags": []
-  },
-  {
-    "name": "Paneer Tikka Masala Wrap",
-    "ingredients": ["paneer", "yogurt", "garam masala", "spinach", "flatbread"],
-    "cuisine": "Indian",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Miso Soup with Tofu and Wakame",
-    "ingredients": ["miso paste", "tofu", "wakame", "green onions", "dashi"],
-    "cuisine": "Japanese",
-    "meal_type": "Appetizer",
-    "diet_tags": ["vegetarian", "gluten-free"]
-  },
-  {
-    "name": "Thai Basil Shrimp Stir-Fry",
-    "ingredients": ["shrimp", "Thai basil", "garlic", "chilies", "fish sauce"],
-    "cuisine": "Thai",
-    "meal_type": "Dinner",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Ratatouille Provencal Soup",
-    "ingredients": ["tomatoes", "zucchini", "eggplant", "bell peppers", "thyme"],
-    "cuisine": "French",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Mediterranean Falafel Bowl",
-    "ingredients": ["chickpeas", "cucumber", "tomatoes", "tahini", "lettuce"],
-    "cuisine": "Mediterranean",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Bulgogi Beef Lettuce Wraps",
-    "ingredients": ["beef", "soy sauce", "garlic", "sesame oil", "lettuce"],
-    "cuisine": "Korean",
-    "meal_type": "Dinner",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Polos Curry with Roti",
-    "ingredients": ["young jackfruit", "coconut milk", "curry leaves", "mustard seeds", "chili powder"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Gnocchi with Pesto Cream",
-    "ingredients": ["gnocchi", "basil pesto", "cream", "parmesan"],
-    "cuisine": "Italian",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Kung Pao Chicken Stir",
-    "ingredients": ["chicken", "peanuts", "chili paste", "bell peppers", "soy sauce"],
-    "cuisine": "Chinese",
-    "meal_type": "Dinner",
-    "diet_tags": []
-  },
-  {
-    "name": "Quesadilla with Spinach and Mushroom",
-    "ingredients": ["tortilla", "spinach", "mushrooms", "cheddar", "sour cream"],
-    "cuisine": "Mexican",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Chana Masala Stew",
-    "ingredients": ["chickpeas", "tomatoes", "onion", "garam masala", "cumin"],
-    "cuisine": "Indian",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Tempura Veggie Platter",
-    "ingredients": ["carrot", "zucchini", "eggplant", "tempura batter", "soy sauce"],
-    "cuisine": "Japanese",
-    "meal_type": "Appetizer",
-    "diet_tags": ["vegetarian"]
-  }
-  ,{
-  "name": "Thai Mango Sticky Rice",
-  "ingredients": ["sticky rice", "coconut milk", "mango", "sugar", "sesame seeds"],
-  "cuisine": "Thai",
-  "meal_type": "Dessert",
-  "diet_tags": ["vegetarian", "gluten-free"]
-},
-  {
-    "name": "French Onion Tart",
-    "ingredients": ["onion", "puff pastry", "gruyere cheese", "thyme", "butter"],
-    "cuisine": "French",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Mediterranean Grilled Veggie Platter",
-    "ingredients": ["zucchini", "eggplant", "bell peppers", "olive oil", "oregano"],
-    "cuisine": "Mediterranean",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Korean Spicy Tofu Stew",
-    "ingredients": ["tofu", "gochujang", "onion", "zucchini", "garlic"],
-    "cuisine": "Korean",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Egg Hoppers",
-    "ingredients": ["rice flour", "coconut milk", "egg", "sugar", "salt"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Breakfast",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Italian Spinach Ricotta Lasagna",
-    "ingredients": ["lasagna noodles", "spinach", "ricotta", "tomato sauce", "parmesan"],
-    "cuisine": "Italian",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Crispy General Tso's Cauliflower",
-    "ingredients": ["cauliflower", "soy sauce", "garlic", "ginger", "cornstarch"],
-    "cuisine": "Chinese",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Mexican Sweet Potato Tacos",
-    "ingredients": ["sweet potatoes", "tortillas", "avocado", "lime", "cilantro"],
-    "cuisine": "Mexican",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegan"]
-  },
-  {
-    "name": "Butter Chicken Curry",
-    "ingredients": ["chicken", "butter", "cream", "tomatoes", "garam masala"],
-    "cuisine": "Indian",
-    "meal_type": "Dinner",
-    "diet_tags": []
-  },
-  {
-    "name": "Sushi Roll Platter",
-    "ingredients": ["sushi rice", "nori", "cucumber", "avocado", "salmon"],
-    "cuisine": "Japanese",
-    "meal_type": "Lunch",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Pad Thai Noodles",
-    "ingredients": ["rice noodles", "shrimp", "egg", "bean sprouts", "peanuts"],
-    "cuisine": "Thai",
-    "meal_type": "Dinner",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Ratatouille Tartlet",
-    "ingredients": ["eggplant", "zucchini", "bell peppers", "tomato", "puff pastry"],
-    "cuisine": "French",
-    "meal_type": "Appetizer",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Mediterranean Hummus Plate",
-    "ingredients": ["chickpeas", "tahini", "olive oil", "lemon", "cucumber"],
-    "cuisine": "Mediterranean",
-    "meal_type": "Appetizer",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Korean Japchae Noodles",
-    "ingredients": ["sweet potato noodles", "spinach", "carrots", "soy sauce", "sesame oil"],
-    "cuisine": "Korean",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegetarian", "gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Fish Ambul Thiyal",
-    "ingredients": ["fish", "goraka", "curry leaves", "chili powder", "mustard seeds"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Dinner",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Mushroom Risotto",
-    "ingredients": ["arborio rice", "mushroom", "parmesan", "white wine", "butter"],
-    "cuisine": "Italian",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegetarian", "gluten-free"]
-  },
-  {
-    "name": "Hot and Sour Soup",
-    "ingredients": ["tofu", "mushrooms", "bamboo shoots", "vinegar", "soy sauce"],
-    "cuisine": "Chinese",
-    "meal_type": "Appetizer",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Chiles Rellenos",
-    "ingredients": ["poblano peppers", "cheese", "tomato sauce", "egg", "flour"],
-    "cuisine": "Mexican",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Aloo Gobi Masala",
-    "ingredients": ["potatoes", "cauliflower", "cumin", "turmeric", "garam masala"],
-    "cuisine": "Indian",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Salmon Teriyaki Bowl",
-    "ingredients": ["salmon", "soy sauce", "mirin", "sugar", "rice"],
-    "cuisine": "Japanese",
-    "meal_type": "Dinner",
-    "diet_tags": []
-  },
-  {
-    "name": "Thai Green Curry Veggies",
-    "ingredients": ["coconut milk", "green curry paste", "bell peppers", "eggplant", "basil"],
-    "cuisine": "Thai",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "French Quiche Lorraine",
-    "ingredients": ["puff pastry", "eggs", "bacon", "cream", "gruyere cheese"],
-    "cuisine": "French",
-    "meal_type": "Brunch",
-    "diet_tags": []
-  },
-  {
-    "name": "Mediterranean Stuffed Zucchini",
-    "ingredients": ["zucchini", "couscous", "tomato", "feta", "olive oil"],
-    "cuisine": "Mediterranean",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Bibimbap Veggie Bowl",
-    "ingredients": ["rice", "spinach", "bean sprouts", "carrot", "gochujang"],
-    "cuisine": "Korean",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Pol Roti with Lunu Miris",
-    "ingredients": ["coconut", "flour", "chili", "onion", "salt"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Breakfast",
-    "diet_tags": ["vegan"]
-  },
-  {
-    "name": "Spinach and Ricotta Cannelloni",
-    "ingredients": ["cannelloni pasta", "spinach", "ricotta", "tomato sauce", "parmesan"],
-    "cuisine": "Italian",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Sweet and Sour Tofu",
-    "ingredients": ["tofu", "pineapple", "bell peppers", "vinegar", "soy sauce"],
-    "cuisine": "Chinese",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegan"]
-  },
-  {
-    "name": "Mexican Street Corn Salad",
-    "ingredients": ["corn", "cotija cheese", "chili powder", "lime", "mayonnaise"],
-    "cuisine": "Mexican",
-    "meal_type": "Afternoon Snack",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Palak Paneer",
-    "ingredients": ["spinach", "paneer", "garlic", "ginger", "cumin"],
-    "cuisine": "Indian",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegetarian", "gluten-free"]
-  },
-  {
-    "name": "Unagi Sushi Roll",
-    "ingredients": ["eel", "sushi rice", "nori", "cucumber", "soy sauce"],
-    "cuisine": "Japanese",
-    "meal_type": "Lunch",
-    "diet_tags": []
-  },
-  {
-    "name": "Thai Tom Yum Soup",
-    "ingredients": ["shrimp", "lemongrass", "lime leaves", "chilies", "mushrooms"],
-    "cuisine": "Thai",
-    "meal_type": "Appetizer",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "French Ratatouille Tart",
-    "ingredients": ["eggplant", "zucchini", "bell peppers", "puff pastry", "thyme"],
-    "cuisine": "French",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Mediterranean Chickpea Stew",
-    "ingredients": ["chickpeas", "tomato", "spinach", "garlic", "olive oil"],
-    "cuisine": "Mediterranean",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Korean Kimchi Stew",
-    "ingredients": ["kimchi", "tofu", "onion", "garlic", "gochugaru"],
-    "cuisine": "Korean",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Crab Fried Rice",
-    "ingredients": ["crab", "rice", "curry leaves", "onion", "chilies"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Lunch",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Italian Lemon Ricotta Pancakes",
-    "ingredients": ["ricotta", "flour", "lemon zest", "eggs", "sugar"],
-    "cuisine": "Italian",
-    "meal_type": "Breakfast",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Crispy Honey Walnut Shrimp",
-    "ingredients": ["shrimp", "walnuts", "honey", "cornstarch", "mayonnaise"],
-    "cuisine": "Chinese",
-    "meal_type": "Dinner",
-    "diet_tags": []
-  },
-  {
-    "name": "Mexican Chicken Mole Enchiladas",
-    "ingredients": ["chicken", "mole sauce", "tortillas", "cheddar", "cilantro"],
-    "cuisine": "Mexican",
-    "meal_type": "Dinner",
-    "diet_tags": []
-  },
-  {
-    "name": "Aloo Tikki Chaat",
-    "ingredients": ["potatoes", "chickpeas", "tamarind chutney", "yogurt", "cilantro"],
-    "cuisine": "Indian",
-    "meal_type": "Afternoon Snack",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Salmon Nigiri Platter",
-    "ingredients": ["sushi rice", "salmon", "wasabi", "soy sauce"],
-    "cuisine": "Japanese",
-    "meal_type": "Lunch",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Thai Red Curry Chicken",
-    "ingredients": ["chicken", "red curry paste", "coconut milk", "bell peppers", "basil"],
-    "cuisine": "Thai",
-    "meal_type": "Dinner",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "French Croque Monsieur",
-    "ingredients": ["bread", "ham", "gruyere cheese", "béchamel sauce"],
-    "cuisine": "French",
-    "meal_type": "Brunch",
-    "diet_tags": []
-  },
-  {
-    "name": "Mediterranean Grilled Chicken Salad",
-    "ingredients": ["chicken", "lettuce", "tomatoes", "olive oil", "feta"],
-    "cuisine": "Mediterranean",
-    "meal_type": "Lunch",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Korean Spicy Pork Bulgogi Bowls",
-    "ingredients": ["pork", "gochujang", "garlic", "rice", "green onions"],
-    "cuisine": "Korean",
-    "meal_type": "Dinner",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Polos Curry with Rice",
-    "ingredients": ["young jackfruit", "coconut milk", "curry leaves", "chili powder", "mustard seeds"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Italian Caprese Salad",
-    "ingredients": ["tomatoes", "mozzarella", "basil", "olive oil", "balsamic vinegar"],
-    "cuisine": "Italian",
-    "meal_type": "Appetizer",
-    "diet_tags": ["vegetarian", "gluten-free"]
-  },
-  {
-    "name": "Chinese Char Siu Pork",
-    "ingredients": ["pork", "hoisin sauce", "soy sauce", "honey", "five-spice powder"],
-    "cuisine": "Chinese",
-    "meal_type": "Dinner",
-    "diet_tags": []
-  },
-  {
-    "name": "Mexican Black Bean Burrito",
-    "ingredients": ["black beans", "tortilla", "rice", "cheddar", "salsa"],
-    "cuisine": "Mexican",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Indian Masala Dosa",
-    "ingredients": ["rice batter", "potatoes", "onion", "mustard seeds", "turmeric"],
-    "cuisine": "Indian",
-    "meal_type": "Breakfast",
-    "diet_tags": ["vegetarian", "gluten-free"]
-  },
-  {
-    "name": "Japanese Chicken Katsu Curry",
-    "ingredients": ["chicken", "panko", "curry sauce", "rice", "onion"],
-    "cuisine": "Japanese",
-    "meal_type": "Dinner",
-    "diet_tags": []
-  },
-  {
-    "name": "Thai Papaya Salad with Peanuts",
-    "ingredients": ["green papaya", "lime", "chilies", "peanuts", "fish sauce"],
-    "cuisine": "Thai",
-    "meal_type": "Lunch",
-    "diet_tags": ["gluten-free", "vegan"]
-  },
-  {
-    "name": "French Ratatouille Gratin",
-    "ingredients": ["zucchini", "eggplant", "tomato", "bell peppers", "parmesan"],
-    "cuisine": "French",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Mediterranean Stuffed Grape Leaves",
-    "ingredients": ["grape leaves", "rice", "tomato", "olive oil", "pine nuts"],
-    "cuisine": "Mediterranean",
-    "meal_type": "Appetizer",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Korean Bulgogi Beef Wrap",
-    "ingredients": ["beef", "soy sauce", "garlic", "lettuce", "sesame oil"],
-    "cuisine": "Korean",
-    "meal_type": "Lunch",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Lamprais",
-    "ingredients": ["rice", "meat curry", "vegetables", "egg", "banana leaf"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Dinner",
-    "diet_tags": []
-  },
-  {
-    "name": "Italian Mushroom Risotto",
-    "ingredients": ["arborio rice", "mushrooms", "parmesan", "white wine", "butter"],
-    "cuisine": "Italian",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegetarian", "gluten-free"]
-  },
-  {
-    "name": "Chinese Mapo Tofu",
-    "ingredients": ["tofu", "ground pork", "Sichuan peppercorns", "chili paste", "garlic"],
-    "cuisine": "Chinese",
-    "meal_type": "Dinner",
-    "diet_tags": []
-  },
-  {
-    "name": "Mexican Chorizo Tacos",
-    "ingredients": ["chorizo", "tortilla", "onion", "cilantro", "lime"],
-    "cuisine": "Mexican",
-    "meal_type": "Dinner",
-    "diet_tags": []
-  },
-  {
-    "name": "Indian Paneer Butter Masala",
-    "ingredients": ["paneer", "tomato", "cream", "garam masala", "butter"],
-    "cuisine": "Indian",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegetarian", "gluten-free"]
-  },
-  {
-    "name": "Japanese Udon Soup",
-    "ingredients": ["udon noodles", "dashi", "green onions", "tofu", "soy sauce"],
-    "cuisine": "Japanese",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Thai Massaman Curry",
-    "ingredients": ["beef", "coconut milk", "potatoes", "peanuts", "Massaman curry paste"],
-    "cuisine": "Thai",
-    "meal_type": "Dinner",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "French Coq au Vin",
-    "ingredients": ["chicken", "red wine", "mushrooms", "onion", "bacon"],
-    "cuisine": "French",
-    "meal_type": "Dinner",
-    "diet_tags": []
-  },
-  {
-    "name": "Mediterranean Eggplant Caponata",
-    "ingredients": ["eggplant", "tomatoes", "capers", "olive oil", "onion"],
-    "cuisine": "Mediterranean",
-    "meal_type": "Appetizer",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Korean Dakgalbi Stir-Fry",
-    "ingredients": ["chicken", "gochujang", "cabbage", "sweet potatoes", "garlic"],
-    "cuisine": "Korean",
-    "meal_type": "Dinner",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Crab Curry with Pol Rice",
-    "ingredients": ["crab", "coconut milk", "curry leaves", "chilies", "rice"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Dinner",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Italian Bruschetta with Roasted Peppers",
-    "ingredients": ["ciabatta", "roasted peppers", "garlic", "olive oil", "basil"],
-    "cuisine": "Italian",
-    "meal_type": "Appetizer",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Chinese Lemon Chicken",
-    "ingredients": ["chicken", "lemon", "cornstarch", "soy sauce", "sugar"],
-    "cuisine": "Chinese",
-    "meal_type": "Dinner",
-    "diet_tags": []
-  },
-  {
-    "name": "Mexican Huevos Rancheros",
-    "ingredients": ["tortilla", "eggs", "tomato salsa", "beans", "cilantro"],
-    "cuisine": "Mexican",
-    "meal_type": "Breakfast",
-    "diet_tags": ["vegetarian", "gluten-free"]
-  },
-  {
-    "name": "Indian Vegetable Biryani",
-    "ingredients": ["basmati rice", "carrots", "peas", "spices", "yogurt"],
-    "cuisine": "Indian",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegetarian", "gluten-free"]
-  },
-  {
-    "name": "Japanese Chirashi Sushi",
-    "ingredients": ["sushi rice", "salmon", "tuna", "egg", "cucumber"],
-    "cuisine": "Japanese",
-    "meal_type": "Lunch",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Thai Lemongrass Chicken Soup",
-    "ingredients": ["chicken", "lemongrass", "lime leaves", "chilies", "mushrooms"],
-    "cuisine": "Thai",
-    "meal_type": "Appetizer",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "French Tarte Tatin",
-    "ingredients": ["apples", "sugar", "butter", "puff pastry", "cinnamon"],
-    "cuisine": "French",
-    "meal_type": "Dessert",
-    "diet_tags": ["vegetarian"]
-  },
-  {
-    "name": "Mediterranean Lentil Salad",
-    "ingredients": ["lentils", "tomato", "cucumber", "olive oil", "lemon"],
-    "cuisine": "Mediterranean",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Kottu Roti",
-    "ingredients": ["roti", "cabbage", "carrot", "egg", "soy sauce"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Lunch",
-    "diet_tags": []
-  },
-  {
-    "name": "Pol Sambol with String Hoppers",
-    "ingredients": ["coconut", "chili", "onion", "string hoppers", "lime"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Breakfast",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Ambul Thiyal (Sour Fish Curry)",
-    "ingredients": ["tuna", "goraka", "curry leaves", "chili powder", "garlic"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Dinner",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Chicken Curry",
-    "ingredients": ["chicken", "coconut milk", "curry leaves", "chili powder", "onion"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Dinner",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Coconut Roti with Lunu Miris",
-    "ingredients": ["flour", "coconut", "chili", "onion", "salt"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Breakfast",
-    "diet_tags": ["vegan"]
-  },
-  {
-    "name": "Sri Lankan Egg Curry",
-    "ingredients": ["eggs", "coconut milk", "curry powder", "onion", "tomato"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Lunch",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Vegetable String Hopper Curry",
-    "ingredients": ["string hoppers", "coconut milk", "carrot", "beans", "curry powder"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Prawn Curry",
-    "ingredients": ["prawns", "coconut milk", "curry leaves", "chili powder", "garlic"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Dinner",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Jackfruit Curry (Polos Curry)",
-    "ingredients": ["young jackfruit", "coconut milk", "curry leaves", "chili powder", "onion"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Watalappam",
-    "ingredients": ["coconut milk", "jaggery", "eggs", "cardamom", "cashews"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Dessert",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Lamprais (Baked Rice Parcel)",
-    "ingredients": ["rice", "meat curry", "eggplant fritters", "banana leaf", "spices"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Dinner",
-    "diet_tags": []
-  },
-  {
-    "name": "Sri Lankan Crab Curry",
-    "ingredients": ["crab", "coconut milk", "curry leaves", "chili powder", "garlic"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Dinner",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Fish Cutlets",
-    "ingredients": ["tuna", "potatoes", "onion", "curry powder", "breadcrumbs"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Afternoon Snack",
-    "diet_tags": []
-  },
-  {
-    "name": "Sri Lankan Chicken Fried Rice",
-    "ingredients": ["rice", "chicken", "egg", "carrot", "soy sauce"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Lunch",
-    "diet_tags": []
-  },
-  {
-    "name": "Sri Lankan Vegetable Roti Wrap",
-    "ingredients": ["flour", "cabbage", "carrot", "onion", "chili"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Brunch",
-    "diet_tags": ["vegan"]
-  },
-  {
-    "name": "Seeni Sambol with Coconut Roti",
-    "ingredients": ["onion", "sugar", "coconut", "chili", "flour"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Breakfast",
-    "diet_tags": ["vegan"]
-  },
-  {
-    "name": "Sri Lankan Crab Fried Noodles",
-    "ingredients": ["noodles", "crab", "soy sauce", "onion", "carrot"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Lunch",
-    "diet_tags": []
-  },
-  {
-    "name": "Sri Lankan Coconut Sambol",
-    "ingredients": ["coconut", "chili", "onion", "lime", "salt"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Breakfast",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Chicken String Hopper Meal",
-    "ingredients": ["string hoppers", "chicken curry", "coconut sambol", "vegetable curry", "curry leaves"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Dinner",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Devilled Chicken",
-    "ingredients": ["chicken", "soy sauce", "chili powder", "garlic", "onion"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Dinner",
-    "diet_tags": []
-  },
-  {
-    "name": "Sri Lankan Vegetable Curry with Rice",
-    "ingredients": ["carrot", "beans", "coconut milk", "curry powder", "rice"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Mutton Curry",
-    "ingredients": ["mutton", "coconut milk", "curry leaves", "chili powder", "onion"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Dinner",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Sweet Potato Curry",
-    "ingredients": ["sweet potato", "coconut milk", "curry leaves", "chili powder", "onion"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Fried Hoppers",
-    "ingredients": ["rice flour", "coconut milk", "egg", "sugar", "salt"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Breakfast",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Prawn Fried Rice",
-    "ingredients": ["rice", "prawns", "egg", "soy sauce", "onion"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Lunch",
-    "diet_tags": []
-  },
-  {
-    "name": "Sri Lankan Jackfruit Stir-Fry",
-    "ingredients": ["young jackfruit", "coconut milk", "chili powder", "onion", "curry leaves"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Dinner",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Fish Ambul Thiyal with Rice",
-    "ingredients": ["tuna", "goraka", "curry leaves", "chili powder", "rice"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Dinner",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Eggplant Moju",
-    "ingredients": ["eggplant", "vinegar", "sugar", "chili", "onion"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Afternoon Snack",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Sweet Watalappam",
-    "ingredients": ["coconut milk", "jaggery", "eggs", "cardamom", "cashews"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Dessert",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Coconut Milk Rice",
-    "ingredients": ["rice", "coconut milk", "curry leaves", "salt", "onion"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Jackfruit Polos Mallung",
-    "ingredients": ["young jackfruit", "coconut", "green chilies", "curry leaves", "onion"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Seeni Sambol with Roti",
-    "ingredients": ["onion", "sugar", "chili", "flour", "coconut"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Breakfast",
-    "diet_tags": ["vegan"]
-  },
-  {
-    "name": "Sri Lankan Prawn Curry with Pol Rice",
-    "ingredients": ["prawns", "coconut milk", "curry leaves", "chili powder", "rice"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Dinner",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Spicy Devilled Fish",
-    "ingredients": ["fish", "chilies", "onion", "garlic", "soy sauce"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Dinner",
-    "diet_tags": []
-  },
-  {
-    "name": "Sri Lankan Vegetable Mallung",
-    "ingredients": ["cabbage", "carrot", "coconut", "green chilies", "onion"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Crab Roti Wrap",
-    "ingredients": ["crab", "roti", "onion", "chili", "curry leaves"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Lunch",
-    "diet_tags": []
-  },
-  {
-    "name": "Sri Lankan Sweet Banana Fry",
-    "ingredients": ["ripe bananas", "sugar", "coconut", "cinnamon", "oil"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Afternoon Snack",
-    "diet_tags": ["vegetarian", "gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Coconut Fish Curry",
-    "ingredients": ["fish", "coconut milk", "curry leaves", "chili powder", "onion"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Dinner",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Dhal Curry",
-    "ingredients": ["red lentils", "coconut milk", "curry leaves", "chili powder", "onion"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegan", "gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Mutton Pol Sambol Meal",
-    "ingredients": ["mutton", "roti", "coconut sambol", "curry leaves", "onion"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Dinner",
-    "diet_tags": []
-  },
-  {
-    "name": "Sri Lankan String Hopper Breakfast",
-    "ingredients": ["string hoppers", "coconut sambol", "egg curry", "vegetable curry", "curry leaves"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Breakfast",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Crab Mallung",
-    "ingredients": ["crab", "coconut", "green chilies", "curry leaves", "onion"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Lunch",
-    "diet_tags": ["gluten-free"]
-  },
-  {
-    "name": "Sri Lankan Polos Curry with Rice",
-    "ingredients": ["young jackfruit", "coconut milk", "curry leaves", "chili powder", "rice"],
-    "cuisine": "Sri Lankan",
-    "meal_type": "Lunch",
-    "diet_tags": ["vegan", "gluten-free"]
-  }
+    {
+        "name": "Tuscan Sun Tomato Bruschetta",
+        "ingredients": [
+            "tomatoes",
+            "basil",
+            "olive oil",
+            "garlic",
+            "ciabatta"
+        ],
+        "cuisine": "Italian",
+        "meal_type": "Appetizer",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Tuscan_Sun_Tomato_Bruschetta.jpg"
+    },
+    {
+        "name": "Sichuan Pepper Tofu Stir",
+        "ingredients": [
+            "tofu",
+            "Sichuan peppercorns",
+            "garlic",
+            "bok choy",
+            "soy sauce",
+            "chili paste"
+        ],
+        "cuisine": "Chinese",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegan"
+        ],
+        "image": "images/Sichuan_Pepper_Tofu_Stir.webp"
+    },
+    {
+        "name": "Aztec Black Bean Tortilla Bowl",
+        "ingredients": [
+            "black beans",
+            "corn",
+            "rice",
+            "avocado",
+            "cilantro",
+            "lime"
+        ],
+        "cuisine": "Mexican",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegetarian",
+            "gluten-free"
+        ],
+        "image": "images/Aztec_Black_Bean_Tortilla_Bowl.webp"
+    },
+    {
+        "name": "Masala Chickpea Wrap",
+        "ingredients": [
+            "chickpeas",
+            "cumin",
+            "coriander",
+            "spinach",
+            "flatbread"
+        ],
+        "cuisine": "Indian",
+        "meal_type": "Brunch",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Masala_Chickpea_Wrap.webp"
+    },
+    {
+        "name": "Tokyo Tamago Onigiri",
+        "ingredients": [
+            "rice",
+            "egg",
+            "nori",
+            "soy sauce"
+        ],
+        "cuisine": "Japanese",
+        "meal_type": "Breakfast",
+        "diet_tags": [],
+        "image": "images/Tokyo_Tamago_Onigiri.jpg"
+    },
+    {
+        "name": "Bangkok Basil Chicken",
+        "ingredients": [
+            "chicken",
+            "Thai basil",
+            "garlic",
+            "chilies",
+            "soy sauce"
+        ],
+        "cuisine": "Thai",
+        "meal_type": "Dinner",
+        "diet_tags": [],
+        "image": "images/Bangkok_Basil_Chicken.jpg"
+    },
+    {
+        "name": "Ni\u00e7oise Olive Tapenade",
+        "ingredients": [
+            "olives",
+            "capers",
+            "garlic",
+            "lemon",
+            "herbes de Provence"
+        ],
+        "cuisine": "French",
+        "meal_type": "Appetizer",
+        "diet_tags": [
+            "vegan"
+        ],
+        "image": "images/Ni\u00e7oise_Olive_Tapenade.jpg"
+    },
+    {
+        "name": "Mediterranean Quinoa Salad",
+        "ingredients": [
+            "quinoa",
+            "cucumber",
+            "tomatoes",
+            "olive oil",
+            "feta",
+            "oregano"
+        ],
+        "cuisine": "Mediterranean",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegetarian",
+            "gluten-free"
+        ],
+        "image": "images/Mediterranean_Quinoa_Salad.jpg"
+    },
+    {
+        "name": "Bibimbap Beef Bowl",
+        "ingredients": [
+            "rice",
+            "beef",
+            "spinach",
+            "carrot",
+            "gochujang"
+        ],
+        "cuisine": "Korean",
+        "meal_type": "Dinner",
+        "diet_tags": [],
+        "image": "images/Bibimbap_Beef_Bowl.jpg"
+    },
+    {
+        "name": "Kottu Roti Veg Mix",
+        "ingredients": [
+            "roti",
+            "cabbage",
+            "carrot",
+            "egg",
+            "soy sauce"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Lunch",
+        "diet_tags": [],
+        "image": "images/Kottu_Roti_Veg_Mix.jpg"
+    },
+    {
+        "name": "Caprese Basil Skewers",
+        "ingredients": [
+            "cherry tomatoes",
+            "mozzarella",
+            "basil",
+            "olive oil"
+        ],
+        "cuisine": "Italian",
+        "meal_type": "Appetizer",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Caprese_Basil_Skewers.jpg"
+    },
+    {
+        "name": "Cantonese Ginger Beef",
+        "ingredients": [
+            "beef",
+            "ginger",
+            "scallions",
+            "soy sauce",
+            "rice"
+        ],
+        "cuisine": "Chinese",
+        "meal_type": "Dinner",
+        "diet_tags": [],
+        "image": "images/Cantonese_Ginger_Beef.jpg"
+    },
+    {
+        "name": "Chipotle Lime Grilled Corn",
+        "ingredients": [
+            "corn",
+            "chipotle",
+            "lime",
+            "cilantro",
+            "butter"
+        ],
+        "cuisine": "Mexican",
+        "meal_type": "Afternoon Snack",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Chipotle_Lime_Grilled_Corn.webp"
+    },
+    {
+        "name": "Tandoori Spiced Cauliflower",
+        "ingredients": [
+            "cauliflower",
+            "tandoori spice",
+            "yogurt",
+            "cumin"
+        ],
+        "cuisine": "Indian",
+        "meal_type": "Appetizer",
+        "diet_tags": [
+            "vegetarian",
+            "gluten-free"
+        ],
+        "image": "images/Tandoori_Spiced_Cauliflower.jpg"
+    },
+    {
+        "name": "Udon Noodle Veg Toss",
+        "ingredients": [
+            "udon noodles",
+            "bok choy",
+            "carrot",
+            "soy sauce",
+            "sesame seeds"
+        ],
+        "cuisine": "Japanese",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Udon_Noodle_Veg_Toss.jpg"
+    },
+    {
+        "name": "Thai Coconut Pumpkin Soup",
+        "ingredients": [
+            "pumpkin",
+            "coconut milk",
+            "lemongrass",
+            "lime",
+            "cilantro"
+        ],
+        "cuisine": "Thai",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Thai_Coconut_Pumpkin_Soup.webp"
+    },
+    {
+        "name": "Ratatouille Provencal",
+        "ingredients": [
+            "eggplant",
+            "zucchini",
+            "tomato",
+            "bell pepper",
+            "thyme"
+        ],
+        "cuisine": "French",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegan"
+        ],
+        "image": "images/Ratatouille_Provencal.jpg"
+    },
+    {
+        "name": "Greek Lemon Chickpea Soup",
+        "ingredients": [
+            "chickpeas",
+            "lemon",
+            "garlic",
+            "oregano",
+            "olive oil"
+        ],
+        "cuisine": "Mediterranean",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Greek_Lemon_Chickpea_Soup.jpg"
+    },
+    {
+        "name": "Spicy Kimchi Pancake",
+        "ingredients": [
+            "kimchi",
+            "flour",
+            "green onion",
+            "egg"
+        ],
+        "cuisine": "Korean",
+        "meal_type": "Appetizer",
+        "diet_tags": [],
+        "image": "images/Spicy_Kimchi_Pancake.jpg"
+    },
+    {
+        "name": "Coconut Sambal with Rice",
+        "ingredients": [
+            "coconut",
+            "chilies",
+            "onion",
+            "lime",
+            "rice"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Breakfast",
+        "diet_tags": [
+            "vegan"
+        ],
+        "image": "images/Coconut_Sambal_with_Rice.jpg"
+    },
+    {
+        "name": "Pesto Zucchini Boats",
+        "ingredients": [
+            "zucchini",
+            "pesto",
+            "olive oil",
+            "parmesan"
+        ],
+        "cuisine": "Italian",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegetarian",
+            "gluten-free"
+        ],
+        "image": "images/Pesto_Zucchini_Boats.webp"
+    },
+    {
+        "name": "Honey Soy Glazed Aubergine",
+        "ingredients": [
+            "aubergine",
+            "soy sauce",
+            "honey",
+            "garlic",
+            "sesame seeds"
+        ],
+        "cuisine": "Chinese",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Honey_Soy_Glazed_Aubergine.webp"
+    },
+    {
+        "name": "Carnitas Taco Feast",
+        "ingredients": [
+            "pork",
+            "tortillas",
+            "cilantro",
+            "onion",
+            "lime"
+        ],
+        "cuisine": "Mexican",
+        "meal_type": "Dinner",
+        "diet_tags": [],
+        "image": "images/Carnitas_Taco_Feast.webp"
+    },
+    {
+        "name": "Coconut Chutney Dosa",
+        "ingredients": [
+            "rice batter",
+            "coconut",
+            "green chilies",
+            "mustard seeds"
+        ],
+        "cuisine": "Indian",
+        "meal_type": "Breakfast",
+        "diet_tags": [
+            "vegetarian",
+            "gluten-free"
+        ],
+        "image": "images/Coconut_Chutney_Dosa.webp"
+    },
+    {
+        "name": "Sake Poached Salmon Sashimi",
+        "ingredients": [
+            "salmon",
+            "sake",
+            "soy sauce",
+            "wasabi"
+        ],
+        "cuisine": "Japanese",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Sake_Poached_Salmon_Sashimi.webp"
+    },
+    {
+        "name": "Thai Green Papaya Salad",
+        "ingredients": [
+            "green papaya",
+            "lime",
+            "chilies",
+            "peanuts",
+            "fish sauce"
+        ],
+        "cuisine": "Thai",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "gluten-free",
+            "vegan"
+        ],
+        "image": "images/Thai_Green_Papaya_Salad.jpg"
+    },
+    {
+        "name": "Herbes de Provence Fries",
+        "ingredients": [
+            "potatoes",
+            "olive oil",
+            "herbes de Provence",
+            "salt"
+        ],
+        "cuisine": "French",
+        "meal_type": "Afternoon Snack",
+        "diet_tags": [
+            "vegan"
+        ],
+        "image": "images/Herbes_de_Provence_Fries.webp"
+    },
+    {
+        "name": "Mediterranean Lentil Stew",
+        "ingredients": [
+            "lentils",
+            "tomatoes",
+            "spinach",
+            "garlic",
+            "olive oil"
+        ],
+        "cuisine": "Mediterranean",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Mediterranean_Lentil_Stew.webp"
+    },
+    {
+        "name": "Spicy Pork Bulgogi",
+        "ingredients": [
+            "pork",
+            "gochujang",
+            "garlic",
+            "sesame oil"
+        ],
+        "cuisine": "Korean",
+        "meal_type": "Dinner",
+        "diet_tags": [],
+        "image": "images/Spicy_Pork_Bulgogi.webp"
+    },
+    {
+        "name": "Pol Sambol Wrap",
+        "ingredients": [
+            "pol sambol",
+            "roti",
+            "onion",
+            "lime"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Pol_Sambol_Wrap.jpg"
+    },
+    {
+        "name": "Focaccia Rosemary Crisps",
+        "ingredients": [
+            "focaccia dough",
+            "rosemary",
+            "olive oil",
+            "sea salt"
+        ],
+        "cuisine": "Italian",
+        "meal_type": "Appetizer",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Focaccia_Rosemary_Crisps.jpg"
+    },
+    {
+        "name": "Lemongrass Tofu Skewers",
+        "ingredients": [
+            "tofu",
+            "lemongrass",
+            "soy sauce",
+            "garlic",
+            "chili flakes"
+        ],
+        "cuisine": "Thai",
+        "meal_type": "Appetizer",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ]
+    },
+    {
+        "name": "Proven\u00e7al Ratatouille Tart",
+        "ingredients": [
+            "eggplant",
+            "zucchini",
+            "tomatoes",
+            "olive oil",
+            "puff pastry"
+        ],
+        "cuisine": "French",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Proven\u00e7al_Ratatouille_Tart.webp"
+    },
+    {
+        "name": "Mediterranean Stuffed Peppers",
+        "ingredients": [
+            "bell peppers",
+            "quinoa",
+            "tomatoes",
+            "feta",
+            "oregano"
+        ],
+        "cuisine": "Mediterranean",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegetarian",
+            "gluten-free"
+        ],
+        "image": "images/Mediterranean_Stuffed_Peppers.jpeg"
+    },
+    {
+        "name": "Kimchi Fried Rice Bowl",
+        "ingredients": [
+            "rice",
+            "kimchi",
+            "egg",
+            "green onion",
+            "sesame oil"
+        ],
+        "cuisine": "Korean",
+        "meal_type": "Lunch",
+        "diet_tags": [],
+        "image": "images/Kimchi_Fried_Rice_Bowl.jpg"
+    },
+    {
+        "name": "Sri Lankan Crab Curry",
+        "ingredients": [
+            "crab",
+            "coconut milk",
+            "curry leaves",
+            "chili powder",
+            "garlic"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Crab_Curry.jpg"
+    },
+    {
+        "name": "Pasta Primavera Delight",
+        "ingredients": [
+            "penne",
+            "zucchini",
+            "bell peppers",
+            "olive oil",
+            "parmesan"
+        ],
+        "cuisine": "Italian",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Pasta_Primavera_Delight.jpg"
+    },
+    {
+        "name": "Szechuan Eggplant Stir-Fry",
+        "ingredients": [
+            "eggplant",
+            "garlic",
+            "Sichuan peppercorns",
+            "soy sauce",
+            "scallions"
+        ],
+        "cuisine": "Chinese",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegan"
+        ],
+        "image": "images/Szechuan_Eggplant_Stir-Fry.webp"
+    },
+    {
+        "name": "Enchilada Verde Casserole",
+        "ingredients": [
+            "tortillas",
+            "chicken",
+            "tomatillo sauce",
+            "cheddar",
+            "cilantro"
+        ],
+        "cuisine": "Mexican",
+        "meal_type": "Dinner",
+        "diet_tags": []
+    },
+    {
+        "name": "Paneer Tikka Masala Wrap",
+        "ingredients": [
+            "paneer",
+            "yogurt",
+            "garam masala",
+            "spinach",
+            "flatbread"
+        ],
+        "cuisine": "Indian",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Paneer_Tikka_Masala_Wrap.jpg"
+    },
+    {
+        "name": "Miso Soup with Tofu and Wakame",
+        "ingredients": [
+            "miso paste",
+            "tofu",
+            "wakame",
+            "green onions",
+            "dashi"
+        ],
+        "cuisine": "Japanese",
+        "meal_type": "Appetizer",
+        "diet_tags": [
+            "vegetarian",
+            "gluten-free"
+        ],
+        "image": "images/Miso_Soup_with_Tofu_and_Wakame.jpg"
+    },
+    {
+        "name": "Thai Basil Shrimp Stir-Fry",
+        "ingredients": [
+            "shrimp",
+            "Thai basil",
+            "garlic",
+            "chilies",
+            "fish sauce"
+        ],
+        "cuisine": "Thai",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Thai_Basil_Shrimp_Stir-Fry.jpg"
+    },
+    {
+        "name": "Ratatouille Provencal Soup",
+        "ingredients": [
+            "tomatoes",
+            "zucchini",
+            "eggplant",
+            "bell peppers",
+            "thyme"
+        ],
+        "cuisine": "French",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Ratatouille_Provencal_Soup.jpg"
+    },
+    {
+        "name": "Mediterranean Falafel Bowl",
+        "ingredients": [
+            "chickpeas",
+            "cucumber",
+            "tomatoes",
+            "tahini",
+            "lettuce"
+        ],
+        "cuisine": "Mediterranean",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Mediterranean_Falafel_Bowl.webp"
+    },
+    {
+        "name": "Bulgogi Beef Lettuce Wraps",
+        "ingredients": [
+            "beef",
+            "soy sauce",
+            "garlic",
+            "sesame oil",
+            "lettuce"
+        ],
+        "cuisine": "Korean",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Bulgogi_Beef_Lettuce_Wraps.jpg"
+    },
+    {
+        "name": "Polos Curry with Roti",
+        "ingredients": [
+            "young jackfruit",
+            "coconut milk",
+            "curry leaves",
+            "mustard seeds",
+            "chili powder"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Polos_Curry_with_Roti.jpg"
+    },
+    {
+        "name": "Gnocchi with Pesto Cream",
+        "ingredients": [
+            "gnocchi",
+            "basil pesto",
+            "cream",
+            "parmesan"
+        ],
+        "cuisine": "Italian",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Gnocchi_with_Pesto_Cream.jpg"
+    },
+    {
+        "name": "Kung Pao Chicken Stir",
+        "ingredients": [
+            "chicken",
+            "peanuts",
+            "chili paste",
+            "bell peppers",
+            "soy sauce"
+        ],
+        "cuisine": "Chinese",
+        "meal_type": "Dinner",
+        "diet_tags": [],
+        "image": "images/Kung_Pao_Chicken_Stir.jpg"
+    },
+    {
+        "name": "Quesadilla with Spinach and Mushroom",
+        "ingredients": [
+            "tortilla",
+            "spinach",
+            "mushrooms",
+            "cheddar",
+            "sour cream"
+        ],
+        "cuisine": "Mexican",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Quesadilla_with_Spinach_and_Mushroom.jpg"
+    },
+    {
+        "name": "Chana Masala Stew",
+        "ingredients": [
+            "chickpeas",
+            "tomatoes",
+            "onion",
+            "garam masala",
+            "cumin"
+        ],
+        "cuisine": "Indian",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Chana_Masala_Stew.jpg"
+    },
+    {
+        "name": "Tempura Veggie Platter",
+        "ingredients": [
+            "carrot",
+            "zucchini",
+            "eggplant",
+            "tempura batter",
+            "soy sauce"
+        ],
+        "cuisine": "Japanese",
+        "meal_type": "Appetizer",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Tempura_Veggie_Platter.webp"
+    },
+    {
+        "name": "Thai Mango Sticky Rice",
+        "ingredients": [
+            "sticky rice",
+            "coconut milk",
+            "mango",
+            "sugar",
+            "sesame seeds"
+        ],
+        "cuisine": "Thai",
+        "meal_type": "Dessert",
+        "diet_tags": [
+            "vegetarian",
+            "gluten-free"
+        ],
+        "image": "images/Thai_Mango_Sticky_Rice.jpg"
+    },
+    {
+        "name": "French Onion Tart",
+        "ingredients": [
+            "onion",
+            "puff pastry",
+            "gruyere cheese",
+            "thyme",
+            "butter"
+        ],
+        "cuisine": "French",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/French_Onion_Tart.jpg"
+    },
+    {
+        "name": "Mediterranean Grilled Veggie Platter",
+        "ingredients": [
+            "zucchini",
+            "eggplant",
+            "bell peppers",
+            "olive oil",
+            "oregano"
+        ],
+        "cuisine": "Mediterranean",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Mediterranean_Grilled_Veggie_Platter.jpg"
+    },
+    {
+        "name": "Korean Spicy Tofu Stew",
+        "ingredients": [
+            "tofu",
+            "gochujang",
+            "onion",
+            "zucchini",
+            "garlic"
+        ],
+        "cuisine": "Korean",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Korean_Spicy_Tofu_Stew.jpg"
+    },
+    {
+        "name": "Sri Lankan Egg Hoppers",
+        "ingredients": [
+            "rice flour",
+            "coconut milk",
+            "egg",
+            "sugar",
+            "salt"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Breakfast",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Egg_Hoppers.webp"
+    },
+    {
+        "name": "Italian Spinach Ricotta Lasagna",
+        "ingredients": [
+            "lasagna noodles",
+            "spinach",
+            "ricotta",
+            "tomato sauce",
+            "parmesan"
+        ],
+        "cuisine": "Italian",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Italian_Spinach_Ricotta_Lasagna.webp"
+    },
+    {
+        "name": "Crispy General Tso's Cauliflower",
+        "ingredients": [
+            "cauliflower",
+            "soy sauce",
+            "garlic",
+            "ginger",
+            "cornstarch"
+        ],
+        "cuisine": "Chinese",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Crispy_General_Tso's_Cauliflower.jpg"
+    },
+    {
+        "name": "Mexican Sweet Potato Tacos",
+        "ingredients": [
+            "sweet potatoes",
+            "tortillas",
+            "avocado",
+            "lime",
+            "cilantro"
+        ],
+        "cuisine": "Mexican",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegan"
+        ],
+        "image": "images/Mexican_Sweet_Potato_Tacos.jpg"
+    },
+    {
+        "name": "Butter Chicken Curry",
+        "ingredients": [
+            "chicken",
+            "butter",
+            "cream",
+            "tomatoes",
+            "garam masala"
+        ],
+        "cuisine": "Indian",
+        "meal_type": "Dinner",
+        "diet_tags": [],
+        "image": "images/Butter_Chicken_Curry.jpg"
+    },
+    {
+        "name": "Sushi Roll Platter",
+        "ingredients": [
+            "sushi rice",
+            "nori",
+            "cucumber",
+            "avocado",
+            "salmon"
+        ],
+        "cuisine": "Japanese",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Sushi_Roll_Platter.webp"
+    },
+    {
+        "name": "Pad Thai Noodles",
+        "ingredients": [
+            "rice noodles",
+            "shrimp",
+            "egg",
+            "bean sprouts",
+            "peanuts"
+        ],
+        "cuisine": "Thai",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Pad_Thai_Noodles.webp"
+    },
+    {
+        "name": "Ratatouille Tartlet",
+        "ingredients": [
+            "eggplant",
+            "zucchini",
+            "bell peppers",
+            "tomato",
+            "puff pastry"
+        ],
+        "cuisine": "French",
+        "meal_type": "Appetizer",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Ratatouille_Tartlet.jpg"
+    },
+    {
+        "name": "Mediterranean Hummus Plate",
+        "ingredients": [
+            "chickpeas",
+            "tahini",
+            "olive oil",
+            "lemon",
+            "cucumber"
+        ],
+        "cuisine": "Mediterranean",
+        "meal_type": "Appetizer",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Mediterranean_Hummus_Plate.webp"
+    },
+    {
+        "name": "Korean Japchae Noodles",
+        "ingredients": [
+            "sweet potato noodles",
+            "spinach",
+            "carrots",
+            "soy sauce",
+            "sesame oil"
+        ],
+        "cuisine": "Korean",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegetarian",
+            "gluten-free"
+        ],
+        "image": "images/Korean_Japchae_Noodles.jpg"
+    },
+    {
+        "name": "Sri Lankan Fish Ambul Thiyal",
+        "ingredients": [
+            "fish",
+            "goraka",
+            "curry leaves",
+            "chili powder",
+            "mustard seeds"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Fish_Ambul_Thiyal.jpg"
+    },
+    {
+        "name": "Mushroom Risotto",
+        "ingredients": [
+            "arborio rice",
+            "mushroom",
+            "parmesan",
+            "white wine",
+            "butter"
+        ],
+        "cuisine": "Italian",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegetarian",
+            "gluten-free"
+        ],
+        "image": "images/Mushroom_Risotto.jpg"
+    },
+    {
+        "name": "Hot and Sour Soup",
+        "ingredients": [
+            "tofu",
+            "mushrooms",
+            "bamboo shoots",
+            "vinegar",
+            "soy sauce"
+        ],
+        "cuisine": "Chinese",
+        "meal_type": "Appetizer",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Hot_and_Sour_Soup.jpg"
+    },
+    {
+        "name": "Chiles Rellenos",
+        "ingredients": [
+            "poblano peppers",
+            "cheese",
+            "tomato sauce",
+            "egg",
+            "flour"
+        ],
+        "cuisine": "Mexican",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Chiles_Rellenos.jpg"
+    },
+    {
+        "name": "Aloo Gobi Masala",
+        "ingredients": [
+            "potatoes",
+            "cauliflower",
+            "cumin",
+            "turmeric",
+            "garam masala"
+        ],
+        "cuisine": "Indian",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Aloo_Gobi_Masala.jpg"
+    },
+    {
+        "name": "Salmon Teriyaki Bowl",
+        "ingredients": [
+            "salmon",
+            "soy sauce",
+            "mirin",
+            "sugar",
+            "rice"
+        ],
+        "cuisine": "Japanese",
+        "meal_type": "Dinner",
+        "diet_tags": [],
+        "image": "images/Salmon_Teriyaki_Bowl.jpg"
+    },
+    {
+        "name": "Thai Green Curry Veggies",
+        "ingredients": [
+            "coconut milk",
+            "green curry paste",
+            "bell peppers",
+            "eggplant",
+            "basil"
+        ],
+        "cuisine": "Thai",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Thai_Green_Curry_Veggies.webp"
+    },
+    {
+        "name": "French Quiche Lorraine",
+        "ingredients": [
+            "puff pastry",
+            "eggs",
+            "bacon",
+            "cream",
+            "gruyere cheese"
+        ],
+        "cuisine": "French",
+        "meal_type": "Brunch",
+        "diet_tags": [],
+        "image": "images/French_Quiche_Lorraine.jpg"
+    },
+    {
+        "name": "Mediterranean Stuffed Zucchini",
+        "ingredients": [
+            "zucchini",
+            "couscous",
+            "tomato",
+            "feta",
+            "olive oil"
+        ],
+        "cuisine": "Mediterranean",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Mediterranean_Stuffed_Zucchini.jpg"
+    },
+    {
+        "name": "Bibimbap Veggie Bowl",
+        "ingredients": [
+            "rice",
+            "spinach",
+            "bean sprouts",
+            "carrot",
+            "gochujang"
+        ],
+        "cuisine": "Korean",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Bibimbap_Veggie_Bowl.webp"
+    },
+    {
+        "name": "Sri Lankan Pol Roti with Lunu Miris",
+        "ingredients": [
+            "coconut",
+            "flour",
+            "chili",
+            "onion",
+            "salt"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Breakfast",
+        "diet_tags": [
+            "vegan"
+        ],
+        "image": "images/Sri_Lankan_Pol_Roti_with_Lunu_Miris.png"
+    },
+    {
+        "name": "Spinach and Ricotta Cannelloni",
+        "ingredients": [
+            "cannelloni pasta",
+            "spinach",
+            "ricotta",
+            "tomato sauce",
+            "parmesan"
+        ],
+        "cuisine": "Italian",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegetarian"
+        ]
+    },
+    {
+        "name": "Sweet and Sour Tofu",
+        "ingredients": [
+            "tofu",
+            "pineapple",
+            "bell peppers",
+            "vinegar",
+            "soy sauce"
+        ],
+        "cuisine": "Chinese",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegan"
+        ]
+    },
+    {
+        "name": "Mexican Street Corn Salad",
+        "ingredients": [
+            "corn",
+            "cotija cheese",
+            "chili powder",
+            "lime",
+            "mayonnaise"
+        ],
+        "cuisine": "Mexican",
+        "meal_type": "Afternoon Snack",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Mexican_Street_Corn_Salad.jpg"
+    },
+    {
+        "name": "Palak Paneer",
+        "ingredients": [
+            "spinach",
+            "paneer",
+            "garlic",
+            "ginger",
+            "cumin"
+        ],
+        "cuisine": "Indian",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegetarian",
+            "gluten-free"
+        ],
+        "image": "images/Palak_Paneer.jpg"
+    },
+    {
+        "name": "Unagi Sushi Roll",
+        "ingredients": [
+            "eel",
+            "sushi rice",
+            "nori",
+            "cucumber",
+            "soy sauce"
+        ],
+        "cuisine": "Japanese",
+        "meal_type": "Lunch",
+        "diet_tags": [],
+        "image": "images/Unagi_Sushi_Roll.jpg"
+    },
+    {
+        "name": "Thai Tom Yum Soup",
+        "ingredients": [
+            "shrimp",
+            "lemongrass",
+            "lime leaves",
+            "chilies",
+            "mushrooms"
+        ],
+        "cuisine": "Thai",
+        "meal_type": "Appetizer",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Thai_Tom_Yum_Soup.jpg"
+    },
+    {
+        "name": "French Ratatouille Tart",
+        "ingredients": [
+            "eggplant",
+            "zucchini",
+            "bell peppers",
+            "puff pastry",
+            "thyme"
+        ],
+        "cuisine": "French",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/French_Ratatouille_Tart.jpg"
+    },
+    {
+        "name": "Mediterranean Chickpea Stew",
+        "ingredients": [
+            "chickpeas",
+            "tomato",
+            "spinach",
+            "garlic",
+            "olive oil"
+        ],
+        "cuisine": "Mediterranean",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Mediterranean_Chickpea_Stew.jpg"
+    },
+    {
+        "name": "Korean Kimchi Stew",
+        "ingredients": [
+            "kimchi",
+            "tofu",
+            "onion",
+            "garlic",
+            "gochugaru"
+        ],
+        "cuisine": "Korean",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Korean_Kimchi_Stew.jpg"
+    },
+    {
+        "name": "Sri Lankan Crab Fried Rice",
+        "ingredients": [
+            "crab",
+            "rice",
+            "curry leaves",
+            "onion",
+            "chilies"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "gluten-free"
+        ]
+    },
+    {
+        "name": "Italian Lemon Ricotta Pancakes",
+        "ingredients": [
+            "ricotta",
+            "flour",
+            "lemon zest",
+            "eggs",
+            "sugar"
+        ],
+        "cuisine": "Italian",
+        "meal_type": "Breakfast",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Italian_Lemon_Ricotta_Pancakes.jpg"
+    },
+    {
+        "name": "Crispy Honey Walnut Shrimp",
+        "ingredients": [
+            "shrimp",
+            "walnuts",
+            "honey",
+            "cornstarch",
+            "mayonnaise"
+        ],
+        "cuisine": "Chinese",
+        "meal_type": "Dinner",
+        "diet_tags": [],
+        "image": "images/Crispy_Honey_Walnut_Shrimp.jpg"
+    },
+    {
+        "name": "Mexican Chicken Mole Enchiladas",
+        "ingredients": [
+            "chicken",
+            "mole sauce",
+            "tortillas",
+            "cheddar",
+            "cilantro"
+        ],
+        "cuisine": "Mexican",
+        "meal_type": "Dinner",
+        "diet_tags": [],
+        "image": "images/Mexican_Chicken_Mole_Enchiladas.jpg"
+    },
+    {
+        "name": "Aloo Tikki Chaat",
+        "ingredients": [
+            "potatoes",
+            "chickpeas",
+            "tamarind chutney",
+            "yogurt",
+            "cilantro"
+        ],
+        "cuisine": "Indian",
+        "meal_type": "Afternoon Snack",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Aloo_Tikki_Chaat.webp"
+    },
+    {
+        "name": "Salmon Nigiri Platter",
+        "ingredients": [
+            "sushi rice",
+            "salmon",
+            "wasabi",
+            "soy sauce"
+        ],
+        "cuisine": "Japanese",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Salmon_Nigiri_Platter.webp"
+    },
+    {
+        "name": "Thai Red Curry Chicken",
+        "ingredients": [
+            "chicken",
+            "red curry paste",
+            "coconut milk",
+            "bell peppers",
+            "basil"
+        ],
+        "cuisine": "Thai",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Thai_Red_Curry_Chicken.jpg"
+    },
+    {
+        "name": "French Croque Monsieur",
+        "ingredients": [
+            "bread",
+            "ham",
+            "gruyere cheese",
+            "b\u00e9chamel sauce"
+        ],
+        "cuisine": "French",
+        "meal_type": "Brunch",
+        "diet_tags": [],
+        "image": "images/French_Croque_Monsieur.jpg"
+    },
+    {
+        "name": "Mediterranean Grilled Chicken Salad",
+        "ingredients": [
+            "chicken",
+            "lettuce",
+            "tomatoes",
+            "olive oil",
+            "feta"
+        ],
+        "cuisine": "Mediterranean",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Mediterranean_Grilled_Chicken_Salad.webp"
+    },
+    {
+        "name": "Korean Spicy Pork Bulgogi Bowls",
+        "ingredients": [
+            "pork",
+            "gochujang",
+            "garlic",
+            "rice",
+            "green onions"
+        ],
+        "cuisine": "Korean",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Korean_Spicy_Pork_Bulgogi_Bowls.webp"
+    },
+    {
+        "name": "Sri Lankan Polos Curry with Rice",
+        "ingredients": [
+            "young jackfruit",
+            "coconut milk",
+            "curry leaves",
+            "chili powder",
+            "mustard seeds"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Polos_Curry_with_Rice.jpg"
+    },
+    {
+        "name": "Italian Caprese Salad",
+        "ingredients": [
+            "tomatoes",
+            "mozzarella",
+            "basil",
+            "olive oil",
+            "balsamic vinegar"
+        ],
+        "cuisine": "Italian",
+        "meal_type": "Appetizer",
+        "diet_tags": [
+            "vegetarian",
+            "gluten-free"
+        ],
+        "image": "images/Italian_Caprese_Salad.jpg"
+    },
+    {
+        "name": "Chinese Char Siu Pork",
+        "ingredients": [
+            "pork",
+            "hoisin sauce",
+            "soy sauce",
+            "honey",
+            "five-spice powder"
+        ],
+        "cuisine": "Chinese",
+        "meal_type": "Dinner",
+        "diet_tags": [],
+        "image": "images/Chinese_Char_Siu_Pork.jpg"
+    },
+    {
+        "name": "Mexican Black Bean Burrito",
+        "ingredients": [
+            "black beans",
+            "tortilla",
+            "rice",
+            "cheddar",
+            "salsa"
+        ],
+        "cuisine": "Mexican",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Mexican_Black_Bean_Burrito.jpg"
+    },
+    {
+        "name": "Indian Masala Dosa",
+        "ingredients": [
+            "rice batter",
+            "potatoes",
+            "onion",
+            "mustard seeds",
+            "turmeric"
+        ],
+        "cuisine": "Indian",
+        "meal_type": "Breakfast",
+        "diet_tags": [
+            "vegetarian",
+            "gluten-free"
+        ],
+        "image": "images/Indian_Masala_Dosa.webp"
+    },
+    {
+        "name": "Japanese Chicken Katsu Curry",
+        "ingredients": [
+            "chicken",
+            "panko",
+            "curry sauce",
+            "rice",
+            "onion"
+        ],
+        "cuisine": "Japanese",
+        "meal_type": "Dinner",
+        "diet_tags": [],
+        "image": "images/Japanese_Chicken_Katsu_Curry.jpg"
+    },
+    {
+        "name": "Thai Papaya Salad with Peanuts",
+        "ingredients": [
+            "green papaya",
+            "lime",
+            "chilies",
+            "peanuts",
+            "fish sauce"
+        ],
+        "cuisine": "Thai",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "gluten-free",
+            "vegan"
+        ],
+        "image": "images/Thai_Papaya_Salad_with_Peanuts.jpg"
+    },
+    {
+        "name": "French Ratatouille Gratin",
+        "ingredients": [
+            "zucchini",
+            "eggplant",
+            "tomato",
+            "bell peppers",
+            "parmesan"
+        ],
+        "cuisine": "French",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/French_Ratatouille_Gratin.webp"
+    },
+    {
+        "name": "Mediterranean Stuffed Grape Leaves",
+        "ingredients": [
+            "grape leaves",
+            "rice",
+            "tomato",
+            "olive oil",
+            "pine nuts"
+        ],
+        "cuisine": "Mediterranean",
+        "meal_type": "Appetizer",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Mediterranean_Stuffed_Grape_Leaves.jpg"
+    },
+    {
+        "name": "Korean Bulgogi Beef Wrap",
+        "ingredients": [
+            "beef",
+            "soy sauce",
+            "garlic",
+            "lettuce",
+            "sesame oil"
+        ],
+        "cuisine": "Korean",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Korean_Bulgogi_Beef_Wrap.webp"
+    },
+    {
+        "name": "Sri Lankan Lamprais",
+        "ingredients": [
+            "rice",
+            "meat curry",
+            "vegetables",
+            "egg",
+            "banana leaf"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Dinner",
+        "diet_tags": [],
+        "image": "images/Sri_Lankan_Lamprais.JPG"
+    },
+    {
+        "name": "Italian Mushroom Risotto",
+        "ingredients": [
+            "arborio rice",
+            "mushrooms",
+            "parmesan",
+            "white wine",
+            "butter"
+        ],
+        "cuisine": "Italian",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegetarian",
+            "gluten-free"
+        ],
+        "image": "images/Italian_Mushroom_Risotto.jpg"
+    },
+    {
+        "name": "Chinese Mapo Tofu",
+        "ingredients": [
+            "tofu",
+            "ground pork",
+            "Sichuan peppercorns",
+            "chili paste",
+            "garlic"
+        ],
+        "cuisine": "Chinese",
+        "meal_type": "Dinner",
+        "diet_tags": [],
+        "image": "images/Chinese_Mapo_Tofu.jpg"
+    },
+    {
+        "name": "Mexican Chorizo Tacos",
+        "ingredients": [
+            "chorizo",
+            "tortilla",
+            "onion",
+            "cilantro",
+            "lime"
+        ],
+        "cuisine": "Mexican",
+        "meal_type": "Dinner",
+        "diet_tags": [],
+        "image": "images/Mexican_Chorizo_Tacos.jpg"
+    },
+    {
+        "name": "Indian Paneer Butter Masala",
+        "ingredients": [
+            "paneer",
+            "tomato",
+            "cream",
+            "garam masala",
+            "butter"
+        ],
+        "cuisine": "Indian",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegetarian",
+            "gluten-free"
+        ],
+        "image": "images/Indian_Paneer_Butter_Masala.jpg"
+    },
+    {
+        "name": "Japanese Udon Soup",
+        "ingredients": [
+            "udon noodles",
+            "dashi",
+            "green onions",
+            "tofu",
+            "soy sauce"
+        ],
+        "cuisine": "Japanese",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Japanese_Udon_Soup.jpg"
+    },
+    {
+        "name": "Thai Massaman Curry",
+        "ingredients": [
+            "beef",
+            "coconut milk",
+            "potatoes",
+            "peanuts",
+            "Massaman curry paste"
+        ],
+        "cuisine": "Thai",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Thai_Massaman_Curry.jpeg"
+    },
+    {
+        "name": "French Coq au Vin",
+        "ingredients": [
+            "chicken",
+            "red wine",
+            "mushrooms",
+            "onion",
+            "bacon"
+        ],
+        "cuisine": "French",
+        "meal_type": "Dinner",
+        "diet_tags": [],
+        "image": "images/French_Coq_au_Vin.jpg"
+    },
+    {
+        "name": "Mediterranean Eggplant Caponata",
+        "ingredients": [
+            "eggplant",
+            "tomatoes",
+            "capers",
+            "olive oil",
+            "onion"
+        ],
+        "cuisine": "Mediterranean",
+        "meal_type": "Appetizer",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Mediterranean_Eggplant_Caponata.jpg"
+    },
+    {
+        "name": "Korean Dakgalbi Stir-Fry",
+        "ingredients": [
+            "chicken",
+            "gochujang",
+            "cabbage",
+            "sweet potatoes",
+            "garlic"
+        ],
+        "cuisine": "Korean",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Korean_Dakgalbi_Stir-Fry.jpg"
+    },
+    {
+        "name": "Sri Lankan Crab Curry with Pol Rice",
+        "ingredients": [
+            "crab",
+            "coconut milk",
+            "curry leaves",
+            "chilies",
+            "rice"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Crab_Curry_with_Pol_Rice.jpg"
+    },
+    {
+        "name": "Italian Bruschetta with Roasted Peppers",
+        "ingredients": [
+            "ciabatta",
+            "roasted peppers",
+            "garlic",
+            "olive oil",
+            "basil"
+        ],
+        "cuisine": "Italian",
+        "meal_type": "Appetizer",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/Italian_Bruschetta_with_Roasted_Peppers.jpg"
+    },
+    {
+        "name": "Chinese Lemon Chicken",
+        "ingredients": [
+            "chicken",
+            "lemon",
+            "cornstarch",
+            "soy sauce",
+            "sugar"
+        ],
+        "cuisine": "Chinese",
+        "meal_type": "Dinner",
+        "diet_tags": [],
+        "image": "images/Chinese_Lemon_Chicken.jpg"
+    },
+    {
+        "name": "Mexican Huevos Rancheros",
+        "ingredients": [
+            "tortilla",
+            "eggs",
+            "tomato salsa",
+            "beans",
+            "cilantro"
+        ],
+        "cuisine": "Mexican",
+        "meal_type": "Breakfast",
+        "diet_tags": [
+            "vegetarian",
+            "gluten-free"
+        ],
+        "image": "images/Mexican_Huevos_Rancheros.jpg"
+    },
+    {
+        "name": "Indian Vegetable Biryani",
+        "ingredients": [
+            "basmati rice",
+            "carrots",
+            "peas",
+            "spices",
+            "yogurt"
+        ],
+        "cuisine": "Indian",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegetarian",
+            "gluten-free"
+        ],
+        "image": "images/Indian_Vegetable_Biryani.jpg"
+    },
+    {
+        "name": "Japanese Chirashi Sushi",
+        "ingredients": [
+            "sushi rice",
+            "salmon",
+            "tuna",
+            "egg",
+            "cucumber"
+        ],
+        "cuisine": "Japanese",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Japanese_Chirashi_Sushi.jpg"
+    },
+    {
+        "name": "Thai Lemongrass Chicken Soup",
+        "ingredients": [
+            "chicken",
+            "lemongrass",
+            "lime leaves",
+            "chilies",
+            "mushrooms"
+        ],
+        "cuisine": "Thai",
+        "meal_type": "Appetizer",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Thai_Lemongrass_Chicken_Soup.jpg"
+    },
+    {
+        "name": "French Tarte Tatin",
+        "ingredients": [
+            "apples",
+            "sugar",
+            "butter",
+            "puff pastry",
+            "cinnamon"
+        ],
+        "cuisine": "French",
+        "meal_type": "Dessert",
+        "diet_tags": [
+            "vegetarian"
+        ],
+        "image": "images/French_Tarte_Tatin.webp"
+    },
+    {
+        "name": "Mediterranean Lentil Salad",
+        "ingredients": [
+            "lentils",
+            "tomato",
+            "cucumber",
+            "olive oil",
+            "lemon"
+        ],
+        "cuisine": "Mediterranean",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Mediterranean_Lentil_Salad.jpg"
+    },
+    {
+        "name": "Sri Lankan Kottu Roti",
+        "ingredients": [
+            "roti",
+            "cabbage",
+            "carrot",
+            "egg",
+            "soy sauce"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Lunch",
+        "diet_tags": [],
+        "image": "images/Sri_Lankan_Kottu_Roti.jpg"
+    },
+    {
+        "name": "Pol Sambol with String Hoppers",
+        "ingredients": [
+            "coconut",
+            "chili",
+            "onion",
+            "string hoppers",
+            "lime"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Breakfast",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Pol_Sambol_with_String_Hoppers.jpg"
+    },
+    {
+        "name": "Ambul Thiyal (Sour Fish Curry)",
+        "ingredients": [
+            "tuna",
+            "goraka",
+            "curry leaves",
+            "chili powder",
+            "garlic"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Ambul_Thiyal_(Sour_Fish_Curry).jpg"
+    },
+    {
+        "name": "Sri Lankan Chicken Curry",
+        "ingredients": [
+            "chicken",
+            "coconut milk",
+            "curry leaves",
+            "chili powder",
+            "onion"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Chicken_Curry.webp"
+    },
+    {
+        "name": "Coconut Roti with Lunu Miris",
+        "ingredients": [
+            "flour",
+            "coconut",
+            "chili",
+            "onion",
+            "salt"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Breakfast",
+        "diet_tags": [
+            "vegan"
+        ],
+        "image": "images/Coconut_Roti_with_Lunu_Miris.png"
+    },
+    {
+        "name": "Sri Lankan Egg Curry",
+        "ingredients": [
+            "eggs",
+            "coconut milk",
+            "curry powder",
+            "onion",
+            "tomato"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Egg_Curry.jpg"
+    },
+    {
+        "name": "Vegetable String Hopper Curry",
+        "ingredients": [
+            "string hoppers",
+            "coconut milk",
+            "carrot",
+            "beans",
+            "curry powder"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Vegetable_String_Hopper_Curry.jpeg"
+    },
+    {
+        "name": "Sri Lankan Prawn Curry",
+        "ingredients": [
+            "prawns",
+            "coconut milk",
+            "curry leaves",
+            "chili powder",
+            "garlic"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Prawn_Curry.jpg"
+    },
+    {
+        "name": "Jackfruit Curry (Polos Curry)",
+        "ingredients": [
+            "young jackfruit",
+            "coconut milk",
+            "curry leaves",
+            "chili powder",
+            "onion"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Jackfruit_Curry_(Polos_Curry).jpg"
+    },
+    {
+        "name": "Sri Lankan Watalappam",
+        "ingredients": [
+            "coconut milk",
+            "jaggery",
+            "eggs",
+            "cardamom",
+            "cashews"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Dessert",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Watalappam.jpg"
+    },
+    {
+        "name": "Lamprais (Baked Rice Parcel)",
+        "ingredients": [
+            "rice",
+            "meat curry",
+            "eggplant fritters",
+            "banana leaf",
+            "spices"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Dinner",
+        "diet_tags": [],
+        "image": "images/Lamprais_(Baked_Rice_Parcel).webp"
+    },
+    {
+        "name": "Sri Lankan Crab Curry",
+        "ingredients": [
+            "crab",
+            "coconut milk",
+            "curry leaves",
+            "chili powder",
+            "garlic"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Crab_Curry.jpg"
+    },
+    {
+        "name": "Sri Lankan Fish Cutlets",
+        "ingredients": [
+            "tuna",
+            "potatoes",
+            "onion",
+            "curry powder",
+            "breadcrumbs"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Afternoon Snack",
+        "diet_tags": [],
+        "image": "images/Sri_Lankan_Fish_Cutlets.jpg"
+    },
+    {
+        "name": "Sri Lankan Chicken Fried Rice",
+        "ingredients": [
+            "rice",
+            "chicken",
+            "egg",
+            "carrot",
+            "soy sauce"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Lunch",
+        "diet_tags": []
+    },
+    {
+        "name": "Sri Lankan Vegetable Roti Wrap",
+        "ingredients": [
+            "flour",
+            "cabbage",
+            "carrot",
+            "onion",
+            "chili"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Brunch",
+        "diet_tags": [
+            "vegan"
+        ],
+        "image": "images/Sri_Lankan_Vegetable_Roti_Wrap.jpg"
+    },
+    {
+        "name": "Seeni Sambol with Coconut Roti",
+        "ingredients": [
+            "onion",
+            "sugar",
+            "coconut",
+            "chili",
+            "flour"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Breakfast",
+        "diet_tags": [
+            "vegan"
+        ],
+        "image": "images/Seeni_Sambol_with_Coconut_Roti.jpg"
+    },
+    {
+        "name": "Sri Lankan Crab Fried Noodles",
+        "ingredients": [
+            "noodles",
+            "crab",
+            "soy sauce",
+            "onion",
+            "carrot"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Lunch",
+        "diet_tags": [],
+        "image": "images/Sri_Lankan_Crab_Fried_Noodles.jpg"
+    },
+    {
+        "name": "Sri Lankan Coconut Sambol",
+        "ingredients": [
+            "coconut",
+            "chili",
+            "onion",
+            "lime",
+            "salt"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Breakfast",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Coconut_Sambol.jpg"
+    },
+    {
+        "name": "Sri Lankan Chicken String Hopper Meal",
+        "ingredients": [
+            "string hoppers",
+            "chicken curry",
+            "coconut sambol",
+            "vegetable curry",
+            "curry leaves"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Chicken_String_Hopper_Meal.jpg"
+    },
+    {
+        "name": "Sri Lankan Devilled Chicken",
+        "ingredients": [
+            "chicken",
+            "soy sauce",
+            "chili powder",
+            "garlic",
+            "onion"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Dinner",
+        "diet_tags": [],
+        "image": "images/Sri_Lankan_Devilled_Chicken.jpg"
+    },
+    {
+        "name": "Sri Lankan Vegetable Curry with Rice",
+        "ingredients": [
+            "carrot",
+            "beans",
+            "coconut milk",
+            "curry powder",
+            "rice"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Vegetable_Curry_with_Rice.jpg"
+    },
+    {
+        "name": "Sri Lankan Mutton Curry",
+        "ingredients": [
+            "mutton",
+            "coconut milk",
+            "curry leaves",
+            "chili powder",
+            "onion"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Mutton_Curry.jpg"
+    },
+    {
+        "name": "Sri Lankan Sweet Potato Curry",
+        "ingredients": [
+            "sweet potato",
+            "coconut milk",
+            "curry leaves",
+            "chili powder",
+            "onion"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Sweet_Potato_Curry.jpg"
+    },
+    {
+        "name": "Sri Lankan Fried Hoppers",
+        "ingredients": [
+            "rice flour",
+            "coconut milk",
+            "egg",
+            "sugar",
+            "salt"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Breakfast",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Fried_Hoppers.jpg"
+    },
+    {
+        "name": "Sri Lankan Prawn Fried Rice",
+        "ingredients": [
+            "rice",
+            "prawns",
+            "egg",
+            "soy sauce",
+            "onion"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Lunch",
+        "diet_tags": [],
+        "image": "images/Sri_Lankan_Prawn_Fried_Rice.jpg"
+    },
+    {
+        "name": "Sri Lankan Jackfruit Stir-Fry",
+        "ingredients": [
+            "young jackfruit",
+            "coconut milk",
+            "chili powder",
+            "onion",
+            "curry leaves"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Jackfruit_Stir-Fry.jpg"
+    },
+    {
+        "name": "Sri Lankan Fish Ambul Thiyal with Rice",
+        "ingredients": [
+            "tuna",
+            "goraka",
+            "curry leaves",
+            "chili powder",
+            "rice"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Fish_Ambul_Thiyal_with_Rice.jpg"
+    },
+    {
+        "name": "Sri Lankan Eggplant Moju",
+        "ingredients": [
+            "eggplant",
+            "vinegar",
+            "sugar",
+            "chili",
+            "onion"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Afternoon Snack",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Eggplant_Moju.jpg"
+    },
+    {
+        "name": "Sri Lankan Sweet Watalappam",
+        "ingredients": [
+            "coconut milk",
+            "jaggery",
+            "eggs",
+            "cardamom",
+            "cashews"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Dessert",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Sweet_Watalappam.jpg"
+    },
+    {
+        "name": "Sri Lankan Coconut Milk Rice",
+        "ingredients": [
+            "rice",
+            "coconut milk",
+            "curry leaves",
+            "salt",
+            "onion"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ]
+    },
+    {
+        "name": "Sri Lankan Jackfruit Polos Mallung",
+        "ingredients": [
+            "young jackfruit",
+            "coconut",
+            "green chilies",
+            "curry leaves",
+            "onion"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Jackfruit_Polos_Mallung.jpg"
+    },
+    {
+        "name": "Sri Lankan Seeni Sambol with Roti",
+        "ingredients": [
+            "onion",
+            "sugar",
+            "chili",
+            "flour",
+            "coconut"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Breakfast",
+        "diet_tags": [
+            "vegan"
+        ]
+    },
+    {
+        "name": "Sri Lankan Prawn Curry with Pol Rice",
+        "ingredients": [
+            "prawns",
+            "coconut milk",
+            "curry leaves",
+            "chili powder",
+            "rice"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Prawn_Curry_with_Pol_Rice.webp"
+    },
+    {
+        "name": "Sri Lankan Spicy Devilled Fish",
+        "ingredients": [
+            "fish",
+            "chilies",
+            "onion",
+            "garlic",
+            "soy sauce"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Dinner",
+        "diet_tags": [],
+        "image": "images/Sri_Lankan_Spicy_Devilled_Fish.jpg"
+    },
+    {
+        "name": "Sri Lankan Vegetable Mallung",
+        "ingredients": [
+            "cabbage",
+            "carrot",
+            "coconut",
+            "green chilies",
+            "onion"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Vegetable_Mallung.jpg"
+    },
+    {
+        "name": "Sri Lankan Crab Roti Wrap",
+        "ingredients": [
+            "crab",
+            "roti",
+            "onion",
+            "chili",
+            "curry leaves"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Lunch",
+        "diet_tags": [],
+        "image": "images/Sri_Lankan_Crab_Roti_Wrap.jpg"
+    },
+    {
+        "name": "Sri Lankan Sweet Banana Fry",
+        "ingredients": [
+            "ripe bananas",
+            "sugar",
+            "coconut",
+            "cinnamon",
+            "oil"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Afternoon Snack",
+        "diet_tags": [
+            "vegetarian",
+            "gluten-free"
+        ]
+    },
+    {
+        "name": "Sri Lankan Coconut Fish Curry",
+        "ingredients": [
+            "fish",
+            "coconut milk",
+            "curry leaves",
+            "chili powder",
+            "onion"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Dinner",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Coconut_Fish_Curry.webp"
+    },
+    {
+        "name": "Sri Lankan Dhal Curry",
+        "ingredients": [
+            "red lentils",
+            "coconut milk",
+            "curry leaves",
+            "chili powder",
+            "onion"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Dhal_Curry.jpg"
+    },
+    {
+        "name": "Sri Lankan Mutton Pol Sambol Meal",
+        "ingredients": [
+            "mutton",
+            "roti",
+            "coconut sambol",
+            "curry leaves",
+            "onion"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Dinner",
+        "diet_tags": [],
+        "image": "images/Sri_Lankan_Mutton_Pol_Sambol_Meal.jpg"
+    },
+    {
+        "name": "Sri Lankan String Hopper Breakfast",
+        "ingredients": [
+            "string hoppers",
+            "coconut sambol",
+            "egg curry",
+            "vegetable curry",
+            "curry leaves"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Breakfast",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_String_Hopper_Breakfast.jpg"
+    },
+    {
+        "name": "Sri Lankan Crab Mallung",
+        "ingredients": [
+            "crab",
+            "coconut",
+            "green chilies",
+            "curry leaves",
+            "onion"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Crab_Mallung.jpg"
+    },
+    {
+        "name": "Sri Lankan Polos Curry with Rice",
+        "ingredients": [
+            "young jackfruit",
+            "coconut milk",
+            "curry leaves",
+            "chili powder",
+            "rice"
+        ],
+        "cuisine": "Sri Lankan",
+        "meal_type": "Lunch",
+        "diet_tags": [
+            "vegan",
+            "gluten-free"
+        ],
+        "image": "images/Sri_Lankan_Polos_Curry_with_Rice.jpg"
+    }
 ]
