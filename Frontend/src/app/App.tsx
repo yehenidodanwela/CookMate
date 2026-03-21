@@ -30,6 +30,8 @@ import RecipesScreen from '../screens/cooking/RecipesScreen';
 import { CookingStepsScreen } from '../screens/cooking';
 import FavoriteScreen from '../screens/FavoriteScreen';
 
+import IoTConnectionScreen from '../screens/iot/connectionScreen';
+import PairDeviceScreen from '../screens/iot/pairDevice';
 import NetInfo from '@react-native-community/netinfo';
 import NoInternetScreen from '../screens/auth/NoInternetScreen';
 import { backgroundMusic } from '../services/audio/backgroundMusic';
@@ -237,7 +239,7 @@ export default function App() {
   };
 
 
-
+ //continuously reading current ninternet cnenction status
   useEffect(() => {
     const unsubscribe = NetInfo.addEventListener(state => {
       setIsConnected(state.isConnected && state.isInternetReachable !== false);
@@ -375,6 +377,10 @@ export default function App() {
         <AboutScreen onNavigate={handleNavigation} />
       ) : currentScreen === 'HelpSupport' ? (
         <HelpSupportScreen onNavigate={handleNavigation} />
+      ) : currentScreen === 'connectionScreen' ? (
+        <IoTConnectionScreen onNavigate={handleNavigation} />
+      ) : currentScreen === 'pairDevice' ? (
+        <PairDeviceScreen onNavigate={handleNavigation} />  
       ) : currentScreen === 'Favorite' ? (
         <FavoriteScreen
           onNavigate={handleNavigation}
