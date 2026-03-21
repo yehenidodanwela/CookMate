@@ -1,6 +1,7 @@
 import sys
 import os
 from flask import Flask, request, jsonify
+from flask_cors import CORS
 from dotenv import load_dotenv
 
 load_dotenv() 
@@ -14,6 +15,7 @@ from openai_services.validate_recipes import validate_recipes
 
 
 app = Flask(__name__)
+CORS(app) # Enable CORS for all routes
 
 all_recipes = load_recipes()
 recipe_vectors, vectorizer = vectorize_recipes(all_recipes)
