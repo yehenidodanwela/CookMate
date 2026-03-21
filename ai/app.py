@@ -1,6 +1,6 @@
 import sys
 import os
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 from dotenv import load_dotenv
 
@@ -37,6 +37,15 @@ except Exception as e:
 @app.route("/health", methods=["GET"])
 def health():
     return jsonify({"status": "ok"}), 200
+
+# ─────────────────────────────────────────────
+# /images — Serve recipe images to the frontend
+# ─────────────────────────────────────────────
+@app.route("/images/<path:filename>", methods=["GET"])
+def serve_image(filename):
+    # Safely serves the images over HTTP so the frontend doesn't need them bundled
+    images_dir = os.path.join(os.path.dirname(__file__), 'data', 'Images', 'images')
+    return send_from_directory(images_dir, filename)
 
 # ─────────────────────────────────────────────
 # /recipes — main AI recipe generation endpoint

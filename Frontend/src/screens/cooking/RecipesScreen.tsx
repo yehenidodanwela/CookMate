@@ -110,7 +110,7 @@ const RecipesScreen: React.FC<RecipesScreenProps> = ({
               <RecipeCard
                 id={item.title}
                 name={item.title}
-                image={item.image ?? null}
+                image={item.image ? `http://10.0.2.2:5002/${item.image}` : ''}
                 duration={`${item.cookTimeMinutes} min`}
                 isFavorite={favoriteRecipes.some((recipe) => recipe.title === item.title)}
                 onToggleFavorite={() => handleRecipeFavoritePress(item)}
