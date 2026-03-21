@@ -1,7 +1,8 @@
 {
   "expo": {
+    "owner": "cookmate-lk",
     "name": "CookMate",
-    "slug": "CookMate",
+    "slug": "cookmate-lk",
     "scheme": "cookmate",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -27,7 +28,7 @@
     },
     "extra": {
       "eas": {
-        "projectId": "66604f50-4e52-4cc2-8c44-c29c656bb651"
+        "projectId": "a168570c-ca62-44dd-b7e0-b4bea54ce872"
       }
     }
   }
