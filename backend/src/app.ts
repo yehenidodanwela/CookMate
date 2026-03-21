@@ -12,6 +12,7 @@ import cuisineRoutes from "./routes/cuisine.routes";
 import ingredientRoutes from "./routes/ingredient.routes";
 import mealTypeRoutes from "./routes/mealType.routes";
 import preferenceRoutes from "./routes/preference.routes";
+import deviceRoutes from "./routes/device.routes";
 
 dotenv.config();
 
@@ -36,7 +37,7 @@ app.use("/api/cuisines", cuisineRoutes);
 app.use("/api/ingredients", ingredientRoutes);
 app.use("/api/mealtypes", mealTypeRoutes);
 app.use("/api/preferences", preferenceRoutes);
-
+app.use("/api/devices", deviceRoutes);
 app.get("/health", (_req: Request, res: Response) => {
   res.status(200).json({
     success: true,
