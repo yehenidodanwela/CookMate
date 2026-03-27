@@ -187,7 +187,7 @@ const DeleteAccountScreen: React.FC<DeleteAccountScreenProps> = ({ onNavigate })
           message="Your account and all associated data have been permanently deleted. We&apos;re sorry to see you go!"
           icon={(
             <Image
-              source={require('../../assets/images/icons/success.png')}
+              source={require('../../assets/images/icons/Success.png')}
               style={styles.successIcon}
               resizeMode="contain"
             />
