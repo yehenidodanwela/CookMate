@@ -1,0 +1,197 @@
+==================================================
+          ULTIMATE RECIPE DATASET AUDIT           
+==================================================
+
+TOTAL RECIPES: 600
+
+[1] CUISINE BREAKDOWN:
+  - American            : 25
+  - British             : 1
+  - Chinese             : 41
+  - French              : 51
+  - German              : 7
+  - Global              : 2
+  - Indian              : 45
+  - Italian             : 43
+  - Japanese            : 41
+  - Jewish              : 10
+  - Korean              : 32
+  - Malay               : 1
+  - Mediterranean       : 40
+  - Mexican             : 48
+  - Middle Eastern      : 43
+  - Spanish             : 9
+  - Sri Lankan          : 118
+  - Thai                : 43
+
+[2] MEAL TYPE BREAKDOWN:
+  - Breakfast           : 44
+  - Brunch              : 5
+  - Lunch               : 128
+  - Afternoon Snack     : 13
+  - Dinner              : 231
+  - Supper              : 12
+  - Appetizer           : 63
+  - Dessert             : 43
+
+[3] DIET TAG BREAKDOWN:
+  - Vegetarian          : 163
+  - Vegan               : 143
+  - Pescatarian         : 17
+  - Gluten-Free         : 294
+  - Dairy-Free          : 57
+  - Nut-Free            : 48
+  - Keto                : 32
+  - Paleo               : 31
+  - Halal               : 28
+  - Kosher              : 19
+  - Low-Sodium          : 13
+  - Diabetic-Friendly   : 20
+
+[4] TOP 30 MOST COMMON INGREDIENTS:
+  - onion               : 123
+  - garlic              : 101
+  - soy sauce           : 76
+  - egg                 : 69
+  - olive oil           : 65
+  - chicken             : 65
+  - rice                : 63
+  - coconut milk        : 63
+  - curry leaves        : 62
+  - sugar               : 56
+  - spices              : 53
+  - flour               : 46
+  - butter              : 46
+  - tomato              : 41
+  - lime                : 39
+  - salt                : 33
+  - beef                : 31
+  - turmeric            : 29
+  - eggs                : 28
+  - oil                 : 28
+  - lemon               : 27
+  - chili powder        : 26
+  - onions              : 26
+  - ginger              : 25
+  - cheese              : 24
+  - cabbage             : 24
+  - tofu                : 23
+  - chili               : 23
+  - vegetables          : 23
+  - coconut             : 23
+
+[5] DUPLICATES FOUND: 0
+
+[6] DESSERT TITLES (Alphabetical):
+  - Apple Noodle Kugel
+  - Baklava
+  - Banana Roti
+  - Basbousa
+  - Black Forest Cake
+  - Churros
+  - Cinnamon Churros
+  - Classic Tiramisu
+  - Creme Brulee
+  - Crepes
+  - Date Maamoul
+  - Dorayaki
+  - French Tarte Tatin
+  - Fudgy Brownies
+  - Gulab Jamun
+  - Homemade Apple Pie
+  - Hotteok
+  - Kunafa
+  - Lemon Sorbet
+  - Macarons
+  - Madeleines
+  - Mango Sticky Rice
+  - Matcha Ice Cream
+  - Panna Cotta
+  - Pistachio Baklava
+  - Poached Pears with Red Wine
+  - Profiteroles
+  - Rasgulla
+  - Semolina Cake
+  - Sri Lankan Aluwa (Rice Flour Sweet)
+  - Sri Lankan Coconut Kavum with dates
+  - Sri Lankan Dodol
+  - Sri Lankan Love Cake
+  - Sri Lankan Milk Toffee
+  - Sri Lankan Pani Pol Pancake
+  - Sri Lankan Pol Cake (Coconut Cake)
+  - Sri Lankan Sweet Watalappam
+  - Sri Lankan Watalappam
+  - Sri Lankan Woodapple Cream
+  - Tarte Tatin
+  - Thai Mango Sticky Rice
+  - Tiramisu
+  - Tres Leches Cake
+
+[7] APPETIZER TITLES (Alphabetical):
+  - Avocado and Egg Salad
+  - Baba Ganoush
+  - Bacon Wrapped Asparagus
+  - Beef Kibbeh
+  - Bruschetta
+  - Caponata
+  - Caprese Basil Skewers
+  - Caprese Salad
+  - Caprese Skewers
+  - Ceviche
+  - Chawanmushi
+  - Chicken Satay
+  - Chicken Yakitori
+  - Classic Guacamole
+  - Creamy Hummus
+  - Crispy Baked Chicken Wings
+  - Crispy Tofu Skewers
+  - Dumplings
+  - Escargot de Bourgogne
+  - Escargots
+  - Focaccia Rosemary Crisps
+  - Gambas al Ajillo
+  - Greek Salad
+  - Grilled Halloumi
+  - Guacamole
+  - Hiyayakko
+  - Honey Soy Chicken Wings
+  - Hot and Sour Soup
+  - Hummus
+  - Hummus Plate
+  - Indian Vegetable Samosas
+  - Italian Bruschetta with Roasted Peppers
+  - Italian Caprese Salad
+  - Labneh
+  - Lemongrass Tofu Skewers
+  - Mediterranean Eggplant Caponata
+  - Mediterranean Hummus Plate
+  - Mediterranean Stuffed Grape Leaves
+  - Mexican Shrimp Ceviche
+  - Miso Soup with Tofu and Wakame
+  - Mixed Spanish Tapas
+  - Muhammara Dip
+  - Niçoise Olive Tapenade
+  - Pan-Seared Scallops
+  - Papaya Salad
+  - Pickled Herring with Onions
+  - Pork Gyoza
+  - Ratatouille Tartlet
+  - Salmon Gefilte Fish
+  - Shrimp Dim Sum
+  - Shrimp Tempura
+  - Sicilian Arancini
+  - Spanakopita
+  - Spicy Buffalo Wings
+  - Spicy Kimchi Pancake
+  - Stuffed Dolma
+  - Stuffed Grape Leaves
+  - Tabbouleh
+  - Tandoori Spiced Cauliflower
+  - Tempura Veggie Platter
+  - Thai Glass Noodle Salad
+  - Thai Lemongrass Chicken Soup
+  - Thai Tom Yum Soup
+
+==================================================
+               END OF FULL AUDIT                  
+==================================================
