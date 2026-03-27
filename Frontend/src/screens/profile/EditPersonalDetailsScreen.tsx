@@ -284,7 +284,7 @@ const EditPersonalDetailsScreen: React.FC<EditPersonalDetailsScreenProps> = ({
         message="Your changes have been saved successfully."
         icon={(
           <Image
-            source={require('../../assets/images/icons/success.png')}
+            source={require('../../assets/images/icons/Success.png')}
             style={styles.successIcon}
             resizeMode="contain"
           />
