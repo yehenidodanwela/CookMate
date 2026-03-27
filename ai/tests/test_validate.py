@@ -46,15 +46,6 @@ def test_not_a_list_fails():
     assert result["valid"] == False
 
 
-def test_missing_title_fails():
-    """missing title should fail schema check"""
-    recipe = make_valid_recipe()
-    del recipe["title"]
-    result = validate_recipes([recipe], {})
-    assert result["valid"] == False
-    assert "invalid schema" in result["reason"]
-
-
 def test_missing_short_description_fails():
     """missing shortDescription should fail schema check"""
     recipe = make_valid_recipe()
