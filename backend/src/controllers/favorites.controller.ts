@@ -19,13 +19,39 @@ export const getFavorites = async (
     }
 
     const userData = userSnap.data() as UserDocument;
-    const favoriteIds: string[] = userData.favorites ?? [];
+    const rawFavorites: any[] = userData.favorites ?? [];
 
-    if (favoriteIds.length === 0) {
+    if (rawFavorites.length === 0) {
       res.status(200).json({
         success: true,
         message: "No favourite recipes yet.",
         data: { favorites: [] },
+      });
+      return;
+    }
+
+    // Handle backward compatibility for users who have full objects saved instead of string IDs
+    const favoriteIds: string[] = [];
+    const fullRecipes: any[] = [];
+    
+    for (const fav of rawFavorites) {
+      if (typeof fav === "object" && fav !== null) {
+        fullRecipes.push(fav);
+      } else if (typeof fav === "string") {
+        const trimmed = fav.trim();
+        // Ignore empty strings and paths with slashes which crash Firestore in-queries
+        if (trimmed !== "" && !trimmed.includes("/")) {
+          favoriteIds.push(trimmed);
+        }
+      }
+    }
+
+    // If there are no valid string IDs to query, just return the full objects we already have
+    if (favoriteIds.length === 0) {
+      res.status(200).json({
+        success: true,
+        message: "Favourites retrieved.",
+        data: { favorites: fullRecipes },
       });
       return;
     }
@@ -45,7 +71,7 @@ export const getFavorites = async (
     res.status(200).json({
       success: true,
       message: "Favourites retrieved.",
-      data: { favorites: recipes },
+      data: { favorites: [...fullRecipes, ...recipes] },
     });
   } catch (error) {
     console.error("Get favourites error:", error);

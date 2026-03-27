@@ -621,7 +621,6 @@ const styles = StyleSheet.create({
         borderRightColor: 'transparent',
     },
     stepDescription: {
-        fontFamily: 'Poppins',
         fontSize: 18,
         lineHeight: 28,
         color: colors.headings,
