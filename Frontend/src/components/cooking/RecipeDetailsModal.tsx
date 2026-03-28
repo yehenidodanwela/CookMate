@@ -24,6 +24,7 @@ import AppButton from '../common/AppButton';
 import { colors } from '../../styles/colors';
 import { spacing } from '../../styles/spacing';
 import { buttonStyles } from '../../styles/buttonStyles';
+import { getRecipeImage } from '../../utils/imageMap';
 
 interface Recipe {
   id: number;
@@ -63,7 +64,6 @@ const RecipeDetailsModal: React.FC<RecipeDetailsModalProps | { visible: boolean;
   const duration = recipe.duration || `${recipe.cookTimeMinutes || 0} min`;
   const servings = String(recipe.servings || '1');
   const description = recipe.description || recipe.shortDescription || '';
-  const image = recipe.image || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400';
 
   const formatIngredients = (list: any[]) => list ? list.map((i: any) => typeof i === 'string' ? i : `${i.quantity || ''} ${i.name || ''}`.trim()) : [];
 
@@ -108,7 +108,7 @@ const RecipeDetailsModal: React.FC<RecipeDetailsModalProps | { visible: boolean;
           >
             <View style={styles.scrollContent}>
               <View style={styles.imageContainer}>
-                <Image source={{ uri: image }} style={styles.image} />
+                <Image source={getRecipeImage(title)} style={styles.image} />
                 <View style={styles.imageBadge}>
                   <Text style={styles.badgeText}>{duration}</Text>
                 </View>

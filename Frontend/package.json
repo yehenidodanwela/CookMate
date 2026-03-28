@@ -8,7 +8,8 @@
     "ios": "expo run:ios",
     "web": "expo start --web",
     "eject": "expo eject",
-    "test": "jest"
+    "test": "jest",
+    "generate-images": "node scripts/generateImageMap.js"
   },
   "dependencies": {
     "@expo/metro-runtime": "^6.1.2",
