@@ -1,35 +1,35 @@
-  // Play button click sound
-  const playButtonClickSound = async () => {
-    try {
-      const { sound } = await Audio.Sound.createAsync(
-        require('../../assets/audio/button-click.mp3')
-      );
-      await sound.playAsync();
-      setTimeout(() => sound.unloadAsync(), 1000);
-    } catch (e) {}
-  };
+// Play button click sound
+const playButtonClickSound = async () => {
+  try {
+    const { sound } = await Audio.Sound.createAsync(
+      require('../../assets/audio/button-click.mp3')
+    );
+    await sound.playAsync();
+    setTimeout(() => sound.unloadAsync(), 1000);
+  } catch (e) { }
+};
 import { Audio } from 'expo-av';
-  // Play select sound
-  const playSelectSound = async () => {
-    try {
-      const { sound } = await Audio.Sound.createAsync(
-        require('../../assets/audio/select.mp3')
-      );
-      await sound.playAsync();
-      setTimeout(() => sound.unloadAsync(), 1000);
-    } catch (e) {}
-  };
+// Play select sound
+const playSelectSound = async () => {
+  try {
+    const { sound } = await Audio.Sound.createAsync(
+      require('../../assets/audio/select.mp3')
+    );
+    await sound.playAsync();
+    setTimeout(() => sound.unloadAsync(), 1000);
+  } catch (e) { }
+};
 
-  // Play remove sound
-  const playRemoveSound = async () => {
-    try {
-      const { sound } = await Audio.Sound.createAsync(
-        require('../../assets/audio/remove.mp3')
-      );
-      await sound.playAsync();
-      setTimeout(() => sound.unloadAsync(), 1000);
-    } catch (e) {}
-  };
+// Play remove sound
+const playRemoveSound = async () => {
+  try {
+    const { sound } = await Audio.Sound.createAsync(
+      require('../../assets/audio/remove.mp3')
+    );
+    await sound.playAsync();
+    setTimeout(() => sound.unloadAsync(), 1000);
+  } catch (e) { }
+};
 import React from 'react';
 import {
   View,
@@ -52,6 +52,8 @@ type RecipeCardProps = {
   onPress?: () => void;
 };
 
+import { getRecipeImage } from '../../utils/imageMap';
+
 const RecipeCard: React.FC<RecipeCardProps> = ({
   id,
   name,
@@ -70,7 +72,7 @@ const RecipeCard: React.FC<RecipeCardProps> = ({
         if (onPress) onPress();
       }}
     >
-      <Image source={{ uri: image }} style={styles.image} />
+      <Image source={getRecipeImage(name)} style={styles.image} />
       <Text style={styles.name} numberOfLines={2}>
         {name}
       </Text>

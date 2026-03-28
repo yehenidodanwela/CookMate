@@ -3,7 +3,7 @@ import BottomNav from '../../components/common/BottomNav';
 import React, { useState } from 'react';
 import { View,Image, Text, TextInput, TouchableOpacity, StyleSheet, SafeAreaView, Alert } from 'react-native';
 import AlertModal from '../../components/common/AlertModal';
-
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 interface pairDeviceProps {
   onNavigate: (screen: string) => void;
@@ -12,9 +12,31 @@ interface pairDeviceProps {
 
 const PairDeviceScreen: React.FC<pairDeviceProps> = ({ onNavigate })=>{
   const [activeTab, setActiveTab] = useState<string>('');
+  const [isConnected, setIsConnected] = useState(false);
 
   //To show the success message
-    const [showAlert, setShowAlert] = useState(false);
+  const [showAlert, setShowAlert] = useState(false);
+  const [showDisconnectAlert, setShowDisconnectAlert] = useState(false);
+
+  React.useEffect(() => {
+    const loadState = async () => {
+      const connected = await AsyncStorage.getItem('isIotConnected');
+      setIsConnected(connected === 'true');
+    };
+    loadState();
+  }, []);
+
+  const handleConnect = async () => {
+    await AsyncStorage.setItem('isIotConnected', 'true');
+    setIsConnected(true);
+    setShowAlert(true);
+  };
+
+  const handleDisconnect = async () => {
+    await AsyncStorage.setItem('isIotConnected', 'false');
+    setIsConnected(false);
+    setShowDisconnectAlert(true);
+  };
 
 return (
     <SafeAreaView style={styles.container}>
@@ -48,10 +70,17 @@ return (
 
 
         {/* Button */}
-        <AppButton style={styles.button}
-                  title=" Connect Device"
-                  onPress={() => setShowAlert(true)}
-          />
+        {isConnected ? (
+          <AppButton style={styles.button}
+                    title="Disconnect Device"
+                    onPress={handleDisconnect}
+            />
+        ) : (
+          <AppButton style={styles.button}
+                    title="Connect Device"
+                    onPress={handleConnect}
+            />
+        )}
       </View>
 
         <BottomNav
@@ -64,10 +93,10 @@ return (
       <AlertModal
         visible={showAlert}
         title="Device connected successfully!"
-        message="Your CookMate  Smart Sensor is now connected!"
+        message="Your CookMate Smart Sensor is now connected!"
         icon={
           <Image
-            source={require('../../assets/images/icons/success.png')}
+            source={require('../../assets/images/icons/Success.png')}
             style={{ width: 80, height: 80 }}
             resizeMode="contain"
           />
@@ -75,6 +104,25 @@ return (
         onClose={() => setShowAlert(false)}
         onConfirm={() => {
           setShowAlert(false);
+          onNavigate ('Home');
+        }}
+        confirmButtonText="Continue"
+      />
+
+       <AlertModal
+        visible={showDisconnectAlert}
+        title="Device Disconnected"
+        message="Your CookMate Smart Sensor has been disconnected."
+        icon={
+          <Image
+             source={require('../../assets/images/icons/iot.png')} // Reusing iot image for disconnect info
+             style={{ width: 80, height: 80 }}
+             resizeMode="contain"
+          />
+        }
+        onClose={() => setShowDisconnectAlert(false)}
+        onConfirm={() => {
+          setShowDisconnectAlert(false);
           onNavigate ('Home');
         }}
         confirmButtonText="Continue"

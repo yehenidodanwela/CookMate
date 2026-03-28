@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
     marginBottom: '7%',
     width: '80%',
     alignSelf: 'center',
-    outlineStyle: 'none',
+
     height: 50,
   },
 

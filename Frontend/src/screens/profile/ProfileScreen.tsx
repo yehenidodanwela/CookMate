@@ -46,7 +46,7 @@ const ProfileScreen: React.FC<ProfileScreenProps> = ({ onNavigate }) => {
   () => [
     { label: 'Personal Details', action: () => onNavigate?.('PersonalDetails') },
     { label: 'Allergies', action: () => onNavigate?.('ProfileAllergies') },
-    { label: 'Connect CookMate Smart Sensor', action: () => {} },
+    { label: 'Connect CookMate Smart Sensor', action: () => onNavigate?.('connectionScreen') },
     { label: 'Help & Support', action: () => onNavigate?.('HelpSupport') },
     { label: 'About', action: () => onNavigate?.('About') },
     { label: 'Terms & Conditions', action: () => onNavigate?.('TermsConditions') },
