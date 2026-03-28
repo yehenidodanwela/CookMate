@@ -102,13 +102,24 @@ def recommend_from_user_input(user_input: dict,
         for i in range(len(recipes))
     ]
 
-    top_indices = np.argsort(scores)[::-1][:top_n]
+    top_indices = np.argsort(scores)[::-1]
 
     results = []
+    seen_titles = set()
     for i in top_indices:
         recipe = dict(recipes[i])
+        title = recipe.get("title", "").strip().lower()
+        
+        # Prevent recommending the exact same recipe multiple times
+        if title in seen_titles:
+            continue
+        seen_titles.add(title)
+        
         recipe["matchScore"] = round(float(scores[i]), 2)
         results.append(recipe)
+        
+        if len(results) >= top_n:
+            break
 
     return results
 
@@ -123,13 +134,11 @@ def recommend_with_filters(user_input: dict,
                            top_n=5):
     """
     Full recommendation pipeline:
-    1. Filter by meal_type, cuisine, diet_tag (kwargs only)
-    2. Filter out allergens
-    3. Filter by selected ingredients
-    4. Rank using combined overlap + TF-IDF score
-
-    user_input should only contain: selectedIngredients, allergies
-    meal_type, cuisine, diet_tag must be passed as kwargs
+    1. Filter out allergens (STRICT)
+    2. Filter by diet_tag (STRICT)
+    3. Filter by meal_type and cuisine (Try AND, fallback to OR, then ignore)
+    4. Filter by selected ingredients
+    5. Rank using combined overlap + TF-IDF score
     """
     selected_ingredients = user_input.get("selectedIngredients", [])
     if not selected_ingredients:
@@ -139,28 +148,57 @@ def recommend_with_filters(user_input: dict,
     user_cuisine = (cuisine or "").strip().lower()
     user_diet_tag = (diet_tag or "").strip().lower()
 
+    # Always strictly filter out allergens
+    safe_recipes = filter_allergens(recipes, user_input.get("allergies", []))
+
+    # Always strictly filter by diet_tag (e.g., gluten-free, vegan)
+    if user_diet_tag:
+        diet_filtered = []
+        for r in safe_recipes:
+            r_diet_tags = [t.strip().lower() for t in r.get("diet_tags", [])]
+            if user_diet_tag in r_diet_tags:
+                diet_filtered.append(r)
+        safe_recipes = diet_filtered
+
+    if not safe_recipes:
+        return []
+
     filtered = []
-    for r in recipes:
+    # Try strict AND match for meal_type and cuisine
+    for r in safe_recipes:
         r_meal = r.get("meal_type", "").strip().lower()
         r_cuisine = r.get("cuisine", "").strip().lower()
-        r_diet_tags = [t.strip().lower() for t in r.get("diet_tags", [])]
 
         if (not user_meal_type or r_meal == user_meal_type) and \
-           (not user_cuisine or r_cuisine == user_cuisine) and \
-           (not user_diet_tag or user_diet_tag in r_diet_tags):
+           (not user_cuisine or r_cuisine == user_cuisine):
             filtered.append(r)
 
-    filtered = filter_allergens(filtered, user_input.get("allergies", []))
+    # If strict AND gives nothing, fallback to relaxed OR match for meal/cuisine
+    if not filtered and (user_meal_type or user_cuisine):
+        for r in safe_recipes:
+            r_meal = r.get("meal_type", "").strip().lower()
+            r_cuisine = r.get("cuisine", "").strip().lower()
+
+            if (user_meal_type and r_meal == user_meal_type) or \
+               (user_cuisine and r_cuisine == user_cuisine):
+                filtered.append(r)
+
+    # If still empty, drop the meal/cuisine filters and just use all safe recipes 
+    # (that already passed the strict diet & allergy checks)
+    if not filtered:
+        filtered = safe_recipes
+
+    # Filter out anything that doesn't at least match some ingredients
     filtered_by_ingredients = filter_by_selected_ingredients(filtered, selected_ingredients)
 
-    if not filtered_by_ingredients and not user_cuisine and not user_meal_type:
-        return []
+    # If ingredient filter removes everything else but we had safe recipes, fallback to those
     if not filtered_by_ingredients:
         filtered_by_ingredients = filtered
+
     if not filtered_by_ingredients:
         return []
 
     vectors_filtered = transform_recipes(filtered_by_ingredients, vectorizer)
     return recommend_from_user_input(
         user_input, filtered_by_ingredients, vectorizer, vectors_filtered, top_n=top_n
-    )
+    )

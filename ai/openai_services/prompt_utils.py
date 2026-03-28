@@ -36,6 +36,9 @@ Rules:
 - Avoid allergies: {allergies}
 - Use optional only if given: {optional_ingredients}
 - Return EXACTLY {recipe_count} recipes
+- For any step involving heat, you MUST include the duration and a temperature range in the instruction text itself (e.g., "Boil egg for 15 mins in 80-100 degrees water").
+- CRITICAL: DO NOT invent new recipes. You MUST ONLY generate instructions for the exact recipes provided in the "Recipes:" section below.
+- CRITICAL: The "title" in your JSON output MUST exactly match the "title" of the provided recipes.
 
 Recipes: {recipes_json}
 
@@ -60,7 +63,7 @@ Return JSON:
           "stepNumber": 1,
           "instruction": "",
           "durationSeconds": 0,
-          "expectedTemp": null
+          "expectedTemp": "" 
         }}
       ]
     }}

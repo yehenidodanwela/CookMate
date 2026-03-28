@@ -135,11 +135,11 @@ def test_expected_temp_numeric_passes():
     assert result["valid"] == True
 
 
-def test_expected_temp_string_fails():
-    """expectedTemp as a string should fail"""
+def test_expected_temp_string_passes():
+    """expectedTemp as a string should pass (e.g. range '80-100')"""
     recipe = make_valid_recipe()
     recipe["steps"] = [
-        {"stepNumber": 1, "instruction": "Boil", "durationSeconds": 300, "expectedTemp": "hot"}
+        {"stepNumber": 1, "instruction": "Boil", "durationSeconds": 300, "expectedTemp": "80-100"}
     ]
     result = validate_recipes([recipe], {})
-    assert result["valid"] == False
+    assert result["valid"] == True
