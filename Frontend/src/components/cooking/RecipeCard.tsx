@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.05,
     shadowRadius: 3,
     width: 165,
-    height: 194,
+    height: 220,
   },
   image: {
     width: '100%',

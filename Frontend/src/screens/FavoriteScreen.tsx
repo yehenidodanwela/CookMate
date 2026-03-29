@@ -125,7 +125,7 @@ const FavoriteScreen: React.FC<FavoriteScreenProps> = ({
       ) : (
         <FlatList
           data={favoriteRecipes}
-          keyExtractor={(item) => String(item.id)}
+          keyExtractor={(item, index) => String(item.id || (item as any).title || index)}
           contentContainerStyle={styles.listContent}
           columnWrapperStyle={styles.columnWrapper}
           numColumns={2}
@@ -133,10 +133,10 @@ const FavoriteScreen: React.FC<FavoriteScreenProps> = ({
           renderItem={({ item }) => (
             <View style={styles.cardWrapper}>
               <RecipeCard
-                id={item.id}
-                name={item.name}
+                id={item.id || (item as any).title}
+                name={item.name || (item as any).title}
                 image={item.image}
-                duration={item.duration}
+                duration={item.duration || `${(item as any).cookTimeMinutes} min`}
                 isFavorite={true}
                 onToggleFavorite={() => handleRequestRemoveFavorite(item)}
                 onPress={() => {
