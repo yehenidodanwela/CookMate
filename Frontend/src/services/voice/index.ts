@@ -76,7 +76,7 @@ class VoiceService {
 		await this.speakMascotLine(text);
 	}
 
-	private async speakMascotLine(text: string): Promise<void> {
+	public async speakMascotLine(text: string): Promise<void> {
 		try {
 			if (this.muted) {
 				return;

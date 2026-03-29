@@ -1,35 +1,18 @@
-    // Non-stop TTS for timer exceeded alerts
-    useEffect(() => {
-        if (timerState !== 'exceeded' || isCompleted) return;
-        let ttsInterval: NodeJS.Timeout | null = null;
-        let lastAlert = '';
 
-        const speakAlert = () => {
-            let alertMsg = '';
-            if (timeExceeded >= 15 && timeExceeded < 30) {
-                alertMsg = "Hey! Your time is up! Please stop the timer, don't overcook it!";
-            } else if (timeExceeded >= 30 && timeExceeded < 60) {
-                alertMsg = "Warning! It's starting to burn, stop immediately!";
-            } else if (timeExceeded >= 60) {
-                alertMsg = "STOP THE TIMER NOW!! NON STOP WARNING!!";
-            }
-            if (alertMsg && alertMsg !== lastAlert) {
-                lastAlert = alertMsg;
-                voiceService.speakMascotLine(alertMsg);
-            } else if (alertMsg) {
-                // Repeat the same alert if still in the same range
-                voiceService.speakMascotLine(alertMsg);
-            }
-        };
+const { width } = Dimensions.get('window');
+import { endBackgroundMusic } from '../../services/audio/endBackgroundMusic';
+import { addReview } from '../../services/reviewService';
+import { auth } from '../../services/firebase';
 
-        // Speak immediately, then every 4 seconds
-        speakAlert();
-        ttsInterval = setInterval(speakAlert, 4000);
 
-        return () => {
-            if (ttsInterval) clearInterval(ttsInterval);
-        };
-    }, [timerState, timeExceeded, isCompleted]);
+interface CookingStepsScreenProps {
+    route: any;
+    onNavigate: (screen: string) => void;
+    onAddFavorite?: (recipe: any) => void;
+    favoriteRecipes?: any[];
+}
+
+
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import {
     View,
@@ -54,9 +37,7 @@ import { buttonStyles } from '../../styles/buttonStyles';
 import { uiSounds } from '../../services/audio/uiSounds';
 import { voiceService } from '../../services/voice';
 import { backgroundMusic } from '../../services/audio/backgroundMusic';
-import { endBackgroundMusic } from '../../services/audio/endBackgroundMusic';
-import { addReview } from '../../services/reviewService';
-import { auth } from '../../services/firebase';
+
 
 interface CookingStepsScreenProps {
     route: any;
@@ -65,7 +46,7 @@ interface CookingStepsScreenProps {
     favoriteRecipes?: any[];
 }
 
-const { width } = Dimensions.get('window');
+
 
 const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNavigate, onAddFavorite, favoriteRecipes }) => {
     const { recipe } = route.params;
@@ -119,7 +100,7 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
     // IoT simulation state
     const [isIotConnected, setIsIotConnected] = useState(false);
     const [isOverheating, setIsOverheating] = useState(false);
-    const overheatTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+    const overheatTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     useEffect(() => {
         const loadIotState = async () => {
@@ -248,7 +229,7 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
     }, [currentStep, steps]);
 
     useEffect(() => {
-        let interval: NodeJS.Timeout;
+        let interval: ReturnType<typeof setInterval>;
         if (timerState === 'running') {
             interval = setInterval(() => {
                 setTimeRemaining((prev) => {
@@ -266,7 +247,7 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
     }, [timerState]);
 
     useEffect(() => {
-        const subscription = AppState.addEventListener('change', nextAppState => {
+        const subscription = AppState.addEventListener('change', (nextAppState) => {
             if (
                 appState.current.match(/inactive|background/) &&
                 nextAppState === 'active'
@@ -794,7 +775,7 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
             <BottomNav
                 activeTab={activeTab}
                 onTabPress={setActiveTab}
-                onNavigate={(route) => {
+                onNavigate={(route: string) => {
                     if (timerState === 'running' || timerState === 'exceeded') {
                         setTimerState('stopped');
                         setShowBackConfirmModal(true);
