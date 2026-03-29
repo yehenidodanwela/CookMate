@@ -122,14 +122,11 @@ def recommend_with_filters(user_input: dict,
                            diet_tag=None,
                            top_n=5):
     """
-    Full recommendation pipeline:
-    1. Filter by meal_type, cuisine, diet_tag (kwargs only)
-    2. Filter out allergens
-    3. Filter by selected ingredients
-    4. Rank using combined overlap + TF-IDF score
-
-    user_input should only contain: selectedIngredients, allergies
-    meal_type, cuisine, diet_tag must be passed as kwargs
+    Full recommendation pipeline with priority-based fallback:
+    Priority 1: Ingredients
+    Priority 2: Cuisine type
+    Priority 3: Diet preferences
+    Priority 4: Meal type
     """
     selected_ingredients = user_input.get("selectedIngredients", [])
     if not selected_ingredients:
@@ -139,24 +136,44 @@ def recommend_with_filters(user_input: dict,
     user_cuisine = (cuisine or "").strip().lower()
     user_diet_tag = (diet_tag or "").strip().lower()
 
-    filtered = []
-    for r in recipes:
-        r_meal = r.get("meal_type", "").strip().lower()
-        r_cuisine = r.get("cuisine", "").strip().lower()
-        r_diet_tags = [t.strip().lower() for t in r.get("diet_tags", [])]
+    safe_recipes = filter_allergens(recipes, user_input.get("allergies", []))
 
-        if (not user_meal_type or r_meal == user_meal_type) and \
-           (not user_cuisine or r_cuisine == user_cuisine) and \
-           (not user_diet_tag or user_diet_tag in r_diet_tags):
-            filtered.append(r)
+    fallbacks = [
+        # Level 4: All constraints
+        (user_cuisine, user_diet_tag, user_meal_type),
+        # Level 3: Drop meal type
+        (user_cuisine, user_diet_tag, None),
+        # Level 2: Drop diet tag
+        (user_cuisine, None, None),
+        # Level 1: Drop cuisine (only ingredients remain)
+        (None, None, None)
+    ]
 
-    filtered = filter_allergens(filtered, user_input.get("allergies", []))
-    filtered_by_ingredients = filter_by_selected_ingredients(filtered, selected_ingredients)
+    filtered_by_ingredients = []
+    
+    for (cuis, diet, meal) in fallbacks:
+        temp_filtered = []
+        for r in safe_recipes:
+            if meal:
+                r_meal = r.get("meal_type", "").strip().lower()
+                if r_meal != meal:
+                    continue
+            if cuis:
+                r_cuisine = r.get("cuisine", "").strip().lower()
+                if r_cuisine != cuis:
+                    continue
+            if diet:
+                r_diet_tags = [t.strip().lower() for t in r.get("diet_tags", [])]
+                if diet not in r_diet_tags:
+                    continue
+            temp_filtered.append(r)
+            
+        temp_filtered = filter_by_selected_ingredients(temp_filtered, selected_ingredients)
+        
+        if temp_filtered:
+            filtered_by_ingredients = temp_filtered
+            break
 
-    if not filtered_by_ingredients and not user_cuisine and not user_meal_type:
-        return []
-    if not filtered_by_ingredients:
-        filtered_by_ingredients = filtered
     if not filtered_by_ingredients:
         return []
 

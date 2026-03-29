@@ -38,24 +38,28 @@ const { width } = Dimensions.get('window');
 const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNavigate, onAddFavorite, favoriteRecipes }) => {
     const { recipe } = route.params;
     const [isCompleted, setIsCompleted] = useState(false);
-    const [isFavorite, setIsFavorite] = useState(() => !!favoriteRecipes?.some((fav) => fav.id === recipe.id));
+    const checkIsFavorite = (favList: any[], rec: any) => {
+        if (!rec) return false;
+        const id = rec.id || rec.title;
+        return !!favList?.some((fav) => (fav.id || fav.title) === id);
+    };
+
+    const [isFavorite, setIsFavorite] = useState(() => checkIsFavorite(favoriteRecipes || [], recipe));
     // Ref to track if user navigated back before end background music starts (global for this screen)
     const cancelledRef = useRef(false);
 
     // Track if recipe was favorite at the moment cooking completed
     const favoriteAtCompletion = useRef(false);
 
-    // Only sync isFavorite with global favorites while cooking, not after completion
     useEffect(() => {
         if (!isCompleted) {
-            setIsFavorite(!!favoriteRecipes?.some((fav) => fav.id === recipe.id));
+            setIsFavorite(checkIsFavorite(favoriteRecipes || [], recipe));
         }
     }, [favoriteRecipes, recipe, isCompleted]);
 
-    // When session completes, lock favorite state at that moment
     useEffect(() => {
         if (isCompleted) {
-            favoriteAtCompletion.current = !!favoriteRecipes?.some((fav) => fav.id === recipe.id);
+            favoriteAtCompletion.current = checkIsFavorite(favoriteRecipes || [], recipe);
             setIsFavorite(favoriteAtCompletion.current);
         }
     }, [isCompleted]);
@@ -82,7 +86,7 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
     // IoT simulation state
     const [isIotConnected, setIsIotConnected] = useState(false);
     const [isOverheating, setIsOverheating] = useState(false);
-    const overheatTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+    const overheatTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     useEffect(() => {
         const loadIotState = async () => {
@@ -185,7 +189,7 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
     }, [currentStep, steps]);
 
     useEffect(() => {
-        let interval: NodeJS.Timeout;
+        let interval: ReturnType<typeof setInterval>;
         if (timerState === 'running') {
             interval = setInterval(() => {
                 setTimeRemaining((prev) => {

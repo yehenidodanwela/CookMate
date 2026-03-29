@@ -27,10 +27,12 @@ import { colors } from '../styles/colors';
 import { spacing } from '../styles/spacing';
 
 type FavoriteRecipe = {
-  id: number;
+  id: number | string;
   name: string;
+  title?: string;
   image: string;
   duration: string;
+  cookTimeMinutes?: number;
   servings: string;
   description: string;
   haveIngredients: string[];
@@ -133,10 +135,10 @@ const FavoriteScreen: React.FC<FavoriteScreenProps> = ({
           renderItem={({ item }) => (
             <View style={styles.cardWrapper}>
               <RecipeCard
-                id={item.id}
-                name={item.name}
+                id={item.id || item.title || item.name}
+                name={item.name || item.title || ''}
                 image={item.image}
-                duration={item.duration}
+                duration={item.duration || (item.cookTimeMinutes ? `${item.cookTimeMinutes} min` : '')}
                 isFavorite={true}
                 onToggleFavorite={() => handleRequestRemoveFavorite(item)}
                 onPress={() => {

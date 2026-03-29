@@ -159,6 +159,7 @@ const SensorAD: React.FC<AdProps>=({onNavigate})=>{
 
 const styles=StyleSheet.create({
     container: {
+        marginTop: 7,
         flex: 1,
         paddingTop: 12,
         backgroundColor: '#F9F7F2',
@@ -167,6 +168,7 @@ const styles=StyleSheet.create({
     },
 
     logo:{
+        marginTop: 15,
         width: 150,
         height: 150,
         alignSelf: 'center',  
@@ -183,7 +185,8 @@ const styles=StyleSheet.create({
     },
 
     closeIcon:{
-        fontSize: 36,
+        marginTop: 10,
+        fontSize: 32,
         color: '#000',
          
     },
@@ -191,7 +194,7 @@ const styles=StyleSheet.create({
     title: {
         justifyContent: 'center',
         textAlign: 'center',
-        marginTop: '20%',
+        marginTop: '17%',
         lineHeight: 25,  //controls the space between lines of text.
     },
 
@@ -201,7 +204,7 @@ const styles=StyleSheet.create({
         color: colors.bodyText,
         justifyContent: 'center',
         textAlign: 'center', //centers each line
-        marginTop: '10%',
+        marginTop: '5%',
         width: '85%',
         alignSelf: 'center', //centers the whole text box
         lineHeight: 22
@@ -249,7 +252,8 @@ const styles=StyleSheet.create({
         paddingHorizontal: 5,
         justifyContent: 'center',
         alignSelf: 'center',
-        marginBottom: 15,
+        marginBottom: 5,
+        marginTop: -20,
         
        
     },
