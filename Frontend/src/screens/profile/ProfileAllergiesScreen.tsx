@@ -206,7 +206,7 @@ const ProfileAllergiesScreen: React.FC<ProfileAllergiesScreenProps> = ({
         message="Your allergy updates are saved - we’ll keep your recipes safe for you."
         icon={(
           <Image
-            source={require('../../assets/images/icons/success.png')}
+            source={require('../../assets/images/icons/Success.png')}
             style={styles.successIcon}
             resizeMode="contain"
           />

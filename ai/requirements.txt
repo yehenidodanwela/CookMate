@@ -1,0 +1,9 @@
+flask
+openai
+python-dotenv
+json5
+scikit-learn
+numpy
+pymongo
+pytest
+flask-cors

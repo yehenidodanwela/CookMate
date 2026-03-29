@@ -341,7 +341,7 @@ const SignUpScreen: React.FC<SignUpScreenProps> = ({ onNavigate }) => {
         message="Your account has been successfully created."
         icon={
           <Image
-            source={require('../../assets/images/icons/success.png')}
+            source={require('../../assets/images/icons/Success.png')}
             style={{ width: 80, height: 80 }}
             resizeMode="contain"
           />
@@ -476,7 +476,6 @@ const styles = StyleSheet.create({
     marginBottom: '7%',
     width: '80%',
     alignSelf: 'center',
-    outlineStyle: 'none',
     height: 50,
   },
 

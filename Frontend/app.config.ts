@@ -1,14 +1,11 @@
-import type { ExpoConfig } from 'expo/config';
-import appJson from './app.json';
+import { ExpoConfig, ConfigContext } from 'expo/config';
 
-const expoConfig = appJson.expo as ExpoConfig;
-
-const config: ExpoConfig = {
-  ...expoConfig,
+export default ({ config }: ConfigContext): ExpoConfig => ({
+  ...config,
+  name: config.name || 'CookMate',
+  slug: config.slug || 'cookmate-lk',
   extra: {
-    ...(expoConfig.extra ?? {}),
+    ...config.extra,
     EXPO_PUBLIC_API_BASE_URL: process.env.EXPO_PUBLIC_API_BASE_URL,
   },
-};
-
-export default config;
+});

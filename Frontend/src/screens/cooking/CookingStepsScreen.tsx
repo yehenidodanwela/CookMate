@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import {
     View,
     Text,
@@ -10,7 +10,10 @@ import {
     ScrollView,
     Modal,
     TextInput,
+    BackHandler,
+    AppState,
 } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import MaterialIcon from '@expo/vector-icons/MaterialCommunityIcons';
 import BottomNav from '../../components/common/BottomNav';
 import { colors } from '../../styles/colors';
@@ -69,19 +72,234 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
     const [feedbackComment, setFeedbackComment] = useState('');
     const [isSubmittingFeedback, setIsSubmittingFeedback] = useState(false);
 
+    // Timer state
+    const [timerState, setTimerState] = useState<'idle' | 'running' | 'exceeded' | 'stopped'>('idle');
+    const [totalTimerSeconds, setTotalTimerSeconds] = useState(0);
+    const [timeRemaining, setTimeRemaining] = useState(0);
+    const [timeExceeded, setTimeExceeded] = useState(0);
+    const [showBackConfirmModal, setShowBackConfirmModal] = useState(false);
+
+    // IoT simulation state
+    const [isIotConnected, setIsIotConnected] = useState(false);
+    const [isOverheating, setIsOverheating] = useState(false);
+    const overheatTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+    useEffect(() => {
+        const loadIotState = async () => {
+            const connected = await AsyncStorage.getItem('isIotConnected');
+            setIsIotConnected(connected === 'true');
+        };
+        loadIotState();
+    }, []);
+
+    const steps = useMemo(() => (recipe.steps || []).map((s: any) => typeof s === 'string' ? s : (s.instruction || '')), [recipe.steps]);
+    const totalSteps = steps.length;
+
+    useEffect(() => {
+        if (!isIotConnected || isCompleted) {
+            if (overheatTimeoutRef.current) clearTimeout(overheatTimeoutRef.current);
+            setIsOverheating(false);
+            return;
+        }
+
+        // Reset overheat on new step
+        setIsOverheating(false);
+        if (overheatTimeoutRef.current) clearTimeout(overheatTimeoutRef.current);
+
+        const stepText = steps[currentStep] || '';
+        const lowerText = stepText.toLowerCase();
+
+        // Check if the step involves the oven (we only track pot temperature)
+        const isOvenStep = lowerText.includes('oven') || lowerText.includes('bake') || lowerText.includes('roast');
+        
+        // Check for stove/pot actions and explicit temperature values
+        const hasPotKeyword = lowerText.includes('boil') || lowerText.includes('simmer') || lowerText.includes('fry') || 
+                              lowerText.includes('heat') || lowerText.includes('pan') || lowerText.includes('pot') || 
+                              lowerText.includes('skillet');
+                              
+        const hasTemperature = lowerText.match(/\d+\s*(?:°|c|f|degree|degrees|celsius|fahrenheit)/i) !== null;
+
+        // Only simulate overheat if it has a pot keyword, HAS a temperature, and is NOT an oven step
+        if (isOvenStep || !hasPotKeyword || !hasTemperature) {
+            return; 
+        }
+
+        // Randomly simulate an overheat a few seconds into the step 
+        // to forcefully demonstrate the feature.
+        const delay = Math.floor(Math.random() * 6000) + 5000; // 5 to 11 seconds
+        overheatTimeoutRef.current = setTimeout(() => {
+            setIsOverheating(true);
+        }, delay);
+
+        return () => {
+            if (overheatTimeoutRef.current) clearTimeout(overheatTimeoutRef.current);
+        };
+    }, [currentStep, isIotConnected, isCompleted, steps]);
+
+    const handleManagedIt = () => {
+        setIsOverheating(false);
+        if (overheatTimeoutRef.current) clearTimeout(overheatTimeoutRef.current);
+    };
+
+    const formatTime = (seconds: number) => {
+        const m = Math.floor(seconds / 60);
+        const s = seconds % 60;
+        return `${m}:${s < 10 ? '0' : ''}${s}`;
+    };
+
+    const extractTimeInSeconds = (text: string) => {
+        const regex = /(\d+)\s*(min|minute|minutes|sec|secs|second|seconds)/gi;
+        let totalSeconds = 0;
+        let match;
+        while ((match = regex.exec(text)) !== null) {
+            const amount = parseInt(match[1], 10);
+            const unit = match[2].toLowerCase();
+            if (unit.startsWith('min')) totalSeconds += amount * 60;
+            if (unit.startsWith('sec')) totalSeconds += amount;
+        }
+        return totalSeconds;
+    };
+
     // Animation refs
     const characterPosition = useRef(new Animated.Value(0)).current;
     const stepTextOpacity = useRef(new Animated.Value(0)).current;
     const finalCharacterOpacity = useRef(new Animated.Value(0)).current;
 
-    const steps = (recipe.steps || []).map((s: any) => typeof s === 'string' ? s : (s.instruction || ''));
-    const totalSteps = steps.length;
+    const appState = useRef(AppState.currentState);
+    const lastBackgroundTime = useRef<number | null>(null);
+
+    useEffect(() => {
+        const text = steps[currentStep] || '';
+        const seconds = extractTimeInSeconds(text);
+        if (seconds > 0) {
+            setTotalTimerSeconds(seconds);
+            setTimeRemaining(seconds);
+            setTimeExceeded(0);
+            setTimerState('idle');
+        } else {
+            setTotalTimerSeconds(0);
+            setTimerState('idle');
+            setTimeExceeded(0);
+            setTimeRemaining(0);
+        }
+    }, [currentStep, steps]);
+
+    useEffect(() => {
+        let interval: NodeJS.Timeout;
+        if (timerState === 'running') {
+            interval = setInterval(() => {
+                setTimeRemaining((prev) => {
+                    if (prev > 1) return prev - 1;
+                    setTimerState('exceeded');
+                    return 0;
+                });
+            }, 1000);
+        } else if (timerState === 'exceeded') {
+            interval = setInterval(() => {
+                setTimeExceeded((prev) => prev + 1);
+            }, 1000);
+        }
+        return () => clearInterval(interval);
+    }, [timerState]);
+
+    useEffect(() => {
+        const subscription = AppState.addEventListener('change', nextAppState => {
+            if (
+                appState.current.match(/inactive|background/) &&
+                nextAppState === 'active'
+            ) {
+                if (lastBackgroundTime.current && (timerState === 'running' || timerState === 'exceeded')) {
+                    const now = Date.now();
+                    const secondsPassed = Math.floor((now - lastBackgroundTime.current) / 1000);
+                    
+                    if (secondsPassed > 0) {
+                        if (timerState === 'running') {
+                            setTimeRemaining(prev => {
+                                const newRemaining = prev - secondsPassed;
+                                if (newRemaining <= 0) {
+                                    setTimerState('exceeded');
+                                    setTimeExceeded(Math.abs(newRemaining));
+                                    return 0;
+                                }
+                                return newRemaining;
+                            });
+                        } else if (timerState === 'exceeded') {
+                            setTimeExceeded(prev => prev + secondsPassed);
+                        }
+                    }
+                }
+                lastBackgroundTime.current = null;
+            } else if (nextAppState.match(/inactive|background/)) {
+                lastBackgroundTime.current = Date.now();
+            }
+            appState.current = nextAppState;
+        });
+
+        return () => {
+            subscription.remove();
+        };
+    }, [timerState]);
+
+    useEffect(() => {
+        const backAction = () => {
+            if (timerState === 'running' || timerState === 'exceeded') {
+                setTimerState('stopped');
+                setShowBackConfirmModal(true);
+                return true;
+            }
+            return false;
+        };
+
+        const backHandler = BackHandler.addEventListener(
+            'hardwareBackPress',
+            backAction
+        );
+
+        return () => backHandler.remove();
+    }, [timerState]);
 
     const isOddStep = (currentStep + 1) % 2 === 1;
 
-    const characterImage = isOddStep
+    let characterImage = isOddStep
         ? require('../../assets/images/illustrations/character/normal_Cooking_Steps_Character_1.png')
         : require('../../assets/images/illustrations/character/normal_Cooking_Steps_Character_2.png');
+
+    if (timerState === 'exceeded') {
+        if (timeExceeded >= 15 && timeExceeded < 30) {
+            characterImage = require('../../assets/images/illustrations/character/TimerWarning1.png');
+        } else if (timeExceeded >= 30 && timeExceeded < 60) {
+            characterImage = require('../../assets/images/illustrations/character/TimerWarning2.png');
+        } else if (timeExceeded >= 60) {
+            characterImage = require('../../assets/images/illustrations/character/TimerWarning3.png');
+        }
+    }
+
+    let bubbleText = steps[currentStep];
+
+    if (isOverheating) {
+        characterImage = require('../../assets/images/illustrations/character/OverHeatCharacter.png');
+        bubbleText = "Warning! The sensor detects excessive heat in the pot. Please lower the heat!";
+    } else if (timerState === 'exceeded') {
+        if (timeExceeded >= 15 && timeExceeded < 30) {
+            bubbleText = "Hey! Your time is up! Please stop the timer, don't overcook it!";
+        } else if (timeExceeded >= 30 && timeExceeded < 60) {
+            bubbleText = "Warning! It's starting to burn, stop immediately!";
+        } else if (timeExceeded >= 60) {
+            bubbleText = "STOP THE TIMER NOW!! NON STOP WARNING!!";
+        }
+    } else if (timerState === 'running' || timerState === 'stopped') {
+        if (totalTimerSeconds > 0) {
+            const percentElapsed = (totalTimerSeconds - timeRemaining) / totalTimerSeconds;
+            // Only show message if there's actually a decent amount of time to countdown
+            if (totalTimerSeconds >= 4) {
+                if (percentElapsed >= 0.90) {
+                    bubbleText = "Almost done, check your dish!";
+                } else if (percentElapsed >= 0.50) {
+                    bubbleText = "You're halfway through cooking!";
+                }
+            }
+        }
+    }
 
     const finalCharacterImage = require('../../assets/images/illustrations/character/Final_Cooking_Step_Character.png');
 
@@ -229,16 +447,28 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
         }
     };
 
-    const handleBackPress = async () => {
-        await uiSounds.playButtonClick();
+    const executeGoBack = async () => {
         cancelledRef.current = true;
         (globalThis as any).__COOKING_CANCEL_REF = cancelledRef;
         await endBackgroundMusic.stop();
         await handlePreviousStep();
     };
 
+    const handleBackPress = async () => {
+        await uiSounds.playButtonClick();
+        if (timerState === 'running' || timerState === 'exceeded') {
+            setTimerState('stopped');
+            setShowBackConfirmModal(true);
+            return;
+        }
+        await executeGoBack();
+    };
+
     const handleNextPress = async () => {
         await uiSounds.playButtonClick();
+        if (timerState === 'running' || timerState === 'exceeded') {
+             setTimerState('stopped');
+        }
         handleNextStep();
     };
 
@@ -396,9 +626,64 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
                                         nestedScrollEnabled
                                         persistentScrollbar
                                     >
-                                        <Text style={styles.stepDescription}>
-                                            {steps[currentStep]}
+                                        <Text style={[styles.stepDescription, (timerState === 'exceeded' || isOverheating) && {color: 'red'}]}>
+                                            {bubbleText}
                                         </Text>
+
+                                        {isOverheating && (
+                                            <TouchableOpacity 
+                                                onPress={handleManagedIt} 
+                                                style={[styles.timerBtn, { marginTop: 16, backgroundColor: '#E53935' }]}
+                                            >
+                                                <Text style={[styles.timerBtnText, { color: 'white' }]}>I Managed It</Text>
+                                            </TouchableOpacity>
+                                        )}
+
+                                        {totalTimerSeconds > 0 && !isOverheating && (
+                                            <View style={styles.timerWrapper}>
+                                                <Text style={[styles.timerDisplay, timerState === 'exceeded' && styles.timerDisplayDanger]}>
+                                                    {timerState === 'exceeded' ? '+' : ''}
+                                                    {formatTime(timerState === 'exceeded' ? timeExceeded : timeRemaining)}
+                                                </Text>
+                                                
+                                                {timerState === 'idle' && (
+                                                    <TouchableOpacity onPress={() => setTimerState('running')} style={styles.timerBtn}>
+                                                        <Text style={styles.timerBtnText}>Start Timer</Text>
+                                                    </TouchableOpacity>
+                                                )}
+                                                
+                                                {(timerState === 'running' || timerState === 'exceeded') && (
+                                                    <TouchableOpacity 
+                                                        onPress={() => setTimerState('stopped')} 
+                                                        style={[styles.timerBtn, styles.timerBtnStop]}
+                                                    >
+                                                        <Text style={styles.timerBtnText}>Stop Timer</Text>
+                                                    </TouchableOpacity>
+                                                )}
+                                                
+                                                {timerState === 'stopped' && (
+                                                    <View style={{ flexDirection: 'row', gap: 12 }}>
+                                                        <TouchableOpacity 
+                                                            onPress={() => setTimerState(timeExceeded > 0 ? 'exceeded' : 'running')} 
+                                                            style={styles.timerBtn}
+                                                        >
+                                                            <Text style={styles.timerBtnText}>Resume</Text>
+                                                        </TouchableOpacity>
+                                                        
+                                                        <TouchableOpacity 
+                                                            onPress={() => { 
+                                                                setTimerState('running'); 
+                                                                setTimeRemaining(totalTimerSeconds); 
+                                                                setTimeExceeded(0); 
+                                                            }} 
+                                                            style={[styles.timerBtn, { backgroundColor: '#FF8C00' }]}
+                                                        >
+                                                            <Text style={styles.timerBtnText}>Start Over</Text>
+                                                        </TouchableOpacity>
+                                                    </View>
+                                                )}
+                                            </View>
+                                        )}
                                     </ScrollView>
                                     <View
                                         style={[
@@ -436,13 +721,58 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
             <BottomNav
                 activeTab={activeTab}
                 onTabPress={setActiveTab}
-                onNavigate={onNavigate}
+                onNavigate={(route) => {
+                    if (timerState === 'running' || timerState === 'exceeded') {
+                        setTimerState('stopped');
+                        setShowBackConfirmModal(true);
+                    } else {
+                        onNavigate(route);
+                    }
+                }}
                 requireExitConfirmation
                 exitConfirmationTitle="Are you sure you want to go?"
                 exitConfirmationMessage="Once you leave this flow, you may need to start your cooking session again."
                 exitConfirmationButtonText="Continue"
                 isCompleted={isCompleted}
             />
+
+            {/* Back Confirm Modal */}
+            <Modal
+                visible={showBackConfirmModal}
+                transparent
+                animationType="fade"
+                onRequestClose={() => setShowBackConfirmModal(false)}
+            >
+                <View style={styles.feedbackOverlay}>
+                    <View style={[styles.feedbackCard, { minHeight: 200, paddingVertical: 24 }]}>
+                        <TouchableOpacity
+                            style={{ position: 'absolute', top: 16, right: 16, zIndex: 10 }}
+                            onPress={async () => {
+                                await uiSounds.playTapClick();
+                                setShowBackConfirmModal(false);
+                            }}
+                            accessibilityLabel="Close modal"
+                        >
+                            <MaterialIcon name="close" size={28} color={colors.bodyText} />
+                        </TouchableOpacity>
+                        <Text style={[styles.feedbackTitle, { marginTop: 16 }]}>Are you sure you want to go back?</Text>
+                        <Text style={styles.feedbackSubtitle}>
+                            If you go back now your timer will stop and you need to start again.
+                        </Text>
+                        <View style={{ marginTop: 16, alignItems: 'center' }}>
+                            <TouchableOpacity
+                                style={[buttonStyles.button, { backgroundColor: colors.primary, width: 140 }]}
+                                onPress={() => {
+                                    setShowBackConfirmModal(false);
+                                    executeGoBack();
+                                }}
+                            >
+                                <Text style={buttonStyles.text}>Continue</Text>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                </View>
+            </Modal>
 
             <Modal
                 visible={showFeedbackModal}
@@ -621,7 +951,6 @@ const styles = StyleSheet.create({
         borderRightColor: 'transparent',
     },
     stepDescription: {
-        fontFamily: 'Poppins',
         fontSize: 18,
         lineHeight: 28,
         color: colors.headings,
@@ -706,5 +1035,36 @@ const styles = StyleSheet.create({
     },
     feedbackDoneButtonDisabled: {
         opacity: 0.5,
+    },
+    timerWrapper: {
+        marginTop: 16,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: '#f5f5f5',
+        borderRadius: 12,
+        padding: 12,
+    },
+    timerDisplay: {
+        fontSize: 32,
+        fontWeight: 'bold',
+        color: colors.primary,
+        marginBottom: 8,
+    },
+    timerDisplayDanger: {
+        color: 'red',
+    },
+    timerBtn: {
+        backgroundColor: colors.primary,
+        paddingHorizontal: 24,
+        paddingVertical: 10,
+        borderRadius: 20,
+    },
+    timerBtnStop: {
+        backgroundColor: 'red',
+    },
+    timerBtnText: {
+        color: '#fff',
+        fontSize: 16,
+        fontWeight: '600',
     },
 });
