@@ -132,6 +132,18 @@ def generate_recipes():
     # Use the filtered valid recipes, not the original list
     recipes_with_steps = valid_result["recipes"]
 
+    # Remove duplicates returned from LLM just in case
+    unique_recipes = []
+    seen_out_titles = set()
+    for recipe in recipes_with_steps:
+        # Keep spacing/cases from bypassing deduplication
+        t = str(recipe.get("title") or "").strip().lower()
+        if t not in seen_out_titles:
+            seen_out_titles.add(t)
+            unique_recipes.append(recipe)
+            
+    recipes_with_steps = unique_recipes
+
     # ─────────────────────────────────────────
     # Step 4: Add metadata: exactMatch, matchScore, image URL, user/additional ingredients
     # FIX: image is now a full absolute URL so the frontend can render it directly

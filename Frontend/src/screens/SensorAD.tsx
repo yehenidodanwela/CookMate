@@ -45,7 +45,7 @@ const SensorAD: React.FC<AdProps>=({onNavigate})=>{
 
             {/*Description*/}
             <Text style={[styles.description, typography.body]}>
-                Meet out smart temperature sensor; a small device that attaches to your stove or coking pot. It helps you cook safely and perfectly everytime by tracking the ehat, alerting you when the temperature is too high or too low, and remonding you if the stove is left on.
+                Meet out smart temperature sensor; a small device that attaches to your stove or coking pot. It helps you cook safely and perfectly everytime by tracking the heat, alerting you when the temperature is too high or too low, and remonding you if the stove is left on.
             </Text>
 
 
@@ -171,6 +171,7 @@ const styles=StyleSheet.create({
         height: 150,
         alignSelf: 'center',  
         marginBottom: -50,
+        marginTop: 10
         
     },
 
@@ -183,7 +184,8 @@ const styles=StyleSheet.create({
     },
 
     closeIcon:{
-        fontSize: 36,
+        marginTop: 7,
+        fontSize: 34,
         color: '#000',
          
     },
@@ -201,7 +203,7 @@ const styles=StyleSheet.create({
         color: colors.bodyText,
         justifyContent: 'center',
         textAlign: 'center', //centers each line
-        marginTop: '10%',
+        marginTop: '5%',
         width: '85%',
         alignSelf: 'center', //centers the whole text box
         lineHeight: 22
@@ -249,7 +251,8 @@ const styles=StyleSheet.create({
         paddingHorizontal: 5,
         justifyContent: 'center',
         alignSelf: 'center',
-        marginBottom: 15,
+        marginBottom: 5,
+        marginTop: -20,
         
        
     },
