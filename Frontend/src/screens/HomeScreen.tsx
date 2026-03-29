@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { voiceService } from '../services/voice';
 import { View, Animated, Image, StyleSheet, Dimensions } from 'react-native';
 import AppButton from '../components/common/AppButton';
 import BottomNav from '../components/common/BottomNav';
@@ -19,19 +20,25 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ onNavigate, userName }) => {
   const subtitleOpacity = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    Animated.sequence([
-      Animated.timing(greetingOpacity, {
-        toValue: 1,
-        duration: 800,
-        useNativeDriver: true,
-      }),
+    // Animate greeting in, then trigger TTS as soon as greeting is visible
+    Animated.timing(greetingOpacity, {
+      toValue: 1,
+      duration: 800,
+      useNativeDriver: true,
+    }).start(({ finished }) => {
+      if (finished) {
+        // Play TTS greeting exactly when text appears
+        const name = (userName?.trim() ?? '').split(' ')[0] || 'Chef';
+        voiceService.speakHomeGreeting(name);
+      }
+      // Animate subtitle after greeting
       Animated.timing(subtitleOpacity, {
         toValue: 1,
         duration: 800,
         useNativeDriver: true,
-      }),
-    ]).start();
-  }, []);
+      }).start();
+    });
+  }, [userName]);
 
   return (
     <View style={styles.container}>

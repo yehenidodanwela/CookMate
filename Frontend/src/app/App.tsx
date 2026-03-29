@@ -37,7 +37,13 @@ import NoInternetScreen from '../screens/auth/NoInternetScreen';
 import { backgroundMusic } from '../services/audio/backgroundMusic';
 import { uiSounds } from '../services/audio/uiSounds';
 import { voiceService } from '../services/voice';
-import { fetchIngredientCategories, IngredientCategory } from '../services/api';
+import {
+  fetchIngredientCategories, IngredientCategory,
+  fetchAllMealTypes, MealTypeItem,
+  fetchAllCuisineTypes, CuisineTypeItem,
+  fetchAllDietPreferences, DietPreferenceItem,
+  fetchAllAllergies, AllergyItem
+} from '../services/api';
 import { getProfile, updateAllergies, updateFavorites } from '../services/authService';
 import { loadUserAllergies, saveUserAllergies } from '../services/storage';
 import { getStoredToken } from '../services/tokenStorage';
@@ -45,6 +51,12 @@ import { generateRecipes } from '../services/api/aiService';
 import { addFavorite, removeFavorite, getFavorites } from '../services/favoritesService';
 
 export default function App() {
+  // Prime TTS engine and voice as soon as possible
+  useEffect(() => {
+    // Fire and forget, no need to await
+    voiceService.warmUp();
+    voiceService.primeEngine();
+  }, []);
   const [fontsLoaded, fontError] = useFonts({
     Poppins: require('../assets/fonts/poppins-regular.ttf'),
   });
@@ -64,6 +76,10 @@ export default function App() {
   const [selectedMealTypes, setSelectedMealTypes] = useState<string[]>([]);
   const [selectedDietPreferences, setSelectedDietPreferences] = useState<string[]>([]);
   const [selectedCuisineTypes, setSelectedCuisineTypes] = useState<string[]>([]);
+  const [mealTypeList, setMealTypeList] = useState<MealTypeItem[]>([]);
+  const [cuisineTypeList, setCuisineTypeList] = useState<CuisineTypeItem[]>([]);
+  const [dietTypeList, setDietTypeList] = useState<DietPreferenceItem[]>([]);
+  const [allergyList, setAllergyList] = useState<AllergyItem[]>([]);
   const [servings, setServings] = useState<string>('1');
   const [isConnected, setIsConnected] = useState<boolean | null>(null);
   const [resetCode, setResetCode] = useState<string | null>(null);
@@ -120,11 +136,7 @@ export default function App() {
           return;
         }
 
-        const name = await loadUserSessionData();
-        if (!hasSpokenHomeGreetingRef.current) {
-          hasSpokenHomeGreetingRef.current = true;
-          await voiceService.speakHomeGreeting(name);
-        }
+        // Greeting TTS now handled in HomeScreen for perfect sync with text
       })();
     }
 
@@ -147,13 +159,18 @@ export default function App() {
           };
           findNames(prefetchedIngredientCategories.flatMap(c => c.ingredients));
 
+          const mealTypeName = mealTypeList.find(m => m.id === selectedMealTypes[0])?.name || selectedMealTypes[0] || "";
+          const cuisineName = cuisineTypeList.find(c => c.id === selectedCuisineTypes[0])?.name || selectedCuisineTypes[0] || "";
+          const dietName = dietTypeList.find(d => d.id === selectedDietPreferences[0])?.name || selectedDietPreferences[0] || "";
+          const allergyNames = userAllergies.map(id => allergyList.find(a => a.id === id)?.name || id);
+
           const result = await generateRecipes({
             selectedIngredients: selectedIngredientNames,
-            allergies: userAllergies,
+            allergies: allergyNames,
             servings: parseInt(servings),
-            meal_type: selectedMealTypes[0] ?? "",
-            cuisine: selectedCuisineTypes[0] ?? "",
-            diet_tag: selectedDietPreferences[0] ?? "",
+            meal_type: mealTypeName,
+            cuisine: cuisineName,
+            diet_tag: dietName,
           });
           setAiRecipes(result.recipes);
         } catch (error: any) {
@@ -280,8 +297,18 @@ export default function App() {
   useEffect(() => {
     void (async () => {
       try {
-        const categories = await fetchIngredientCategories();
+        const [categories, meals, cuisines, diets, allergiesData] = await Promise.all([
+          fetchIngredientCategories(),
+          fetchAllMealTypes(),
+          fetchAllCuisineTypes(),
+          fetchAllDietPreferences(),
+          fetchAllAllergies(),
+        ]);
         setPrefetchedIngredientCategories(categories);
+        setMealTypeList(meals);
+        setCuisineTypeList(cuisines);
+        setDietTypeList(diets);
+        setAllergyList(allergiesData);
       } catch {
         // Ingredient screen has its own retry/error handling.
       }
@@ -439,6 +466,8 @@ export default function App() {
         <CookingStepsScreen
           route={{ params: { recipe: selectedRecipe, backScreen: cookingBackScreen } }}
           onNavigate={handleNavigation}
+          favoriteRecipes={favoriteRecipes}
+          onAddFavorite={handleToggleFavoriteRecipe}
         />
       ) : null}
     </SafeAreaView>

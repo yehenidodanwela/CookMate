@@ -60,18 +60,18 @@ STRICT RULES — FOLLOW EXACTLY OR FAIL
 - Each step must be exactly 1 concise sentence.
 - Steps must be ordered logically (prep → cook → plate).
 
-[TEMPERATURE & HEAT STEPS — CRITICAL]
-For ANY step involving heat (boiling, frying, baking, simmering, roasting, sautéing, steaming, etc.):
-  ✅ You MUST state a temperature RANGE (not a single value). Format: "X to Y°C" or "X to Y°F".
-  ✅ You MUST state the duration. Format: "for X minutes" or "for X–Y minutes".
-  ✅ Both must appear naturally within the instruction sentence itself.
-  ❌ NEVER write a single temperature (e.g., "at 100°C") — always a range (e.g., "at 95°C to 100°C").
-
-  Examples of CORRECT heat step instructions:
-  - "Boil the eggs in water heated to 95°C–100°C for 10–12 minutes until fully set."
-  - "Pan-fry the chicken over medium heat at 160°C–180°C for 6–8 minutes per side until golden."
-  - "Bake the bread in a preheated oven at 180°C–200°C for 25–30 minutes until the crust is golden brown."
-  - "Simmer the sauce on low heat at 80°C–90°C for 15 minutes, stirring occasionally."
+[TEMPERATURE & HEAT STEPS — MANDATORY]
+- For ANY step that involves heating or cooking (boiling, frying, baking, simmering, roasting, sautéing, steaming, grilling, poaching, etc.):
+  1. You MUST include a temperature RANGE, e.g., "80°C–100°C" or "160°F–180°F".
+  2. You MUST include a duration, e.g., "for 10 minutes" or "for 6–8 minutes".
+  3. Both temperature and duration must appear naturally in the instruction sentence.
+  4. NEVER write a single fixed temperature (e.g., "boil at 100°C") — always provide a range (e.g., "boil at 95°C–100°C").
+  5. Examples of correct instructions:
+     - "Boil the water at 95°C–100°C for 10–12 minutes until fully set."
+     - "Pan-fry the chicken over medium heat at 160°C–180°C for 6–8 minutes per side until golden."
+     - "Bake the bread in a preheated oven at 180°C–200°C for 25–30 minutes until the crust is golden brown."
+     - "Simmer the sauce on low heat at 80°C–90°C for 15 minutes, stirring occasionally."
+  6. For any heat step, if duration or temperature is unknown, estimate a realistic range; do not skip it.
 
 [OUTPUT FORMAT]
 - Return ONLY a single valid JSON object — no markdown, no commentary, no code fences.
@@ -108,8 +108,7 @@ REQUIRED JSON OUTPUT SCHEMA
         "fiber": "<Xg>"
       }},
       "steps": [
-        {{
-          "stepNumber": <integer starting at 1>,
+        {{"stepNumber": <integer starting at 1>,
           "instruction": "<single concise sentence; include temp range and duration for any heat step>",
           "durationSeconds": <integer duration of this step>,
           "expectedTemp": "<e.g. 95°C–100°C for heat steps, or N/A>"
