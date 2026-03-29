@@ -1,4 +1,4 @@
-import sys  # updated
+import sys
 import os
 from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
@@ -16,15 +16,15 @@ from openai_services.validate_recipes import validate_recipes
 app = Flask(__name__)
 CORS(app)
 
-# FIX: Build the base image URL once so it's consistent across all recipes
 FLASK_BASE_URL = os.environ.get("FLASK_BASE_URL", "http://localhost:5002")
+PLACEHOLDER_IMAGE = f"{FLASK_BASE_URL}/images/placeholder.jpg"
 
 # ─────────────────────────────────────────────
 # Load and vectorize all recipes on startup
 # ─────────────────────────────────────────────
 try:
     print("Loading recipes...")
-    all_recipes = load_recipes()
+    all_recipes = load_recipes()  # asserts non-empty internally
     print(f"Loaded {len(all_recipes)} recipes.")
 
     print("Vectorizing recipes...")
@@ -97,7 +97,7 @@ def generate_recipes():
         return jsonify({"message": "No recipes found", "exactMatch": False, "recipes": []}), 200
 
     # ─────────────────────────────────────────
-    # Step 2: Generate step-by-step instructions (parallel)
+    # Step 2: Generate step-by-step instructions
     # ─────────────────────────────────────────
     try:
         recipes_with_steps = get_recipe_instructions(
@@ -116,9 +116,7 @@ def generate_recipes():
         return jsonify({"message": "Failed to generate recipe instructions", "exactMatch": False, "recipes": []}), 200
 
     # ─────────────────────────────────────────
-    # Step 3: Validate recipes
-    # FIX: validate_recipes now returns {"valid", "recipes"} — use the
-    # filtered valid list instead of the original full list.
+    # Step 3: Validate recipes (filters invalid ones, keeps the rest)
     # ─────────────────────────────────────────
     try:
         valid_result = validate_recipes(recipes_with_steps, user_input)
@@ -129,32 +127,23 @@ def generate_recipes():
     if not valid_result["valid"]:
         return jsonify({"message": "No valid recipes found", "exactMatch": False, "recipes": []}), 200
 
-    # Use the filtered valid recipes, not the original list
     recipes_with_steps = valid_result["recipes"]
 
     # ─────────────────────────────────────────
-    # Step 4: Add metadata: exactMatch, matchScore, image URL, user/additional ingredients
-    # FIX: image is now a full absolute URL so the frontend can render it directly
+    # Step 4: Attach metadata — exactMatch, matchScore, image URL,
+    #         userIngredients, additionalIngredients
     # ─────────────────────────────────────────
     try:
-        matched_scores = {
-            str(r.get("name") or "").lower(): r.get("matchScore", 0)
-            for r in recommended_recipes
-        }
-        # Also index by title in case the AI returns a slightly different name
-        matched_scores.update({
-            str(r.get("title") or "").lower(): r.get("matchScore", 0)
-            for r in recommended_recipes
-        })
-
-        recipe_images = {
-            str(r.get("name") or "").lower(): r.get("image", "")
-            for r in recommended_recipes
-        }
-        recipe_images.update({
-            str(r.get("title") or "").lower(): r.get("image", "")
-            for r in recommended_recipes
-        })
+        # Build lookup dicts indexed by both "name" and "title" (lowercased)
+        # so we tolerate minor key differences between pipeline stages.
+        matched_scores = {}
+        recipe_images = {}
+        for r in recommended_recipes:
+            for key in (r.get("name"), r.get("title")):
+                if key:
+                    k = str(key).lower()
+                    matched_scores[k] = r.get("matchScore", 0)
+                    recipe_images[k] = r.get("image", "")
 
         for recipe in recipes_with_steps:
             recipe_title = str(recipe.get("title") or "").lower()
@@ -174,12 +163,14 @@ def generate_recipes():
                 matched_scores.get(recipe_name, 0),
             )
 
-            # FIX: Build a full URL so the frontend doesn't get a bare filename
+            # Build a full absolute URL; fall back to a placeholder if no image exists.
             raw_image = recipe_images.get(recipe_title, recipe_images.get(recipe_name, ""))
-            if raw_image and not raw_image.startswith("http"):
+            if raw_image and raw_image.startswith("http"):
+                recipe["image"] = raw_image
+            elif raw_image:
                 recipe["image"] = f"{FLASK_BASE_URL}/images/{raw_image}"
             else:
-                recipe["image"] = raw_image
+                recipe["image"] = PLACEHOLDER_IMAGE
 
             user_has = []
             additional = []

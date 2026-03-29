@@ -11,8 +11,9 @@ load_dotenv()
 
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
-# Simple in-memory cache
-# NOTE: This resets on every server restart. For production, use Redis.
+# Simple in-memory cache.
+# NOTE: Resets on every server restart and is NOT shared across Gunicorn workers.
+# For production, replace with Redis.
 CACHE = {}
 
 
@@ -29,7 +30,6 @@ def get_cache_key(recipe, servings, allergies):
 def process_single_recipe(recipe, servings, allergies, optional_ingredients, model):
     cache_key = get_cache_key(recipe, servings, allergies)
 
-    # Return cached result if available
     if cache_key in CACHE:
         print(f"[cache hit] {recipe.get('title')}")
         return CACHE[cache_key]
@@ -58,7 +58,6 @@ def process_single_recipe(recipe, servings, allergies, optional_ingredients, mod
         parsed = json5.loads(ai_output)
         result = parsed.get("recipes", [])[0]
 
-        # Store in cache
         CACHE[cache_key] = result
         return result
 
@@ -81,9 +80,10 @@ def get_recipe_instructions(
     allergies = allergies or []
     optional_ingredients = optional_ingredients or []
 
-    # FIX: Use futures list and iterate in SUBMISSION ORDER (not as_completed)
-    # as_completed() returns futures in whichever finishes first, which would
-    # scramble the ranked order coming from the recommendation pipeline.
+    # Submit all futures inside the executor block, then collect results in
+    # submission order (preserving the ranked order from the recommendation
+    # pipeline). as_completed() is intentionally avoided — it returns futures
+    # in completion order, which would scramble the ranking.
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
         futures = [
             executor.submit(
@@ -97,14 +97,16 @@ def get_recipe_instructions(
             for recipe in recipes
         ]
 
-    # Wait for all and collect IN ORDER
-    results = []
-    for future in futures:
-        try:
-            result = future.result()
-            if result is not None:
-                results.append(result)
-        except Exception as e:
-            print(f"[thread error] {e}")
+        # Collect results inside the `with` block so the executor is still
+        # alive when .result() is called. executor.shutdown(wait=True) runs
+        # at __exit__, guaranteeing all futures are done before we iterate.
+        results = []
+        for future in futures:
+            try:
+                result = future.result()
+                if result is not None:
+                    results.append(result)
+            except Exception as e:
+                print(f"[thread error] {e}")
 
     return results

@@ -1,10 +1,12 @@
+import re
+
+
 def validate_recipes(recipes: list, user_input: dict):
     """
     Validates AI-generated recipes against schema and allergy rules.
 
-    FIX: Instead of rejecting the ENTIRE batch when one recipe fails,
-    we now filter out only the invalid ones and return the rest.
-    This prevents a single bad AI response from wiping out all results.
+    Filters out only invalid recipes and returns the rest, so a single bad
+    AI response does not wipe out the whole batch.
     """
     if not isinstance(recipes, list):
         return {"valid": False, "reason": "Recipes is not a list", "recipes": []}
@@ -12,7 +14,7 @@ def validate_recipes(recipes: list, user_input: dict):
     if len(recipes) == 0:
         return {"valid": False, "reason": "No recipes returned", "recipes": []}
 
-    allergies = [a.lower() for a in user_input.get("allergies", [])]
+    allergies = [a.lower().strip() for a in user_input.get("allergies", [])]
 
     valid_recipes = []
     skipped = []
@@ -20,17 +22,21 @@ def validate_recipes(recipes: list, user_input: dict):
     for i, recipe in enumerate(recipes):
         label = f"Recipe {i + 1} ('{recipe.get('title', 'unknown')}')"
 
-        # --- Schema checks ---
+        # ── Schema checks ──────────────────────────────────────────────────
+
         if not isinstance(recipe.get("title"), str) or not recipe.get("title"):
             skipped.append(f"{label}: missing or invalid title")
             continue
 
-        if not isinstance(recipe.get("shortDescription"), str):
+        if not isinstance(recipe.get("shortDescription"), str) or not recipe.get("shortDescription"):
             skipped.append(f"{label}: invalid shortDescription")
             continue
 
-        if not isinstance(recipe.get("cookTimeMinutes"), (int, float)):
-            skipped.append(f"{label}: invalid cookTimeMinutes")
+        cook_time = recipe.get("cookTimeMinutes")
+        if not isinstance(cook_time, (int, float)) or not (5 <= cook_time <= 180):
+            skipped.append(
+                f"{label}: cookTimeMinutes must be a number between 5 and 180, got {cook_time!r}"
+            )
             continue
 
         if not isinstance(recipe.get("ingredients", []), list):
@@ -41,47 +47,76 @@ def validate_recipes(recipes: list, user_input: dict):
             skipped.append(f"{label}: steps is not a list")
             continue
 
-        # --- Nutrition block check ---
+        # ── Nutrition block ────────────────────────────────────────────────
+
         nutrition = recipe.get("nutrition")
         if not isinstance(nutrition, dict):
             skipped.append(f"{label}: missing nutrition block")
             continue
 
-        if not isinstance(nutrition.get("calories"), (int, float)):
-            skipped.append(f"{label}: invalid calories in nutrition")
+        calories = nutrition.get("calories")
+        if not isinstance(calories, (int, float)) or not (50 <= calories <= 1500):
+            skipped.append(
+                f"{label}: calories must be between 50 and 1500, got {calories!r}"
+            )
             continue
 
-        # --- Allergen check ---
+        # ── Allergen check ─────────────────────────────────────────────────
+        # Uses word-boundary matching to avoid false positives
+        # (e.g. "nut" should not flag "coconut").
+
         allergen_found = False
-        for ing in recipe.get("ingredients", []):
-            ing_name = ing.get("name", "").lower()
-            for allergen in allergies:
-                if allergen in ing_name:
-                    skipped.append(f"{label}: contains allergen '{ing.get('name')}'")
-                    allergen_found = True
+        if allergies:
+            for ing in recipe.get("ingredients", []):
+                ing_name = ing.get("name", "").lower()
+                for allergen in allergies:
+                    pattern = r"\b" + re.escape(allergen) + r"\b"
+                    if re.search(pattern, ing_name):
+                        skipped.append(
+                            f"{label}: contains allergen '{ing.get('name')}' (matched '{allergen}')"
+                        )
+                        allergen_found = True
+                        break
+                if allergen_found:
                     break
-            if allergen_found:
-                break
         if allergen_found:
             continue
 
-        # --- Step validation ---
+        # ── Step validation ────────────────────────────────────────────────
+
+        steps = recipe.get("steps", [])
+        if not (3 <= len(steps) <= 6):
+            skipped.append(
+                f"{label}: must have 3–6 steps, got {len(steps)}"
+            )
+            continue
+
         step_valid = True
-        for step in recipe.get("steps", []):
-            if (
-                not isinstance(step.get("stepNumber"), int)
-                or not isinstance(step.get("instruction"), str)
-                or not isinstance(step.get("durationSeconds"), (int, float))
-                or (
-                    step.get("expectedTemp") is not None
-                    and not isinstance(step.get("expectedTemp"), (int, float, str))
-                )
-            ):
-                skipped.append(
-                    f"{label}: invalid step {step.get('stepNumber', '?')}"
-                )
+        for step in steps:
+            instruction = step.get("instruction", "")
+            duration = step.get("durationSeconds")
+            expected_temp = step.get("expectedTemp")
+
+            if not isinstance(step.get("stepNumber"), int):
+                skipped.append(f"{label}: step {step.get('stepNumber', '?')} has invalid stepNumber")
                 step_valid = False
                 break
+
+            if not isinstance(instruction, str) or not instruction.strip():
+                skipped.append(f"{label}: step {step.get('stepNumber', '?')} has empty instruction")
+                step_valid = False
+                break
+
+            if not isinstance(duration, (int, float)):
+                skipped.append(f"{label}: step {step.get('stepNumber', '?')} has invalid durationSeconds")
+                step_valid = False
+                break
+
+            if expected_temp is not None and not isinstance(expected_temp, (int, float, str)):
+                skipped.append(f"{label}: step {step.get('stepNumber', '?')} has invalid expectedTemp")
+                step_valid = False
+                break
+
         if not step_valid:
             continue
 
