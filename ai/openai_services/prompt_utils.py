@@ -33,6 +33,8 @@ Rules:
 - {servings} servings
 - Max 6 steps per recipe
 - Each step MUST be short (1 sentence)
+- For steps involving a stove or pot (e.g., boil, saute, fry), include a specific temperature range in Celsius within the instruction text (e.g. '100°C - 110°C').
+- Do NOT add a temperature range for any steps using an oven, baking, or roasting.
 - Avoid allergies: {allergies}
 - Use optional only if given: {optional_ingredients}
 - Return EXACTLY {recipe_count} recipes
