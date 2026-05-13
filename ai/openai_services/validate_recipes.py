@@ -74,7 +74,7 @@ def validate_recipes(recipes: list, user_input: dict):
                 or not isinstance(step.get("durationSeconds"), (int, float))
                 or (
                     step.get("expectedTemp") is not None
-                    and not isinstance(step.get("expectedTemp"), (int, float))
+                    and not isinstance(step.get("expectedTemp"), (int, float, str))
                 )
             ):
                 skipped.append(
