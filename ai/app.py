@@ -1,4 +1,4 @@
-import sys  # updated
+import sys
 import os
 from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
@@ -16,8 +16,15 @@ from openai_services.validate_recipes import validate_recipes
 app = Flask(__name__)
 CORS(app)
 
-# FIX: Build the base image URL once so it's consistent across all recipes
 FLASK_BASE_URL = os.environ.get("FLASK_BASE_URL", "http://localhost:5002")
+
+
+def get_request_value(user_input, *keys, default=None):
+    for key in keys:
+        if key in user_input:
+            return user_input[key]
+    return default
+
 
 # ─────────────────────────────────────────────
 # Load and vectorize all recipes on startup
@@ -32,11 +39,11 @@ try:
     print("Vectorization complete.")
 except Exception as e:
     print(f"STARTUP ERROR: {e}")
-    raise  # Crash loudly so the host shows the real error in logs
+    raise
 
 
 # ─────────────────────────────────────────────
-# /health — used by Node keep-alive ping
+# /health
 # ─────────────────────────────────────────────
 @app.route("/health", methods=["GET"])
 def health():
@@ -44,16 +51,24 @@ def health():
 
 
 # ─────────────────────────────────────────────
-# /images — Serve recipe images to the frontend
+# /
+# ─────────────────────────────────────────────
+@app.route("/")
+def home():
+    return "CookMate AI Backend Running Successfully!"
+
+
+# ─────────────────────────────────────────────
+# /images
 # ─────────────────────────────────────────────
 @app.route("/images/<path:filename>", methods=["GET"])
 def serve_image(filename):
-    images_dir = os.path.join(os.path.dirname(__file__), "data", "Images", "images")
+    images_dir = os.path.join(os.path.dirname(__file__), "data", "images")
     return send_from_directory(images_dir, filename)
 
 
 # ─────────────────────────────────────────────
-# /recipes — main AI recipe generation endpoint
+# /recipes
 # ─────────────────────────────────────────────
 @app.route("/recipes", methods=["POST"])
 def generate_recipes():
@@ -61,14 +76,32 @@ def generate_recipes():
     if not user_input:
         return jsonify({"message": "Invalid or missing request body"}), 400
 
-    selected_ingredients = user_input.get("selectedIngredients", [])
+    selected_ingredients = get_request_value(
+        user_input,
+        "selectedIngredients",
+        "selected_ingredients",
+        default=[],
+    ) or []
     if not selected_ingredients:
         return jsonify({"message": "Ingredients are required"}), 400
 
     selected_lower = [i.lower() for i in selected_ingredients]
-    servings = user_input.get("servings") or 1
-    allergies = user_input.get("allergies", [])
-    optional_ingredients = user_input.get("optionalIngredients", [])
+    servings = get_request_value(user_input, "servings", default=1) or 1
+    allergies = get_request_value(user_input, "allergies", default=[]) or []
+    optional_ingredients = get_request_value(
+        user_input,
+        "optionalIngredients",
+        "optional_ingredients",
+        default=[],
+    ) or []
+    meal_type = get_request_value(
+        user_input,
+        "meal_type",
+        "mealType",
+        default="",
+    ) or ""
+    cuisine = get_request_value(user_input, "cuisine", default="") or ""
+    diet_tag = get_request_value(user_input, "diet_tag", "dietTag", default="") or ""
 
     user_input_for_rec = {
         "selectedIngredients": selected_ingredients,
@@ -76,7 +109,7 @@ def generate_recipes():
     }
 
     # ─────────────────────────────────────────
-    # Step 1: Get top 5–6 recommended recipes
+    # Step 1: Get top 6 recommended recipes from dataset
     # ─────────────────────────────────────────
     try:
         recommended_recipes = recommend_with_filters(
@@ -84,20 +117,28 @@ def generate_recipes():
             recipes=all_recipes,
             vectorizer=vectorizer,
             recipe_vectors=recipe_vectors,
-            meal_type=user_input.get("meal_type", ""),
-            cuisine=user_input.get("cuisine", ""),
-            diet_tag=user_input.get("diet_tag", ""),
+            meal_type=meal_type,
+            cuisine=cuisine,
+            diet_tag=diet_tag,
             top_n=6,
         )
     except Exception as e:
         print(f"[recommend_with_filters] Error: {e}")
         return jsonify({"message": "Failed to recommend recipes."}), 500
 
+    print(f"[DEBUG] recommended_recipes count: {len(recommended_recipes)}")
+    print(f"[DEBUG] recommended_recipes titles: {[r.get('title') or r.get('name') for r in recommended_recipes]}")
+
+    # No fallback — if nothing found in dataset, tell the user clearly
     if not recommended_recipes:
-        return jsonify({"message": "No recipes found", "exactMatch": False, "recipes": []}), 200
+        return jsonify({
+            "exactMatch": False,
+            "recipes": [],
+            "message": "No matching recipes found in our collection. Try different ingredients."
+        }), 200
 
     # ─────────────────────────────────────────
-    # Step 2: Generate step-by-step instructions (parallel)
+    # Step 2: Generate step-by-step instructions via OpenAI
     # ─────────────────────────────────────────
     try:
         recipes_with_steps = get_recipe_instructions(
@@ -112,13 +153,18 @@ def generate_recipes():
         print(f"[get_recipe_instructions] Error: {e}")
         return jsonify({"message": "Failed to generate recipe instructions."}), 500
 
+    print(f"[DEBUG] recipes_with_steps count: {len(recipes_with_steps)}")
+    print(f"[DEBUG] recipes_with_steps titles: {[r.get('title') for r in recipes_with_steps]}")
+
     if not recipes_with_steps:
-        return jsonify({"message": "Failed to generate recipe instructions", "exactMatch": False, "recipes": []}), 200
+        return jsonify({
+            "exactMatch": False,
+            "recipes": [],
+            "message": "Found recipes but failed to generate instructions. Please try again."
+        }), 200
 
     # ─────────────────────────────────────────
-    # Step 3: Validate recipes
-    # FIX: validate_recipes now returns {"valid", "recipes"} — use the
-    # filtered valid list instead of the original full list.
+    # Step 3: Validate
     # ─────────────────────────────────────────
     try:
         valid_result = validate_recipes(recipes_with_steps, user_input)
@@ -127,21 +173,33 @@ def generate_recipes():
         return jsonify({"message": "Failed to validate recipes."}), 500
 
     if not valid_result["valid"]:
-        return jsonify({"message": "No valid recipes found", "exactMatch": False, "recipes": []}), 200
+        return jsonify({
+            "exactMatch": False,
+            "recipes": [],
+            "message": "No valid recipes found. Please try again."
+        }), 200
 
-    # Use the filtered valid recipes, not the original list
     recipes_with_steps = valid_result["recipes"]
 
+    # Remove duplicates
+    unique_recipes = []
+    seen_out_titles = set()
+    for recipe in recipes_with_steps:
+        t = str(recipe.get("title") or "").strip().lower()
+        if t not in seen_out_titles:
+            seen_out_titles.add(t)
+            unique_recipes.append(recipe)
+
+    recipes_with_steps = unique_recipes
+
     # ─────────────────────────────────────────
-    # Step 4: Add metadata: exactMatch, matchScore, image URL, user/additional ingredients
-    # FIX: image is now a full absolute URL so the frontend can render it directly
+    # Step 4: Attach metadata
     # ─────────────────────────────────────────
     try:
         matched_scores = {
             str(r.get("name") or "").lower(): r.get("matchScore", 0)
             for r in recommended_recipes
         }
-        # Also index by title in case the AI returns a slightly different name
         matched_scores.update({
             str(r.get("title") or "").lower(): r.get("matchScore", 0)
             for r in recommended_recipes
@@ -174,7 +232,6 @@ def generate_recipes():
                 matched_scores.get(recipe_name, 0),
             )
 
-            # FIX: Build a full URL so the frontend doesn't get a bare filename
             raw_image = recipe_images.get(recipe_title, recipe_images.get(recipe_name, ""))
             if raw_image and not raw_image.startswith("http"):
                 recipe["image"] = f"{FLASK_BASE_URL}/images/{raw_image}"
