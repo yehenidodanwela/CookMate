@@ -18,8 +18,6 @@
     "@react-native-community/netinfo": "9.3.10",
     "@react-native-firebase/app": "^23.8.8",
     "@react-native-firebase/auth": "^23.8.8",
-    "@react-native-vector-icons/get-image": "^12.3.0",
-    "@react-native-vector-icons/material-design-icons": "^12.4.0",
     "@react-navigation/native": "^6.1.0",
     "@react-navigation/stack": "^6.3.0",
     "axios": "^1.13.6",
