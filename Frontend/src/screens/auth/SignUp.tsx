@@ -476,7 +476,6 @@ const styles = StyleSheet.create({
     marginBottom: '7%',
     width: '80%',
     alignSelf: 'center',
-
     height: 50,
   },
 

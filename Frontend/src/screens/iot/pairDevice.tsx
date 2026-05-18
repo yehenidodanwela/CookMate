@@ -3,7 +3,15 @@ import BottomNav from '../../components/common/BottomNav';
 import React, { useState } from 'react';
 import { View,Image, Text, TextInput, TouchableOpacity, StyleSheet, SafeAreaView, Alert } from 'react-native';
 import AlertModal from '../../components/common/AlertModal';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import {
+  getDevices,
+  addDevice,
+  setActiveDevice,
+  getActiveDevice,
+  clearActiveDevice,
+  generateDeviceId,
+  Device,
+} from '../../services/deviceStorage';
 
 interface pairDeviceProps {
   onNavigate: (screen: string) => void;
@@ -14,28 +22,73 @@ const PairDeviceScreen: React.FC<pairDeviceProps> = ({ onNavigate })=>{
   const [activeTab, setActiveTab] = useState<string>('');
   const [isConnected, setIsConnected] = useState(false);
 
-  //To show the success message
+  // To show the success message
   const [showAlert, setShowAlert] = useState(false);
   const [showDisconnectAlert, setShowDisconnectAlert] = useState(false);
 
+  /**
+   * On component mount:
+   * - Load the active device status from AsyncStorage
+   * - Update isConnected based on whether a device is active
+   */
   React.useEffect(() => {
     const loadState = async () => {
-      const connected = await AsyncStorage.getItem('isIotConnected');
-      setIsConnected(connected === 'true');
+      const activeDevice = await getActiveDevice();
+      setIsConnected(activeDevice !== null);
     };
     loadState();
   }, []);
 
+  /**
+   * Handle device connection:
+   * - If no devices exist, create a default device
+   * - If devices exist, use the first one
+   * - Set the device as active
+   * - Update UI state and show success alert
+   */
   const handleConnect = async () => {
-    await AsyncStorage.setItem('isIotConnected', 'true');
-    setIsConnected(true);
-    setShowAlert(true);
+    try {
+      let devices = await getDevices();
+      let deviceToConnect: Device;
+
+      if (devices.length === 0) {
+        // Create a default device if none exist
+        deviceToConnect = {
+          id: generateDeviceId(),
+          name: 'CookMate Smart Sensor 1045',
+          location: 'Kitchen',
+          isActive: true,
+        };
+        await addDevice(deviceToConnect);
+      } else {
+        // Use the first existing device
+        deviceToConnect = devices[0];
+      }
+
+      // Set the device as active
+      await setActiveDevice(deviceToConnect.id);
+      setIsConnected(true);
+      setShowAlert(true);
+    } catch (error) {
+      console.error('Error connecting device:', error);
+      Alert.alert('Error', 'Failed to connect device. Please try again.');
+    }
   };
 
+  /**
+   * Handle device disconnection:
+   * - Clear the active device (don't delete it)
+   * - Update UI state and show disconnect alert
+   */
   const handleDisconnect = async () => {
-    await AsyncStorage.setItem('isIotConnected', 'false');
-    setIsConnected(false);
-    setShowDisconnectAlert(true);
+    try {
+      await clearActiveDevice();
+      setIsConnected(false);
+      setShowDisconnectAlert(true);
+    } catch (error) {
+      console.error('Error disconnecting device:', error);
+      Alert.alert('Error', 'Failed to disconnect device. Please try again.');
+    }
   };
 
 return (

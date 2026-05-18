@@ -181,15 +181,16 @@ def generate_recipes():
 
     recipes_with_steps = valid_result["recipes"]
 
-    # Remove duplicates
+    # Remove duplicates returned from LLM just in case
     unique_recipes = []
     seen_out_titles = set()
     for recipe in recipes_with_steps:
+        # Keep spacing/cases from bypassing deduplication
         t = str(recipe.get("title") or "").strip().lower()
         if t not in seen_out_titles:
             seen_out_titles.add(t)
             unique_recipes.append(recipe)
-
+            
     recipes_with_steps = unique_recipes
 
     # ─────────────────────────────────────────

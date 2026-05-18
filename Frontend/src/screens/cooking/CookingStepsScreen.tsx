@@ -1,3 +1,35 @@
+    // Non-stop TTS for timer exceeded alerts
+    useEffect(() => {
+        if (timerState !== 'exceeded' || isCompleted) return;
+        let ttsInterval: NodeJS.Timeout | null = null;
+        let lastAlert = '';
+
+        const speakAlert = () => {
+            let alertMsg = '';
+            if (timeExceeded >= 15 && timeExceeded < 30) {
+                alertMsg = "Hey! Your time is up! Please stop the timer, don't overcook it!";
+            } else if (timeExceeded >= 30 && timeExceeded < 60) {
+                alertMsg = "Warning! It's starting to burn, stop immediately!";
+            } else if (timeExceeded >= 60) {
+                alertMsg = "STOP THE TIMER NOW!! NON STOP WARNING!!";
+            }
+            if (alertMsg && alertMsg !== lastAlert) {
+                lastAlert = alertMsg;
+                voiceService.speakMascotLine(alertMsg);
+            } else if (alertMsg) {
+                // Repeat the same alert if still in the same range
+                voiceService.speakMascotLine(alertMsg);
+            }
+        };
+
+        // Speak immediately, then every 4 seconds
+        speakAlert();
+        ttsInterval = setInterval(speakAlert, 4000);
+
+        return () => {
+            if (ttsInterval) clearInterval(ttsInterval);
+        };
+    }, [timerState, timeExceeded, isCompleted]);
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import {
     View,
@@ -24,7 +56,7 @@ import { voiceService } from '../../services/voice';
 import { backgroundMusic } from '../../services/audio/backgroundMusic';
 import { endBackgroundMusic } from '../../services/audio/endBackgroundMusic';
 import { addReview } from '../../services/reviewService';
-import { getStoredToken } from '../../services/tokenStorage';
+import { auth } from '../../services/firebase';
 
 interface CookingStepsScreenProps {
     route: any;
@@ -38,6 +70,7 @@ const { width } = Dimensions.get('window');
 const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNavigate, onAddFavorite, favoriteRecipes }) => {
     const { recipe } = route.params;
     const [isCompleted, setIsCompleted] = useState(false);
+<<<<<<< HEAD
     const checkIsFavorite = (favList: any[], rec: any) => {
         if (!rec) return false;
         const id = rec.id || rec.title;
@@ -45,6 +78,9 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
     };
 
     const [isFavorite, setIsFavorite] = useState(() => checkIsFavorite(favoriteRecipes || [], recipe));
+=======
+    const [isFavorite, setIsFavorite] = useState(() => !!favoriteRecipes?.some((fav) => (fav.id || fav.title) === (recipe.id || recipe.title)));
+>>>>>>> main
     // Ref to track if user navigated back before end background music starts (global for this screen)
     const cancelledRef = useRef(false);
 
@@ -53,13 +89,21 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
 
     useEffect(() => {
         if (!isCompleted) {
+<<<<<<< HEAD
             setIsFavorite(checkIsFavorite(favoriteRecipes || [], recipe));
+=======
+            setIsFavorite(!!favoriteRecipes?.some((fav) => (fav.id || fav.title) === (recipe.id || recipe.title)));
+>>>>>>> main
         }
     }, [favoriteRecipes, recipe, isCompleted]);
 
     useEffect(() => {
         if (isCompleted) {
+<<<<<<< HEAD
             favoriteAtCompletion.current = checkIsFavorite(favoriteRecipes || [], recipe);
+=======
+            favoriteAtCompletion.current = !!favoriteRecipes?.some((fav) => (fav.id || fav.title) === (recipe.id || recipe.title));
+>>>>>>> main
             setIsFavorite(favoriteAtCompletion.current);
         }
     }, [isCompleted]);
@@ -75,6 +119,7 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
     const [rating, setRating] = useState(0);
     const [feedbackComment, setFeedbackComment] = useState('');
     const [isSubmittingFeedback, setIsSubmittingFeedback] = useState(false);
+    const [feedbackStatus, setFeedbackStatus] = useState<'idle' | 'success' | 'error'>('idle');
 
     // Timer state
     const [timerState, setTimerState] = useState<'idle' | 'running' | 'exceeded' | 'stopped'>('idle');
@@ -82,6 +127,10 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
     const [timeRemaining, setTimeRemaining] = useState(0);
     const [timeExceeded, setTimeExceeded] = useState(0);
     const [showBackConfirmModal, setShowBackConfirmModal] = useState(false);
+
+    // TTS alert refs for timer progress
+    const halfwayAlertSpoken = useRef(false);
+    const almostDoneAlertSpoken = useRef(false);
 
     // IoT simulation state
     const [isIotConnected, setIsIotConnected] = useState(false);
@@ -139,6 +188,32 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
             if (overheatTimeoutRef.current) clearTimeout(overheatTimeoutRef.current);
         };
     }, [currentStep, isIotConnected, isCompleted, steps]);
+
+    // TTS for timer alerts at 50% and 90%
+    useEffect(() => {
+        if (timerState !== 'running' && timerState !== 'stopped') return;
+        if (totalTimerSeconds < 4) return;
+        if (isCompleted) return;
+
+        const percentElapsed = (totalTimerSeconds - timeRemaining) / totalTimerSeconds;
+
+        // 50% alert
+        if (percentElapsed >= 0.5 && !halfwayAlertSpoken.current) {
+            halfwayAlertSpoken.current = true;
+            voiceService.speakMascotLine("You're halfway through cooking!");
+        }
+        // 90% alert
+        if (percentElapsed >= 0.9 && !almostDoneAlertSpoken.current) {
+            almostDoneAlertSpoken.current = true;
+            voiceService.speakMascotLine("Almost done, check your dish!");
+        }
+    }, [timerState, totalTimerSeconds, timeRemaining, isCompleted]);
+
+    // Reset TTS alert flags when step or timer resets
+    useEffect(() => {
+        halfwayAlertSpoken.current = false;
+        almostDoneAlertSpoken.current = false;
+    }, [currentStep, totalTimerSeconds, isCompleted]);
 
     const handleManagedIt = () => {
         setIsOverheating(false);
@@ -269,11 +344,11 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
         : require('../../assets/images/illustrations/character/normal_Cooking_Steps_Character_2.png');
 
     if (timerState === 'exceeded') {
-        if (timeExceeded >= 15 && timeExceeded < 30) {
+        if (timeExceeded >= 3 && timeExceeded < 7) {
             characterImage = require('../../assets/images/illustrations/character/TimerWarning1.png');
-        } else if (timeExceeded >= 30 && timeExceeded < 60) {
+        } else if (timeExceeded >= 7 && timeExceeded < 12) {
             characterImage = require('../../assets/images/illustrations/character/TimerWarning2.png');
-        } else if (timeExceeded >= 60) {
+        } else if (timeExceeded >= 12) {
             characterImage = require('../../assets/images/illustrations/character/TimerWarning3.png');
         }
     }
@@ -509,21 +584,31 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
         }
 
         setIsSubmittingFeedback(true);
+        setFeedbackStatus('idle');
         await uiSounds.playButtonClick();
 
         try {
-            const token = await getStoredToken();
-            if (token) {
-                const recipeId = recipe.id || recipe.title;
-                await addReview(token, recipeId, rating, feedbackComment.trim(), { ...recipe, id: recipeId });
+            const currentUser = auth.currentUser;
+            if (!currentUser) {
+                throw new Error('User not signed in');
             }
+            // Always get a fresh token (auto-refreshes if expired)
+            const token = await currentUser.getIdToken(true);
+            const recipeId = recipe.id || recipe.title;
+            console.log('[handleSubmitFeedback] Submitting review:', { token, recipeId, rating, feedbackComment, recipe });
+            await addReview(token, recipeId, rating, feedbackComment.trim(), { ...recipe, id: recipeId });
+            setFeedbackStatus('success');
+            // Close modal and navigate after a brief success message
+            setTimeout(() => {
+                setIsSubmittingFeedback(false);
+                setShowFeedbackModal(false);
+                onNavigate('Home');
+            }, 1200);
         } catch (error) {
             console.warn('Failed to submit review:', error);
+            setFeedbackStatus('error');
+            setIsSubmittingFeedback(false);
         }
-
-        setIsSubmittingFeedback(false);
-        setShowFeedbackModal(false);
-        onNavigate('Home');
     };
 
     return (

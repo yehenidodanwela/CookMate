@@ -8,7 +8,7 @@ export interface RecipeStep {
   stepNumber: number;
   instruction: string;
   durationSeconds: number;
-  expectedTemp?: number | null;
+  expectedTemp?: number | string | null;
 }
 
 export interface RecipeIngredient {

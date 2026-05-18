@@ -56,59 +56,31 @@ STRICT RULES — FOLLOW EXACTLY OR FAIL
 {allergy_block}
 {optional_block}
 - Quantities must be scaled to {servings} serving(s).
-- "quantity" MUST always include a numeric value AND a unit (e.g. "2 cups", "100g", "1 tbsp").
-- NEVER use vague quantities like "handful", "some", "a bit", or "to taste" — convert to a measurable amount.
 
 [STEPS]
-- Each recipe MUST have a MINIMUM of 3 steps and a MAXIMUM of 6 steps.
+- Maximum 6 steps per recipe.
 - Each step must be exactly 1 concise sentence.
 - Steps must be ordered logically (prep → cook → plate).
-- "instruction" must NEVER be an empty string — every step must describe a concrete action.
 
-[DURATION RULES]
-- "durationSeconds" must be 0 for active hands-on steps where the user is doing 
-  something in real time (chopping, dicing, slicing, mixing, whisking, seasoning, 
-  garnishing, plating, serving).
-- "durationSeconds" must NEVER be 0 for any passive waiting step where the user 
-  walks away and waits (boiling, frying, baking, simmering, roasting, steaming, 
-  marinating, resting, chilling, pressure cooking, dough rising).
-- For passive waiting steps, estimate duration realistically:
-    e.g. boiling eggs = 720s, pan-frying chicken = 480s, baking = 1800s,
-         simmering sauce = 900s, marinating = 3600s, resting meat = 300s.
-
-[TEMPERATURE & HEAT STEPS — CRITICAL]
-For ANY step involving heat (boiling, frying, baking, simmering, roasting, sautéing, steaming, etc.):
-  ✅ You MUST state a temperature RANGE (not a single value). Format: "X to Y°C" or "X to Y°F".
-  ✅ You MUST state the duration. Format: "for X minutes" or "for X–Y minutes".
-  ✅ Both must appear naturally within the instruction sentence itself.
-  ❌ NEVER write a single temperature (e.g., "at 100°C") — always a range (e.g., "at 95°C to 100°C").
-
-  Examples of CORRECT heat step instructions:
-  - "Boil the eggs in water heated to 95°C–100°C for 10–12 minutes until fully set."
-  - "Pan-fry the chicken over medium heat at 160°C–180°C for 6–8 minutes per side until golden."
-  - "Bake the bread in a preheated oven at 180°C–200°C for 25–30 minutes until the crust is golden brown."
-  - "Simmer the sauce on low heat at 80°C–90°C for 15 minutes, stirring occasionally."
-
-[NUTRITION]
-- All values must be realistic estimates based on standard serving sizes.
-- "calories" must be an integer between 50 and 1500 per serving — NEVER 0.
-- "protein", "carbs", "fat", "fiber" must use format "Xg" (e.g. "12g") — NEVER all zero.
-
-[COOK TIME]
-- "cookTimeMinutes" must equal the SUM of all passive step durationSeconds divided by 60, rounded to nearest integer.
-- Active hands-on steps (durationSeconds = 0) are excluded from this sum.
-- It must be between 5 and 180.
-
-[SHORT DESCRIPTION]
-- "shortDescription" must be exactly 1 sentence between 10 and 25 words describing the dish.
+[TEMPERATURE & HEAT STEPS — MANDATORY]
+- For ANY step that involves heating or cooking (boiling, frying, baking, simmering, roasting, sautéing, steaming, grilling, poaching, etc.):
+  1. You MUST include a temperature RANGE, e.g., "80°C–100°C" or "160°F–180°F".
+  2. You MUST include a duration, e.g., "for 10 minutes" or "for 6–8 minutes".
+  3. Both temperature and duration must appear naturally in the instruction sentence.
+  4. NEVER write a single fixed temperature (e.g., "boil at 100°C") — always provide a range (e.g., "boil at 95°C–100°C").
+  5. Examples of correct instructions:
+     - "Boil the water at 95°C–100°C for 10–12 minutes until fully set."
+     - "Pan-fry the chicken over medium heat at 160°C–180°C for 6–8 minutes per side until golden."
+     - "Bake the bread in a preheated oven at 180°C–200°C for 25–30 minutes until the crust is golden brown."
+     - "Simmer the sauce on low heat at 80°C–90°C for 15 minutes, stirring occasionally."
+  6. For any heat step, if duration or temperature is unknown, estimate a realistic range; do not skip it.
 
 [OUTPUT FORMAT]
 - Return ONLY a single valid JSON object — no markdown, no commentary, no code fences.
 - Do NOT include trailing commas.
 - All string fields must be non-empty.
 - "expectedTemp" must be a range string (e.g., "95°C–100°C") for heat steps, or "N/A" for non-heat steps.
-- For marinating, resting, or chilling steps that have durationSeconds > 0 but no heat, 
-  "expectedTemp" must be "N/A".
+- "durationSeconds" must reflect the actual step duration as an integer.
 
 ════════════════════════════════════════
 RECIPES TO PROCESS
@@ -124,25 +96,24 @@ REQUIRED JSON OUTPUT SCHEMA
   "recipes": [
     {{
       "title": "<exact title from input>",
-      "shortDescription": "<1 sentence, 10–25 words describing the dish>",
-      "cookTimeMinutes": <sum of passive step durations in minutes, integer 5–180>,
+      "shortDescription": "<one sentence describing the dish>",
+      "cookTimeMinutes": <total active + passive cook time as integer>,
       "servings": {servings},
       "ingredients": [
-        {{"name": "<ingredient name>", "quantity": "<numeric value + unit, e.g. 2 cups>"}}
+        {{"name": "<ingredient name>", "quantity": "<scaled quantity with unit>"}}
       ],
       "nutrition": {{
-        "calories": <integer 50–1500 per serving>,
+        "calories": <integer kcal per serving>,
         "protein": "<Xg>",
         "carbs": "<Xg>",
         "fat": "<Xg>",
         "fiber": "<Xg>"
       }},
       "steps": [
-        {{
-          "stepNumber": <integer starting at 1>,
-          "instruction": "<single concrete sentence; include temp range and duration for any heat step>",
-          "durationSeconds": <0 for active hands-on steps | realistic integer for passive waiting steps>,
-          "expectedTemp": "<95°C–100°C for heat steps | N/A for non-heat or active steps>"
+        {{"stepNumber": <integer starting at 1>,
+          "instruction": "<single concise sentence; include temp range and duration for any heat step>",
+          "durationSeconds": <integer duration of this step>,
+          "expectedTemp": "<e.g. 95°C–100°C for heat steps, or N/A>"
         }}
       ]
     }}

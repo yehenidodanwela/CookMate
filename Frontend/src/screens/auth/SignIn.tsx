@@ -197,7 +197,6 @@ const styles = StyleSheet.create({
     marginBottom: '7%',
     width: '100%',
     alignSelf: 'center',
-
     height: 50,
   },
   inputFocused: {
