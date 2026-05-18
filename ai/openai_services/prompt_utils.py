@@ -10,9 +10,11 @@ def build_recipe_instruction_prompt(
     allergies = allergies or []
     optional_ingredients = optional_ingredients or []
 
+    # FIX: "title" is now guaranteed by load_recipes normalization.
+    # No more `r.get("title") or r.get("name")` fallback needed here.
     minimal_recipes = [
         {
-            "title": r.get("title"),
+            "title": r["title"],
             "ingredients": r.get("ingredients"),
             "cuisine": r.get("cuisine"),
             "meal_type": r.get("meal_type"),

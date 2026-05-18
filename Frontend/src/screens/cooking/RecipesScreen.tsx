@@ -84,8 +84,8 @@ const RecipesScreen: React.FC<RecipesScreenProps> = ({
       <View style={[styles.container, styles.centered]}>
         <Text style={styles.loadingText}>No recipes found. Try different ingredients!</Text>
         <AppButton
-          title="Back"
-          onPress={handleBack}
+          title="Back to Home"
+          onPress={() => onNavigate('Home')}
           style={[buttonStyles.button, styles.backButtonStyle]}
         />
       </View>

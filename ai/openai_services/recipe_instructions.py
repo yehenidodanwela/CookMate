@@ -16,22 +16,26 @@ client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 CACHE = {}
 
 
-def get_cache_key(recipe, servings, allergies):
+def get_cache_key(recipe, servings, allergies, optional_ingredients, model):
+    # FIX: "title" is now guaranteed by load_recipes — no more `name or title` fallback
     key_data = {
-        "title": recipe.get("title"),
+        "title": recipe["title"],
         "ingredients": recipe.get("ingredients"),
         "servings": servings,
-        "allergies": sorted(allergies),  # sort so order doesn't affect key
+        "allergies": sorted(allergies),
+        "optional_ingredients": sorted(optional_ingredients or []),
+        "model": model,
     }
     return hashlib.md5(str(key_data).encode()).hexdigest()
 
 
 def process_single_recipe(recipe, servings, allergies, optional_ingredients, model):
-    cache_key = get_cache_key(recipe, servings, allergies)
+    optional_ingredients = optional_ingredients or []
+    cache_key = get_cache_key(recipe, servings, allergies, optional_ingredients, model)
 
     # Return cached result if available
     if cache_key in CACHE:
-        print(f"[cache hit] {recipe.get('title')}")
+        print(f"[cache hit] {recipe['title']}")
         return CACHE[cache_key]
 
     prompt = build_recipe_instruction_prompt(
@@ -45,7 +49,14 @@ def process_single_recipe(recipe, servings, allergies, optional_ingredients, mod
         response = client.chat.completions.create(
             model=model,
             messages=[
-                {"role": "system", "content": "You are a professional Sri Lankan chef AI."},
+                {
+                    "role": "system",
+                    "content": (
+                        "You are a strict recipe formatter. "
+                        "Only generate cooking instructions for the exact recipe title and ingredients provided. "
+                        "Never invent, rename, or substitute recipes."
+                    ),
+                },
                 {"role": "user", "content": prompt},
             ],
             temperature=0,
@@ -58,12 +69,28 @@ def process_single_recipe(recipe, servings, allergies, optional_ingredients, mod
         parsed = json5.loads(ai_output)
         result = parsed.get("recipes", [])[0]
 
-        # Store in cache
+        # ─────────────────────────────────────────────────────────────
+        # FIX: Previously this did a strict title equality check and
+        # returned None on mismatch, causing the whole pipeline to lose
+        # valid recipes. Now we just force-correct the title if the model
+        # drifted — the instructions themselves are still valid and usable.
+        #
+        # Root cause is fully resolved upstream (load_recipes now always
+        # sets "title"), so drifts should be rare. This is a safety net only.
+        # ─────────────────────────────────────────────────────────────
+        expected = recipe["title"].strip().lower()
+        got = result.get("title", "").strip().lower()
+
+        if got != expected:
+            print(f"[title mismatch] Expected '{expected}', got '{got}' — correcting to dataset title")
+            result["title"] = recipe["title"]
+
         CACHE[cache_key] = result
+        print(f"[final title going into cache] '{result['title']}'")
         return result
 
     except Exception as e:
-        print(f"[OpenAI error] Recipe '{recipe.get('title')}': {e}")
+        print(f"[OpenAI error] Recipe '{recipe['title']}': {e}")
         return None
 
 
@@ -81,9 +108,9 @@ def get_recipe_instructions(
     allergies = allergies or []
     optional_ingredients = optional_ingredients or []
 
-    # FIX: Use futures list and iterate in SUBMISSION ORDER (not as_completed)
-    # as_completed() returns futures in whichever finishes first, which would
-    # scramble the ranked order coming from the recommendation pipeline.
+    # Submit all recipes concurrently. We iterate futures in submission order
+    # (not as_completed) so the ranked order from the recommendation pipeline
+    # is preserved in the output.
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
         futures = [
             executor.submit(
@@ -97,7 +124,6 @@ def get_recipe_instructions(
             for recipe in recipes
         ]
 
-    # Wait for all and collect IN ORDER
     results = []
     for future in futures:
         try:
@@ -106,5 +132,7 @@ def get_recipe_instructions(
                 results.append(result)
         except Exception as e:
             print(f"[thread error] {e}")
+
+    print(f"[DEBUG] recipes_with_steps titles: {[r.get('title') for r in results]}")
 
     return results

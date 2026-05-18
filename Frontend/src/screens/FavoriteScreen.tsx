@@ -27,10 +27,12 @@ import { colors } from '../styles/colors';
 import { spacing } from '../styles/spacing';
 
 type FavoriteRecipe = {
-  id: number;
+  id: number | string;
   name: string;
+  title?: string;
   image: string;
   duration: string;
+  cookTimeMinutes?: number;
   servings: string;
   description: string;
   haveIngredients: string[];

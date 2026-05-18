@@ -18,8 +18,6 @@
     "@react-native-community/netinfo": "9.3.10",
     "@react-native-firebase/app": "^23.8.8",
     "@react-native-firebase/auth": "^23.8.8",
-    "@react-native-vector-icons/get-image": "^12.3.0",
-    "@react-native-vector-icons/material-design-icons": "^12.4.0",
     "@react-navigation/native": "^6.1.0",
     "@react-navigation/stack": "^6.3.0",
     "axios": "^1.13.6",
@@ -28,10 +26,7 @@
     "expo-av": "~13.4.0",
     "expo-checkbox": "~2.4.0",
     "expo-speech": "~11.3.0",
-<<<<<<< HEAD
-=======
     "expo-splash-screen": "~0.20.5",
->>>>>>> dev
     "expo-status-bar": "~1.6.0",
     "lottie-react-native": "^5.1.0",
     "react": "18.2.0",
@@ -45,12 +40,7 @@
     "react-native-spinkit": "^1.5.1",
     "react-native-svg": "13.9.0",
     "react-native-vector-icons": "^10.3.0",
-<<<<<<< HEAD
-    "react-native-web": "~0.19.6",
-    "expo-splash-screen": "~0.20.5"
-=======
     "react-native-web": "~0.19.6"
->>>>>>> dev
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",

@@ -43,7 +43,7 @@ import { colors } from '../../styles/colors';
 import { spacing } from '../../styles/spacing';
 
 type RecipeCardProps = {
-  id: number;
+  id: number | string;
   name: string;
   image: string;
   duration: string;
@@ -113,7 +113,11 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.05,
     shadowRadius: 3,
     width: 165,
+<<<<<<< HEAD
+    height: 215,
+=======
     height: 220,
+>>>>>>> main
   },
   image: {
     width: '100%',

@@ -70,24 +70,40 @@ const { width } = Dimensions.get('window');
 const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNavigate, onAddFavorite, favoriteRecipes }) => {
     const { recipe } = route.params;
     const [isCompleted, setIsCompleted] = useState(false);
+<<<<<<< HEAD
+    const checkIsFavorite = (favList: any[], rec: any) => {
+        if (!rec) return false;
+        const id = rec.id || rec.title;
+        return !!favList?.some((fav) => (fav.id || fav.title) === id);
+    };
+
+    const [isFavorite, setIsFavorite] = useState(() => checkIsFavorite(favoriteRecipes || [], recipe));
+=======
     const [isFavorite, setIsFavorite] = useState(() => !!favoriteRecipes?.some((fav) => (fav.id || fav.title) === (recipe.id || recipe.title)));
+>>>>>>> main
     // Ref to track if user navigated back before end background music starts (global for this screen)
     const cancelledRef = useRef(false);
 
     // Track if recipe was favorite at the moment cooking completed
     const favoriteAtCompletion = useRef(false);
 
-    // Only sync isFavorite with global favorites while cooking, not after completion
     useEffect(() => {
         if (!isCompleted) {
+<<<<<<< HEAD
+            setIsFavorite(checkIsFavorite(favoriteRecipes || [], recipe));
+=======
             setIsFavorite(!!favoriteRecipes?.some((fav) => (fav.id || fav.title) === (recipe.id || recipe.title)));
+>>>>>>> main
         }
     }, [favoriteRecipes, recipe, isCompleted]);
 
-    // When session completes, lock favorite state at that moment
     useEffect(() => {
         if (isCompleted) {
+<<<<<<< HEAD
+            favoriteAtCompletion.current = checkIsFavorite(favoriteRecipes || [], recipe);
+=======
             favoriteAtCompletion.current = !!favoriteRecipes?.some((fav) => (fav.id || fav.title) === (recipe.id || recipe.title));
+>>>>>>> main
             setIsFavorite(favoriteAtCompletion.current);
         }
     }, [isCompleted]);
@@ -119,7 +135,7 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
     // IoT simulation state
     const [isIotConnected, setIsIotConnected] = useState(false);
     const [isOverheating, setIsOverheating] = useState(false);
-    const overheatTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+    const overheatTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     useEffect(() => {
         const loadIotState = async () => {
@@ -161,9 +177,9 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
             return; 
         }
 
-        // Randomly simulate an overheat a few seconds into the step 
-        // to forcefully demonstrate the feature.
-        const delay = Math.floor(Math.random() * 6000) + 5000; // 5 to 11 seconds
+        // Simulate an overheat exactly 10 seconds into the step 
+        // to forcefully demonstrate the temp alert screen feature.
+        const delay = 10000; // 10 seconds
         overheatTimeoutRef.current = setTimeout(() => {
             setIsOverheating(true);
         }, delay);
@@ -248,7 +264,7 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
     }, [currentStep, steps]);
 
     useEffect(() => {
-        let interval: NodeJS.Timeout;
+        let interval: ReturnType<typeof setInterval>;
         if (timerState === 'running') {
             interval = setInterval(() => {
                 setTimeRemaining((prev) => {
@@ -343,12 +359,12 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
         characterImage = require('../../assets/images/illustrations/character/OverHeatCharacter.png');
         bubbleText = "Warning! The sensor detects excessive heat in the pot. Please lower the heat!";
     } else if (timerState === 'exceeded') {
-        if (timeExceeded >= 15 && timeExceeded < 30) {
-            bubbleText = "Hey! Your time is up! Please stop the timer, don't overcook it!";
-        } else if (timeExceeded >= 30 && timeExceeded < 60) {
-            bubbleText = "Warning! It's starting to burn, stop immediately!";
-        } else if (timeExceeded >= 60) {
-            bubbleText = "STOP THE TIMER NOW!! NON STOP WARNING!!";
+        if (timeExceeded >= 1 && timeExceeded < 7) {
+            bubbleText = "Time’s up! Stop the timer!";
+        } else if (timeExceeded >= 7 && timeExceeded < 15) {
+            bubbleText = "Warning! Warning! It's starting to burn! Warning! Warning! It's starting to burn!";
+        } else if (timeExceeded >= 15) {
+            bubbleText = "STOP THE TIMER NOW! STOP THE TIMER NOW! STOP THE TIMER NOW! STOP THE TIMER NOW!";
         }
     } else if (timerState === 'running' || timerState === 'stopped') {
         if (totalTimerSeconds > 0) {
@@ -356,13 +372,34 @@ const CookingStepsScreen: React.FC<CookingStepsScreenProps> = ({ route, onNaviga
             // Only show message if there's actually a decent amount of time to countdown
             if (totalTimerSeconds >= 4) {
                 if (percentElapsed >= 0.90) {
-                    bubbleText = "Almost done, check your dish!";
+                    bubbleText = "Your dish is almost done, Take a quick look!";
                 } else if (percentElapsed >= 0.50) {
-                    bubbleText = "You're halfway through cooking!";
+                    bubbleText = "Nice! You're halfway through!";
                 }
             }
         }
     }
+
+    const lastSpokenBubbleRef = useRef<string>('');
+
+    // Reset reference logic when step changes
+    useEffect(() => {
+        const stepText = steps[currentStep] || '';
+        lastSpokenBubbleRef.current = stepText;
+    }, [currentStep, steps]);
+
+    // Track dynamic changes in bubbleText over time
+    useEffect(() => {
+        const stepText = steps[currentStep] || '';
+        if (
+            bubbleText &&
+            bubbleText !== stepText &&
+            bubbleText !== lastSpokenBubbleRef.current
+        ) {
+            void voiceService.speakCookingStep(bubbleText);
+            lastSpokenBubbleRef.current = bubbleText;
+        }
+    }, [bubbleText, currentStep, steps]);
 
     const finalCharacterImage = require('../../assets/images/illustrations/character/Final_Cooking_Step_Character.png');
 

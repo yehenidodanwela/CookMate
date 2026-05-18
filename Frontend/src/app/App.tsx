@@ -466,8 +466,13 @@ export default function App() {
         <CookingStepsScreen
           route={{ params: { recipe: selectedRecipe, backScreen: cookingBackScreen } }}
           onNavigate={handleNavigation}
+<<<<<<< HEAD
+          onAddFavorite={handleToggleFavoriteRecipe}
+          favoriteRecipes={favoriteRecipes}
+=======
           favoriteRecipes={favoriteRecipes}
           onAddFavorite={handleToggleFavoriteRecipe}
+>>>>>>> main
         />
       ) : null}
     </SafeAreaView>

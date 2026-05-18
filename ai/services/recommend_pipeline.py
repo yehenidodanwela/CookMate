@@ -12,19 +12,12 @@ def recipe_to_text(recipe: dict) -> str:
     return f"{ingredients} {cuisine} {meal_type}"
 
 def vectorize_recipes(recipes: list):
-    """
-    Fit the vectorizer on all recipes once at startup.
-    Return vectors and fitted vectorizer.
-    """
     texts = [recipe_to_text(recipe) for recipe in recipes]
     vectorizer = TfidfVectorizer(stop_words="english")
     vectors = vectorizer.fit_transform(texts)
     return vectors, vectorizer
 
 def transform_recipes(recipes: list, vectorizer):
-    """
-    Transform recipes using an existing vectorizer (do not fit again).
-    """
     texts = [recipe_to_text(recipe) for recipe in recipes]
     vectors = vectorizer.transform(texts)
     return vectors
@@ -32,34 +25,40 @@ def transform_recipes(recipes: list, vectorizer):
 def ingredient_overlap_score(recipe: dict, selected_ingredients: list) -> float:
     """
     Fraction of user-selected ingredients that appear in the recipe.
-    e.g. user selects [fish, coconut milk, onion], recipe has [fish, coconut milk] → 0.67
+    Uses substring matching so "chicken" matches "chicken breast" etc.
     """
     if not selected_ingredients:
         return 0.0
-    recipe_ings = set(i.lower() for i in recipe.get("ingredients", []))
-    selected = set(i.lower() for i in selected_ingredients)
-    return len(recipe_ings & selected) / len(selected)
+    recipe_ings = [i.lower() for i in recipe.get("ingredients", [])]
+    selected = [i.lower() for i in selected_ingredients]
+    matched = 0
+    for sel in selected:
+        if any(sel in ing or ing in sel for ing in recipe_ings):
+            matched += 1
+    return matched / len(selected)
 
 def combined_score(recipe: dict, selected_ingredients: list, tfidf_score: float) -> float:
     """
-    70% ingredient overlap + 30% TF-IDF cosine similarity.
-    Overlap weighted higher because matching the user's actual selections
-    matters more than general text similarity.
+    85% ingredient overlap + 15% TF-IDF.
+    Overlap dominates so exact ingredient matches always rank above
+    recipes that just happen to share exotic TF-IDF terms (saffron, za'atar).
     """
     overlap = ingredient_overlap_score(recipe, selected_ingredients)
-    return (0.7 * overlap) + (0.3 * tfidf_score)
+    return (0.85 * overlap) + (0.15 * tfidf_score)
 
 def filter_allergens(recipes: list, allergies: list) -> list:
     allergies = [a.lower() for a in allergies or []]
+    if not allergies:
+        return recipes
     safe_recipes = []
     for recipe in recipes:
         recipe_ingredients = [i.lower() for i in recipe.get("ingredients", [])]
-        if not any(
-            allergen in ing
-            for allergen in allergies
-            for ing in recipe_ingredients
-        ):
+        if not any(allergen in ing for allergen in allergies for ing in recipe_ingredients):
             safe_recipes.append(recipe)
+        else:
+            matched = [ing for allergen in allergies for ing in recipe_ingredients if allergen in ing]
+            # FIX: use "title" only — normalized at load time, no more name/title split
+            print(f"[allergy filter] Excluded '{recipe['title']}' — contains: {matched}")
     return safe_recipes
 
 def filter_by_selected_ingredients(recipes: list, selected_ingredients: list) -> list:
@@ -89,7 +88,6 @@ def recommend_from_user_input(user_input: dict,
     user_vec = vectorizer.transform([user_text])
     tfidf_scores = cosine_similarity(user_vec, recipe_vectors).flatten()
 
-    # combined score per recipe: 70% overlap + 30% tfidf
     scores = [
         combined_score(recipes[i], selected_ingredients, tfidf_scores[i])
         for i in range(len(recipes))
@@ -109,6 +107,10 @@ def recommend_from_user_input(user_input: dict,
         seen_titles.add(title)
         
         recipe["matchScore"] = round(float(scores[i]), 2)
+
+        overlap = ingredient_overlap_score(recipe, selected_ingredients)
+        print(f"[ranking] '{recipe['title']}' overlap={overlap:.2f} tfidf={tfidf_scores[i]:.2f} combined={scores[i]:.2f}")
+
         results.append(recipe)
         
         if len(results) >= top_n:
@@ -189,6 +191,8 @@ def recommend_with_filters(user_input: dict,
 
     if not filtered_by_ingredients:
         return []
+
+    print(f"[pipeline] Final pool before ranking: {len(filtered_by_ingredients)} recipes")
 
     vectors_filtered = transform_recipes(filtered_by_ingredients, vectorizer)
     return recommend_from_user_input(

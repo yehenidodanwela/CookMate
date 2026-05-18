@@ -159,6 +159,7 @@ const SensorAD: React.FC<AdProps>=({onNavigate})=>{
 
 const styles=StyleSheet.create({
     container: {
+        marginTop: 7,
         flex: 1,
         paddingTop: 12,
         backgroundColor: '#F9F7F2',
@@ -167,6 +168,7 @@ const styles=StyleSheet.create({
     },
 
     logo:{
+        marginTop: 15,
         width: 150,
         height: 150,
         alignSelf: 'center',  
@@ -193,7 +195,7 @@ const styles=StyleSheet.create({
     title: {
         justifyContent: 'center',
         textAlign: 'center',
-        marginTop: '20%',
+        marginTop: '17%',
         lineHeight: 25,  //controls the space between lines of text.
     },
 
